@@ -160,7 +160,7 @@ button.quick-prompt:hover{background:#19483a}
 
 </main>
 
-<footer id="footer">Minecraft Modpack Doctor — Open Source Project <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
+<footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor — Open Source Project</span> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
 
 <script>
 const translations={
@@ -348,7 +348,7 @@ function setLanguage(lang){
  $("analyze").textContent=t.analyze;
  $("clear").textContent=t.clear;
  $("copy").textContent=t.copy;
- $("footer").textContent=t.footer;
+ $("footerLabel").textContent=t.footer;
  const ai=chatTranslations[lang]||chatTranslations.en;
  $("aiHeading").textContent=ai.heading;
  $("aiDescription").textContent=ai.description;
@@ -368,6 +368,7 @@ function setLanguage(lang){
  const quick=$("quickPrompts").querySelectorAll("button");
  quick.forEach((button,i)=>button.textContent=extras[i]);
  $("clearChat").textContent=extras[3];
+ renderChat();
  if(!currentReport)$("result").textContent=t.initial;
 }
 
