@@ -1,6 +1,6 @@
 # Supabase setup — Minecraft Modpack Doctor
 
-This guide connects the existing GitHub Pages site to Supabase. The first milestone is accounts and profiles; community features are already represented in the initial database foundation, but they are not live until the frontend is connected and end-to-end tests pass.
+This guide connects the existing GitHub Pages site to Supabase. The first milestone is accounts and profiles. The frontend now contains Supabase email/password sign-up and sign-in, a Google sign-in button, and a profile editor. These still require dashboard redirect/provider configuration and end-to-end testing before we can call them live.
 
 ## 1. Create the Supabase project
 
@@ -34,7 +34,7 @@ Do not paste the SQL into the AI Assistant, project settings, or a terminal. Run
 
 The migration creates profiles, project listings, comments, reactions, private favorites, reports, wallet and XP ledgers, and purchases. It also enables Row Level Security and limits client permissions. Daily reward and project purchase operations are enforced by database functions, not by browser-supplied balances or prices.
 
-## 3. Set the site redirect URL
+## 3. Set the site redirect URL (required before testing)
 
 In the Supabase dashboard:
 
@@ -43,11 +43,11 @@ In the Supabase dashboard:
 
    `https://darklordleon.github.io/minecraft-modpack-doctor/`
 
-3. Add this exact URL to **Redirect URLs**:
+3. Under **Redirect URLs**, add this exact URL:
 
    `https://darklordleon.github.io/minecraft-modpack-doctor/`
 
-The app will use that exact URL as the sign-in return address. Supabase only redirects to destinations allowed in this list.
+The app uses this address as the return location after email confirmation and Google sign-in. Supabase only redirects to destinations allowed in this list.
 
 ## 4. Enable Google sign-in
 
@@ -76,7 +76,7 @@ We will need only:
 
 These are intended for the browser when Row Level Security is correctly configured. They are not the database password and not the secret/service-role key. Never share a key labelled **secret** or **service_role**.
 
-Once the adult has created and configured the project, the Project URL and Publishable key may be placed in the frontend config. The publishable key is intentionally public, but do not post the Google Client Secret, database password, or Supabase secret/service-role key in chat, GitHub, or frontend code. We can wire the public values into the site config after the project exists.
+The Project URL and Publishable key are now configured in the public frontend. The publishable key is intentionally public and is safe to use in a browser when RLS is correctly configured. Never put the Google Client Secret, database password, or Supabase secret/service-role key in chat, GitHub, or frontend code. We can wire the public values into the site config after the project exists.
 
 ## 6. Initial security model
 
@@ -92,9 +92,13 @@ Once the adult has created and configured the project, the Project URL and Publi
 - Project purchases run in one database transaction and derive both buyer identity and price from trusted records.
 - File uploads and public creator publishing will remain disabled until storage validation and moderation are implemented.
 
-## 7. What is not live yet
+## 7. Current implementation status
 
-This migration is only the database foundation. It does not yet activate a working sign-in UI, public comments, creator uploads, moderation dashboard, notifications, or a full storefront. Those require frontend wiring, storage configuration, trusted moderation tools, and end-to-end tests.
+- **Frontend wired:** email/password sign-up and sign-in, Google OAuth button, session persistence, account dialog, profile editing, username, display name, bio, avatar presets, and public/private profile visibility.
+- **Needs dashboard configuration:** Site URL and Redirect URL must be added as described above. Google OAuth also needs a Google Web OAuth client and must be enabled in Supabase.
+- **Not live yet:** public creator publishing, file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
+
+Do not treat the account UI as production-ready until a real confirmation email, sign-in, sign-out, profile update, and Google OAuth flow have been tested.
 
 Useful official documentation:
 - [Supabase platform overview](https://supabase.com/docs/guides/platform)
