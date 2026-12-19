@@ -536,6 +536,54 @@ header{gap:22px}
 
 
 .skin-preset-bar{display:grid;gap:8px;margin:14px 0 16px}.skin-preset-bar>span{color:#91acb5;font:800 9px ui-monospace,monospace;letter-spacing:.9px;text-transform:uppercase}.skin-preset-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.skin-preset-button{padding:10px 8px;border:1px solid rgba(130,170,185,.18);border-radius:10px;background:rgba(15,33,44,.92);color:#a9c1c9;font-size:10px;font-weight:800;transition:background .16s,border-color .16s,color .16s}.skin-preset-button:hover,.skin-preset-button.active{border-color:rgba(111,232,176,.42);background:rgba(97,232,169,.12);color:#dffff0}@media(max-width:540px){.skin-preset-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Signature motion system — voxel currents, soft reveals and deliberate micro-motion */
+.hero{isolation:isolate;--hero-pointer-x:74%;--hero-pointer-y:38%}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(560px circle at var(--hero-pointer-x) var(--hero-pointer-y),rgba(84,227,164,.14),transparent 68%),radial-gradient(420px circle at 14% 92%,rgba(66,174,209,.10),transparent 70%);opacity:.95}
+.hero::after{z-index:0;opacity:.3}
+.hero-layout{position:relative;z-index:2}
+.hero-motion-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.82}
+.hero h2 span{background-size:220% 100%;animation:heroTypeGlow 13s ease-in-out infinite}
+.eyebrow:before{animation:signalBreath 3.4s ease-in-out infinite}
+.preview-ring{position:relative;isolation:isolate}
+.preview-ring::after{content:"";position:absolute;inset:-5px;border:1px solid transparent;border-top-color:rgba(135,255,198,.75);border-right-color:rgba(113,219,237,.35);border-radius:19px;transform:rotate(-24deg);animation:diagnosticOrbit 10s linear infinite;pointer-events:none}
+.hero-preview{overflow:hidden}
+.hero-preview::after{content:"";position:absolute;left:0;right:0;top:-30%;height:22%;background:linear-gradient(180deg,transparent,rgba(102,243,190,.075),transparent);pointer-events:none;animation:diagnosticSweep 9s cubic-bezier(.42,0,.58,1) infinite}
+.feature-card{position:relative;overflow:hidden;transition:background .45s,border-color .45s,box-shadow .45s}
+.feature-card::after{content:"";position:absolute;left:0;top:0;width:34%;height:1px;background:linear-gradient(90deg,transparent,rgba(131,255,202,.72),transparent);opacity:0;translate:-120% 0;pointer-events:none}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(0,0,0,.19),0 0 28px rgba(70,213,158,.045)}
+.feature-card:hover::after{opacity:1;translate:300% 0;transition:translate .9s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.wiki-art-image{transition:transform 1.25s cubic-bezier(.18,.72,.22,1),opacity .7s}
+.wiki-card:hover .wiki-art-image{transform:scale(1.045);opacity:.92}
+.wiki-card .wiki-art-orb{transition:translate .8s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.wiki-card:hover .wiki-art-orb{translate:0 -4px;opacity:.85}
+.skin-character-preview{isolation:isolate}
+.skin-character-preview::before{content:"";position:absolute;inset:8% 14%;z-index:0;border-radius:50%;background:radial-gradient(ellipse,rgba(92,233,168,.16),rgba(73,181,196,.055) 45%,transparent 72%);filter:blur(15px);animation:skinAura 12s ease-in-out infinite alternate;pointer-events:none}
+#skin3DCanvas{position:relative;z-index:1}
+.skin-drag-hint{z-index:2;transition:opacity .25s}
+.skin-character-preview:has(#skin3DCanvas.is-dragging) .skin-drag-hint{opacity:.42}
+.nav-link::after{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.nav-link[aria-current="page"]::after{background:linear-gradient(90deg,var(--mint),var(--cyan),var(--mint));background-size:200% 100%;animation:navCurrentGlint 5s ease-in-out infinite}
+.tab-page.is-active{animation:tabArrival .46s cubic-bezier(.2,.75,.25,1) both}
+.motion-system .motion-reveal{opacity:0;translate:0 22px;filter:blur(6px);transition:opacity .78s cubic-bezier(.2,.7,.2,1),translate .78s cubic-bezier(.2,.7,.2,1),filter .78s cubic-bezier(.2,.7,.2,1);transition-delay:var(--motion-delay,0ms);will-change:opacity,translate,filter}
+.motion-system .motion-reveal.motion-visible{opacity:1;translate:0 0;filter:blur(0)}
+@keyframes heroTypeGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes signalBreath{0%,100%{opacity:.72;box-shadow:0 0 7px var(--mint)}50%{opacity:1;box-shadow:0 0 17px var(--mint)}}
+@keyframes diagnosticOrbit{to{transform:rotate(336deg)}}
+@keyframes diagnosticSweep{0%,14%{top:-30%;opacity:0}28%{opacity:.8}58%{top:112%;opacity:0}100%{top:112%;opacity:0}}
+@keyframes skinAura{0%{transform:scale(.88) translateY(5px);opacity:.55}100%{transform:scale(1.08) translateY(-7px);opacity:1}}
+@keyframes navCurrentGlint{0%,65%,100%{background-position:0% 50%}82%{background-position:100% 50%}}
+@keyframes tabArrival{from{opacity:0;translate:0 9px;filter:blur(2px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@media(max-width:700px){.hero-motion-canvas{opacity:.52}.hero::before{background:radial-gradient(340px circle at var(--hero-pointer-x) var(--hero-pointer-y),rgba(84,227,164,.12),transparent 70%)}}
+@media(prefers-reduced-motion:reduce){
+ .hero h2 span,.eyebrow:before,.preview-ring::after,.hero-preview::after,.nav-link[aria-current="page"]::after,.skin-character-preview::before{animation:none!important}
+ .motion-system .motion-reveal,.motion-system .motion-reveal.motion-visible{opacity:1;translate:none;filter:none;transition:none;will-change:auto}
+ .tab-page.is-active{animation:none}
+ .feature-card,.feature-card:hover{transition:none;transform:none}
+ .feature-card:hover::after{display:none}
+ .wiki-art-image,.wiki-card .wiki-art-orb{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -558,6 +606,7 @@ header{gap:22px}
 
 <main>
 <section class="tab-page is-active" id="page-home" data-page="home"><div class="page-grid home-grid"><section class="hero">
+<canvas id="heroMotionCanvas" class="hero-motion-canvas" aria-hidden="true"></canvas>
 <div class="hero-layout">
  <div class="hero-content">
   <span class="eyebrow" id="heroEyebrow">YOUR MODPACK, UNDER CONTROL</span>
@@ -2398,6 +2447,124 @@ restoreSkinFromBrowser();
 
 setLanguage("en");
 
+/* Scroll choreography and the animated voxel-current hero canvas. */
+const motionReduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let motionObserver=null;
+const motionTargets=".hero-content,.hero-preview,.section-heading,.feature-card,.hub-future-copy,.future-tile,.hub-heading,.wiki-toolbar,.wiki-card,.wiki-basics-heading,.wiki-basic-card,.mobile-hub-hero,.mobile-howto,.discover-heading,.discover-controls,.skin-editor-top,.skin-editor-shell,.coming-hero,.panel,.workflow-note";
+if(!motionReduced&&"IntersectionObserver" in window){
+ document.body.classList.add("motion-system");
+ motionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add("motion-visible");motionObserver.unobserve(entry.target);}
+  });
+ },{threshold:.14,rootMargin:"0px 0px -7% 0px"});
+}
+function prepareMotionPage(page){
+ if(!page)return;
+ const targets=page.querySelectorAll(motionTargets);
+ targets.forEach((element,index)=>{
+  if(element.dataset.motionPrepared)return;
+  element.dataset.motionPrepared="true";
+  if(motionObserver){
+   element.classList.add("motion-reveal");
+   const siblingIndex=element.parentElement?Array.from(element.parentElement.children).indexOf(element):index;
+   element.style.setProperty("--motion-delay",Math.min(siblingIndex%4,3)*78+"ms");
+   motionObserver.observe(element);
+  }else element.classList.add("motion-visible");
+ });
+}
+const heroMotionCanvas=document.getElementById("heroMotionCanvas");
+const heroMotionCtx=heroMotionCanvas?heroMotionCanvas.getContext("2d"):null;
+const heroElement=document.querySelector(".hero");
+let heroMotionFrame=0,heroMotionWidth=0,heroMotionHeight=0,heroMotionDpr=1,heroMotionLast=0;
+const voxelStreams=[
+ [[.38,.12],[.57,-.03],[.69,.34],[1.04,.23]],
+ [[.28,.82],[.52,.95],[.76,.52],[1.05,.66]],
+ [[.58,1.05],[.63,.65],[.84,.36],[1.08,.05]],
+ [[.12,.42],[.42,.24],[.61,.64],[.91,.48]]
+];
+function resizeHeroMotion(){
+ if(!heroMotionCanvas||!heroMotionCtx||!heroElement)return;
+ const rect=heroElement.getBoundingClientRect();
+ heroMotionWidth=rect.width;heroMotionHeight=rect.height;
+ heroMotionDpr=Math.min(window.devicePixelRatio||1,1.6);
+ heroMotionCanvas.width=Math.max(1,Math.round(rect.width*heroMotionDpr));
+ heroMotionCanvas.height=Math.max(1,Math.round(rect.height*heroMotionDpr));
+ heroMotionCtx.setTransform(heroMotionDpr,0,0,heroMotionDpr,0,0);
+}
+function voxelCurve(points,t){
+ const mt=1-t;
+ return {
+  x:mt*mt*mt*points[0][0]+3*mt*mt*t*points[1][0]+3*mt*t*t*points[2][0]+t*t*t*points[3][0],
+  y:mt*mt*mt*points[0][1]+3*mt*mt*t*points[1][1]+3*mt*t*t*points[2][1]+t*t*t*points[3][1]
+ };
+}
+function drawHeroMotion(timestamp){
+ if(!heroMotionCtx||!heroMotionCanvas||!heroElement||!heroElement.isConnected)return;
+ const ctx=heroMotionCtx,w=heroMotionWidth,h=heroMotionHeight;
+ if(!w||!h){resizeHeroMotion();}
+ ctx.clearRect(0,0,w,h);
+ const time=timestamp*.000045;
+ voxelStreams.forEach((points,streamIndex)=>{
+  ctx.beginPath();
+  points.forEach((point,i)=>{const x=point[0]*w,y=point[1]*h;if(i===0)ctx.moveTo(x,y);else if(i===1)ctx.lineTo(x,y);});
+  const p0=points[0],p1=points[1],p2=points[2],p3=points[3];
+  ctx.moveTo(p0[0]*w,p0[1]*h);ctx.bezierCurveTo(p1[0]*w,p1[1]*h,p2[0]*w,p2[1]*h,p3[0]*w,p3[1]*h);
+  ctx.strokeStyle=streamIndex%2?"rgba(91,210,194,.10)":"rgba(122,247,183,.11)";
+  ctx.lineWidth=1;ctx.stroke();
+  for(let i=0;i<17;i++){
+   const progress=(i/17+time+streamIndex*.173)%1;
+   const point=voxelCurve(points,progress);
+   const size=i%5===0?4.2:2.4;
+   const fade=.12+.36*(.5+.5*Math.sin(progress*Math.PI*2+streamIndex));
+   ctx.globalAlpha=fade;
+   ctx.fillStyle=streamIndex%2?"#75dce8":"#8dffc2";
+   ctx.fillRect(point.x*w-size/2,point.y*h-size/2,size,size);
+   if(i%5===0){ctx.globalAlpha=fade*.24;ctx.fillRect(point.x*w-9,point.y*h-9,18,18);}
+  }
+ });
+ ctx.globalAlpha=1;
+ heroMotionFrame=requestAnimationFrame(drawHeroMotion);
+}
+function startHeroMotion(){
+ if(motionReduced||!heroMotionCtx||heroMotionFrame)return;
+ resizeHeroMotion();heroMotionFrame=requestAnimationFrame(drawHeroMotion);
+}
+function stopHeroMotion(){
+ if(heroMotionFrame){cancelAnimationFrame(heroMotionFrame);heroMotionFrame=0;}
+}
+if(heroElement&&heroMotionCanvas){
+ const resizeObserver=("ResizeObserver" in window)?new ResizeObserver(resizeHeroMotion):null;
+ if(resizeObserver)resizeObserver.observe(heroElement);else window.addEventListener("resize",resizeHeroMotion,{passive:true});
+ heroElement.addEventListener("pointermove",event=>{
+  const rect=heroElement.getBoundingClientRect();
+  heroElement.style.setProperty("--hero-pointer-x",((event.clientX-rect.left)/rect.width*100)+"%");
+  heroElement.style.setProperty("--hero-pointer-y",((event.clientY-rect.top)/rect.height*100)+"%");
+ },{passive:true});
+ heroElement.addEventListener("pointerleave",()=>{
+  heroElement.style.setProperty("--hero-pointer-x","74%");
+  heroElement.style.setProperty("--hero-pointer-y","38%");
+ });
+}
+let skinIdleFrame=0,skinIdleLast=0;
+function skinIdleTurn(timestamp){
+ if(!skinIdleFrame)return;
+ if(skinIdleLast&&!document.hidden&&!skinRotating){
+  const delta=Math.min(40,timestamp-skinIdleLast);
+  skinYaw+=delta*.0000524;
+  drawSkin3D();
+ }
+ skinIdleLast=timestamp;
+ skinIdleFrame=requestAnimationFrame(skinIdleTurn);
+}
+function startSkinIdle(){
+ if(motionReduced||skinIdleFrame)return;
+ skinIdleLast=0;skinIdleFrame=requestAnimationFrame(skinIdleTurn);
+}
+function stopSkinIdle(){
+ if(skinIdleFrame){cancelAnimationFrame(skinIdleFrame);skinIdleFrame=0;}
+ skinIdleLast=0;
+}
 const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","doctor"]);
 let modSearchHasLoaded=false;
 function activateSiteTab(name,updateHistory=true){
@@ -2415,6 +2582,10 @@ function activateSiteTab(name,updateHistory=true){
  if(updateHistory&&location.hash!=="#page-"+name){
   history.pushState({siteTab:name},"","#page-"+name);
  }
+ const activePage=document.querySelector('.tab-page[data-page="'+name+'"]');
+ requestAnimationFrame(()=>prepareMotionPage(activePage));
+ if(name==="home"){stopSkinIdle();startHeroMotion();}else{stopHeroMotion();}
+ if(name==="skins"){startSkinIdle();}else{stopSkinIdle();}
  if(name==="java"&&!modSearchHasLoaded){
   modSearchHasLoaded=true;
   searchModrinthProjects(true);
