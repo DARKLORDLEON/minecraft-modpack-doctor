@@ -457,6 +457,19 @@ header{gap:22px}
 .creator-draft-item>div:first-child{min-width:0}
 .skin-color-control select{min-width:64px}
 
+
+/* Interactive Android / iOS Bedrock install guide */
+.bedrock-install-panel{margin-top:18px;padding:clamp(18px,3vw,25px);border-radius:17px;border:1px solid rgba(99,240,173,.19);background:linear-gradient(145deg,rgba(17,39,49,.95),rgba(9,24,34,.97))}
+.bedrock-install-heading h3{margin:8px 0;color:#eaf8f2;font-size:20px}
+.bedrock-install-heading p{margin:0;color:#94adb7;font-size:11px;line-height:1.65}
+.bedrock-os-tabs{display:flex;gap:8px;margin:16px 0}
+.bedrock-os-tab{padding:9px 14px;border-radius:10px;background:#122b38;border:1px solid rgba(112,159,177,.2);color:#a9c0c8;font-size:11px}
+.bedrock-os-tab.active,.bedrock-os-tab[aria-pressed=true]{background:rgba(99,240,173,.13);border-color:rgba(99,240,173,.42);color:#b6f8d1}
+.bedrock-install-steps{display:grid;gap:9px;margin:0;padding:0;list-style:none;counter-reset:bedrockstep}
+.bedrock-install-steps li{position:relative;min-height:39px;padding:10px 12px 10px 45px;border:1px solid rgba(112,159,177,.13);border-radius:10px;background:rgba(7,20,29,.42);color:#a7bec7;font-size:11px;line-height:1.6;counter-increment:bedrockstep}
+.bedrock-install-steps li:before{content:counter(bedrockstep,decimal-leading-zero);position:absolute;left:12px;top:10px;color:#78e4ae;font:900 10px ui-monospace,monospace}
+.bedrock-install-note{margin:13px 0 0;padding:11px 12px;border-radius:9px;background:rgba(99,240,173,.06);color:#9bb7bd;font-size:10px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -579,6 +592,15 @@ header{gap:22px}
   <div class="mobile-howto-copy"><span class="section-kicker" id="bedrockGuideKicker">EASY TO INSTALL</span><h2 id="bedrockGuideHeading">Made for your phone</h2><p id="bedrockGuideBody">Bedrock add-ons commonly use .mcpack and .mcaddon files. When a compatible file is opened on your device, Minecraft can import it. Exact steps differ between Android and iOS versions.</p></div>
   <div class="mobile-format-card"><div class="format-row"><span class="format-file">.MCPACK</span><div><b id="bedrockFormatOne">Resource or behavior pack</b><small id="bedrockFormatOneBody">A pack you can import into a Bedrock world.</small></div></div><div class="format-row"><span class="format-file">.MCADDON</span><div><b id="bedrockFormatTwo">Add-on bundle</b><small id="bedrockFormatTwoBody">A packaged add-on that may include multiple packs.</small></div></div></div>
  </div>
+ <section class="bedrock-install-panel">
+  <div class="bedrock-install-heading"><span class="section-kicker" id="bedrockInstallKicker">QUICK INSTALL GUIDE</span><h3 id="bedrockInstallHeading">Choose your phone</h3><p id="bedrockInstallIntro">The steps below follow Microsoft's Bedrock add-on guidance. Menu names may vary slightly by device version.</p></div>
+  <div class="bedrock-os-tabs" role="group" aria-label="Choose mobile platform">
+   <button type="button" class="bedrock-os-tab active" id="bedrockAndroidTab" data-bedrock-os="android" aria-pressed="true">Android</button>
+   <button type="button" class="bedrock-os-tab" id="bedrockIosTab" data-bedrock-os="ios" aria-pressed="false">iPhone / iPad</button>
+  </div>
+  <ol class="bedrock-install-steps" id="bedrockInstallSteps"></ol>
+  <p class="bedrock-install-note" id="bedrockInstallNote">Back up an existing world before activating new packs. Test unfamiliar add-ons in a new world first.</p>
+ </section>
  <div class="mobile-trust-note"><span>ⓘ</span><div><b id="bedrockTrustTitle">Free, original and permission-based</b><p id="bedrockTrustBody">We will only list content made by its creator or shared with permission. No paid Marketplace content reuploads, ripped packs or misleading download buttons.</p></div></div>
  <div class="mobile-submit-row"><div><h3 id="bedrockSubmitTitle">Are you a Bedrock creator?</h3><p id="bedrockSubmitBody">Help us build a free, original mobile add-on library.</p></div><a class="hero-button" href="#page-creators" data-tab="creators" id="bedrockSubmitLink">Creator Hub ↗</a></div>
 </section></div></section>
@@ -1094,10 +1116,33 @@ document.querySelectorAll("[data-wiki-filter]").forEach(button=>button.addEventL
  });
 }));
 
+
+const bedrockInstallTranslations={
+ en:{kicker:"QUICK INSTALL GUIDE",heading:"Choose your phone",intro:"The steps below follow Microsoft's Bedrock add-on guidance. Menu names may vary slightly by device version.",androidLabel:"Android",iosLabel:"iPhone / iPad",note:"Back up an existing world before activating new packs. Test unfamiliar add-ons in a new world first.",android:["Download the .mcpack or .mcaddon file from a creator you trust. Check that it supports your Minecraft version.","Open your device's Downloads folder in the Files app and tap the downloaded file. Choose Minecraft when your device asks which app should open it.","Wait for Minecraft to show that the pack imported. Open Play, edit or create a world, then open Resource Packs or Behavior Packs and activate the pack you imported."],ios:["Download the compatible pack file, then open the Files app and locate it in Downloads or the folder where you saved it.","Tap the .mcpack or .mcaddon file. When iOS shows the share/open options, choose Minecraft to import it.","After the import message, open Play and edit or create a world. Open Resource Packs or Behavior Packs and activate the imported pack."]},
+ tr:{kicker:"HIZLI KURULUM REHBERİ",heading:"Telefonunu seç",intro:"Aşağıdaki adımlar Microsoft'un Bedrock eklenti yönergelerini temel alır. Menü adları cihaz sürümüne göre biraz değişebilir.",androidLabel:"Android",iosLabel:"iPhone / iPad",note:"Yeni paketleri etkinleştirmeden önce mevcut dünyanı yedekle. Tanımadığın eklentileri önce yeni bir dünyada dene.",android:["Güvendiğin bir üreticiden .mcpack veya .mcaddon dosyasını indir. Minecraft sürümünle uyumlu olduğunu kontrol et.","Dosyalar uygulamasında İndirilenler klasörünü aç ve indirdiğin dosyaya dokun. Cihazın hangi uygulamayla açacağını sorarsa Minecraft'ı seç.","Minecraft içe aktarma mesajını gösterene kadar bekle. Oyna bölümünden bir dünya oluştur veya düzenle; Kaynak Paketleri ya da Davranış Paketleri alanından içe aktardığın paketi etkinleştir."],ios:["Uyumlu paket dosyasını indir, ardından Dosyalar uygulamasını açıp İndirilenler klasöründe veya kaydettiğin yerde bul.",".mcpack veya .mcaddon dosyasına dokun. iOS paylaşma/açma seçeneklerini gösterdiğinde Minecraft ile açmayı seç.","İçe aktarma mesajından sonra Oyna bölümüne girip bir dünya oluştur veya düzenle. Kaynak Paketleri ya da Davranış Paketleri bölümünden paketi etkinleştir."]},
+ de:{kicker:"KURZANLEITUNG",heading:"Wähle dein Gerät",intro:"Die folgenden Schritte orientieren sich an Microsofts Anleitung für Bedrock-Add-ons. Menünamen können je nach Geräteversion leicht abweichen.",androidLabel:"Android",iosLabel:"iPhone / iPad",note:"Sichere eine bestehende Welt, bevor du neue Packs aktivierst. Teste unbekannte Add-ons zuerst in einer neuen Welt.",android:["Lade die .mcpack- oder .mcaddon-Datei von einem vertrauenswürdigen Ersteller herunter. Prüfe die Minecraft-Version.","Öffne den Download-Ordner in der Dateien-App und tippe auf die Datei. Wähle Minecraft, wenn dein Gerät nach der App fragt.","Warte auf die Importmeldung von Minecraft. Öffne Spielen, erstelle oder bearbeite eine Welt und aktiviere das Pack unter Ressourcenpakete oder Verhaltenspakete."],ios:["Lade die kompatible Pack-Datei herunter und öffne die Dateien-App. Suche sie unter Downloads oder im gewählten Ordner.","Tippe auf die .mcpack- oder .mcaddon-Datei. Wähle Minecraft in den iOS-Optionen zum Öffnen oder Teilen.","Nach der Importmeldung kannst du unter Spielen eine Welt erstellen oder bearbeiten. Aktiviere das Pack unter Ressourcenpakete oder Verhaltenspakete."]},
+ fr:{kicker:"GUIDE D'INSTALLATION RAPIDE",heading:"Choisissez votre téléphone",intro:"Ces étapes suivent les recommandations Microsoft pour les add-ons Bedrock. Les noms des menus peuvent varier selon la version de l'appareil.",androidLabel:"Android",iosLabel:"iPhone / iPad",note:"Sauvegardez un monde existant avant d'activer de nouveaux packs. Testez d'abord les add-ons inconnus dans un nouveau monde.",android:["Téléchargez le fichier .mcpack ou .mcaddon depuis un créateur de confiance. Vérifiez la compatibilité avec votre version de Minecraft.","Ouvrez le dossier Téléchargements dans l'application Fichiers et touchez le fichier. Choisissez Minecraft si l'appareil demande quelle application utiliser.","Attendez le message d'importation de Minecraft. Dans Jouer, créez ou modifiez un monde, puis activez le pack dans Packs de ressources ou Packs de comportements."],ios:["Téléchargez le fichier compatible, puis ouvrez l'application Fichiers. Trouvez-le dans Téléchargements ou dans le dossier choisi.","Touchez le fichier .mcpack ou .mcaddon. Dans les options iOS d'ouverture ou de partage, choisissez Minecraft.","Après le message d'importation, ouvrez Jouer et créez ou modifiez un monde. Activez le pack dans Packs de ressources ou Packs de comportements."]},
+ es:{kicker:"GUÍA DE INSTALACIÓN RÁPIDA",heading:"Elige tu teléfono",intro:"Estos pasos siguen las indicaciones de Microsoft para complementos Bedrock. Los nombres de los menús pueden variar según la versión del dispositivo.",androidLabel:"Android",iosLabel:"iPhone / iPad",note:"Haz una copia de seguridad de tu mundo antes de activar nuevos paquetes. Prueba primero los complementos desconocidos en un mundo nuevo.",android:["Descarga el archivo .mcpack o .mcaddon de un creador de confianza. Comprueba que sea compatible con tu versión de Minecraft.","Abre la carpeta Descargas en la aplicación Archivos y toca el archivo. Elige Minecraft cuando el dispositivo pregunte con qué aplicación abrirlo.","Espera el mensaje de importación de Minecraft. En Jugar, crea o edita un mundo y activa el paquete desde Paquetes de recursos o Paquetes de comportamiento."],ios:["Descarga el archivo compatible y abre la aplicación Archivos. Búscalo en Descargas o en la carpeta donde lo guardaste.","Toca el archivo .mcpack o .mcaddon. En las opciones de iOS para abrir o compartir, elige Minecraft.","Después del aviso de importación, entra en Jugar y crea o edita un mundo. Activa el paquete en Paquetes de recursos o Paquetes de comportamiento."]},
+ ru:{kicker:"БЫСТРОЕ РУКОВОДСТВО ПО УСТАНОВКЕ",heading:"Выберите устройство",intro:"Шаги основаны на рекомендациях Microsoft по дополнениям Bedrock. Названия меню могут немного отличаться в разных версиях устройств.",androidLabel:"Android",iosLabel:"iPhone / iPad",note:"Сделайте резервную копию существующего мира перед включением новых пакетов. Незнакомые дополнения сначала проверяйте в новом мире.",android:["Скачайте файл .mcpack или .mcaddon от автора, которому доверяете. Проверьте совместимость с вашей версией Minecraft.","Откройте папку Загрузки в приложении Файлы и нажмите на файл. Выберите Minecraft, когда устройство спросит, каким приложением его открыть.","Дождитесь сообщения об импорте Minecraft. В меню Играть создайте или измените мир, затем включите пакет в разделе Наборы ресурсов или Наборы поведения."],ios:["Скачайте совместимый файл пакета и откройте приложение Файлы. Найдите его в Загрузках или выбранной папке.","Нажмите на файл .mcpack или .mcaddon. В меню iOS для открытия или общего доступа выберите Minecraft.","После сообщения об импорте откройте Играть и создайте или измените мир. Включите пакет в Наборах ресурсов или Наборах поведения."]}
+};
+let activeBedrockOS="android";
+function updateBedrockGuide(lang){
+ const t=bedrockInstallTranslations[lang]||bedrockInstallTranslations.en;
+ $("bedrockInstallKicker").textContent=t.kicker;$("bedrockInstallHeading").textContent=t.heading;$("bedrockInstallIntro").textContent=t.intro;$("bedrockInstallNote").textContent=t.note;
+ $("bedrockAndroidTab").textContent=t.androidLabel;$("bedrockIosTab").textContent=t.iosLabel;
+ $("bedrockInstallSteps").replaceChildren();
+ t[activeBedrockOS].forEach(step=>{const li=document.createElement("li");li.textContent=step;$("bedrockInstallSteps").appendChild(li);});
+ $("bedrockAndroidTab").classList.toggle("active",activeBedrockOS==="android");$("bedrockAndroidTab").setAttribute("aria-pressed",String(activeBedrockOS==="android"));
+ $("bedrockIosTab").classList.toggle("active",activeBedrockOS==="ios");$("bedrockIosTab").setAttribute("aria-pressed",String(activeBedrockOS==="ios"));
+}
+$("bedrockAndroidTab").addEventListener("click",()=>{activeBedrockOS="android";updateBedrockGuide(language.value);});
+$("bedrockIosTab").addEventListener("click",()=>{activeBedrockOS="ios";updateBedrockGuide(language.value);});
+
 function updateHubCopy(lang){
  const copy={...(hubTranslations[lang]||hubTranslations.en),...(discoverTranslations[lang]||discoverTranslations.en),...(tabTranslations[lang]||tabTranslations.en)};
  Object.entries(copy).forEach(([id,value])=>{const node=$(id);if(node)node.textContent=value;});
  if(typeof renderWikiCatalog==="function")renderWikiCatalog(lang);
+ if(typeof updateBedrockGuide==="function")updateBedrockGuide(lang);
  if($("modQuery"))$("modQuery").placeholder=copy.queryPlaceholder;
  if($("modVersion"))$("modVersion").placeholder=copy.versionPlaceholder;
  const placeholders={creatorProjectName:"creatorProjectNamePlaceholder",creatorCreatorName:"creatorCreatorNamePlaceholder",creatorVersions:"creatorVersionPlaceholder",creatorProjectUrl:"creatorUrlPlaceholder",creatorDescription:"creatorDescriptionPlaceholder",creatorCredits:"creatorCreditsPlaceholder"};
