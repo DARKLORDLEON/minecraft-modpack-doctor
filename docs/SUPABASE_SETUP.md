@@ -78,7 +78,7 @@ We will need only:
 
 These are intended for the browser when Row Level Security is correctly configured. They are not the database password and not the secret/service-role key. Never share a key labelled **secret** or **service_role**.
 
-The Project URL and Publishable key are now configured in the public frontend. The publishable key is intentionally public and is safe to use in a browser when RLS is correctly configured. Never put the Google Client Secret, database password, or Supabase secret/service-role key in chat, GitHub, or frontend code. We can wire the public values into the site config after the project exists.
+The Project URL and Publishable key are configured in the public frontend. The publishable key is intentionally public and is safe to use in a browser when RLS is correctly configured. Never put the Google Client Secret, database password, or Supabase secret/service-role key in chat, GitHub, or frontend code.
 
 ## 6. Initial security model
 
