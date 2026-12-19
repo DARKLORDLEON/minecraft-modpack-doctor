@@ -1,80 +1,132 @@
 
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Minecraft Modpack Doctor</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #101820;
-  color: white;
+  background: #0d151b;
+  color: #edf5f7;
 }
+
 header {
-  padding: 25px;
   text-align: center;
-  background: #172630;
-  border-bottom: 1px solid #344b59;
+  padding: 38px 20px;
+  background: #15252e;
+  border-bottom: 1px solid #29414c;
 }
-h1 { color: #55e69a; }
+
+header h1 {
+  color: #55e69a;
+  margin: 0 0 12px;
+  font-size: 30px;
+}
+
+header p { color: #b5c8ce; }
+
 main {
-  max-width: 750px;
-  margin: 50px auto;
-  padding: 25px;
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 20px;
 }
+
 .panel {
-  background: #1b2b36;
-  padding: 25px;
-  border-radius: 14px;
+  background: #192a34;
+  border: 1px solid #2c4652;
+  border-radius: 16px;
+  padding: 28px;
 }
+
+h2 { margin-top: 0; }
+
 textarea {
   width: 100%;
-  height: 180px;
+  min-height: 190px;
   padding: 15px;
-  border-radius: 8px;
-  background: #101820;
+  border-radius: 9px;
+  background: #0d151b;
   color: white;
-  border: 1px solid #526674;
+  border: 1px solid #49616d;
   resize: vertical;
+  font-family: monospace;
 }
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+  padding: 14px;
+  background: #101e26;
+  border: 1px dashed #55e69a;
+  border-radius: 9px;
+  color: #c9d9de;
+}
+
 button {
-  margin-top: 15px;
   padding: 13px 22px;
   background: #36c982;
   color: #102019;
-  border: 0;
+  border: none;
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
 }
+
+button:hover { background: #55e69a; }
+
 #result {
-  margin-top: 20px;
+  margin-top: 24px;
+  padding: 16px;
+  background: #101e26;
+  border-radius: 10px;
   line-height: 1.6;
+  white-space: pre-wrap;
 }
+
 footer {
   text-align: center;
-  color: #91a4af;
+  color: #8da5af;
   padding: 30px;
 }
+
+.small {
+  color: #a9bdc5;
+  font-size: 13px;
+}
+
 </style>
 </head>
 <body>
+
 <header>
   <h1>⚒ Minecraft Modpack Doctor</h1>
-  <p>Modpack sorunlarını bul ve çöz!</p>
+  <p>Find and fix your Minecraft modpack problems.</p>
 </header>
 
 <main>
-  <div class="panel">
-    <h2>Modpack Analizi</h2>
-    <p>Crash logunu aşağıya yapıştır:</p>
-    <textarea id="log" placeholder="Minecraft crash logunu buraya yapıştır..."></textarea>
-    <button onclick="analyze()">Analiz Et</button>
-    <div id="result"></div>
-  </div>
+  <section class="panel">
+    <h2>Crash Log Analyzer</h2>
+    <p>Paste your Minecraft crash log below:</p>
+
+    <textarea id="log" placeholder="Paste your crash log here..."></textarea>
+
+    <p>Or upload a crash log file:</p>
+    <input type="file" id="file" accept=".txt,.log,text/plain">
+
+    <p class="small">Maximum file size: 2 MB. Supported formats: TXT and LOG.</p>
+
+    <button id="analyzeButton">Analyze Crash Log</button>
+
+    <div id="result" aria-live="polite">
+      Your analysis will appear here.
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -82,33 +134,75 @@ footer {
 </footer>
 
 <script>
-function analyze() {
-  const log = document.getElementById("log").value;
-  const result = document.getElementById("result");
+const logInput = document.getElementById("log");
+const fileInput = document.getElementById("file");
+const result = document.getElementById("result");
 
-  if (!log.trim()) {
-    result.textContent = "Lütfen önce bir crash logu gir.";
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+
+  if (file.size > 2 * 1024 * 1024) {
+    result.textContent = "File is too large. Maximum size is 2 MB.";
+    fileInput.value = "";
     return;
   }
 
+  try {
+    logInput.value = await file.text();
+    result.textContent = "File loaded successfully. Click Analyze Crash Log.";
+  } catch {
+    result.textContent = "Could not read this file.";
+  }
+});
+
+document.getElementById("analyzeButton").addEventListener("click", () => {
+  const log = logInput.value.toLowerCase();
   const errors = [];
 
-  if (log.includes("ModResolutionException"))
-    errors.push("Mod bağımlılığı veya sürüm uyumsuzluğu olabilir.");
+  if (!log.trim()) {
+    result.textContent = "Please paste or upload a crash log first.";
+    return;
+  }
 
-  if (log.includes("NoClassDefFoundError"))
-    errors.push("Eksik bir sınıf veya mod bağımlılığı olabilir.");
+  if (log.includes("modresolutionexception")) {
+    errors.push("Mod dependency or version conflict detected. Check whether all required mods are installed.");
+  }
 
-  if (log.includes("MixinApplyError"))
-    errors.push("Bir modun Mixin uygulamasında sorun oluşmuş olabilir.");
+  if (log.includes("noclassdeffounderror")) {
+    errors.push("A required class could not be found. A missing or incompatible dependency may be responsible.");
+  }
 
-  if (log.includes("OutOfMemoryError"))
-    errors.push("Bellek yetersizliği hatası tespit edildi.");
+  if (log.includes("mixinapplyerror")) {
+    errors.push("A Mixin application failed. Check for incompatible mods or incorrect mod versions.");
+  }
 
-  result.innerHTML = errors.length
-    ? "<h3>Olası sorunlar:</h3><ul>" + errors.map(e => "<li>" + e + "</li>").join("") + "</ul>"
-    : "Bu basit sürüm bilinen bir hata kalıbı bulamadı. Daha kapsamlı analiz yakında!";
-}
+  if (log.includes("outofmemoryerror")) {
+    errors.push("Memory error detected. Minecraft may not have enough available memory.");
+  }
+
+  if (log.includes("nosuchmethoderror")) {
+    errors.push("A method could not be found. This can indicate incompatible mod or library versions.");
+  }
+
+  if (log.includes("java.lang.nullpointerexception")) {
+    errors.push("NullPointerException detected. A mod or game component may have encountered an unexpected value.");
+  }
+
+  if (log.includes("exit code: 1")) {
+    errors.push("Minecraft exited with code 1. More crash log details are needed to identify the cause.");
+  }
+
+  if (errors.length === 0) {
+    result.textContent = "No recognized error patterns found. A more advanced analysis system is coming soon.";
+    return;
+  }
+
+  result.textContent = "POSSIBLE PROBLEMS:\n\n" +
+    errors.map((error, index) => (index + 1) + ". " + error).join("\n\n") +
+    "\n\nNote: These are possible causes, not guaranteed diagnoses.";
+});
 </script>
+
 </body>
 </html>
