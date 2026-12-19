@@ -256,6 +256,7 @@ create table if not exists public.comments (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.projects(id) on delete cascade,
   user_id uuid not null references public.profiles(id) on delete cascade,
+  parent_id uuid references public.comments(id) on delete cascade,
   body text not null check (char_length(btrim(body)) between 1 and 1000),
   status text not null default 'pending'
     check (status in ('pending', 'visible', 'removed')),
@@ -266,6 +267,9 @@ create index if not exists comments_project_idx
   on public.comments (project_id, created_at desc);
 create index if not exists comments_user_idx
   on public.comments (user_id, created_at desc);
+create index if not exists comments_parent_idx
+  on public.comments (parent_id, created_at asc)
+  where parent_id is not null;
 
 drop trigger if exists comments_set_updated_at on public.comments;
 create trigger comments_set_updated_at
@@ -298,6 +302,15 @@ with check (
   and exists (
     select 1 from public.projects p
     where p.id = project_id and p.review_status = 'approved'
+  )
+  and (
+    parent_id is null
+    or exists (
+      select 1 from public.comments parent
+      where parent.id = parent_id
+        and parent.project_id = project_id
+        and parent.status = 'visible'
+    )
   )
 );
 
