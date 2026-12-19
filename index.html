@@ -547,7 +547,7 @@ function analyzeLog(raw){
   lower.includes("org.quiltmc")?"Quilt":meta.vanilla;
  const mc=(raw.match(/(?:minecraft version|app version|starting integrated minecraft server version)[:= ]+([0-9][0-9.a-z-]*)/i)||[])[1]||meta.missing;
  const java=(raw.match(/(?:java version|openjdk version)\s+"?([^"\r\n]+)/i)||[])[1]||meta.missing;
- const errors=d.patterns.filter(x=>x.p.test(raw));
+ const errors=d.patterns.filter(x=>x.tip!=="loader"&&x.p.test(raw));
  const genericException=/(?:java\.lang\.[a-z]+exception|java\.lang\.[a-z]+error|fatal error|exception in thread)/i.test(raw);
  const isCrash=crashHeader||errors.length>0||genericException;
  const warnings=lines.filter(line=>/\/WARN\]/i.test(line)).map(line=>line.trim().slice(0,240));
@@ -557,7 +557,7 @@ function analyzeLog(raw){
  out.push("\n"+d.loader+" "+loader+"\n"+d.mc+" "+mc+"\n"+d.java+" "+java);
  if(errors.length){
   out.push("\n"+d.findings);
-  errors.forEach((e,i)=>out.push("\n"+(i+1)+". "+e.name+"\n"+e.detail+"\n"+d.next+": "+d.tips[e.tip]));
+  errors.forEach((e,i)=>out.push("\\n"+(i+1)+". "+e.name+"\\n"+d.next+": "+d.tips[e.tip]));
  } else if(isCrash){
   out.push("\n"+d.unknown+"\n"+d.tips.generic);
  }
