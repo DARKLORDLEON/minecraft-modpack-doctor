@@ -43,26 +43,53 @@ footer{text-align:center;color:#8da5af;padding:30px}
 .ai-status{min-height:20px;margin-top:10px}
 @media(max-width:600px){.ai-messages{max-height:320px}.chat-message{max-width:100%}}
 
+
+/* Visual refresh */
+:root{color-scheme:dark;--mint:#63f0ad;--cyan:#67d9f5}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(35,130,105,.18),transparent 38%),radial-gradient(ellipse at 90% 15%,rgba(47,133,177,.16),transparent 34%),#080f16;color:#eff8fb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header{position:relative;z-index:1;padding:18px clamp(18px,5vw,72px);background:rgba(8,15,22,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(110,160,178,.16);display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(145deg,#1d765a,#17465a);box-shadow:0 0 28px rgba(78,230,165,.18);border:1px solid rgba(112,255,193,.3)}
+.brand-copy h1{font-size:17px;letter-spacing:.2px;color:#f3fff9;margin:0 0 3px}.brand-copy p{margin:0;color:#8fa8b5;font-size:12px}header nav{margin:0}
+select{padding:10px 13px;background:#101e29;color:#eaf7fb;border:1px solid #36515f;border-radius:11px;outline:none}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:42px 24px 70px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+.hero{grid-column:1/-1;position:relative;overflow:hidden;padding:clamp(26px,5vw,54px);border:1px solid rgba(99,240,173,.22);border-radius:26px;background:linear-gradient(115deg,rgba(18,52,49,.96),rgba(15,31,45,.97) 58%,rgba(19,43,58,.96));box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.hero:after{content:"⚒";position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-13deg);font-size:clamp(100px,17vw,210px);line-height:1;color:rgba(125,255,195,.055);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:99px;border:1px solid rgba(99,240,173,.25);background:rgba(99,240,173,.08);color:#a9ffd2;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hero h2{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-1.8px;margin:20px 0 14px;max-width:700px}.hero h2 span{background:linear-gradient(90deg,#75f5b4,#76dafa);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:640px;color:#b4c9d2;font-size:16px;line-height:1.7;margin:0}.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.hero-chip{padding:9px 12px;border-radius:10px;background:rgba(5,17,24,.42);border:1px solid rgba(143,190,205,.18);color:#d5e7eb;font-size:12px}
+.panel{min-width:0;background:linear-gradient(160deg,rgba(20,38,51,.98),rgba(13,27,38,.98));border:1px solid rgba(112,159,177,.2);border-radius:20px;padding:clamp(18px,2.4vw,27px);box-shadow:0 18px 48px rgba(0,0,0,.2);transition:border-color .2s}.panel:hover{border-color:rgba(99,240,173,.32)}
+.panel h2{font-size:21px;letter-spacing:-.35px;margin:0 0 9px;color:#f1fbff}.panel>p{color:#9fb5c0;line-height:1.6;font-size:14px}
+#pasteLabel,#uploadLabel{color:#c9dbe2;font-weight:650}
+textarea{width:100%;min-height:205px;padding:15px;border-radius:13px;background:#08141d;color:#eaf7fb;border:1px solid #2c4654;resize:vertical;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:#58dca2;box-shadow:0 0 0 3px rgba(88,220,162,.11)}
+.upload{display:block;margin:14px 0;padding:21px;border:1px dashed rgba(99,240,173,.48);border-radius:13px;text-align:center;cursor:pointer;background:rgba(15,38,43,.6);color:#c8e5dd;transition:background .2s,border-color .2s}.upload:hover{background:rgba(29,75,63,.45);border-color:var(--mint)}
+.small,.ai-note{font-size:12px;color:#819aa7;line-height:1.55}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{padding:12px 17px;border:1px solid rgba(132,255,194,.3);border-radius:11px;background:linear-gradient(135deg,#69efae,#39c88d);color:#082116;font-weight:800;cursor:pointer;transition:transform .16s,filter .16s,box-shadow .16s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 24px rgba(59,207,143,.16)}button:disabled{opacity:.5;cursor:wait;transform:none;box-shadow:none}button.secondary{background:#1a303d;color:#d9e9ef;border:1px solid #36515e}
+#result{margin-top:20px;padding:16px;background:#091721;border:1px solid #263e4c;border-radius:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#d8e8ed;font-size:13px;min-height:74px}
+.ai-panel{margin-top:0}.ai-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.ai-toolbar label{color:#c5d9e1;font-size:13px}
+.ai-messages{display:flex;flex-direction:column;gap:12px;min-height:220px;max-height:480px;overflow-y:auto;padding:15px;background:#091721;border:1px solid #263e4c;border-radius:13px;scrollbar-color:#365a64 transparent}
+.chat-message{max-width:96%;padding:13px 15px;border-radius:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.chat-message.assistant{align-self:flex-start;background:#172d39;color:#e8f4f7;border:1px solid rgba(113,165,183,.13)}.chat-message.user{align-self:flex-end;background:#164b3a;color:#effff6;border:1px solid rgba(99,240,173,.18)}
+.chat-message p{margin:0 0 10px}.chat-message p:last-child{margin-bottom:0}.chat-message h3,.chat-message h4,.chat-message h5{margin:10px 0 7px;color:#9af2c4}.chat-message ul,.chat-message ol{margin:7px 0;padding-left:22px}.chat-message li{margin:4px 0}.chat-message code{background:#07131b;padding:2px 6px;border-radius:5px;font-family:ui-monospace,monospace;color:#9debc6;overflow-wrap:anywhere}.chat-message a{color:#7fe7f5;text-decoration:underline;text-underline-offset:3px}.chat-message hr{border:0;border-top:1px solid #3a5662;margin:12px 0}
+.ai-panel textarea{min-height:112px;margin-top:14px}.ai-status{min-height:20px;margin-top:10px}
+footer{position:relative;z-index:1;text-align:center;color:#78919d;padding:28px;border-top:1px solid rgba(110,160,178,.12);font-size:12px}
+@media(max-width:850px){main{grid-template-columns:1fr;max-width:760px;padding-top:28px}.hero{grid-column:1}.panel{grid-column:1}}
+@media(max-width:600px){header{padding:14px 16px}.brand-mark{width:39px;height:39px}.brand-copy h1{font-size:14px}.brand-copy p{font-size:10px}main{padding:22px 14px 48px;gap:15px}.hero{padding:25px 21px;border-radius:19px}.hero h2{letter-spacing:-1px}.hero p{font-size:14px}.hero-chip{font-size:11px}.panel{border-radius:16px}.ai-messages{max-height:380px;min-height:180px}.chat-message{max-width:100%}.actions button{flex:1}}
+
 </style>
 </head>
 <body>
 
 <header>
-<h1>⚒ Minecraft Modpack Doctor</h1>
-<p id="subtitle">Find and fix your Minecraft modpack problems.</p>
-<nav>
-<select id="language" aria-label="Language">
-<option value="en">English</option>
-<option value="tr">Türkçe</option>
-<option value="de">Deutsch</option>
-<option value="fr">Français</option>
-<option value="es">Español</option>
-<option value="ru">Русский</option>
-</select>
-</nav>
+<div class="brand"><div class="brand-mark" aria-hidden="true">⚒</div><div class="brand-copy"><h1>Minecraft Modpack Doctor</h1><p id="subtitle">Find and fix your Minecraft modpack problems.</p></div></div>
+<nav><select id="language" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select></nav>
 </header>
 
 <main>
+<section class="hero"><div class="hero-content"><span class="eyebrow" id="heroEyebrow">YOUR MODPACK, UNDER CONTROL</span><h2 id="heroTitle">Your Minecraft mods.<br><span>Without the headaches.</span></h2><p id="heroDescription">Find what broke your modpack. Paste a crash log for instant clues, or ask the AI assistant to investigate compatibility and launch problems.</p><div class="hero-chips"><span class="hero-chip" id="heroChip1">✦ Crash log analysis</span><span class="hero-chip" id="heroChip2">✦ AI troubleshooting</span><span class="hero-chip" id="heroChip3">✦ Fabric · Forge · NeoForge</span></div></div></section>
 <section class="panel">
 <h2 id="heading">Crash Log Analyzer</h2>
 <p id="pasteLabel">Paste your Minecraft crash log below:</p>
@@ -272,6 +299,15 @@ function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
  $("subtitle").textContent=t.subtitle;
+ const heroCopy={
+ en:["YOUR MODPACK, UNDER CONTROL","Your Minecraft mods.<br><span>Without the headaches.</span>","Find what broke your modpack. Paste a crash log for instant clues, or ask the AI assistant to investigate compatibility and launch problems.","✦ Crash log analysis","✦ AI troubleshooting","✦ Fabric · Forge · NeoForge"],
+ tr:["MOD PAKETİN KONTROL ALTINDA","Minecraft modların.<br><span>Sorunsuz çalışsın.</span>","Mod paketinde neyin bozulduğunu bul. Hızlı ipuçları için çökme kaydını yapıştır veya uyumluluk ve açılış sorunlarını AI yardımcısına incelet.","✦ Hata kaydı analizi","✦ Yapay zekâ desteği","✦ Fabric · Forge · NeoForge"],
+ de:["DEIN MODPACK, UNTER KONTROLLE","Deine Minecraft-Mods.<br><span>Ohne den Ärger.</span>","Finde heraus, was dein Modpack stört. Füge ein Crash-Log ein oder lass den KI-Assistenten Kompatibilitäts- und Startprobleme untersuchen.","✦ Crash-Log-Analyse","✦ KI-Fehlerhilfe","✦ Fabric · Forge · NeoForge"],
+ fr:["VOTRE MODPACK SOUS CONTRÔLE","Vos mods Minecraft.<br><span>Sans les galères.</span>","Trouvez ce qui bloque votre modpack. Collez un journal de crash ou demandez à l’assistant IA d’examiner les problèmes de compatibilité et de lancement.","✦ Analyse des crashs","✦ Diagnostic IA","✦ Fabric · Forge · NeoForge"],
+ es:["TU MODPACK, BAJO CONTROL","Tus mods de Minecraft.<br><span>Sin complicaciones.</span>","Descubre qué está fallando en tu modpack. Pega un registro de error o pide al asistente de IA que revise problemas de compatibilidad e inicio.","✦ Análisis de registros","✦ Diagnóstico con IA","✦ Fabric · Forge · NeoForge"],
+ ru:["ВАША СБОРКА ПОД КОНТРОЛЕМ","Моды Minecraft.<br><span>Без лишних проблем.</span>","Узнайте, что сломало сборку. Вставьте журнал ошибки или попросите ИИ-помощника проверить совместимость и проблемы запуска.","✦ Анализ журналов","✦ Диагностика ИИ","✦ Fabric · Forge · NeoForge"]
+ }[lang]||null;
+ if(heroCopy){$("heroEyebrow").textContent=heroCopy[0];$("heroTitle").innerHTML=heroCopy[1];$("heroDescription").textContent=heroCopy[2];$("heroChip1").textContent=heroCopy[3];$("heroChip2").textContent=heroCopy[4];$("heroChip3").textContent=heroCopy[5];}
  $("heading").textContent=t.heading;
  $("pasteLabel").textContent=t.paste;
  $("log").placeholder=t.placeholder;
