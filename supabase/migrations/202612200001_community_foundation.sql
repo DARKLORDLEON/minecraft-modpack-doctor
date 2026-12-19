@@ -279,7 +279,7 @@ for each row execute function public.set_updated_at();
 alter table public.comments enable row level security;
 revoke all on public.comments from anon, authenticated;
 grant select on public.comments to anon, authenticated;
-grant insert (project_id, user_id, body) on public.comments to authenticated;
+grant insert (project_id, user_id, parent_id, body) on public.comments to authenticated;
 grant update (body) on public.comments to authenticated;
 grant delete on public.comments to authenticated;
 
