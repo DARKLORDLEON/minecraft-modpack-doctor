@@ -93,6 +93,56 @@ footer{position:relative;z-index:1;text-align:center;color:#78919d;padding:28px;
 button.quick-prompt{padding:8px 11px;border-radius:999px;background:#102d2b;border:1px solid rgba(99,240,173,.27);color:#b9f5d8;font-size:12px;font-weight:650}
 button.quick-prompt:hover{background:#19483a}
 
+
+/* Product landing page refresh */
+.hero{padding:clamp(26px,4.4vw,50px)}
+.hero:after{right:34%;opacity:.55}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.78fr);gap:clamp(24px,4vw,52px);align-items:center}
+.hero-content{max-width:690px}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.hero-button{display:inline-flex;align-items:center;gap:13px;padding:12px 16px;border-radius:11px;background:linear-gradient(135deg,#69efae,#39c88d);color:#082116;text-decoration:none;font-size:13px;font-weight:850;border:1px solid rgba(132,255,194,.34);transition:transform .18s,filter .18s,box-shadow .18s}
+.hero-button.secondary{background:rgba(8,20,29,.45);color:#dff8ef;border-color:rgba(143,190,205,.25)}
+.hero-button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 26px rgba(59,207,143,.15)}
+.hero-preview{position:relative;z-index:1;padding:19px;border-radius:19px;background:linear-gradient(155deg,rgba(8,22,31,.94),rgba(13,34,43,.82));border:1px solid rgba(123,205,190,.22);box-shadow:0 24px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(12px)}
+.preview-top{display:flex;align-items:center;gap:8px;color:#9db6c0;font:800 9px/1.2 ui-monospace,monospace;letter-spacing:1.2px}
+.preview-dot,.preview-pulse{width:7px;height:7px;border-radius:50%;background:#63f0ad;box-shadow:0 0 12px rgba(99,240,173,.8)}
+.preview-status{margin-left:auto;color:#79efb5;background:rgba(99,240,173,.09);border:1px solid rgba(99,240,173,.2);padding:5px 7px;border-radius:6px}
+.preview-main{display:flex;align-items:center;gap:14px;padding:22px 0 18px;border-bottom:1px solid rgba(143,190,205,.13)}
+.preview-ring{width:49px;height:49px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,rgba(99,240,173,.2),rgba(103,217,245,.1));border:1px solid rgba(99,240,173,.26);color:#8ff5bd;font-size:25px}
+.preview-main strong,.preview-main small{display:block}.preview-main strong{font-size:14px;color:#eefbf5}.preview-main small{margin-top:5px;color:#829eaa;font-size:10px}
+.preview-list{display:grid;gap:0;padding:8px 0}
+.preview-list>div{display:flex;align-items:center;gap:9px;padding:10px 0;color:#bfd2d8;font-size:11px;border-bottom:1px solid rgba(143,190,205,.08)}
+.preview-list>div:last-child{border:0}.preview-check{color:#70e9ad;font-weight:900}
+.preview-list b{margin-left:auto;color:#7e9ba7;font:700 9px ui-monospace,monospace;letter-spacing:.7px}
+.preview-foot{display:flex;justify-content:space-between;align-items:center;padding-top:11px;border-top:1px solid rgba(143,190,205,.12);color:#77949f;font:700 8px ui-monospace,monospace;letter-spacing:.8px}
+.feature-section,.workflow-section{grid-column:1/-1}
+.feature-section{padding:17px 0 3px}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 23px}
+.section-kicker{color:#82e9b5;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.section-heading h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.9px;margin:9px 0;color:#effbf6}
+.section-heading p{margin:0;color:#93aeb8;font-size:14px;line-height:1.65}
+.feature-grid,.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feature-card{position:relative;overflow:hidden;min-height:205px;padding:21px;border-radius:17px;background:linear-gradient(145deg,rgba(20,40,51,.95),rgba(11,25,35,.96));border:1px solid rgba(112,159,177,.17);transition:transform .2s,border-color .2s,background .2s}
+.feature-card:after{content:"";position:absolute;width:130px;height:130px;right:-70px;bottom:-80px;border-radius:50%;background:rgba(99,240,173,.06);filter:blur(2px)}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(99,240,173,.34);background:linear-gradient(145deg,rgba(24,48,58,.98),rgba(11,27,37,.98))}
+.feature-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;font-size:22px;margin-bottom:15px;background:rgba(99,240,173,.1);border:1px solid rgba(99,240,173,.16)}
+.feature-icon.blue{background:rgba(103,217,245,.1);border-color:rgba(103,217,245,.18);color:#8ce7fb}
+.feature-icon.violet{background:rgba(177,151,255,.1);border-color:rgba(177,151,255,.18);color:#c2b0ff}
+.feature-icon.mint{color:#85f2b9}
+.feature-card h3,.step-card h3{margin:0 0 8px;color:#eaf6f7;font-size:16px;letter-spacing:-.2px}
+.feature-card p,.step-card p{margin:0;color:#91aab5;font-size:12px;line-height:1.7}
+.feature-label{display:inline-block;margin-top:16px;color:#79dcae;font:800 9px ui-monospace,monospace;letter-spacing:1px}
+.workflow-section{padding:24px 0 8px}
+.step-card{padding:20px;border-radius:16px;background:rgba(17,34,45,.68);border:1px solid rgba(112,159,177,.15)}
+.step-number{display:inline-block;margin-bottom:17px;color:#69e8ab;font:850 12px ui-monospace,monospace;letter-spacing:1px}
+.workflow-note{display:flex;align-items:flex-start;gap:11px;max-width:820px;margin:18px auto 0;padding:13px 16px;border-radius:12px;background:rgba(99,240,173,.055);border:1px solid rgba(99,240,173,.13)}
+.workflow-note-icon{color:#85eab7;font-size:16px}.workflow-note p{margin:0;color:#9bb5bd;font-size:11px;line-height:1.6}
+#analyzerPanel,#assistantPanel{scroll-margin-top:22px}
+:focus-visible{outline:2px solid #7cebb4;outline-offset:3px}
+@media(max-width:850px){.hero-layout{grid-template-columns:1fr 260px;gap:20px}.hero:after{right:25%}.feature-grid,.steps-grid{gap:10px}.feature-card,.step-card{padding:17px}}
+@media(max-width:680px){.hero-layout{grid-template-columns:1fr}.hero-preview{max-width:440px}.hero:after{right:0;top:35%;font-size:140px}.feature-grid,.steps-grid{grid-template-columns:1fr}.feature-card{min-height:0}.feature-section{padding-top:8px}.workflow-section{padding-top:14px}.hero-actions{margin-top:20px}.section-heading{margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){.feature-card,.hero-button{transition:none}.feature-card:hover,.hero-button:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -103,8 +153,36 @@ button.quick-prompt:hover{background:#19483a}
 </header>
 
 <main>
-<section class="hero"><div class="hero-content"><span class="eyebrow" id="heroEyebrow">YOUR MODPACK, UNDER CONTROL</span><h2 id="heroTitle">Your Minecraft mods.<br><span>Without the headaches.</span></h2><p id="heroDescription">Find what broke your modpack. Paste a crash log for instant clues, or ask the AI assistant to investigate compatibility and launch problems.</p><div class="hero-chips"><span class="hero-chip" id="heroChip1">✦ Crash log analysis</span><span class="hero-chip" id="heroChip2">✦ AI troubleshooting</span><span class="hero-chip" id="heroChip3">✦ Fabric · Forge · NeoForge</span></div></div></section>
-<section class="panel">
+<section class="hero">
+<div class="hero-layout">
+ <div class="hero-content">
+  <span class="eyebrow" id="heroEyebrow">YOUR MODPACK, UNDER CONTROL</span>
+  <h2 id="heroTitle">Your Minecraft mods.<br><span>Without the headaches.</span></h2>
+  <p id="heroDescription">Find what broke your modpack. Paste a crash log for instant clues, or ask the AI assistant to investigate compatibility and launch problems.</p>
+  <div class="hero-chips"><span class="hero-chip" id="heroChip1">✦ Crash log analysis</span><span class="hero-chip" id="heroChip2">✦ AI troubleshooting</span><span class="hero-chip" id="heroChip3">✦ Fabric · Forge · NeoForge</span></div>
+  <div class="hero-actions"><a class="hero-button" href="#analyzerPanel" id="heroCtaAnalyzer">Analyze a log <span aria-hidden="true">↓</span></a><a class="hero-button secondary" href="#assistantPanel" id="heroCtaAI">Ask the AI <span aria-hidden="true">↗</span></a></div>
+ </div>
+ <div class="hero-preview" aria-label="Diagnostic engine preview">
+  <div class="preview-top"><span class="preview-dot"></span><span id="previewTitle">DIAGNOSTIC ENGINE</span><span class="preview-status" id="previewStatus">READY</span></div>
+  <div class="preview-main"><div class="preview-ring"><span>✓</span></div><div><strong id="previewReady">Ready for your log</strong><small id="previewSub">Fast local checks · AI when needed</small></div></div>
+  <div class="preview-list">
+   <div><span class="preview-check">✓</span><span id="previewLine1">Mod dependency clues</span><b id="previewTag1">SCAN</b></div>
+   <div><span class="preview-check">✓</span><span id="previewLine2">Loader & version hints</span><b id="previewTag2">CHECK</b></div>
+   <div><span class="preview-check">✦</span><span id="previewLine3">AI troubleshooting</span><b id="previewTag3">OPTIONAL</b></div>
+  </div>
+  <div class="preview-foot"><span id="previewFoot">YOUR LOG STAYS LOCAL DURING QUICK SCAN</span><span class="preview-pulse"></span></div>
+ </div>
+</div>
+</section>
+<section class="feature-section" aria-labelledby="featureHeading">
+ <div class="section-heading"><span class="section-kicker" id="featureKicker">MADE FOR MODDERS</span><h2 id="featureHeading">Everything you need to troubleshoot</h2><p id="featureIntro">Start with a quick scan, then go deeper when the problem needs it.</p></div>
+ <div class="feature-grid">
+  <article class="feature-card"><div class="feature-icon mint">⌕</div><h3 id="feature1Title">Fast log analysis</h3><p id="feature1Body">Spot common crash clues in your browser without sending a request to an AI service.</p><span class="feature-label" id="feature1Tag">LOCAL FIRST</span></article>
+  <article class="feature-card"><div class="feature-icon blue">✧</div><h3 id="feature2Title">AI troubleshooting</h3><p id="feature2Body">Ask Gemini or NVIDIA to help interpret a log and work through launch problems.</p><span class="feature-label" id="feature2Tag">TWO AI PROVIDERS</span></article>
+  <article class="feature-card"><div class="feature-icon violet">⚙</div><h3 id="feature3Title">Multiple mod loaders</h3><p id="feature3Body">Get loader-aware clues for Fabric, Forge, NeoForge and Quilt modpacks.</p><span class="feature-label" id="feature3Tag">4 LOADER FAMILIES</span></article>
+ </div>
+</section>
+<section class="panel" id="analyzerPanel">
 <h2 id="heading">Crash Log Analyzer</h2>
 <p id="pasteLabel">Paste your Minecraft crash log below:</p>
 <textarea id="log" placeholder="Paste your crash log here..."></textarea>
@@ -131,7 +209,7 @@ button.quick-prompt:hover{background:#19483a}
 </div>
 </section>
 
-<section class="panel ai-panel">
+<section class="panel ai-panel" id="assistantPanel">
 <h2 id="aiHeading">AI Troubleshooting Assistant</h2>
 <p id="aiDescription">Ask Minecraft questions or send your current crash log for an AI diagnosis.</p>
 <div class="ai-toolbar">
@@ -158,7 +236,15 @@ button.quick-prompt:hover{background:#19483a}
 <p class="ai-note" id="aiNote">AI requests use the selected provider. Do not include passwords, API keys or private information.</p>
 <p class="small ai-status" id="aiStatus" role="status" aria-live="polite"></p>
 </section>
-
+<section class="workflow-section" aria-labelledby="workflowHeading">
+ <div class="section-heading"><span class="section-kicker" id="workflowKicker">THREE SIMPLE STEPS</span><h2 id="workflowHeading">From crash to clue</h2><p id="workflowIntro">You stay in control of what gets shared and when.</p></div>
+ <div class="steps-grid">
+  <article class="step-card"><span class="step-number">01</span><h3 id="step1Title">Bring your log</h3><p id="step1Body">Paste the text from latest.log or choose a TXT/LOG file from your computer.</p></article>
+  <article class="step-card"><span class="step-number">02</span><h3 id="step2Title">Run a quick scan</h3><p id="step2Body">The browser checks for common error patterns and shows relevant log lines.</p></article>
+  <article class="step-card"><span class="step-number">03</span><h3 id="step3Title">Go deeper with AI</h3><p id="step3Body">When you choose AI analysis, your selected provider receives the log excerpt.</p></article>
+ </div>
+ <div class="workflow-note"><span class="workflow-note-icon">ⓘ</span><p id="workflowNote">Quick scan runs locally in your browser. AI analysis is optional and sends the selected log content to the provider you choose.</p></div>
+</section>
 </main>
 
 <footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor — Open Source Project</span> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
@@ -317,6 +403,44 @@ let currentReport="";
 const $=id=>document.getElementById(id);
 const language=$("language");
 
+const landingCopy={
+ en:{
+  heroCtaAnalyzer:"Analyze a log ↓",heroCtaAI:"Ask the AI ↗",previewTitle:"DIAGNOSTIC ENGINE",previewStatus:"READY",previewReady:"Ready for your log",previewSub:"Fast local checks · AI when needed",previewLine1:"Mod dependency clues",previewTag1:"SCAN",previewLine2:"Loader & version hints",previewTag2:"CHECK",previewLine3:"AI troubleshooting",previewTag3:"OPTIONAL",previewFoot:"YOUR LOG STAYS LOCAL DURING QUICK SCAN",
+  featureKicker:"MADE FOR MODDERS",featureHeading:"Everything you need to troubleshoot",featureIntro:"Start with a quick scan, then go deeper when the problem needs it.",feature1Title:"Fast log analysis",feature1Body:"Spot common crash clues in your browser without sending a request to an AI service.",feature1Tag:"LOCAL FIRST",feature2Title:"AI troubleshooting",feature2Body:"Ask Gemini or NVIDIA to help interpret a log and work through launch problems.",feature2Tag:"TWO AI PROVIDERS",feature3Title:"Multiple mod loaders",feature3Body:"Get loader-aware clues for Fabric, Forge, NeoForge and Quilt modpacks.",feature3Tag:"4 LOADER FAMILIES",
+  workflowKicker:"THREE SIMPLE STEPS",workflowHeading:"From crash to clue",workflowIntro:"You stay in control of what gets shared and when.",step1Title:"Bring your log",step1Body:"Paste the text from latest.log or choose a TXT/LOG file from your computer.",step2Title:"Run a quick scan",step2Body:"The browser checks for common error patterns and shows relevant log lines.",step3Title:"Go deeper with AI",step3Body:"When you choose AI analysis, your selected provider receives the log excerpt.",workflowNote:"Quick scan runs locally in your browser. AI analysis is optional and sends the selected log content to the provider you choose."
+ },
+ tr:{
+  heroCtaAnalyzer:"Günlüğü analiz et ↓",heroCtaAI:"Yapay zekâya sor ↗",previewTitle:"TANI MOTORU",previewStatus:"HAZIR",previewReady:"Günlüğünü bekliyor",previewSub:"Hızlı yerel tarama · Gerektiğinde AI",previewLine1:"Mod bağımlılığı ipuçları",previewTag1:"TARAMA",previewLine2:"Yükleyici ve sürüm bilgileri",previewTag2:"KONTROL",previewLine3:"Yapay zekâ desteği",previewTag3:"İSTEĞE BAĞLI",previewFoot:"HIZLI TARAMADA GÜNLÜĞÜN CİHAZINDA KALIR",
+  featureKicker:"MOD OYUNCULARI İÇİN",featureHeading:"Sorun gidermek için ihtiyacın olanlar",featureIntro:"Önce hızlı tarama yap, gerekirse daha derine in.",feature1Title:"Hızlı günlük analizi",feature1Body:"Yaygın çökme belirtilerini AI servisine istek göndermeden tarayıcında bul.",feature1Tag:"ÖNCE YEREL TARAMA",feature2Title:"Yapay zekâ desteği",feature2Body:"Günlüğü yorumlamak ve açılış sorunlarını incelemek için Gemini veya NVIDIA'ya danış.",feature2Tag:"İKİ AI SAĞLAYICISI",feature3Title:"Birden fazla mod yükleyici",feature3Body:"Fabric, Forge, NeoForge ve Quilt mod paketleri için yükleyici ipuçları al.",feature3Tag:"4 MOD YÜKLEYİCİ",
+  workflowKicker:"ÜÇ BASİT ADIM",workflowHeading:"Çökmeden ipucuna",workflowIntro:"Neyin, ne zaman paylaşılacağına sen karar verirsin.",step1Title:"Günlüğünü ekle",step1Body:"latest.log içeriğini yapıştır veya bilgisayarından TXT/LOG dosyası seç.",step2Title:"Hızlı taramayı başlat",step2Body:"Tarayıcı yaygın hata kalıplarını kontrol eder ve ilgili günlük satırlarını gösterir.",step3Title:"AI ile derinleştir",step3Body:"AI analizini seçtiğinde günlükten seçilen bölüm, tercih ettiğin sağlayıcıya gönderilir.",workflowNote:"Hızlı tarama tarayıcında yerel olarak yapılır. AI analizi isteğe bağlıdır ve seçtiğin günlük içeriğini seçilen sağlayıcıya gönderir."
+ },
+ de:{
+  heroCtaAnalyzer:"Protokoll analysieren ↓",heroCtaAI:"KI fragen ↗",previewTitle:"DIAGNOSE-ENGINE",previewStatus:"BEREIT",previewReady:"Wartet auf dein Protokoll",previewSub:"Lokale Prüfung · KI bei Bedarf",previewLine1:"Mod-Abhängigkeiten",previewTag1:"SCAN",previewLine2:"Loader- und Versionshinweise",previewTag2:"PRÜFEN",previewLine3:"KI-Fehlerhilfe",previewTag3:"OPTIONAL",previewFoot:"BEIM SCHNELLSCAN BLEIBT DEIN PROTOKOLL LOKAL",
+  featureKicker:"FÜR MODDER",featureHeading:"Alles für die Fehlersuche",featureIntro:"Beginne mit einem Schnellscan und gehe bei Bedarf tiefer.",feature1Title:"Schnelle Protokollanalyse",feature1Body:"Erkenne häufige Absturzindikatoren im Browser, ohne einen KI-Dienst aufzurufen.",feature1Tag:"ZUERST LOKAL",feature2Title:"KI-Fehlerhilfe",feature2Body:"Lass Gemini oder NVIDIA beim Interpretieren von Protokollen und Startproblemen helfen.",feature2Tag:"ZWEI KI-ANBIETER",feature3Title:"Mehrere Mod-Loader",feature3Body:"Loader-Hinweise für Fabric, Forge, NeoForge und Quilt.",feature3Tag:"4 LOADER-FAMILIEN",
+  workflowKicker:"DREI EINFACHE SCHRITTE",workflowHeading:"Vom Absturz zum Hinweis",workflowIntro:"Du entscheidest, was wann geteilt wird.",step1Title:"Protokoll hinzufügen",step1Body:"Füge latest.log ein oder wähle eine TXT-/LOG-Datei von deinem Computer.",step2Title:"Schnellscan starten",step2Body:"Der Browser prüft bekannte Fehlermuster und zeigt relevante Protokollzeilen.",step3Title:"Mit KI tiefer suchen",step3Body:"Bei einer KI-Analyse wird der ausgewählte Protokollauszug an den Anbieter gesendet.",workflowNote:"Der Schnellscan läuft lokal im Browser. Die KI-Analyse ist optional und sendet ausgewählte Protokollinhalte an den gewählten Anbieter."
+ },
+ fr:{
+  heroCtaAnalyzer:"Analyser un journal ↓",heroCtaAI:"Demander à l’IA ↗",previewTitle:"MOTEUR DE DIAGNOSTIC",previewStatus:"PRÊT",previewReady:"En attente de votre journal",previewSub:"Vérifications locales · IA si besoin",previewLine1:"Indices de dépendances",previewTag1:"SCAN",previewLine2:"Chargeur et versions",previewTag2:"VÉRIFIER",previewLine3:"Dépannage par IA",previewTag3:"FACULTATIF",previewFoot:"LE JOURNAL RESTE LOCAL PENDANT LE SCAN RAPIDE",
+  featureKicker:"POUR LES MODDEURS",featureHeading:"Tout pour diagnostiquer",featureIntro:"Commencez par une analyse rapide, puis approfondissez si nécessaire.",feature1Title:"Analyse rapide du journal",feature1Body:"Repérez les indices de crash courants dans le navigateur sans contacter un service IA.",feature1Tag:"LOCAL D’ABORD",feature2Title:"Dépannage par IA",feature2Body:"Demandez à Gemini ou NVIDIA d’interpréter un journal et d’examiner les problèmes de lancement.",feature2Tag:"DEUX FOURNISSEURS IA",feature3Title:"Plusieurs chargeurs",feature3Body:"Indices adaptés à Fabric, Forge, NeoForge et Quilt.",feature3Tag:"4 FAMILLES DE CHARGEURS",
+  workflowKicker:"TROIS ÉTAPES SIMPLES",workflowHeading:"Du crash à l’indice",workflowIntro:"Vous gardez le contrôle sur les données partagées et le moment.",step1Title:"Ajoutez votre journal",step1Body:"Collez le contenu de latest.log ou choisissez un fichier TXT/LOG.",step2Title:"Lancez l’analyse rapide",step2Body:"Le navigateur recherche des erreurs courantes et affiche les lignes utiles.",step3Title:"Approfondissez avec l’IA",step3Body:"Lorsque vous demandez une analyse IA, l’extrait choisi est envoyé au fournisseur sélectionné.",workflowNote:"L’analyse rapide s’exécute localement dans le navigateur. L’analyse IA est facultative et transmet le contenu choisi au fournisseur sélectionné."
+ },
+ es:{
+  heroCtaAnalyzer:"Analizar registro ↓",heroCtaAI:"Preguntar a la IA ↗",previewTitle:"MOTOR DE DIAGNÓSTICO",previewStatus:"LISTO",previewReady:"Esperando tu registro",previewSub:"Revisión local · IA cuando haga falta",previewLine1:"Indicios de dependencias",previewTag1:"ESCANEAR",previewLine2:"Cargador y versiones",previewTag2:"REVISAR",previewLine3:"Ayuda con IA",previewTag3:"OPCIONAL",previewFoot:"EL REGISTRO PERMANECE LOCAL DURANTE EL ANÁLISIS RÁPIDO",
+  featureKicker:"PARA MODDERS",featureHeading:"Todo lo necesario para diagnosticar",featureIntro:"Empieza con un análisis rápido y profundiza cuando sea necesario.",feature1Title:"Análisis rápido del registro",feature1Body:"Detecta indicios comunes de errores en tu navegador sin enviar una solicitud a un servicio de IA.",feature1Tag:"PRIMERO LOCAL",feature2Title:"Diagnóstico con IA",feature2Body:"Pide a Gemini o NVIDIA que te ayude a interpretar registros y problemas de inicio.",feature2Tag:"DOS PROVEEDORES DE IA",feature3Title:"Varios cargadores",feature3Body:"Pistas compatibles con modpacks de Fabric, Forge, NeoForge y Quilt.",feature3Tag:"4 FAMILIAS DE CARGADORES",
+  workflowKicker:"TRES PASOS SENCILLOS",workflowHeading:"Del error a la pista",workflowIntro:"Tú decides qué se comparte y cuándo.",step1Title:"Añade tu registro",step1Body:"Pega el contenido de latest.log o elige un archivo TXT/LOG.",step2Title:"Ejecuta un análisis rápido",step2Body:"El navegador busca patrones de error comunes y muestra las líneas relevantes.",step3Title:"Profundiza con IA",step3Body:"Al solicitar el análisis con IA, el fragmento seleccionado se envía al proveedor elegido.",workflowNote:"El análisis rápido se ejecuta localmente en tu navegador. El análisis con IA es opcional y envía el contenido elegido al proveedor seleccionado."
+ },
+ ru:{
+  heroCtaAnalyzer:"Анализировать журнал ↓",heroCtaAI:"Спросить ИИ ↗",previewTitle:"ДИАГНОСТИЧЕСКИЙ МОДУЛЬ",previewStatus:"ГОТОВ",previewReady:"Ожидание журнала",previewSub:"Локальная проверка · ИИ при необходимости",previewLine1:"Признаки проблем зависимостей",previewTag1:"СКАН",previewLine2:"Загрузчик и версии",previewTag2:"ПРОВЕРКА",previewLine3:"Помощь ИИ",previewTag3:"НЕОБЯЗАТЕЛЬНО",previewFoot:"ПРИ БЫСТРОЙ ПРОВЕРКЕ ЖУРНАЛ ОСТАЁТСЯ НА УСТРОЙСТВЕ",
+  featureKicker:"ДЛЯ СОЗДАТЕЛЕЙ СБОРОК",featureHeading:"Всё для поиска причин ошибок",featureIntro:"Начните с быстрой проверки и углубитесь при необходимости.",feature1Title:"Быстрый анализ журнала",feature1Body:"Ищите распространённые признаки сбоев в браузере без обращения к ИИ-сервису.",feature1Tag:"СНАЧАЛА ЛОКАЛЬНО",feature2Title:"Диагностика с ИИ",feature2Body:"Попросите Gemini или NVIDIA помочь разобраться в журнале и проблемах запуска.",feature2Tag:"ДВА ПОСТАВЩИКА ИИ",feature3Title:"Разные загрузчики модов",feature3Body:"Подсказки для сборок Fabric, Forge, NeoForge и Quilt.",feature3Tag:"4 СЕМЕЙСТВА ЗАГРУЗЧИКОВ",
+  workflowKicker:"ТРИ ПРОСТЫХ ШАГА",workflowHeading:"От сбоя к подсказке",workflowIntro:"Вы сами решаете, что и когда отправлять.",step1Title:"Добавьте журнал",step1Body:"Вставьте текст latest.log или выберите файл TXT/LOG на компьютере.",step2Title:"Запустите быструю проверку",step2Body:"Браузер проверит известные шаблоны ошибок и покажет важные строки.",step3Title:"Углубите анализ с ИИ",step3Body:"При запросе ИИ-анализа выбранный фрагмент журнала отправляется выбранному поставщику.",workflowNote:"Быстрая проверка выполняется локально в браузере. ИИ-анализ необязателен и отправляет выбранный текст журнала выбранному поставщику."
+ }
+};
+function updateLandingCopy(lang){
+ const copy=landingCopy[lang]||landingCopy.en;
+ Object.entries(copy).forEach(([id,value])=>{const node=$(id);if(node)node.textContent=value;});
+}
+
+
 function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
@@ -370,6 +494,7 @@ function setLanguage(lang){
  const quick=$("quickPrompts").querySelectorAll("button");
  quick.forEach((button,i)=>button.textContent=extras[i]);
  $("clearChat").textContent=extras[3];
+ updateLandingCopy(lang);
  renderChat();
  if(!currentReport)$("result").textContent=t.initial;
 }
