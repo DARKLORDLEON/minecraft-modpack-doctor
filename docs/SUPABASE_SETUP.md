@@ -20,6 +20,18 @@ This guide connects the existing GitHub Pages site to Supabase. The first milest
 4. Copy the entire file into the SQL Editor and run it once.
 5. Check the result panel for errors. Do not run a partially copied migration.
 
+### Exactly how to copy and run the SQL
+
+- In Supabase, click **SQL Editor** in the left sidebar.
+- Click **New query** (usually near the top of the SQL Editor).
+- Open the migration file link above in another browser tab on GitHub.
+- On GitHub, click **Raw** to show the plain SQL text. Press **Ctrl + A**, then **Ctrl + C**.
+- Return to Supabase. Click the large empty SQL editor area and press **Ctrl + V**.
+- Click the green **Run** button (or press **Ctrl + Enter**) once.
+- A successful run should show a success message. Then open **Table Editor** and confirm that tables such as `profiles`, `projects`, and `comments` exist.
+
+Do not paste the SQL into the AI Assistant, project settings, or a terminal. Run it only in the SQL Editor.
+
 The migration creates profiles, project listings, comments, reactions, private favorites, reports, wallet and XP ledgers, and purchases. It also enables Row Level Security and limits client permissions. Daily reward and project purchase operations are enforced by database functions, not by browser-supplied balances or prices.
 
 ## 3. Set the site redirect URL
