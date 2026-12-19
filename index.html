@@ -2822,7 +2822,7 @@ function versionRuleMatches(version,rule){
  if(!rule||rule==="*"||rule==="")return true;
  const s=String(rule).trim();
  if(s.includes("||"))return s.split("||").some(group=>versionRuleMatches(version,group));
- if(/[xX*]/.test(s)&&/^\\d+(?:\\.\\d+)*\\.[xX*]$/.test(s)){
+ if(/[xX*]/.test(s)&&/^\d+(?:\.\d+)*\.[xX*]$/.test(s)){
   const prefix=s.slice(0,s.lastIndexOf("."));
   return String(version).startsWith(prefix+".");
  }
@@ -2841,8 +2841,8 @@ function versionRuleMatches(version,rule){
   if(b[0]===0)return v[0]===0&&(b.length<2||v[1]===b[1]);
   return v[0]===b[0];
  }
- if(!/^(?:>=|<=|>|<|=)?[0-9v][0-9A-Za-z.+_-]*(?:\\s+(?:>=|<=|>|<|=)?[0-9v][0-9A-Za-z.+_-]*)*$/.test(s))return true;
- const parts=s.split(/\\s+/).filter(Boolean);
+ if(!/^(?:>=|<=|>|<|=)?[0-9v][0-9A-Za-z.+_-]*(?:\s+(?:>=|<=|>|<|=)?[0-9v][0-9A-Za-z.+_-]*)*$/.test(s))return true;
+ const parts=s.split(/\s+/).filter(Boolean);
  return parts.every(part=>{
   const m=part.match(/^(>=|<=|>|<|=)?(.+)$/);if(!m)return true;
   const cmp=compareSimpleVersions(version,m[2]),op=m[1]||"=";
@@ -2864,7 +2864,7 @@ async function inspectJar(file){
  else if(forge){mod=parseForgeToml(forge,"forge");}
  if(mod&&(!mod.id||!/^[a-z0-9_.-]+$/i.test(mod.id)))mod=null;
  const manifest=await read(["meta-inf/manifest.mf"]);
- const manifestMixins=manifest?(manifest.match(/^MixinConfigs:\\s*(.+)$/im)||[])[1]?.split(",").map(v=>v.trim()).filter(Boolean)||[]:[];
+ const manifestMixins=manifest?(manifest.match(/^MixinConfigs:\s*(.+)$/im)||[])[1]?.split(",").map(v=>v.trim()).filter(Boolean)||[]:[];
  const mixinNames=[...(mod?.mixins||[]),...manifestMixins];
  return {file:file.webkitRelativePath||file.name,mod,mixinNames};
 }
