@@ -1,6 +1,6 @@
 # Supabase setup — Minecraft Modpack Doctor
 
-This guide connects the existing GitHub Pages site to Supabase. The first milestone is accounts and profiles. The frontend now contains Supabase email/password sign-up and sign-in, a Google sign-in button, and a profile editor. These still require dashboard redirect/provider configuration and end-to-end testing before we can call them live.
+This guide connects the existing GitHub Pages site to Supabase. The first milestone is accounts and profiles. The frontend now contains Supabase email/password sign-up and sign-in, a Google sign-in button, a redesigned player account dialog, eight original voxel-style avatar presets, and a profile editor. Username rules are shown inline; usernames are normalized to lowercase English letters, numbers and underscores. These still require dashboard redirect/provider configuration and end-to-end testing before we can call them live.
 
 ## 1. Create the Supabase project
 
@@ -53,17 +53,19 @@ The app uses this address as the return location after email confirmation and Go
 
 Google sign-in needs a Google OAuth Web client. Do this only in the provider dashboards; never paste the Google Client Secret into the website or this repository.
 
-1. In Supabase, open **Authentication → Sign In / Providers → Google** and find the callback URL shown for your project. Keep that page open.
-2. In Google Cloud Console, create an OAuth client with application type **Web application**.
-3. Add this as an **Authorized JavaScript origin**:
+1. In Supabase, open **Authentication → Sign In / Providers → Google**. Turn on the provider temporarily if needed to reveal its callback URL, then copy the exact URL shown on that page.
+2. Open the [Google Auth Platform clients page](https://console.cloud.google.com/auth/clients) and select or create a Google Cloud project.
+3. Configure the OAuth consent screen / branding. For a website intended for regular Google accounts, choose **External**. During development, keep the app in **Testing** and add your own Google account as a test user. Request only the basic identity scopes (`openid`, `email`, `profile`); do not request access to Gmail, Drive, contacts, or other Google data.
+4. Under **Clients**, create an OAuth client with application type **Web application**.
+5. Add this as an **Authorized JavaScript origin** (origin only; no path):
 
    `https://darklordleon.github.io`
 
-4. Add the exact Supabase callback URL from the Google provider page as an **Authorized redirect URI**.
-5. Copy the Google Client ID and Client Secret into the Google provider settings in the Supabase dashboard, then enable the provider.
-6. Save the settings.
+6. Add the exact Supabase callback URL copied in step 1 as an **Authorized redirect URI**. It will normally resemble `https://<project-ref>.supabase.co/auth/v1/callback`; use the exact value from your Supabase dashboard.
+7. Copy the generated Google Client ID and Client Secret into the Google provider settings in the Supabase dashboard. Enable the provider and save.
+8. Test with an account listed as a test user. Keep the app in Testing until the website's privacy and terms pages and public launch requirements have been reviewed.
 
-Do not share the Google Client Secret. Do not add it to GitHub, `index.html`, or any `*.js` file.
+Do not share the Google Client Secret. Do not add it to GitHub, `index.html`, or any `*.js` file. The Client Secret belongs only in Supabase's Google provider settings.
 
 ## 5. Get the two frontend values
 
@@ -94,8 +96,9 @@ The Project URL and Publishable key are now configured in the public frontend. T
 
 ## 7. Current implementation status
 
-- **Frontend wired:** email/password sign-up and sign-in, Google OAuth button, session persistence, account dialog, profile editing, username, display name, bio, avatar presets, and public/private profile visibility.
-- **Needs dashboard configuration:** Site URL and Redirect URL must be added as described above. Google OAuth also needs a Google Web OAuth client and must be enabled in Supabase.
+- **Frontend wired:** email/password sign-up and sign-in, Google OAuth button, session persistence, redesigned account dialog, live username normalization and validation, display name, bio, eight original voxel avatar presets, and public/private profile visibility.
+- **Needs dashboard configuration:** Site URL and Redirect URL must be added as described above. Google OAuth needs a Google Web OAuth client and must be enabled in Supabase; the button will return a clear provider-not-enabled message until then.
+- **Username rules:** the public username is 3–20 characters and uses lowercase English letters (`a-z`), digits (`0-9`) and underscores (`_`). Spaces become underscores and common Turkish letters are converted to their Latin equivalents. The separate display name allows spaces and Turkish characters (1–32 characters). A username must also be unique.
 - **Not live yet:** public creator publishing, file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
 
 Do not treat the account UI as production-ready until a real confirmation email, sign-in, sign-out, profile update, and Google OAuth flow have been tested.
