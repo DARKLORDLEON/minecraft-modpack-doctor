@@ -2487,7 +2487,7 @@ function resizeHeroMotion(){
  if(!heroMotionCanvas||!heroMotionCtx||!heroElement)return;
  const rect=heroElement.getBoundingClientRect();
  heroMotionWidth=rect.width;heroMotionHeight=rect.height;
- heroMotionDpr=Math.min(window.devicePixelRatio||1,1.6);
+ heroMotionDpr=Math.min(window.devicePixelRatio||1,(window.matchMedia("(max-width:700px)").matches?1:1.25));
  heroMotionCanvas.width=Math.max(1,Math.round(rect.width*heroMotionDpr));
  heroMotionCanvas.height=Math.max(1,Math.round(rect.height*heroMotionDpr));
  heroMotionCtx.setTransform(heroMotionDpr,0,0,heroMotionDpr,0,0);
@@ -2499,8 +2499,12 @@ function voxelCurve(points,t){
   y:mt*mt*mt*points[0][1]+3*mt*mt*t*points[1][1]+3*mt*t*t*points[2][1]+t*t*t*points[3][1]
  };
 }
+let heroMotionLastDraw=0;
 function drawHeroMotion(timestamp){
- if(!heroMotionCtx||!heroMotionCanvas||!heroElement||!heroElement.isConnected)return;
+ if(!heroMotionCtx||!heroMotionCanvas||!heroElement||!heroElement.isConnected){heroMotionFrame=0;return;}
+ if(document.hidden){heroMotionFrame=0;heroMotionLastDraw=0;return;}
+ if(timestamp-heroMotionLastDraw<33){heroMotionFrame=requestAnimationFrame(drawHeroMotion);return;}
+ heroMotionLastDraw=timestamp;
  const ctx=heroMotionCtx,w=heroMotionWidth,h=heroMotionHeight;
  if(!w||!h){resizeHeroMotion();}
  ctx.clearRect(0,0,w,h);
@@ -2512,8 +2516,8 @@ function drawHeroMotion(timestamp){
   ctx.moveTo(p0[0]*w,p0[1]*h);ctx.bezierCurveTo(p1[0]*w,p1[1]*h,p2[0]*w,p2[1]*h,p3[0]*w,p3[1]*h);
   ctx.strokeStyle=streamIndex%2?"rgba(91,210,194,.10)":"rgba(122,247,183,.11)";
   ctx.lineWidth=1;ctx.stroke();
-  for(let i=0;i<17;i++){
-   const progress=(i/17+time+streamIndex*.173)%1;
+  for(let i=0;i<12;i++){
+   const progress=(i/12+time+streamIndex*.173)%1;
    const point=voxelCurve(points,progress);
    const size=i%5===0?4.2:2.4;
    const fade=.12+.36*(.5+.5*Math.sin(progress*Math.PI*2+streamIndex));
@@ -2546,25 +2550,33 @@ if(heroElement&&heroMotionCanvas){
   heroElement.style.setProperty("--hero-pointer-y","38%");
  });
 }
-let skinIdleFrame=0,skinIdleLast=0;
+let skinIdleFrame=0,skinIdleLast=0,skinIdleLastDraw=0;
 function skinIdleTurn(timestamp){
  if(!skinIdleFrame)return;
- if(skinIdleLast&&!document.hidden&&!skinRotating){
-  const delta=Math.min(40,timestamp-skinIdleLast);
+ if(document.hidden){skinIdleFrame=0;skinIdleLast=0;skinIdleLastDraw=0;return;}
+ if(skinIdleLast&&!skinRotating&&timestamp-skinIdleLastDraw>=50){
+  const delta=Math.min(50,timestamp-skinIdleLast);
   skinYaw+=delta*.0000524;
   drawSkin3D();
+  skinIdleLastDraw=timestamp;
  }
  skinIdleLast=timestamp;
  skinIdleFrame=requestAnimationFrame(skinIdleTurn);
 }
 function startSkinIdle(){
  if(motionReduced||skinIdleFrame)return;
- skinIdleLast=0;skinIdleFrame=requestAnimationFrame(skinIdleTurn);
+ skinIdleLast=0;skinIdleLastDraw=0;skinIdleFrame=requestAnimationFrame(skinIdleTurn);
 }
 function stopSkinIdle(){
  if(skinIdleFrame){cancelAnimationFrame(skinIdleFrame);skinIdleFrame=0;}
  skinIdleLast=0;
 }
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){stopHeroMotion();stopSkinIdle();return;}
+ const active=document.querySelector(".tab-page.is-active");
+ if(active?.dataset.page==="home")startHeroMotion();
+ if(active?.dataset.page==="skins")startSkinIdle();
+});
 const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","doctor"]);
 let modSearchHasLoaded=false;
 function activateSiteTab(name,updateHistory=true){
