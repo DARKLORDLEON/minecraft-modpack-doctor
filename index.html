@@ -4,6 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Diagnose Minecraft modpack crashes, find mod conflicts, and get AI-powered troubleshooting for Fabric, Forge, and NeoForge.">
+<meta name="theme-color" content="#080f16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minecraft Modpack Doctor">
+<meta property="og:description" content="Find what broke your Minecraft modpack with crash-log analysis and AI troubleshooting.">
+<meta property="og:url" content="https://darklordleon.github.io/minecraft-modpack-doctor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Minecraft Modpack Doctor">
+<meta name="twitter:description" content="Crash-log analysis and AI troubleshooting for Minecraft modpacks.">
 <title>Minecraft Modpack Doctor</title>
 <style>
 *{box-sizing:border-box}
@@ -75,7 +84,7 @@ button:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px
 .chat-message{max-width:96%;padding:13px 15px;border-radius:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.chat-message.assistant{align-self:flex-start;background:#172d39;color:#e8f4f7;border:1px solid rgba(113,165,183,.13)}.chat-message.user{align-self:flex-end;background:#164b3a;color:#effff6;border:1px solid rgba(99,240,173,.18)}
 .chat-message p{margin:0 0 10px}.chat-message p:last-child{margin-bottom:0}.chat-message h3,.chat-message h4,.chat-message h5{margin:10px 0 7px;color:#9af2c4}.chat-message ul,.chat-message ol{margin:7px 0;padding-left:22px}.chat-message li{margin:4px 0}.chat-message code{background:#07131b;padding:2px 6px;border-radius:5px;font-family:ui-monospace,monospace;color:#9debc6;overflow-wrap:anywhere}.chat-message a{color:#7fe7f5;text-decoration:underline;text-underline-offset:3px}.chat-message hr{border:0;border-top:1px solid #3a5662;margin:12px 0}
 .ai-panel textarea{min-height:112px;margin-top:14px}.ai-status{min-height:20px;margin-top:10px}
-footer{position:relative;z-index:1;text-align:center;color:#78919d;padding:28px;border-top:1px solid rgba(110,160,178,.12);font-size:12px}
+footer{position:relative;z-index:1;text-align:center;color:#78919d;padding:28px;border-top:1px solid rgba(110,160,178,.12);font-size:12px}footer a{color:#8cefc0;text-decoration:none}footer a:hover{text-decoration:underline}.privacy-note{margin-top:-5px;margin-bottom:14px;color:#8eabb5}
 @media(max-width:850px){main{grid-template-columns:1fr;max-width:760px;padding-top:28px}.hero{grid-column:1}.panel{grid-column:1}}
 @media(max-width:600px){header{padding:14px 16px}.brand-mark{width:39px;height:39px}.brand-copy h1{font-size:14px}.brand-copy p{font-size:10px}main{padding:22px 14px 48px;gap:15px}.hero{padding:25px 21px;border-radius:19px}.hero h2{letter-spacing:-1px}.hero p{font-size:14px}.hero-chip{font-size:11px}.panel{border-radius:16px}.ai-messages{max-height:380px;min-height:180px}.chat-message{max-width:100%}.actions button{flex:1}}
 
@@ -107,6 +116,7 @@ button.quick-prompt:hover{background:#19483a}
 </label>
 
 <p class="small" id="fileInfo">Maximum file size: 2 MB. Supported formats: TXT and LOG.</p>
+<p class="small privacy-note" id="privacyNote">Quick scan runs in your browser. Your log is sent to the selected AI provider only when you ask for AI analysis.</p>
 
 <div class="actions">
 <button id="analyze">Analyze Crash Log</button>
@@ -150,7 +160,7 @@ button.quick-prompt:hover{background:#19483a}
 
 </main>
 
-<footer id="footer">Minecraft Modpack Doctor — Open Source Project</footer>
+<footer id="footer">Minecraft Modpack Doctor — Open Source Project <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
 
 <script>
 const translations={
@@ -326,6 +336,15 @@ function setLanguage(lang){
  $("dropText").textContent=$("file").files[0]
    ? $("file").files[0].name : t.drop;
  $("fileInfo").textContent=t.info;
+ const privacyCopy={
+ en:"Quick scan runs in your browser. Your log is sent to the selected AI provider only when you ask for AI analysis.",
+ tr:"Hızlı tarama tarayıcında yapılır. Günlük dosyan yalnızca AI analizi istediğinde seçtiğin AI sağlayıcısına gönderilir.",
+ de:"Der Schnellscan läuft im Browser. Dein Protokoll wird nur bei einer KI-Analyse an den ausgewählten Anbieter gesendet.",
+ fr:"L'analyse rapide s'exécute dans votre navigateur. Le journal n'est envoyé au fournisseur IA que si vous demandez une analyse IA.",
+ es:"El análisis rápido se ejecuta en tu navegador. El registro solo se envía al proveedor de IA cuando solicitas un análisis con IA.",
+ ru:"Быстрая проверка выполняется в браузере. Журнал отправляется выбранному ИИ-провайдеру только по запросу ИИ-анализа."
+ };
+ $("privacyNote").textContent=privacyCopy[lang]||privacyCopy.en;
  $("analyze").textContent=t.analyze;
  $("clear").textContent=t.clear;
  $("copy").textContent=t.copy;
