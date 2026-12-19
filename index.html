@@ -557,7 +557,7 @@ function analyzeLog(raw){
  out.push("\n"+d.loader+" "+loader+"\n"+d.mc+" "+mc+"\n"+d.java+" "+java);
  if(errors.length){
   out.push("\n"+d.findings);
-  errors.forEach((e,i)=>out.push("\\n"+(i+1)+". "+e.name+"\\n"+d.next+": "+d.tips[e.tip]));
+  errors.forEach((e,i)=>out.push("\n"+(i+1)+". "+e.name+"\n"+d.next+": "+d.tips[e.tip]));
  } else if(isCrash){
   out.push("\n"+d.unknown+"\n"+d.tips.generic);
  }
