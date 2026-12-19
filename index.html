@@ -2199,28 +2199,34 @@ function skinPointFromEvent(event){
  return {x:layout.x+Math.min(layout.w-1,Math.floor((viewX-layout.offsetX)/layout.scale)),y:layout.y+Math.min(layout.h-1,Math.floor((viewY-layout.offsetY)/layout.scale))};
 }
 function floodFillSkinAt(x,y){
+ const region=getSkinPartRegion();
+ if(x<region.x||y<region.y||x>=region.x+region.w||y>=region.y+region.h)return;
  const image=skinCtx.getImageData(0,0,64,64),data=image.data,start=(y*64+x)*4;
  const target=[data[start],data[start+1],data[start+2],data[start+3]],color=$("skinColor").value;
  const parsed=[parseInt(color.slice(1,3),16),parseInt(color.slice(3,5),16),parseInt(color.slice(5,7),16),255];
  if(target.every((v,i)=>v===parsed[i]))return;
  const seen=new Uint8Array(4096),stack=[y*64+x];
+ const push=(px,py)=>{if(px>=region.x&&px<region.x+region.w&&py>=region.y&&py<region.y+region.h)stack.push(py*64+px);};
  while(stack.length){
   const index=stack.pop();if(index<0||index>=4096||seen[index])continue;seen[index]=1;
-  const pos=index*4;
+  const px=index%64,py=Math.floor(index/64),pos=index*4;
+  if(px<region.x||px>=region.x+region.w||py<region.y||py>=region.y+region.h)continue;
   if(data[pos]!==target[0]||data[pos+1]!==target[1]||data[pos+2]!==target[2]||data[pos+3]!==target[3])continue;
   data[pos]=parsed[0];data[pos+1]=parsed[1];data[pos+2]=parsed[2];data[pos+3]=parsed[3];
-  const px=index%64,py=Math.floor(index/64);
-  if(px>0)stack.push(index-1);if(px<63)stack.push(index+1);if(py>0)stack.push(index-64);if(py<63)stack.push(index+64);
+  push(px-1,py);push(px+1,py);push(px,py-1);push(px,py+1);
  }
  skinCtx.putImageData(image,0,0);
 }
 function paintSkinPoint(x,y){
- const size=Number($("skinBrushSize").value)||1,offset=Math.floor((size-1)/2);
- if(skinTool==="eraser")skinCtx.clearRect(x-offset,y-offset,size,size);
- else{skinCtx.fillStyle=$("skinColor").value;skinCtx.fillRect(x-offset,y-offset,size,size);}
+ const region=getSkinPartRegion(),size=Number($("skinBrushSize").value)||1,offset=Math.floor((size-1)/2);
+ const left=Math.max(region.x,x-offset),top=Math.max(region.y,y-offset);
+ const right=Math.min(region.x+region.w,x-offset+size),bottom=Math.min(region.y+region.h,y-offset+size);
+ if(right<=left||bottom<=top)return;
+ if(skinTool==="eraser")skinCtx.clearRect(left,top,right-left,bottom-top);
+ else{skinCtx.fillStyle=$("skinColor").value;skinCtx.fillRect(left,top,right-left,bottom-top);}
 }
 function paintSkinAt(event){
- const point=skinPointFromEvent(event);if(!point)return;
+ const point=skinPointFromEvent(event);if(!point){lastSkinPoint=null;return;}
  if(skinTool==="fill"){floodFillSkinAt(point.x,point.y);drawSkinPreview();return;}
  if(skinTool==="picker"){
   const pixel=skinCtx.getImageData(point.x,point.y,1,1).data;
