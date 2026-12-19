@@ -534,6 +534,8 @@ header{gap:22px}
 @media(max-width:900px){.skin-editor-layout{grid-template-columns:1fr}.skin-preview-side{max-width:none}.skin-character-preview{min-height:360px}#skin3DCanvas{max-height:420px}}
 @media(max-width:540px){.skin-editor-shell{padding:14px}.skin-part-toolbar{align-items:stretch}.skin-part-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.skin-part-tab{padding:9px 5px}.skin-layer-toggle{width:100%}.skin-character-preview{min-height:300px}#skin3DCanvas{max-height:340px}.skin-preview-side{padding:10px}}
 
+
+.skin-preset-bar{display:grid;gap:8px;margin:14px 0 16px}.skin-preset-bar>span{color:#91acb5;font:800 9px ui-monospace,monospace;letter-spacing:.9px;text-transform:uppercase}.skin-preset-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.skin-preset-button{padding:10px 8px;border:1px solid rgba(130,170,185,.18);border-radius:10px;background:rgba(15,33,44,.92);color:#a9c1c9;font-size:10px;font-weight:800;transition:background .16s,border-color .16s,color .16s}.skin-preset-button:hover,.skin-preset-button.active{border-color:rgba(111,232,176,.42);background:rgba(97,232,169,.12);color:#dffff0}@media(max-width:540px){.skin-preset-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -681,6 +683,7 @@ header{gap:22px}
      <label class="skin-color-control"><span id="skinColorLabel">Color</span><input type="color" id="skinColor" value="#58b58a" aria-label="Choose skin color"></label><label class="skin-color-control"><span id="skinBrushSizeLabel">Size</span><select id="skinBrushSize"><option value="1">1 px</option><option value="2">2 px</option><option value="4">4 px</option></select></label>
     </div>
     <div class="skin-palette" aria-label="Quick color palette"><button type="button" data-skin-color="#243447" style="--swatch:#243447" aria-label="Deep blue"></button><button type="button" data-skin-color="#58b58a" style="--swatch:#58b58a" aria-label="Mint green"></button><button type="button" data-skin-color="#e6b88a" style="--swatch:#e6b88a" aria-label="Warm skin tone"></button><button type="button" data-skin-color="#eee7d5" style="--swatch:#eee7d5" aria-label="Cream"></button><button type="button" data-skin-color="#876bd1" style="--swatch:#876bd1" aria-label="Violet"></button><button type="button" data-skin-color="#db795e" style="--swatch:#db795e" aria-label="Coral"></button><button type="button" data-skin-color="#111820" style="--swatch:#111820" aria-label="Black"></button><button type="button" data-skin-color="#ffffff" style="--swatch:#ffffff" aria-label="White"></button></div>
+    <div class="skin-preset-bar"><span id="skinPresetTitle">Start with a style</span><div class="skin-preset-buttons"><button type="button" class="skin-preset-button active" data-skin-preset="adventurer">Adventurer</button><button type="button" class="skin-preset-button" data-skin-preset="knight">Knight</button><button type="button" class="skin-preset-button" data-skin-preset="forest">Forest</button><button type="button" class="skin-preset-button" data-skin-preset="cyber">Cyber</button></div></div>
     <div class="skin-part-toolbar"><div class="skin-part-tabs" role="group" aria-label="Choose body part"><button type="button" class="skin-part-tab active" data-skin-part="head" aria-pressed="true">Head</button><button type="button" class="skin-part-tab" data-skin-part="body" aria-pressed="false">Torso</button><button type="button" class="skin-part-tab" data-skin-part="rightArm" aria-pressed="false">Right arm</button><button type="button" class="skin-part-tab" data-skin-part="leftArm" aria-pressed="false">Left arm</button><button type="button" class="skin-part-tab" data-skin-part="rightLeg" aria-pressed="false">Right leg</button><button type="button" class="skin-part-tab" data-skin-part="leftLeg" aria-pressed="false">Left leg</button></div><button type="button" class="skin-layer-toggle" id="skinLayerToggle" aria-pressed="false">Base layer</button></div>
     <div class="skin-canvas-wrap"><canvas id="skinPaintView" width="64" height="64" aria-label="Selected Minecraft skin body part texture"></canvas><canvas id="skinCanvas" class="skin-data-canvas" width="64" height="64" aria-hidden="true"></canvas></div>
     <div class="skin-canvas-caption"><span id="skinCanvasCaption">Selected body part · UV faces</span><span id="skinPixelHint">Tap or drag to paint</span></div>
@@ -2084,12 +2087,12 @@ function getSkinPartRegion(){
 }
 function renderSkinEditorLabels(lang){
  const labels={
-  en:{head:"Head",body:"Torso",rightArm:"Right arm",leftArm:"Left arm",rightLeg:"Right leg",leftLeg:"Left leg",base:"Base layer",outer:"Outer layer",drag:"Drag to rotate · Scroll to zoom",clearPart:"Clear part",clearAll:"Clear all",fill:"Fill",picker:"Pick",studioStatus:"SKIN STUDIO · LIVE 3D PREVIEW"},
-  tr:{head:"Kafa",body:"Gövde",rightArm:"Sağ kol",leftArm:"Sol kol",rightLeg:"Sağ bacak",leftLeg:"Sol bacak",base:"Alt katman",outer:"Dış katman",drag:"Döndürmek için sürükle · Yakınlaştırmak için tekerlek",clearPart:"Parçayı temizle",clearAll:"Tümünü temizle",fill:"Doldur",picker:"Renk seç",studioStatus:"SKIN STUDIO · CANLI 3D ÖNİZLEME"},
-  de:{head:"Kopf",body:"Torso",rightArm:"Rechter Arm",leftArm:"Linker Arm",rightLeg:"Rechtes Bein",leftLeg:"Linkes Bein",base:"Basisebene",outer:"Außenebene",drag:"Ziehen zum Drehen · Scrollen zum Zoomen",clearPart:"Teil leeren",clearAll:"Alles leeren",fill:"Füllen",picker:"Farbe wählen",studioStatus:"SKIN-STUDIO · LIVE-3D-VORSCHAU"},
-  fr:{head:"Tête",body:"Torse",rightArm:"Bras droit",leftArm:"Bras gauche",rightLeg:"Jambe droite",leftLeg:"Jambe gauche",base:"Couche de base",outer:"Couche externe",drag:"Glisser pour tourner · Défiler pour zoomer",clearPart:"Effacer la partie",clearAll:"Tout effacer",fill:"Remplir",picker:"Pipette",studioStatus:"ATELIER DE SKINS · APERÇU 3D"},
-  es:{head:"Cabeza",body:"Torso",rightArm:"Brazo derecho",leftArm:"Brazo izquierdo",rightLeg:"Pierna derecha",leftLeg:"Pierna izquierda",base:"Capa base",outer:"Capa exterior",drag:"Arrastra para girar · Desplaza para zoom",clearPart:"Borrar parte",clearAll:"Borrar todo",fill:"Rellenar",picker:"Selector",studioStatus:"SKIN STUDIO · VISTA 3D EN VIVO"},
-  ru:{head:"Голова",body:"Торс",rightArm:"Правая рука",leftArm:"Левая рука",rightLeg:"Правая нога",leftLeg:"Левая нога",base:"Основной слой",outer:"Внешний слой",drag:"Тяни для поворота · Прокрутка для масштаба",clearPart:"Очистить часть",clearAll:"Очистить всё",fill:"Заливка",picker:"Пипетка",studioStatus:"SKIN STUDIO · 3D-ПРЕДПРОСМОТР"}
+  en:{head:"Head",body:"Torso",rightArm:"Right arm",leftArm:"Left arm",rightLeg:"Right leg",leftLeg:"Left leg",base:"Base layer",outer:"Outer layer",drag:"Drag to rotate · Scroll to zoom",clearPart:"Clear part",clearAll:"Clear all",fill:"Fill",picker:"Pick",studioStatus:"SKIN STUDIO · LIVE 3D PREVIEW",previewLabel:"Live 3D preview",previewHelp:"Your character updates as you paint. Drag the model to inspect every side.",caption:"Selected part · UV faces",presetTitle:"Start with a style",presets:{adventurer:"Adventurer",knight:"Knight",forest:"Forest",cyber:"Cyber"},resetStyle:"Reset style"},
+  tr:{head:"Kafa",body:"Gövde",rightArm:"Sağ kol",leftArm:"Sol kol",rightLeg:"Sağ bacak",leftLeg:"Sol bacak",base:"Alt katman",outer:"Dış katman",drag:"Döndürmek için sürükle · Yakınlaştırmak için tekerlek",clearPart:"Parçayı temizle",clearAll:"Tümünü temizle",fill:"Doldur",picker:"Renk seç",studioStatus:"SKIN STUDIO · CANLI 3D ÖNİZLEME",previewLabel:"Canlı 3D önizleme",previewHelp:"Boyarken karakterin anında güncellenir. Tüm yönlerden görmek için modeli sürükle.",caption:"Seçili parça · UV yüzleri",presetTitle:"Bir tarz seç",presets:{adventurer:"Maceracı",knight:"Şövalye",forest:"Orman",cyber:"Siber"},resetStyle:"Tarzı sıfırla"},
+  de:{head:"Kopf",body:"Torso",rightArm:"Rechter Arm",leftArm:"Linker Arm",rightLeg:"Rechtes Bein",leftLeg:"Linkes Bein",base:"Basisebene",outer:"Außenebene",drag:"Ziehen zum Drehen · Scrollen zum Zoomen",clearPart:"Teil leeren",clearAll:"Alles leeren",fill:"Füllen",picker:"Farbe wählen",studioStatus:"SKIN-STUDIO · LIVE-3D-VORSCHAU",previewLabel:"Live-3D-Vorschau",previewHelp:"Dein Charakter aktualisiert sich beim Malen. Ziehe das Modell, um alle Seiten zu sehen.",caption:"Ausgewählter Teil · UV-Flächen",presetTitle:"Stil auswählen",presets:{adventurer:"Abenteurer",knight:"Ritter",forest:"Wald",cyber:"Cyber"},resetStyle:"Stil zurücksetzen"},
+  fr:{head:"Tête",body:"Torse",rightArm:"Bras droit",leftArm:"Bras gauche",rightLeg:"Jambe droite",leftLeg:"Jambe gauche",base:"Couche de base",outer:"Couche externe",drag:"Glisser pour tourner · Défiler pour zoomer",clearPart:"Effacer la partie",clearAll:"Tout effacer",fill:"Remplir",picker:"Pipette",studioStatus:"ATELIER DE SKINS · APERÇU 3D",previewLabel:"Aperçu 3D en direct",previewHelp:"Votre personnage change pendant que vous dessinez. Faites glisser le modèle pour voir tous les côtés.",caption:"Partie sélectionnée · faces UV",presetTitle:"Choisir un style",presets:{adventurer:"Aventurier",knight:"Chevalier",forest:"Forêt",cyber:"Cyber"},resetStyle:"Réinitialiser le style"},
+  es:{head:"Cabeza",body:"Torso",rightArm:"Brazo derecho",leftArm:"Brazo izquierdo",rightLeg:"Pierna derecha",leftLeg:"Pierna izquierda",base:"Capa base",outer:"Capa exterior",drag:"Arrastra para girar · Desplaza para zoom",clearPart:"Borrar parte",clearAll:"Borrar todo",fill:"Rellenar",picker:"Selector",studioStatus:"SKIN STUDIO · VISTA 3D EN VIVO",previewLabel:"Vista 3D en vivo",previewHelp:"Tu personaje cambia mientras pintas. Arrastra el modelo para ver todos sus lados.",caption:"Parte seleccionada · caras UV",presetTitle:"Elige un estilo",presets:{adventurer:"Aventurero",knight:"Caballero",forest:"Bosque",cyber:"Ciber"},resetStyle:"Restablecer estilo"},
+  ru:{head:"Голова",body:"Торс",rightArm:"Правая рука",leftArm:"Левая рука",rightLeg:"Правая нога",leftLeg:"Левая нога",base:"Основной слой",outer:"Внешний слой",drag:"Тяни для поворота · Прокрутка для масштаба",clearPart:"Очистить часть",clearAll:"Очистить всё",fill:"Заливка",picker:"Пипетка",studioStatus:"SKIN STUDIO · 3D-ПРЕДПРОСМОТР",previewLabel:"Живой 3D-просмотр",previewHelp:"Персонаж меняется во время рисования. Перетаскивайте модель, чтобы увидеть все стороны.",caption:"Выбранная часть · UV-грани",presetTitle:"Выберите стиль",presets:{adventurer:"Искатель",knight:"Рыцарь",forest:"Лес",cyber:"Кибер"},resetStyle:"Сбросить стиль"}
  };
  const t=labels[lang]||labels.en;
  document.querySelectorAll("[data-skin-part]").forEach(button=>{
@@ -2105,6 +2108,12 @@ function renderSkinEditorLabels(lang){
  $("skinFillLabel").textContent=t.fill;
  $("skinPickerLabel").textContent=t.picker;
  $("skinPageStatus").textContent=t.studioStatus;
+ $("skinCharacterPreviewLabel").textContent=t.previewLabel;
+ $("skinPreviewHelp").textContent=t.previewHelp;
+ $("skinCanvasCaption").textContent=t.caption;
+ $("skinPresetTitle").textContent=t.presetTitle;
+ $("skinTemplateLabel").textContent=t.resetStyle;
+ document.querySelectorAll("[data-skin-preset]").forEach(button=>button.textContent=t.presets[button.dataset.skinPreset]);
 }
 function drawSkinPaintView(){
  const region=getSkinPartRegion();
@@ -2235,16 +2244,49 @@ function saveSkinUndo(){
   if(skinUndoStack.length>30)skinUndoStack.shift();
  }catch{}
 }
-function initializeSkinTemplate(){
+function applySkinPreset(name,store=true){
+ const themes={
+  adventurer:{skin:"#e5b58b",hair:"#4a2d23",shirt:"#3d9277",pants:"#35577e",boots:"#273342",accent:"#e0b15e",eyes:"#25313b",shade:"#bd8566"},
+  knight:{skin:"#d7aa83",hair:"#49333b",shirt:"#7e8da0",pants:"#424b5a",boots:"#252d38",accent:"#c9d8e6",eyes:"#332934",shade:"#a9785f"},
+  forest:{skin:"#c98d67",hair:"#30251f",shirt:"#526d42",pants:"#514532",boots:"#32271e",accent:"#a7b66b",eyes:"#2a3424",shade:"#a86b4c"},
+  cyber:{skin:"#b98e82",hair:"#1b2540",shirt:"#51448e",pants:"#26335b",boots:"#151c31",accent:"#45dcd2",eyes:"#65f5ed",shade:"#986a68"}
+ };
+ const t=themes[name]||themes.adventurer;
  skinCtx.clearRect(0,0,64,64);
- const skin="#e6b88a",shirt="#3a9b81",pants="#344c78",boots="#263447";
- skinCtx.fillStyle=skin;skinCtx.fillRect(8,8,8,8);
- skinCtx.fillStyle=shirt;skinCtx.fillRect(20,20,8,12);
- skinCtx.fillStyle=shirt;skinCtx.fillRect(44,20,4,12);skinCtx.fillRect(36,52,4,12);
- skinCtx.fillStyle=pants;skinCtx.fillRect(4,20,4,12);skinCtx.fillRect(20,52,4,12);
- skinCtx.fillStyle=boots;skinCtx.fillRect(4,30,4,2);skinCtx.fillRect(20,62,4,2);
- drawSkinPreview();
+ const fill=(color,rects)=>{skinCtx.fillStyle=color;rects.forEach(([x,y,w,h])=>skinCtx.fillRect(x,y,w,h));};
+ // Head base layer and face details.
+ fill(t.skin,[[0,0,32,16]]);
+ fill(t.hair,[[8,0,8,8],[8,8,8,2],[0,8,8,8],[16,8,8,8],[24,8,8,8]]);
+ fill(t.eyes,[[10,12,2,1],[14,12,2,1]]);
+ fill(t.shade,[[12,13,1,2],[11,15,3,1]]);
+ // Torso, sleeves and trouser base layers.
+ fill(t.shirt,[[16,16,24,16],[40,16,16,16],[32,48,16,16]]);
+ fill(t.pants,[[0,16,16,16],[16,48,16,16]]);
+ fill(t.accent,[[20,20,8,1],[23,21,2,7],[20,29,8,1],[44,28,4,2],[36,60,4,2]]);
+ fill(t.shade,[[4,29,4,3],[20,61,4,3]]);
+ // Outer head details: hair cap and side locks.
+ fill(t.hair,[[40,0,8,8],[48,0,8,8],[56,8,8,8],[32,8,8,8],[40,8,8,2]]);
+ // Jacket, arm cuffs and boot trim on the outer layer.
+ fill(t.shirt,[[16,32,24,16],[40,32,16,16],[48,48,16,16]]);
+ fill(t.accent,[[20,36,8,2],[20,44,8,2],[44,44,4,2],[52,44,4,2],[52,60,4,2],[4,44,4,2],[12,44,4,2]]);
+ if(name==="knight"){
+  fill(t.accent,[[40,8,8,2],[40,8,2,8],[46,8,2,8],[20,36,8,2],[20,36,2,12],[26,36,2,12],[44,36,4,12],[52,36,4,12]]);
+  fill("#354356",[[42,11,4,2]]);
+ }else if(name==="cyber"){
+  fill(t.accent,[[40,8,8,1],[40,8,1,8],[47,8,1,8],[20,36,8,1],[20,36,1,12],[27,36,1,12],[44,36,4,2],[36,52,4,2]]);
+  fill("#19263c",[[42,11,4,2]]);
+ }else if(name==="forest"){
+  fill(t.accent,[[40,8,8,2],[40,8,2,8],[46,8,2,8],[20,36,8,2],[20,36,2,12],[26,36,2,12],[44,36,4,2],[52,36,4,2]]);
+ }else{
+  fill(t.shirt,[[20,36,8,2],[20,36,2,12],[26,36,2,12],[44,36,4,2],[36,52,4,2]]);
+  fill(t.accent,[[23,38,2,3],[44,40,4,2]]);
+ }
+ document.querySelectorAll("[data-skin-preset]").forEach(button=>button.classList.toggle("active",button.dataset.skinPreset===name));
+ activeSkinPart="head";activeSkinLayer="base";skinShowOuter=false;
+ renderSkinEditorLabels(language.value);drawSkinPreview();
+ if(store)saveSkinToBrowser();
 }
+function initializeSkinTemplate(){applySkinPreset("adventurer",false);}
 function setSkinTool(tool){
  skinTool=tool;
  document.querySelectorAll("[data-skin-tool]").forEach(button=>button.classList.toggle("active",button.dataset.skinTool===tool));
@@ -2307,6 +2349,7 @@ skinPaintView.addEventListener("pointermove",event=>{
 function finishSkinStroke(){if(skinDrawing)saveSkinToBrowser();skinDrawing=false;skinStrokeSaved=false;lastSkinPoint=null;}
 skinPaintView.addEventListener("pointerup",finishSkinStroke);
 skinPaintView.addEventListener("pointercancel",finishSkinStroke);
+document.querySelectorAll("[data-skin-preset]").forEach(button=>button.addEventListener("click",()=>{saveSkinUndo();applySkinPreset(button.dataset.skinPreset,true);skinStatus("skinReady");}));
 document.querySelectorAll("[data-skin-part]").forEach(button=>button.addEventListener("click",()=>{
  activeSkinPart=button.dataset.skinPart;document.querySelectorAll("[data-skin-part]").forEach(tab=>{const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-pressed",active?"true":"false");});drawSkinPreview();
 }));
