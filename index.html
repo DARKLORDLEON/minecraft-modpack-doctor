@@ -408,15 +408,28 @@ patterns:[{name:"Конфликт зависимости или версии м�
 const langAliases={en:"en",tr:"tr",de:"de",fr:"fr",es:"es",ru:"ru"};
 function analyzeLog(raw){
  const lang=langAliases[language.value]||"en",d=diagnosticText[lang]||diagnosticText.en;
+ const meta={
+  en:{vanilla:"No mod loader detected (likely vanilla)",missing:"Not present in this log",warnings:"NON-FATAL WARNINGS",warningNote:"Warnings are not necessarily crashes. They may indicate a visual, audio, or compatibility issue, but this log still shows a normal shutdown."},
+  tr:{vanilla:"Mod yükleyici algılanmadı (muhtemelen vanilla)",missing:"Bu günlükte bulunmuyor",warnings:"ÇÖKME ANLAMI TAŞIMAYAN UYARILAR",warningNote:"WARN satırları tek başına çökme anlamına gelmez. Görsel, ses veya uyumluluk uyarısı olabilir; bu kayıt yine de normal kapanışı gösteriyor."},
+  de:{vanilla:"Kein Mod-Loader erkannt (wahrscheinlich Vanilla)",missing:"In diesem Protokoll nicht enthalten",warnings:"NICHT KRITISCHE WARNUNGEN",warningNote:"Warnungen bedeuten nicht automatisch einen Absturz. Dieses Protokoll zeigt weiterhin ein normales Beenden."},
+  fr:{vanilla:"Aucun chargeur détecté (probablement Vanilla)",missing:"Absent de ce journal",warnings:"AVERTISSEMENTS NON FATALS",warningNote:"Les avertissements ne signifient pas nécessairement un crash. Ce journal indique toujours un arrêt normal."},
+  es:{vanilla:"No se detectó un cargador (probablemente Vanilla)",missing:"No aparece en este registro",warnings:"ADVERTENCIAS NO FATALES",warningNote:"Las advertencias no significan necesariamente un cierre inesperado. Este registro sigue mostrando un cierre normal."},
+  ru:{vanilla:"Загрузчик модов не обнаружен (вероятно, Vanilla)",missing:"Отсутствует в этом журнале",warnings:"НЕФАТАЛЬНЫЕ ПРЕДУПРЕЖДЕНИЯ",warningNote:"Предупреждения не обязательно означают сбой. Этот журнал всё равно показывает нормальное завершение."}
+ }[lang]||{vanilla:"No mod loader detected (likely vanilla)",missing:"Not present in this log",warnings:"NON-FATAL WARNINGS",warningNote:"Warnings do not necessarily indicate a crash."};
  const lines=raw.split(/\r?\n/),lower=raw.toLowerCase();
- const normal=/minecraft finished normally|game ended|exited normally|shutdown complete|stopping server/i.test(raw);
+ const normal=/minecraft finished normally|game ended|exited normally|shutdown complete|stopping server as player logged out|^\s*\[.*\]\s*\[render thread\/info\]: stopping!\s*$/im.test(raw);
  const crashHeader=/---- minecraft crash report ----|the game crashed whilst|failed to start the minecraft server|exception in thread/i.test(raw);
- const loader=lower.includes("net.fabricmc")||lower.includes("fabricloader")?"Fabric":lower.includes("net.neoforged")?"NeoForge":lower.includes("net.minecraftforge")||lower.includes("forge mod loader")?"Forge":lower.includes("org.quiltmc")?"Quilt":"Not identified";
- const mc=(raw.match(/minecraft version[:= ]+([0-9][0-9.a-z-]+)/i)||raw.match(/minecraft(?: version)?\s+(1\.[0-9]+(?:\.[0-9]+)?)/i)||[])[1]||"Not identified";
- const java=(raw.match(/(?:java version|openjdk version)\s+"?([^"\r\n]+)/i)||[])[1]||"Not identified";
+ const loader=lower.includes("net.fabricmc")||lower.includes("fabricloader")||lower.includes("fabric loader")?"Fabric":
+  lower.includes("net.neoforged")||lower.includes("neoforge")?"NeoForge":
+  lower.includes("net.minecraftforge")||lower.includes("forge mod loader")?"Forge":
+  lower.includes("org.quiltmc")?"Quilt":meta.vanilla;
+ const mc=(raw.match(/(?:minecraft version|app version|starting integrated minecraft server version)[:= ]+([0-9][0-9.a-z-]*)/i)||[])[1]||meta.missing;
+ const java=(raw.match(/(?:java version|openjdk version)\s+"?([^"\r\n]+)/i)||[])[1]||meta.missing;
  const errors=d.patterns.filter(x=>x.p.test(raw));
  const genericException=/(?:java\.lang\.[a-z]+exception|java\.lang\.[a-z]+error|fatal error|exception in thread)/i.test(raw);
- const isCrash=crashHeader||errors.some(x=>!["Fabric loader or dependency clue","Forge loading clue","NeoForge loading clue","Fabric yükleyici veya bağımlılık ipucu","Forge yükleme ipucu","NeoForge yükleme ipucu"].includes(x.name))||genericException;
+ const isCrash=crashHeader||errors.length>0||genericException;
+ const warnings=lines.filter(line=>/\/WARN\]/i.test(line)).map(line=>line.trim().slice(0,240));
+ const uniqueWarnings=[...new Set(warnings)].slice(0,5);
  const out=[];
  out.push(isCrash?d.crash:(normal?d.normal:d.noMatch));
  out.push("\n"+d.loader+" "+loader+"\n"+d.mc+" "+mc+"\n"+d.java+" "+java);
@@ -435,6 +448,9 @@ function analyzeLog(raw){
   }
  }
  if(evidence.length)out.push("\n"+d.evidence+"\n"+evidence.slice(0,8).map(x=>"• "+x).join("\n"));
+ if(uniqueWarnings.length){
+  out.push("\n"+meta.warnings+"\n"+uniqueWarnings.map(x=>"• "+x).join("\n")+"\n"+meta.warningNote);
+ }
  if(!isCrash)out.push("\n"+d.normalHint);
  out.push("\n"+d.caution);
  return out.join("\n");
