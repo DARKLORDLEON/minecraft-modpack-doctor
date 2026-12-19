@@ -79,6 +79,11 @@ footer{position:relative;z-index:1;text-align:center;color:#78919d;padding:28px;
 @media(max-width:850px){main{grid-template-columns:1fr;max-width:760px;padding-top:28px}.hero{grid-column:1}.panel{grid-column:1}}
 @media(max-width:600px){header{padding:14px 16px}.brand-mark{width:39px;height:39px}.brand-copy h1{font-size:14px}.brand-copy p{font-size:10px}main{padding:22px 14px 48px;gap:15px}.hero{padding:25px 21px;border-radius:19px}.hero h2{letter-spacing:-1px}.hero p{font-size:14px}.hero-chip{font-size:11px}.panel{border-radius:16px}.ai-messages{max-height:380px;min-height:180px}.chat-message{max-width:100%}.actions button{flex:1}}
 
+
+.quick-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button.quick-prompt{padding:8px 11px;border-radius:999px;background:#102d2b;border:1px solid rgba(99,240,173,.27);color:#b9f5d8;font-size:12px;font-weight:650}
+button.quick-prompt:hover{background:#19483a}
+
 </style>
 </head>
 <body>
@@ -124,6 +129,11 @@ footer{position:relative;z-index:1;text-align:center;color:#78919d;padding:28px;
 <option value="gemini">Gemini</option>
 <option value="nvidia">NVIDIA</option>
 </select>
+</div>
+<div class="quick-prompts" id="quickPrompts">
+ <button type="button" class="quick-prompt" data-prompt="fabric">Fabric won't launch</button>
+ <button type="button" class="quick-prompt" data-prompt="conflict">Find a mod conflict</button>
+ <button type="button" class="quick-prompt" data-prompt="java">Check my Java version</button>
 </div>
 <div id="chatMessages" class="ai-messages" role="log" aria-live="polite">
 <div class="chat-message assistant" id="aiWelcome">Hi! Describe your Minecraft problem, or send your log for analysis.</div>
@@ -327,6 +337,17 @@ function setLanguage(lang){
  $("sendChat").textContent=ai.send;
  $("analyzeWithAI").textContent=ai.analyze;
  $("aiNote").textContent=ai.note;
+ const extras={
+  en:["Fabric won't launch","Find a mod conflict","Check my Java version","Clear chat"],
+  tr:["Fabric açılmıyor","Mod çakışmasını bul","Java sürümümü kontrol et","Sohbeti temizle"],
+  de:["Fabric startet nicht","Mod-Konflikt finden","Java-Version prüfen","Chat leeren"],
+  fr:["Fabric ne démarre pas","Trouver un conflit de mods","Vérifier Java","Effacer le chat"],
+  es:["Fabric no inicia","Buscar conflicto de mods","Comprobar Java","Borrar chat"],
+  ru:["Fabric не запускается","Найти конфликт модов","Проверить Java","Очистить чат"]
+ }[lang]||["Fabric won't launch","Find a mod conflict","Check my Java version","Clear chat"];
+ const quick=$("quickPrompts").querySelectorAll("button");
+ quick.forEach((button,i)=>button.textContent=extras[i]);
+ $("clearChat").textContent=extras[3];
  if(!currentReport)$("result").textContent=t.initial;
 }
 
@@ -659,6 +680,30 @@ function renderChat(){
  }
  box.scrollTop=box.scrollHeight;
 }
+
+
+// Quick-start prompts and chat reset
+const quickPromptText={
+ en:["Fabric won't launch. Help me identify the cause. Ask for the exact details you need.","Help me find which mods may be conflicting. Tell me what files or version details you need.","Help me check whether my Minecraft and Java versions are compatible. Ask for my Minecraft version and launcher."],
+ tr:["Fabric açılmıyor. Sorunun nedenini bulmama yardım et. Gerekli bilgileri tek tek sor.","Modlarım arasındaki olası çakışmayı bulmama yardım et. Hangi dosya ve sürüm bilgilerine ihtiyacın olduğunu söyle.","Minecraft ve Java sürümlerimin uyumlu olup olmadığını kontrol etmeme yardım et. Gerekli sürümleri sor."],
+ de:["Fabric startet nicht. Hilf mir, die Ursache zu finden. Frage nach den nötigen Details.","Hilf mir, mögliche Mod-Konflikte zu finden. Sage mir, welche Dateien und Versionsangaben du brauchst.","Hilf mir zu prüfen, ob meine Minecraft- und Java-Versionen zusammenpassen."],
+ fr:["Fabric ne démarre pas. Aidez-moi à trouver la cause et demandez les informations nécessaires.","Aidez-moi à repérer les conflits possibles entre mes mods. Dites-moi quelles informations fournir.","Aidez-moi à vérifier la compatibilité de mes versions Minecraft et Java."],
+ es:["Fabric no inicia. Ayúdame a encontrar la causa y pregunta los datos que necesites.","Ayúdame a encontrar posibles conflictos entre mis mods. Dime qué archivos y versiones necesitas.","Ayúdame a comprobar si mis versiones de Minecraft y Java son compatibles."],
+ ru:["Fabric не запускается. Помогите найти причину и запросите необходимые сведения.","Помогите найти возможные конфликты модов. Скажите, какие файлы и версии нужны.","Помогите проверить совместимость версий Minecraft и Java."]
+};
+$("quickPrompts").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-prompt]");
+ if(!button)return;
+ const index={fabric:0,conflict:1,java:2}[button.dataset.prompt];
+ const prompts=quickPromptText[language.value]||quickPromptText.en;
+ $("chatInput").value=prompts[index];
+ $("chatInput").focus();
+});
+$("clearChat").addEventListener("click",()=>{
+ chatHistory.length=0;
+ $("aiStatus").textContent="";
+ renderChat();
+});
 
 function messagesForRequest(){
  const list=chatHistory.slice(-8);
