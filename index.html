@@ -29,6 +29,19 @@ button:hover{filter:brightness(1.12)}
 .success{color:#55e69a}
 footer{text-align:center;color:#8da5af;padding:30px}
 .small{font-size:13px;color:#a9bdc5}
+
+.ai-panel{margin-top:22px}
+.ai-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ai-toolbar label{color:#c9d9de;font-size:14px}
+.ai-messages{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding:14px;background:#101e26;border:1px solid #304650;border-radius:10px}
+.chat-message{max-width:96%;padding:12px 14px;border-radius:10px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message.assistant{align-self:flex-start;background:#203640;color:#edf5f7}
+.chat-message.user{align-self:flex-end;background:#194a3a;color:#f2fff8}
+.ai-panel textarea{min-height:100px;margin-top:14px}
+.ai-note{font-size:12px;color:#9fb3bb;line-height:1.5;margin-top:10px}
+.ai-status{min-height:20px;margin-top:10px}
+@media(max-width:600px){.ai-messages{max-height:320px}.chat-message{max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -73,6 +86,29 @@ footer{text-align:center;color:#8da5af;padding:30px}
 <button class="secondary" id="copy">Copy Report</button>
 </div>
 </section>
+
+<section class="panel ai-panel">
+<h2 id="aiHeading">AI Troubleshooting Assistant</h2>
+<p id="aiDescription">Ask Minecraft questions or send your current crash log for an AI diagnosis.</p>
+<div class="ai-toolbar">
+<label for="aiProvider" id="providerLabel">AI provider:</label>
+<select id="aiProvider" aria-label="AI provider">
+<option value="gemini">Gemini</option>
+<option value="nvidia">NVIDIA</option>
+</select>
+</div>
+<div id="chatMessages" class="ai-messages" role="log" aria-live="polite">
+<div class="chat-message assistant" id="aiWelcome">Hi! Describe your Minecraft problem, or send your log for analysis.</div>
+</div>
+<textarea id="chatInput" rows="3" maxlength="4800" placeholder="Describe your Minecraft problem..."></textarea>
+<div class="actions">
+<button id="sendChat">Send message</button>
+<button class="secondary" id="analyzeWithAI">Ask AI to analyze this log</button>
+</div>
+<p class="ai-note" id="aiNote">AI requests use the selected provider. Do not include passwords, API keys or private information.</p>
+<p class="small ai-status" id="aiStatus" role="status" aria-live="polite"></p>
+</section>
+
 </main>
 
 <footer id="footer">Minecraft Modpack Doctor — Open Source Project</footer>
@@ -246,6 +282,14 @@ function setLanguage(lang){
  $("clear").textContent=t.clear;
  $("copy").textContent=t.copy;
  $("footer").textContent=t.footer;
+ const ai=chatTranslations[lang]||chatTranslations.en;
+ $("aiHeading").textContent=ai.heading;
+ $("aiDescription").textContent=ai.description;
+ $("providerLabel").textContent=ai.provider;
+ $("chatInput").placeholder=ai.placeholder;
+ $("sendChat").textContent=ai.send;
+ $("analyzeWithAI").textContent=ai.analyze;
+ $("aiNote").textContent=ai.note;
  if(!currentReport)$("result").textContent=t.initial;
 }
 
@@ -479,6 +523,113 @@ $("copy").addEventListener("click",async()=>{
  }catch{
  $("result").textContent=currentReport+"\n\n"+t.copyError;
  }
+});
+
+
+const chatTranslations={
+ en:{heading:"AI Troubleshooting Assistant",description:"Ask Minecraft questions or send your current crash log for an AI diagnosis.",provider:"AI provider:",placeholder:"Describe your Minecraft problem...",send:"Send message",analyze:"Ask AI to analyze this log",welcome:"Hi! Describe your Minecraft problem, or send your log for analysis.",note:"AI requests use the selected provider. Do not include passwords, API keys or private information.",thinking:"Thinking...",empty:"Write a message first.",noLog:"Paste or upload a crash log first.",tooMany:"Too many requests. Please wait about a minute and try again.",trimmed:"The log was long, so the beginning and ending sections were sent.",failed:"The AI request failed. Please try again.",done:"Reply received."},
+ tr:{heading:"Yapay Zekâ Minecraft Yardımcısı",description:"Minecraft hakkında soru sor veya hata kaydını AI ile incelet.",provider:"AI sağlayıcısı:",placeholder:"Minecraft sorununı buraya yaz...",send:"Mesajı gönder",analyze:"Bu günlüğü AI ile analiz et",welcome:"Merhaba! Minecraft sorununu anlatabilir veya hata kaydını gönderebilirsin.",note:"İstekler seçtiğin sağlayıcıyı kullanır. Şifre, API anahtarı veya özel bilgilerini gönderme.",thinking:"Yanıt hazırlanıyor...",empty:"Önce bir mesaj yaz.",noLog:"Önce bir hata kaydı yapıştır veya yükle.",tooMany:"Çok fazla istek gönderildi. Yaklaşık bir dakika bekleyip tekrar dene.",trimmed:"Günlük uzun olduğu için başlangıç ve son bölümleri gönderildi.",failed:"AI isteği başarısız oldu. Tekrar deneyebilirsin.",done:"Yanıt alındı."},
+ de:{heading:"KI-Minecraft-Hilfe",description:"Stelle Minecraft-Fragen oder lasse dein Crash-Log von der KI analysieren.",provider:"KI-Anbieter:",placeholder:"Beschreibe dein Minecraft-Problem...",send:"Nachricht senden",analyze:"Dieses Protokoll mit KI analysieren",welcome:"Hallo! Beschreibe dein Minecraft-Problem oder sende dein Protokoll.",note:"KI-Anfragen verwenden den ausgewählten Anbieter. Sende keine Passwörter oder API-Schlüssel.",thinking:"Antwort wird erstellt...",empty:"Bitte schreibe zuerst eine Nachricht.",noLog:"Bitte füge zuerst ein Protokoll ein oder lade es hoch.",tooMany:"Zu viele Anfragen. Bitte warte etwa eine Minute.",trimmed:"Das Protokoll war lang; Anfang und Ende wurden gesendet.",failed:"Die KI-Anfrage ist fehlgeschlagen.",done:"Antwort erhalten."},
+ fr:{heading:"Assistant Minecraft IA",description:"Posez des questions sur Minecraft ou demandez l'analyse de votre journal.",provider:"Fournisseur IA :",placeholder:"Décrivez votre problème Minecraft...",send:"Envoyer",analyze:"Analyser ce journal avec l'IA",welcome:"Bonjour ! Décrivez votre problème Minecraft ou envoyez votre journal.",note:"Les requêtes utilisent le fournisseur choisi. N'envoyez aucun mot de passe ni clé API.",thinking:"Réponse en cours...",empty:"Écrivez d'abord un message.",noLog:"Collez ou téléversez d'abord un journal.",tooMany:"Trop de requêtes. Attendez environ une minute.",trimmed:"Le journal était long ; son début et sa fin ont été envoyés.",failed:"La requête IA a échoué.",done:"Réponse reçue."},
+ es:{heading:"Asistente de Minecraft con IA",description:"Haz preguntas sobre Minecraft o solicita el análisis de tu registro.",provider:"Proveedor de IA:",placeholder:"Describe tu problema de Minecraft...",send:"Enviar mensaje",analyze:"Analizar este registro con IA",welcome:"¡Hola! Describe tu problema de Minecraft o envía tu registro.",note:"Las solicitudes usan el proveedor seleccionado. No envíes contraseñas ni claves API.",thinking:"Preparando respuesta...",empty:"Escribe un mensaje primero.",noLog:"Primero pega o sube un registro.",tooMany:"Demasiadas solicitudes. Espera aproximadamente un minuto.",trimmed:"El registro era largo; se enviaron el principio y el final.",failed:"La solicitud de IA falló.",done:"Respuesta recibida."},
+ ru:{heading:"ИИ-помощник по Minecraft",description:"Задавайте вопросы о Minecraft или отправьте журнал для анализа.",provider:"Поставщик ИИ:",placeholder:"Опишите проблему Minecraft...",send:"Отправить",analyze:"Попросить ИИ проанализировать журнал",welcome:"Здравствуйте! Опишите проблему Minecraft или отправьте журнал.",note:"Запросы используют выбранного поставщика. Не отправляйте пароли или API-ключи.",thinking:"Подготовка ответа...",empty:"Сначала напишите сообщение.",noLog:"Сначала вставьте или загрузите журнал.",tooMany:"Слишком много запросов. Подождите около минуты.",trimmed:"Журнал был длинным; отправлены начальный и конечный фрагменты.",failed:"Запрос ИИ не выполнен.",done:"Ответ получен."}
+};
+const chatHistory=[];
+const AI_CHAT_ENDPOINT="https://minecraft-modpack-ai.amil-hacizada.workers.dev/chat";
+
+function renderChat(){
+ const box=$("chatMessages");
+ box.replaceChildren();
+ if(!chatHistory.length){
+  const welcome=document.createElement("div");
+  welcome.className="chat-message assistant";
+  welcome.textContent=(chatTranslations[language.value]||chatTranslations.en).welcome;
+  box.appendChild(welcome);
+ }else{
+  chatHistory.forEach(message=>{
+   const bubble=document.createElement("div");
+   bubble.className="chat-message "+message.role;
+   bubble.textContent=message.content;
+   box.appendChild(bubble);
+  });
+ }
+ box.scrollTop=box.scrollHeight;
+}
+
+function messagesForRequest(){
+ const list=chatHistory.slice(-8);
+ let total=list.reduce((sum,message)=>sum+message.content.length,0);
+ while(list.length>1&&total>11500){
+  total-=list.shift().content.length;
+ }
+ return list;
+}
+
+async function sendToAI(text, wasTrimmed=false){
+ const t=chatTranslations[language.value]||chatTranslations.en;
+ const clean=text.trim();
+ if(!clean){$("aiStatus").textContent=t.empty;return;}
+ if(clean.length>4800){$("aiStatus").textContent=t.failed;return;}
+
+ chatHistory.push({role:"user",content:clean});
+ renderChat();
+ $("aiStatus").textContent=t.thinking;
+ $("sendChat").disabled=true;
+ $("analyzeWithAI").disabled=true;
+
+ try{
+  const response=await fetch(AI_CHAT_ENDPOINT,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    provider:$("aiProvider").value,
+    messages:messagesForRequest()
+   })
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){
+   if(response.status===429)throw new Error(t.tooMany);
+   throw new Error(data.error||t.failed);
+  }
+  if(typeof data.reply!=="string"||!data.reply.trim())throw new Error(t.failed);
+  chatHistory.push({role:"assistant",content:data.reply.slice(0,4900)});
+  renderChat();
+  $("aiStatus").textContent=wasTrimmed?t.trimmed+" "+t.done:t.done;
+ }catch(error){
+  $("aiStatus").textContent=error.message||t.failed;
+ }finally{
+  $("sendChat").disabled=false;
+  $("analyzeWithAI").disabled=false;
+ }
+}
+
+$("sendChat").addEventListener("click",()=>{
+ const input=$("chatInput");
+ const message=input.value.trim();
+ if(!message){$("aiStatus").textContent=(chatTranslations[language.value]||chatTranslations.en).empty;return;}
+ input.value="";
+ sendToAI(message);
+});
+
+$("chatInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){
+  event.preventDefault();
+  $("sendChat").click();
+ }
+});
+
+$("analyzeWithAI").addEventListener("click",()=>{
+ const t=chatTranslations[language.value]||chatTranslations.en;
+ const raw=$("log").value.trim();
+ if(!raw){$("aiStatus").textContent=t.noLog;return;}
+ let selected=raw;
+ let wasTrimmed=false;
+ if(raw.length>3800){
+  selected=raw.slice(0,900)+"\n\n[... middle of log omitted ...]\n\n"+raw.slice(-2800);
+  wasTrimmed=true;
+ }
+ const prompt="Analyze this Minecraft log. Identify the earliest likely root cause, separate confirmed evidence from guesses, and give safe step-by-step checks. If it shows a normal shutdown, say so.\n\nLOG:\n"+selected;
+ sendToAI(prompt,wasTrimmed);
 });
 
 setLanguage("en");
