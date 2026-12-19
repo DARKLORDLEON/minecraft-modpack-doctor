@@ -584,6 +584,45 @@ header{gap:22px}
  .wiki-art-image,.wiki-card .wiki-art-orb{transition:none}
 }
 
+
+/* Advanced local modpack scanner */
+.scanner-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.scanner-hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);border:1px solid rgba(99,240,173,.24);border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(103,217,245,.13),transparent 32%),linear-gradient(130deg,#14372f,#122635 68%,#12202b)}
+.scanner-kicker{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#8df2ba}
+.scanner-hero h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1px;margin:12px 0;color:#f0fff7}
+.scanner-hero p{max-width:760px;margin:0;color:#b3cbd2;line-height:1.7}
+.scanner-privacy{display:flex;gap:9px;align-items:center;margin-top:18px;padding:11px 13px;border:1px solid rgba(99,240,173,.17);border-radius:11px;background:rgba(4,18,23,.3);color:#b7ebd2;font-size:12px}
+.scanner-controls h3,.scanner-results-head h3{margin:0 0 15px;font-size:19px}
+.scanner-pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.scanner-pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:17px;border:1px dashed rgba(99,240,173,.4);border-radius:13px;background:rgba(10,30,35,.5);cursor:pointer;transition:.18s}
+.scanner-pick:hover{border-color:#63f0ad;background:rgba(33,77,65,.38);transform:translateY(-1px)}
+.scanner-pick-icon{font-size:23px}.scanner-pick b{font-size:13px;color:#e8f8f0}.scanner-pick small{font-size:11px;color:#91aeb7}
+.scanner-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;clip-path:inset(50%)!important;border:0!important}
+.scanner-selection{margin:12px 0;color:#8faab5;font-size:12px;overflow-wrap:anywhere}
+.scanner-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:17px}
+.scanner-options label{display:grid;gap:7px;color:#adc1ca;font-size:12px}
+.scanner-options input,.scanner-options select{width:100%;min-width:0;padding:11px 12px;border:1px solid #36515f;border-radius:10px;background:#091822;color:#eff8fb;font:inherit}
+.scanner-actions{margin-top:17px}.scanner-actions button{min-width:150px}
+.scanner-limit{margin:13px 0 0;color:#809aa5;font-size:11px;line-height:1.6}
+.scanner-status{margin-top:13px;min-height:22px;color:#9fc5bb;font-size:12px;line-height:1.6}
+.scanner-status.error{color:#ff9c9c}.scanner-status.success{color:#8cf2b7}
+.scanner-results-panel{grid-column:1/-1}
+.scanner-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.scanner-results-head h3{margin:5px 0 0}.scanner-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.scanner-stat{padding:14px;border:1px solid rgba(120,170,185,.16);border-radius:12px;background:#0b1a24}
+.scanner-stat strong{display:block;font-size:25px;color:#eafaf1}.scanner-stat span{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#88a3ad}
+.scanner-findings{display:grid;gap:9px;margin-top:17px}
+.scanner-finding{padding:13px 15px;border:1px solid rgba(120,170,185,.16);border-left:3px solid #67d9f5;border-radius:10px;background:#0b1a24}
+.scanner-finding.warning{border-left-color:#f0c36c}.scanner-finding.error{border-left-color:#ff8585}.scanner-finding.success{border-left-color:#63f0ad}
+.scanner-finding strong{display:block;color:#e8f5f7;font-size:13px}.scanner-finding p{margin:5px 0 0;color:#a8bdc5;font-size:12px;line-height:1.55}
+.scanner-mod-list{margin-top:21px}.scanner-mod-list h4{margin:0 0 10px;color:#e6f5f7}
+.scanner-inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.scanner-mod-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid rgba(120,170,185,.12);border-radius:9px;background:rgba(8,21,29,.7);font-size:11px}
+.scanner-mod-row span:first-child{min-width:0;overflow-wrap:anywhere;color:#d4e5e9}.scanner-mod-row span:last-child{flex:none;color:#86b9a1}
+.scanner-disclaimer{margin:16px 0 0;color:#7f9aa5;font-size:11px;line-height:1.6}
+@media(max-width:700px){.scanner-options{grid-template-columns:1fr}.scanner-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.scanner-inventory-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.scanner-pick-grid{grid-template-columns:1fr}.scanner-results-head{align-items:flex-start;flex-direction:column}.scanner-results-head button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -598,6 +637,7 @@ header{gap:22px}
   <a class="nav-link" href="#page-bedrock" data-tab="bedrock"><span class="nav-glyph" aria-hidden="true">▣</span><span id="navBedrock">Bedrock Mobile</span></a>
   <a class="nav-link" href="#page-skins" data-tab="skins"><span class="nav-glyph" aria-hidden="true">◈</span><span id="navSkins">Skin Studio</span></a>
   <a class="nav-link" href="#page-creators" data-tab="creators"><span class="nav-glyph" aria-hidden="true">♧</span><span id="navCreators">Creator Hub</span></a>
+  <a class="nav-link" href="#page-scanner" data-tab="scanner"><span class="nav-glyph" aria-hidden="true">▦</span><span id="navScanner">Scanner</span></a>
   <a class="nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="nav-glyph" aria-hidden="true">⚒</span><span id="navDoctor">Doctor</span></a>
  </div>
  <select id="language" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select>
@@ -769,6 +809,46 @@ header{gap:22px}
  <div class="creator-steps"><article><span>01</span><h3 id="creatorStepOneTitle">Create your profile</h3><p id="creatorStepOneBody">Choose a creator name and introduce your projects.</p></article><article><span>02</span><h3 id="creatorStepTwoTitle">Submit your project</h3><p id="creatorStepTwoBody">Add screenshots, version details, credits and a file you have permission to distribute.</p></article><article><span>03</span><h3 id="creatorStepThreeTitle">Review and publish</h3><p id="creatorStepThreeBody">Projects go through basic safety, ownership and community-rule checks before appearing publicly.</p></article></div>
  <div class="creator-rules"><b id="creatorRulesTitle">Our publishing promise</b><p id="creatorRulesBody">No stolen uploads, cracked paid content, malware, misleading files or unauthorized re-uploads. We will provide a report process and clear creator attribution.</p></div>
 </section></div></section>
+
+<section class="tab-page" id="page-scanner" data-page="scanner">
+ <div class="page-grid scanner-grid">
+  <section class="scanner-hero">
+   <div class="scanner-kicker" id="scannerKicker">LOCAL MODPACK INSPECTOR</div>
+   <h2 id="scannerHeading">Advanced Modpack Scanner</h2>
+   <p id="scannerIntro">Select your mods folder or choose multiple JAR files. The scan runs in your browser; your files are not uploaded.</p>
+   <div class="scanner-privacy"><span>🔒</span><span id="scannerPrivacy">Your JAR files stay on your device. Only mod metadata is read for this scan.</span></div>
+  </section>
+  <section class="panel scanner-controls">
+   <h3 id="scannerChooseTitle">Choose your mod files</h3>
+   <div class="scanner-pick-grid">
+    <label class="scanner-pick" for="scannerFolder"><span class="scanner-pick-icon">📁</span><b id="scannerFolderLabel">Select mods folder</b><small id="scannerFolderHint">Best option · choose your mods folder</small></label>
+    <label class="scanner-pick" for="scannerFiles"><span class="scanner-pick-icon">🗃️</span><b id="scannerFilesLabel">Select JAR files</b><small id="scannerFilesHint">Choose one or more .jar files</small></label>
+   </div>
+   <input id="scannerFolder" class="scanner-file-input" type="file" webkitdirectory directory multiple accept=".jar">
+   <input id="scannerFiles" class="scanner-file-input" type="file" multiple accept=".jar">
+   <p id="scannerSelection" class="scanner-selection">No files selected yet.</p>
+   <div class="scanner-options">
+    <label><span id="scannerVersionLabel">Minecraft version (optional)</span><input id="scannerMcVersion" type="text" maxlength="32" placeholder="e.g. 1.21.1"></label>
+    <label><span id="scannerLoaderLabel">Mod loader</span><select id="scannerLoader"><option value="auto">Auto detect</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></label>
+    <label><span id="scannerTargetLabel">Target</span><select id="scannerTarget"><option value="both">Client + Server</option><option value="client">Client</option><option value="server">Dedicated server</option></select></label>
+   </div>
+   <div class="actions scanner-actions">
+    <button id="runScanner" type="button" disabled>Scan modpack</button>
+    <button id="clearScanner" class="secondary" type="button">Clear selection</button>
+   </div>
+   <p class="scanner-limit" id="scannerLimit">Limits: 150 JAR files, 25 MB per file. ZIP64 archives and encrypted JARs are not supported.</p>
+   <div id="scannerStatus" class="scanner-status" role="status" aria-live="polite">Choose a folder or JAR files to begin.</div>
+  </section>
+  <section class="panel scanner-results-panel" id="scannerResultsPanel" hidden>
+   <div class="scanner-results-head"><div><span class="section-kicker" id="scannerResultsKicker">SCAN REPORT</span><h3 id="scannerResultsTitle">Modpack report</h3></div><button class="secondary" id="copyScannerReport" type="button">Copy report</button></div>
+   <div id="scannerSummary" class="scanner-summary"></div>
+   <div id="scannerFindings" class="scanner-findings"></div>
+   <div class="scanner-mod-list"><h4 id="scannerInventoryTitle">Detected mods</h4><div id="scannerInventory"></div></div>
+   <p class="scanner-disclaimer" id="scannerDisclaimer">This is a local metadata scan, not a complete runtime test. Some mod metadata uses custom rules that may need manual review.</p>
+  </section>
+ </div>
+</section>
+
 <section class="tab-page" id="page-doctor" data-page="doctor"><div class="page-grid doctor-grid"><section class="panel" id="analyzerPanel">
 <h2 id="heading">Crash Log Analyzer</h2>
 <p id="pasteLabel">Paste your Minecraft crash log below:</p>
@@ -1356,7 +1436,7 @@ function setLanguage(lang){
  if(!currentReport)$("result").textContent=t.initial;
 }
 
-language.addEventListener("change",()=>setLanguage(language.value));
+language.addEventListener("change",()=>{setLanguage(language.value);renderScannerCopy();});
 
 function loadFile(file){
  const t=translations[language.value];
@@ -2577,7 +2657,7 @@ document.addEventListener("visibilitychange",()=>{
  if(active?.dataset.page==="home")startHeroMotion();
  if(active?.dataset.page==="skins")startSkinIdle();
 });
-const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","doctor"]);
+const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","scanner","doctor"]);
 let modSearchHasLoaded=false;
 function activateSiteTab(name,updateHistory=true){
  if(!VALID_SITE_TABS.has(name))name="home";
@@ -2618,8 +2698,245 @@ window.addEventListener("hashchange",()=>{
  if(location.hash.startsWith("#page-"))activateSiteTab(location.hash.slice(6),false);
 });
 
+renderScannerCopy();
 const initialTab=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
 activateSiteTab(initialTab,false);
+
+/* Local .jar metadata scanner. Archive contents never leave this browser. */
+const scannerCopy={
+ en:{nav:"Scanner",kicker:"LOCAL MODPACK INSPECTOR",heading:"Advanced Modpack Scanner",intro:"Select your mods folder or choose multiple JAR files. The scan runs in your browser; your files are not uploaded.",privacy:"Your JAR files stay on your device. Only mod metadata is read for this scan.",choose:"Choose your mod files",folder:"Select mods folder",folderHint:"Best option · choose your mods folder",files:"Select JAR files",filesHint:"Choose one or more .jar files",none:"No files selected yet.",version:"Minecraft version (optional)",loader:"Mod loader",target:"Target",scan:"Scan modpack",clear:"Clear selection",limit:"Limits: 150 JAR files, 25 MB per file. ZIP64 archives and encrypted JARs are not supported.",ready:"Choose a folder or JAR files to begin.",scanning:"Scanning {done} of {total} JAR files…",success:"Scan complete.",noMods:"No readable mod metadata was found in the selected JAR files.",badFile:"Select valid .jar files only.",tooMany:"Too many files. The limit is 150 JAR files per scan.",tooLarge:"One or more JAR files exceed the 25 MB limit.",zip:"Could not read a JAR archive. It may be damaged, encrypted, or use an unsupported ZIP feature.",decompress:"This browser cannot decompress this JAR format. Update your browser and try again.",report:"SCAN REPORT",reportTitle:"Modpack report",copy:"Copy report",inventory:"Detected mods",disclaimer:"This is a local metadata scan, not a complete runtime test. Some mod metadata uses custom rules that may need manual review.",filesStat:"JAR files",modsStat:"Recognized mods",errors:"Errors",warnings:"Warnings",missing:"Missing dependencies",duplicate:"Duplicate mod IDs",versionMismatch:"Version conflicts",unknown:"Unrecognized JAR files",missingTitle:"Missing required dependency",duplicateTitle:"Duplicate mod ID",versionTitle:"Dependency version mismatch",environmentTitle:"Environment mismatch",loaderTitle:"Loader metadata mismatch",mixinTitle:"Possible Mixin config collision",unknownTitle:"Unrecognized JAR",cleanTitle:"No obvious dependency problems found",unknownDetail:"This archive did not contain a supported Fabric, Quilt, Forge, or NeoForge mod metadata file. It may be a library, an incompatible mod, or a different kind of JAR.",mixinDetail:"Multiple mods refer to a Mixin config with the same filename. This is a review hint, not proof of a crash.",statusUnknown:"Unknown",statusReady:"Ready",notSupported:"A supported metadata file was not found.",targetClient:"client",targetServer:"server",auto:"Auto detect",client:"Client",server:"Dedicated server",both:"Client + Server",noFile:"No report to copy.",copied:"Report copied.",copyFail:"Could not copy report."},
+ tr:{nav:"Tarayıcı",kicker:"YEREL MOD PAKETİ DENETLEYİCİSİ",heading:"Gelişmiş Mod Paketi Tarayıcısı",intro:"Mods klasörünü seç veya birden fazla JAR dosyası ekle. Tarama tarayıcında yapılır; dosyaların yüklenmez.",privacy:"JAR dosyaların cihazında kalır. Yalnızca mod bilgileri okunur.",choose:"Mod dosyalarını seç",folder:"Mods klasörünü seç",folderHint:"Önerilen · mods klasörünü seç",files:"JAR dosyalarını seç",filesHint:"Bir veya daha fazla .jar dosyası seç",none:"Henüz dosya seçilmedi.",version:"Minecraft sürümü (isteğe bağlı)",loader:"Mod yükleyicisi",target:"Hedef",scan:"Mod paketini tara",clear:"Seçimi temizle",limit:"Sınırlar: tarama başına 150 JAR dosyası, dosya başına 25 MB. ZIP64 ve şifreli arşivler desteklenmez.",ready:"Başlamak için klasör veya JAR dosyaları seç.",scanning:"{total} JAR dosyasından {done} tanesi taranıyor…",success:"Tarama tamamlandı.",noMods:"Seçilen JAR dosyalarında okunabilir mod bilgisi bulunamadı.",badFile:"Yalnızca geçerli .jar dosyaları seç.",tooMany:"Çok fazla dosya seçtin. Bir taramada en fazla 150 JAR dosyası olabilir.",tooLarge:"Bir veya daha fazla JAR dosyası 25 MB sınırını aşıyor.",zip:"JAR arşivi okunamadı. Bozuk, şifreli veya desteklenmeyen bir ZIP özelliği kullanıyor olabilir.",decompress:"Tarayıcın bu JAR biçimini açamıyor. Tarayıcını güncelleyip tekrar dene.",report:"TARAMA RAPORU",reportTitle:"Mod paketi raporu",copy:"Raporu kopyala",inventory:"Bulunan modlar",disclaimer:"Bu, yerel bir metadata taramasıdır; oyunu çalıştırarak yapılan tam test değildir. Bazı modların özel kuralları elle incelenmelidir.",filesStat:"JAR dosyası",modsStat:"Tanımlanan mod",errors:"Hata",warnings:"Uyarı",missing:"Eksik bağımlılık",duplicate:"Yinelenen mod kimliği",versionMismatch:"Sürüm çakışması",unknown:"Tanımlanamayan JAR",missingTitle:"Eksik zorunlu bağımlılık",duplicateTitle:"Yinelenen mod kimliği",versionTitle:"Bağımlılık sürümü uyumsuz",environmentTitle:"Ortam uyumsuzluğu",loaderTitle:"Yükleyici metadata uyumsuzluğu",mixinTitle:"Olası Mixin yapılandırma çakışması",unknownTitle:"Tanımlanamayan JAR",cleanTitle:"Belirgin bağımlılık sorunu bulunmadı",unknownDetail:"Bu arşivde desteklenen Fabric, Quilt, Forge veya NeoForge mod bilgisi bulunamadı. Bir kütüphane, uyumsuz mod veya başka tür bir JAR olabilir.",mixinDetail:"Birden fazla mod aynı dosya adına sahip Mixin yapılandırmasına başvuruyor. Bu bir inceleme ipucudur, kesin çökme nedeni değildir.",statusUnknown:"Bilinmiyor",statusReady:"Hazır",notSupported:"Desteklenen mod bilgisi bulunamadı.",targetClient:"istemci",targetServer:"sunucu",auto:"Otomatik algıla",client:"İstemci",server:"Özel sunucu",both:"İstemci + Sunucu",noFile:"Kopyalanacak rapor yok.",copied:"Rapor kopyalandı.",copyFail:"Rapor kopyalanamadı."},
+ de:{nav:"Scanner",kicker:"LOKAL MODPACK-PRÜFUNG",heading:"Erweiterter Modpack-Scanner",intro:"Wähle deinen Mods-Ordner oder mehrere JAR-Dateien. Der Scan läuft im Browser; Dateien werden nicht hochgeladen.",privacy:"Deine JAR-Dateien bleiben auf deinem Gerät. Es werden nur Mod-Metadaten gelesen.",choose:"Mod-Dateien auswählen",folder:"Mods-Ordner auswählen",folderHint:"Empfohlen · Mods-Ordner wählen",files:"JAR-Dateien auswählen",filesHint:"Eine oder mehrere .jar-Dateien",none:"Noch keine Dateien ausgewählt.",version:"Minecraft-Version (optional)",loader:"Mod-Loader",target:"Ziel",scan:"Modpack scannen",clear:"Auswahl löschen",limit:"Grenzen: 150 JAR-Dateien, 25 MB pro Datei. ZIP64 und verschlüsselte Archive werden nicht unterstützt.",ready:"Wähle einen Ordner oder JAR-Dateien.",scanning:"Scanne {done} von {total} JAR-Dateien…",success:"Scan abgeschlossen.",noMods:"Keine lesbaren Mod-Metadaten gefunden.",badFile:"Bitte nur gültige .jar-Dateien auswählen.",tooMany:"Maximal 150 JAR-Dateien pro Scan.",tooLarge:"Mindestens eine JAR-Datei überschreitet 25 MB.",zip:"JAR-Archiv nicht lesbar; möglicherweise beschädigt oder nicht unterstützt.",decompress:"Dieser Browser kann dieses JAR-Format nicht entpacken.",report:"SCAN-BERICHT",reportTitle:"Modpack-Bericht",copy:"Bericht kopieren",inventory:"Erkannte Mods",disclaimer:"Lokaler Metadaten-Scan, kein vollständiger Laufzeittest. Einige Regeln müssen manuell geprüft werden.",filesStat:"JAR-Dateien",modsStat:"Erkannte Mods",errors:"Fehler",warnings:"Warnungen",missing:"Fehlende Abhängigkeiten",duplicate:"Doppelte Mod-IDs",versionMismatch:"Versionskonflikte",unknown:"Unbekannte JARs",missingTitle:"Fehlende erforderliche Abhängigkeit",duplicateTitle:"Doppelte Mod-ID",versionTitle:"Versionskonflikt",environmentTitle:"Umgebungskonflikt",loaderTitle:"Loader-Metadaten passen nicht",mixinTitle:"Möglicher Mixin-Konflikt",unknownTitle:"Unbekannte JAR",cleanTitle:"Keine offensichtlichen Abhängigkeitsprobleme",unknownDetail:"Keine unterstützten Mod-Metadaten gefunden.",mixinDetail:"Mehrere Mods verweisen auf denselben Mixin-Konfigurationsdateinamen; dies ist nur ein Hinweis.",statusUnknown:"Unbekannt",statusReady:"Bereit",notSupported:"Keine unterstützten Metadaten gefunden.",auto:"Automatisch",client:"Client",server:"Server",both:"Client + Server",noFile:"Kein Bericht zum Kopieren.",copied:"Bericht kopiert.",copyFail:"Bericht konnte nicht kopiert werden."},
+ fr:{nav:"Scanner",kicker:"INSPECTEUR LOCAL DE MODPACK",heading:"Scanner avancé de modpack",intro:"Choisis ton dossier mods ou plusieurs fichiers JAR. L'analyse se fait dans ton navigateur, sans téléversement.",privacy:"Tes fichiers JAR restent sur ton appareil. Seules les métadonnées sont lues.",choose:"Choisir les fichiers de mods",folder:"Choisir le dossier mods",folderHint:"Recommandé · sélectionner le dossier mods",files:"Choisir des fichiers JAR",filesHint:"Un ou plusieurs fichiers .jar",none:"Aucun fichier sélectionné.",version:"Version Minecraft (facultatif)",loader:"Chargeur de mods",target:"Cible",scan:"Analyser le modpack",clear:"Effacer la sélection",limit:"Limites : 150 fichiers JAR, 25 Mo par fichier. ZIP64 et archives chiffrées non pris en charge.",ready:"Choisis un dossier ou des fichiers JAR.",scanning:"Analyse de {done} sur {total} fichiers JAR…",success:"Analyse terminée.",noMods:"Aucune métadonnée de mod lisible trouvée.",badFile:"Sélectionne uniquement des fichiers .jar valides.",tooMany:"Maximum 150 fichiers JAR par analyse.",tooLarge:"Un fichier JAR dépasse la limite de 25 Mo.",zip:"Archive JAR illisible, endommagée ou non prise en charge.",decompress:"Ce navigateur ne peut pas décompresser ce format JAR.",report:"RAPPORT D'ANALYSE",reportTitle:"Rapport du modpack",copy:"Copier le rapport",inventory:"Mods détectés",disclaimer:"Analyse locale des métadonnées, pas un test complet en jeu. Certaines règles nécessitent une vérification manuelle.",filesStat:"Fichiers JAR",modsStat:"Mods reconnus",errors:"Erreurs",warnings:"Alertes",missing:"Dépendances manquantes",duplicate:"IDs dupliqués",versionMismatch:"Conflits de versions",unknown:"JAR non reconnus",missingTitle:"Dépendance requise manquante",duplicateTitle:"ID de mod en double",versionTitle:"Version de dépendance incompatible",environmentTitle:"Environnement incompatible",loaderTitle:"Métadonnées du chargeur incompatibles",mixinTitle:"Conflit Mixin possible",unknownTitle:"JAR non reconnu",cleanTitle:"Aucun problème évident de dépendance",unknownDetail:"Aucune métadonnée de mod prise en charge trouvée.",mixinDetail:"Plusieurs mods utilisent un nom de configuration Mixin identique ; simple indice à vérifier.",statusUnknown:"Inconnu",statusReady:"Prêt",notSupported:"Aucune métadonnée prise en charge trouvée.",auto:"Détection auto",client:"Client",server:"Serveur",both:"Client + serveur",noFile:"Aucun rapport à copier.",copied:"Rapport copié.",copyFail:"Impossible de copier le rapport."},
+ es:{nav:"Escáner",kicker:"ANALIZADOR LOCAL DE MODPACKS",heading:"Escáner avanzado de modpacks",intro:"Selecciona la carpeta mods o varios archivos JAR. El análisis se ejecuta en tu navegador; no se suben archivos.",privacy:"Tus archivos JAR permanecen en tu dispositivo. Solo se leen metadatos.",choose:"Elegir archivos de mods",folder:"Seleccionar carpeta mods",folderHint:"Recomendado · elige tu carpeta mods",files:"Seleccionar archivos JAR",filesHint:"Uno o varios archivos .jar",none:"Aún no hay archivos seleccionados.",version:"Versión de Minecraft (opcional)",loader:"Cargador de mods",target:"Destino",scan:"Analizar modpack",clear:"Borrar selección",limit:"Límites: 150 archivos JAR, 25 MB por archivo. ZIP64 y archivos cifrados no compatibles.",ready:"Elige una carpeta o archivos JAR.",scanning:"Analizando {done} de {total} archivos JAR…",success:"Análisis completado.",noMods:"No se encontraron metadatos de mods legibles.",badFile:"Selecciona solo archivos .jar válidos.",tooMany:"Máximo 150 archivos JAR por análisis.",tooLarge:"Algún archivo JAR supera los 25 MB.",zip:"No se pudo leer el archivo JAR; puede estar dañado o no ser compatible.",decompress:"Este navegador no puede descomprimir este formato JAR.",report:"INFORME DE ANÁLISIS",reportTitle:"Informe del modpack",copy:"Copiar informe",inventory:"Mods detectados",disclaimer:"Análisis local de metadatos, no una prueba completa del juego. Algunas reglas requieren revisión manual.",filesStat:"Archivos JAR",modsStat:"Mods reconocidos",errors:"Errores",warnings:"Avisos",missing:"Dependencias faltantes",duplicate:"IDs duplicados",versionMismatch:"Conflictos de versión",unknown:"JAR no reconocidos",missingTitle:"Falta una dependencia obligatoria",duplicateTitle:"ID de mod duplicado",versionTitle:"Versión de dependencia incompatible",environmentTitle:"Entorno incompatible",loaderTitle:"Metadatos de cargador incompatibles",mixinTitle:"Posible conflicto Mixin",unknownTitle:"JAR no reconocido",cleanTitle:"No se encontraron problemas evidentes",unknownDetail:"No se encontraron metadatos de mod compatibles.",mixinDetail:"Varios mods hacen referencia al mismo nombre de configuración Mixin; es una pista, no una prueba.",statusUnknown:"Desconocido",statusReady:"Listo",notSupported:"No se encontraron metadatos compatibles.",auto:"Detectar automáticamente",client:"Cliente",server:"Servidor",both:"Cliente + servidor",noFile:"No hay informe para copiar.",copied:"Informe copiado.",copyFail:"No se pudo copiar el informe."},
+ ru:{nav:"Сканер",kicker:"ЛОКАЛЬНАЯ ПРОВЕРКА МОДПАКА",heading:"Расширенный сканер модпака",intro:"Выберите папку mods или несколько JAR-файлов. Проверка выполняется в браузере; файлы не загружаются.",privacy:"JAR-файлы остаются на устройстве. Читаются только метаданные модов.",choose:"Выберите файлы модов",folder:"Выбрать папку mods",folderHint:"Рекомендуется · выберите папку mods",files:"Выбрать JAR-файлы",filesHint:"Один или несколько файлов .jar",none:"Файлы ещё не выбраны.",version:"Версия Minecraft (необязательно)",loader:"Загрузчик модов",target:"Цель",scan:"Сканировать модпак",clear:"Очистить выбор",limit:"Ограничения: 150 JAR-файлов, 25 МБ на файл. ZIP64 и зашифрованные архивы не поддерживаются.",ready:"Выберите папку или JAR-файлы.",scanning:"Проверено {done} из {total} JAR-файлов…",success:"Сканирование завершено.",noMods:"Читаемые метаданные модов не найдены.",badFile:"Выберите только корректные .jar файлы.",tooMany:"Не более 150 JAR-файлов за одно сканирование.",tooLarge:"Один или несколько JAR-файлов превышают 25 МБ.",zip:"Не удалось прочитать JAR-архив: он повреждён или не поддерживается.",decompress:"Этот браузер не поддерживает распаковку данного формата JAR.",report:"ОТЧЁТ СКАНИРОВАНИЯ",reportTitle:"Отчёт о модпаке",copy:"Копировать отчёт",inventory:"Найденные моды",disclaimer:"Локальная проверка метаданных, а не полный запуск игры. Некоторые правила требуют ручной проверки.",filesStat:"JAR-файлы",modsStat:"Распознанные моды",errors:"Ошибки",warnings:"Предупреждения",missing:"Отсутствующие зависимости",duplicate:"Дубли ID модов",versionMismatch:"Конфликты версий",unknown:"Неизвестные JAR",missingTitle:"Отсутствует обязательная зависимость",duplicateTitle:"Дублирующийся ID мода",versionTitle:"Несовместимая версия зависимости",environmentTitle:"Несовместимая среда",loaderTitle:"Несовпадение метаданных загрузчика",mixinTitle:"Возможный конфликт Mixin",unknownTitle:"Неизвестный JAR",cleanTitle:"Очевидных проблем зависимостей нет",unknownDetail:"Поддерживаемые метаданные мода не найдены.",mixinDetail:"Несколько модов ссылаются на конфигурацию Mixin с одинаковым именем; это подсказка для проверки, а не доказательство сбоя.",statusUnknown:"Неизвестно",statusReady:"Готово",notSupported:"Поддерживаемые метаданные не найдены.",auto:"Автоопределение",client:"Клиент",server:"Сервер",both:"Клиент + сервер",noFile:"Нет отчёта для копирования.",copied:"Отчёт скопирован.",copyFail:"Не удалось скопировать отчёт."}
+};
+let scannerSelectedFiles=[];
+let scannerLastReport="";
+function scannerText(key){const pack=scannerCopy[language.value]||scannerCopy.en;return pack[key]??scannerCopy.en[key]??key;}
+function renderScannerCopy(){
+ const t=scannerCopy[language.value]||scannerCopy.en;
+ const ids={navScanner:"nav",scannerKicker:"kicker",scannerHeading:"heading",scannerIntro:"intro",scannerPrivacy:"privacy",scannerChooseTitle:"choose",scannerFolderLabel:"folder",scannerFolderHint:"folderHint",scannerFilesLabel:"files",scannerFilesHint:"filesHint",scannerVersionLabel:"version",scannerLoaderLabel:"loader",scannerTargetLabel:"target",runScanner:"scan",clearScanner:"clear",scannerLimit:"limit",scannerResultsKicker:"report",scannerResultsTitle:"reportTitle",copyScannerReport:"copy",scannerInventoryTitle:"inventory",scannerDisclaimer:"disclaimer"};
+ Object.entries(ids).forEach(([id,key])=>{const node=$(id);if(node)node.textContent=t[key];});
+ if(!scannerSelectedFiles.length)$("scannerSelection").textContent=t.none;
+ if(!$("scannerResultsPanel").hidden)$("scannerStatus").textContent=t.success;
+}
+function setScannerStatus(message,type=""){
+ const node=$("scannerStatus");node.textContent=message;node.className="scanner-status"+(type?" "+type:"");
+}
+function updateScannerSelection(files){
+ scannerSelectedFiles=Array.from(files||[]).filter(f=>/\.jar$/i.test(f.name));
+ const t=scannerCopy[language.value]||scannerCopy.en;
+ $("scannerSelection").textContent=scannerSelectedFiles.length
+  ? scannerSelectedFiles.length+" JAR · "+scannerSelectedFiles.slice(0,3).map(f=>f.webkitRelativePath||f.name).join(", ")+(scannerSelectedFiles.length>3?" …":"")
+  : t.none;
+ $("runScanner").disabled=!scannerSelectedFiles.length;
+ $("scannerResultsPanel").hidden=true;
+ scannerLastReport="";
+ setScannerStatus(scannerSelectedFiles.length?t.statusReady:t.ready);
+}
+$("scannerFolder").addEventListener("change",e=>updateScannerSelection(e.target.files));
+$("scannerFiles").addEventListener("change",e=>updateScannerSelection(e.target.files));
+$("clearScanner").addEventListener("click",()=>{
+ scannerSelectedFiles=[];$("scannerFolder").value="";$("scannerFiles").value="";
+ updateScannerSelection([]);
+});
+function zipReadDirectory(buffer){
+ const bytes=new Uint8Array(buffer),view=new DataView(buffer);
+ let eocd=-1;
+ for(let i=Math.max(0,bytes.length-65557);i<=bytes.length-22;i++){
+  if(view.getUint32(i,true)===0x06054b50)eocd=i;
+ }
+ if(eocd<0)throw new Error("zip");
+ const total=view.getUint16(eocd+10,true),centralOffset=view.getUint32(eocd+16,true);
+ if(total===0xffff||centralOffset===0xffffffff)throw new Error("zip");
+ const entries=new Map();let p=centralOffset;
+ for(let i=0;i<total;i++){
+  if(p+46>bytes.length||view.getUint32(p,true)!==0x02014b50)throw new Error("zip");
+  const method=view.getUint16(p+10,true),compressed=view.getUint32(p+20,true),uncompressed=view.getUint32(p+24,true);
+  const nameLen=view.getUint16(p+28,true),extraLen=view.getUint16(p+30,true),commentLen=view.getUint16(p+32,true),localOffset=view.getUint32(p+42,true);
+  const name=new TextDecoder().decode(bytes.slice(p+46,p+46+nameLen));
+  entries.set(name.toLowerCase(),{name,method,compressed,uncompressed,localOffset});
+  p+=46+nameLen+extraLen+commentLen;
+ }
+ return {bytes,view,entries};
+}
+async function zipReadText(zip,name){
+ const entry=zip.entries.get(name.toLowerCase());if(!entry)return null;
+ if(entry.uncompressed>1024*1024)throw new Error("zip");
+ const p=entry.localOffset,v=zip.view;
+ if(v.getUint32(p,true)!==0x04034b50)throw new Error("zip");
+ const offset=p+30+v.getUint16(p+26,true)+v.getUint16(p+28,true);
+ const data=zip.bytes.slice(offset,offset+entry.compressed);
+ let raw;
+ if(entry.method===0)raw=data;
+ else if(entry.method===8){
+  if(typeof DecompressionStream==="undefined")throw new Error("decompress");
+  try{const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));raw=new Uint8Array(await new Response(stream).arrayBuffer());}
+  catch(e){throw new Error("decompress");}
+ }else throw new Error("zip");
+ if(raw.length!==entry.uncompressed)throw new Error("zip");
+ return new TextDecoder("utf-8",{fatal:false}).decode(raw);
+}
+function jsonDependencyPairs(obj){
+ if(!obj||typeof obj!=="object")return [];
+ return Object.entries(obj).map(([id,rule])=>({id:String(id),rule:typeof rule==="string"?rule:Array.isArray(rule)?rule.join(" "):"*",required:true}));
+}
+function parseTomlValue(block,key){
+ const re=new RegExp("^\\s*"+key+"\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s#]+))","mi");
+ const m=block.match(re);return m?(m[1]??m[2]??m[3]??"").trim():null;
+}
+function parseForgeToml(raw,loader){
+ const modsBlock=(raw.match(/\[\[mods\]\]([\s\S]*?)(?=\n\s*\[\[|\n\s*\[[^[]|$)/i)||[])[1]||raw;
+ const id=parseTomlValue(modsBlock,"modId")||"";
+ const version=parseTomlValue(modsBlock,"version")||"unknown";
+ const name=parseTomlValue(modsBlock,"displayName")||id;
+ const deps=[];
+ const re=/\[\[dependencies\.([^\]]+)\]\]([\s\S]*?)(?=\n\s*\[\[|\n\s*\[[^[]|$)/gi;
+ let m;
+ while((m=re.exec(raw))){
+  const depId=parseTomlValue(m[2],"modId");
+  if(!depId)continue;
+  const mandatory=(parseTomlValue(m[2],"mandatory")||"true").toLowerCase()!=="false";
+  const side=(parseTomlValue(m[2],"side")||"BOTH").toUpperCase();
+  deps.push({id:depId,rule:parseTomlValue(m[2],"versionRange")||"*",required:mandatory,side});
+ }
+ return id?{id,version,name,loader,deps,environment:"*",mixins:[]}:null;
+}
+function simpleVersionParts(v){return String(v||"").replace(/^[v=\s]+/i,"").split(/[.+\-_]/).map(x=>/^\d+$/.test(x)?Number(x):x.toLowerCase());}
+function compareSimpleVersions(a,b){
+ const aa=simpleVersionParts(a),bb=simpleVersionParts(b),n=Math.max(aa.length,bb.length);
+ for(let i=0;i<n;i++){const x=aa[i]??0,y=bb[i]??0;if(x===y)continue;if(typeof x==="number"&&typeof y==="number")return x<y?-1:1;return String(x)<String(y)?-1:1;}return 0;
+}
+function versionRuleMatches(version,rule){
+ if(!rule||rule==="*"||rule==="")return true;
+ const s=String(rule).trim();
+ if((s.startsWith("[")||s.startsWith("("))&&(s.endsWith("]")||s.endsWith(")"))){
+  const bits=s.slice(1,-1).split(",");if(bits.length===2){const lo=bits[0].trim(),hi=bits[1].trim();return (!lo||compareSimpleVersions(version,lo)>(s[0]==="["?-1:0))&&(!hi||compareSimpleVersions(version,hi)<(s.at(-1)==="]"?1:0));}
+ }
+ if(s.startsWith("^"))return compareSimpleVersions(version,s.slice(1))>=0;
+ if(s.startsWith("~"))return compareSimpleVersions(version,s.slice(1))>=0;
+ const parts=s.split(/\s+/).filter(Boolean);
+ return parts.every(part=>{
+  const m=part.match(/^(>=|<=|>|<|=)?(.+)$/);if(!m)return true;
+  const cmp=compareSimpleVersions(version,m[2]),op=m[1]||"=";
+  return op===">="?cmp>=0:op==="<="?cmp<=0:op===">"?cmp>0:op==="<"?cmp<0:cmp===0;
+ });
+}
+async function inspectJar(file){
+ let zip;
+ try{zip=zipReadDirectory(await file.arrayBuffer());}catch(e){throw new Error("zip");}
+ const read=async names=>{for(const name of names){const value=await zipReadText(zip,name);if(value!==null)return value;}return null;};
+ const fabric=await read(["fabric.mod.json"]);
+ const quilt=await read(["quilt.mod.json"]);
+ const forge=await read(["meta-inf/mods.toml"]);
+ const neo=await read(["meta-inf/neoforge.mods.toml"]);
+ let mod=null;
+ if(fabric){const x=JSON.parse(fabric);mod={id:x.id,version:String(x.version??"unknown"),name:x.name||x.id,loader:"fabric",environment:x.environment||"*",deps:jsonDependencyPairs(x.depends),mixins:(Array.isArray(x.mixins)?x.mixins:[]).map(v=>typeof v==="string"?v:v.config).filter(Boolean)};}
+ else if(quilt){const x=JSON.parse(quilt),q=x.quilt_loader||x;mod={id:q.id,version:String(q.version??"unknown"),name:q.metadata?.name||q.id,loader:"quilt",environment:"*",deps:jsonDependencyPairs(q.depends),mixins:[]};}
+ else if(neo){mod=parseForgeToml(neo,"neoforge");}
+ else if(forge){mod=parseForgeToml(forge,"forge");}
+ if(mod&&(!mod.id||!/^[a-z0-9_.-]+$/i.test(mod.id)))mod=null;
+ const mixinNames=mod?.mixins||[];
+ return {file:file.webkitRelativePath||file.name,mod,mixinNames};
+}
+function createScannerFinding(parent,severity,title,detail){
+ const card=document.createElement("article");card.className="scanner-finding "+severity;
+ const heading=document.createElement("strong");heading.textContent=title;
+ const body=document.createElement("p");body.textContent=detail;
+ card.append(heading,body);parent.append(card);
+}
+function renderScannerReport(report){
+ const t=scannerCopy[language.value]||scannerCopy.en;
+ $("scannerResultsPanel").hidden=false;
+ const summary=$("scannerSummary");summary.replaceChildren();
+ const stats=[[report.files.length,t.filesStat],[report.mods.length,t.modsStat],[report.errors,t.errors],[report.warnings,t.warnings]];
+ stats.forEach(([value,label])=>{const box=document.createElement("div");box.className="scanner-stat";const strong=document.createElement("strong");strong.textContent=value;const span=document.createElement("span");span.textContent=label;box.append(strong,span);summary.append(box);});
+ const findings=$("scannerFindings");findings.replaceChildren();
+ report.findings.forEach(f=>createScannerFinding(findings,f.severity,f.title,f.detail));
+ if(!report.findings.length)createScannerFinding(findings,"success",t.cleanTitle,t.noMods);
+ const inventory=$("scannerInventory");inventory.replaceChildren();const grid=document.createElement("div");grid.className="scanner-inventory-grid";
+ report.mods.forEach(m=>{const row=document.createElement("div");row.className="scanner-mod-row";const label=document.createElement("span");label.textContent=m.name+" · "+m.id;const ver=document.createElement("span");ver.textContent=m.version+" / "+m.loader;row.append(label,ver);grid.append(row);});
+ report.unknownFiles.forEach(name=>{const row=document.createElement("div");row.className="scanner-mod-row";const label=document.createElement("span");label.textContent=name;const ver=document.createElement("span");ver.textContent=t.statusUnknown;row.append(label,ver);grid.append(row);});
+ inventory.append(grid);
+ scannerLastReport=[
+  "Minecraft Modpack Doctor — Advanced Modpack Scanner",
+  "JAR files: "+report.files.length,
+  "Recognized mods: "+report.mods.length,
+  "Errors: "+report.errors,
+  "Warnings: "+report.warnings,
+  ...report.findings.map(f=>"["+f.severity.toUpperCase()+"] "+f.title+": "+f.detail),
+  "",
+  "Detected mods:",
+  ...report.mods.map(m=>m.id+" "+m.version+" ("+m.loader+") — "+m.file),
+  ...report.unknownFiles.map(n=>"UNRECOGNIZED — "+n)
+ ].join("\n");
+ $("scannerResultsPanel").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+async function runAdvancedScanner(){
+ const t=scannerCopy[language.value]||scannerCopy.en,files=scannerSelectedFiles;
+ if(!files.length){setScannerStatus(t.ready,"error");return;}
+ if(files.length>150){setScannerStatus(t.tooMany,"error");return;}
+ if(files.some(f=>f.size>25*1024*1024)){setScannerStatus(t.tooLarge,"error");return;}
+ if(files.some(f=>!/\.jar$/i.test(f.name))){setScannerStatus(t.badFile,"error");return;}
+ $("runScanner").disabled=true;$("clearScanner").disabled=true;
+ $("scannerResultsPanel").hidden=true;
+ const mods=[],unknownFiles=[],findings=[],filesSeen=[];
+ const dependencyWarnings=[];
+ const idMap=new Map(),mixinMap=new Map();
+ let fatal="";
+ try{
+  for(let i=0;i<files.length;i++){
+   setScannerStatus(t.scanning.replace("{done}",String(i+1)).replace("{total}",String(files.length)));
+   await new Promise(resolve=>setTimeout(resolve,0));
+   const item=await inspectJar(files[i]);filesSeen.push(item.file);
+   if(!item.mod){unknownFiles.push(item.file);continue;}
+   item.mod.file=item.file;mods.push(item.mod);
+   if(!idMap.has(item.mod.id))idMap.set(item.mod.id,[]);
+   idMap.get(item.mod.id).push(item.mod);
+   item.mixinNames.forEach(name=>{const short=String(name).split("/").pop().toLowerCase();if(!mixinMap.has(short))mixinMap.set(short,[]);mixinMap.get(short).push(item.mod.id);});
+  }
+ }catch(e){fatal=e.message==="decompress"?t.decompress:t.zip;}
+ if(fatal){setScannerStatus(fatal,"error");$("runScanner").disabled=false;$("clearScanner").disabled=false;return;}
+ const selectedLoader=$("scannerLoader").value,mcVersion=$("scannerMcVersion").value.trim(),target=$("scannerTarget").value;
+ const recognized=mods.map(m=>m.id);
+ idMap.forEach((entries,id)=>{if(entries.length>1)findings.push({severity:"error",title:t.duplicateTitle,detail:id+" appears in "+entries.map(m=>m.file).join(", ")});});
+ for(const mod of mods){
+  if(selectedLoader!=="auto"&&mod.loader!==selectedLoader)findings.push({severity:"warning",title:t.loaderTitle,detail:mod.id+" declares "+mod.loader+" metadata, but "+selectedLoader+" was selected."});
+  if(mcVersion){
+   const gameDep=mod.deps.find(d=>d.id.toLowerCase()==="minecraft");
+   if(gameDep&&!versionRuleMatches(mcVersion,gameDep.rule))findings.push({severity:"error",title:t.versionTitle,detail:mod.id+" requires Minecraft "+gameDep.rule+"; selected version is "+mcVersion+"."});
+  }
+  if(target==="client"&&mod.environment==="server")findings.push({severity:"warning",title:t.environmentTitle,detail:mod.id+" declares server-only environment but target is client."});
+  if(target==="server"&&mod.environment==="client")findings.push({severity:"warning",title:t.environmentTitle,detail:mod.id+" declares client-only environment but target is a dedicated server."});
+  for(const dep of mod.deps){
+   const depId=dep.id.toLowerCase();
+   if(["minecraft","java","fabricloader","fabric","forge","neoforge","quilt_loader"].includes(depId))continue;
+   if(!recognized.includes(dep.id)&&!recognized.includes(depId)){
+    if(dep.required)findings.push({severity:"error",title:t.missingTitle,detail:mod.id+" requires "+dep.id+" ("+dep.rule+"), but it was not found in the selected JAR files."});
+   }else{
+    const installed=mods.find(m=>m.id===dep.id||m.id.toLowerCase()===depId);
+    if(installed&&dep.rule!=="*"&&!versionRuleMatches(installed.version,dep.rule))findings.push({severity:"error",title:t.versionTitle,detail:mod.id+" requires "+dep.id+" "+dep.rule+"; detected version is "+installed.version+"."});
+   }
+  }
+ }
+ mixinMap.forEach((owners,name)=>{if(owners.length>1)findings.push({severity:"warning",title:t.mixinTitle,detail:name+" is referenced by "+owners.join(", ")+". "+t.mixinDetail});});
+ if(!mods.length)findings.push({severity:"warning",title:t.unknownTitle,detail:t.noMods});
+ const errors=findings.filter(f=>f.severity==="error").length,warnings=findings.filter(f=>f.severity==="warning").length;
+ const report={files:filesSeen,mods,unknownFiles,findings,errors,warnings};
+ renderScannerReport(report);
+ const count=mods.length+" / "+files.length+" · "+errors+" "+t.errors+" · "+warnings+" "+t.warnings;
+ setScannerStatus(t.success+" "+count,"success");
+ $("runScanner").disabled=false;$("clearScanner").disabled=false;
+}
+$("runScanner").addEventListener("click",runAdvancedScanner);
+$("copyScannerReport").addEventListener("click",async()=>{
+ const t=scannerCopy[language.value]||scannerCopy.en;
+ if(!scannerLastReport){setScannerStatus(t.noFile,"error");return;}
+ try{await navigator.clipboard.writeText(scannerLastReport);setScannerStatus(t.copied,"success");}
+ catch(e){setScannerStatus(t.copyFail,"error");}
+});
+
 </script>
 </body>
 </html>
