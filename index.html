@@ -6,203 +6,326 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Minecraft Modpack Doctor</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0d151b;
-  color: #edf5f7;
-}
-
-header {
-  text-align: center;
-  padding: 38px 20px;
-  background: #15252e;
-  border-bottom: 1px solid #29414c;
-}
-
-header h1 {
-  color: #55e69a;
-  margin: 0 0 12px;
-  font-size: 30px;
-}
-
-header p { color: #b5c8ce; }
-
-main {
-  max-width: 850px;
-  margin: 45px auto;
-  padding: 20px;
-}
-
-.panel {
-  background: #192a34;
-  border: 1px solid #2c4652;
-  border-radius: 16px;
-  padding: 28px;
-}
-
-h2 { margin-top: 0; }
-
-textarea {
-  width: 100%;
-  min-height: 190px;
-  padding: 15px;
-  border-radius: 9px;
-  background: #0d151b;
-  color: white;
-  border: 1px solid #49616d;
-  resize: vertical;
-  font-family: monospace;
-}
-
-input[type="file"] {
-  display: block;
-  width: 100%;
-  margin: 18px 0;
-  padding: 14px;
-  background: #101e26;
-  border: 1px dashed #55e69a;
-  border-radius: 9px;
-  color: #c9d9de;
-}
-
-button {
-  padding: 13px 22px;
-  background: #36c982;
-  color: #102019;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover { background: #55e69a; }
-
-#result {
-  margin-top: 24px;
-  padding: 16px;
-  background: #101e26;
-  border-radius: 10px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-}
-
-footer {
-  text-align: center;
-  color: #8da5af;
-  padding: 30px;
-}
-
-.small {
-  color: #a9bdc5;
-  font-size: 13px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#0d151b;color:#edf5f7;font-family:Arial,sans-serif}
+header{padding:28px 20px;background:#15252e;border-bottom:1px solid #29414c;text-align:center}
+header h1{color:#55e69a;margin:0 0 10px}
+header p{color:#b5c8ce}
+nav{display:flex;justify-content:center;margin-top:18px}
+select{padding:10px;background:#101e26;color:white;border:1px solid #49616d;border-radius:8px}
+main{max-width:850px;margin:40px auto;padding:20px}
+.panel{background:#192a34;border:1px solid #2c4652;border-radius:16px;padding:26px}
+textarea{width:100%;min-height:190px;padding:14px;border-radius:9px;background:#0d151b;color:white;border:1px solid #49616d;resize:vertical;font-family:monospace}
+.upload{display:block;margin:16px 0;padding:20px;border:1px dashed #55e69a;border-radius:10px;text-align:center;cursor:pointer;background:#101e26;color:#c9d9de}
+.upload:hover{background:#203640}
+input[type=file]{display:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#36c982;color:#102019;font-weight:bold;cursor:pointer}
+button.secondary{background:#304650;color:white}
+button:hover{filter:brightness(1.12)}
+#result{margin-top:22px;padding:18px;background:#101e26;border-radius:10px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.error{color:#ff8585}
+.warning{color:#ffd477}
+.success{color:#55e69a}
+footer{text-align:center;color:#8da5af;padding:30px}
+.small{font-size:13px;color:#a9bdc5}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>⚒ Minecraft Modpack Doctor</h1>
-  <p>Find and fix your Minecraft modpack problems.</p>
+<h1>⚒ Minecraft Modpack Doctor</h1>
+<p id="subtitle">Find and fix your Minecraft modpack problems.</p>
+<nav>
+<select id="language" aria-label="Language">
+<option value="en">English</option>
+<option value="tr">Türkçe</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="ru">Русский</option>
+</select>
+</nav>
 </header>
 
 <main>
-  <section class="panel">
-    <h2>Crash Log Analyzer</h2>
-    <p>Paste your Minecraft crash log below:</p>
+<section class="panel">
+<h2 id="heading">Crash Log Analyzer</h2>
+<p id="pasteLabel">Paste your Minecraft crash log below:</p>
+<textarea id="log" placeholder="Paste your crash log here..."></textarea>
 
-    <textarea id="log" placeholder="Paste your crash log here..."></textarea>
+<p id="uploadLabel">Or upload a crash log file:</p>
+<label class="upload" id="dropArea">
+<span id="dropText">📁 Choose a file or drag it here</span>
+<input type="file" id="file" accept=".txt,.log,text/plain">
+</label>
 
-    <p>Or upload a crash log file:</p>
-    <input type="file" id="file" accept=".txt,.log,text/plain">
+<p class="small" id="fileInfo">Maximum file size: 2 MB. Supported formats: TXT and LOG.</p>
 
-    <p class="small">Maximum file size: 2 MB. Supported formats: TXT and LOG.</p>
+<div class="actions">
+<button id="analyze">Analyze Crash Log</button>
+<button class="secondary" id="clear">Clear</button>
+</div>
 
-    <button id="analyzeButton">Analyze Crash Log</button>
+<div id="result" aria-live="polite">Your analysis will appear here.</div>
 
-    <div id="result" aria-live="polite">
-      Your analysis will appear here.
-    </div>
-  </section>
+<div class="actions">
+<button class="secondary" id="copy">Copy Report</button>
+</div>
+</section>
 </main>
 
-<footer>
-  Minecraft Modpack Doctor — Open Source Project
-</footer>
+<footer id="footer">Minecraft Modpack Doctor — Open Source Project</footer>
 
 <script>
-const logInput = document.getElementById("log");
-const fileInput = document.getElementById("file");
-const result = document.getElementById("result");
+const translations={
+en:{
+subtitle:"Find and fix your Minecraft modpack problems.",
+heading:"Crash Log Analyzer",paste:"Paste your Minecraft crash log below:",
+placeholder:"Paste your crash log here...",upload:"Or upload a crash log file:",
+drop:"📁 Choose a file or drag it here",info:"Maximum file size: 2 MB. Supported formats: TXT and LOG.",
+analyze:"Analyze Crash Log",clear:"Clear",copy:"Copy Report",
+initial:"Your analysis will appear here.",empty:"Please paste or upload a crash log first.",
+loaded:"File loaded successfully. Click Analyze Crash Log.",
+large:"File is too large. Maximum size is 2 MB.",
+invalid:"Please upload a TXT or LOG file.",read:"Could not read this file.",
+none:"No recognized error patterns found. More advanced analysis is coming soon.",
+found:"POSSIBLE PROBLEMS:",note:"These are possible causes, not guaranteed diagnoses.",
+footer:"Minecraft Modpack Doctor — Open Source Project",
+copied:"Report copied!",copyError:"Could not copy the report.",
+issues:[
+["ModResolutionException","Mod dependency or version conflict. Check required mods and their versions."],
+["NoClassDefFoundError","A required class is missing. Check mod dependencies."],
+["MixinApplyError","A Mixin application failed. Check for incompatible mods."],
+["OutOfMemoryError","Memory error. Minecraft may not have enough available memory."],
+["NoSuchMethodError","A method could not be found. Check mod and library versions."],
+["java.lang.NullPointerException","A mod or game component encountered an unexpected null value."],
+["NoSuchFieldError","A required field is missing. Check for incompatible mod versions."],
+["UnsupportedClassVersionError","A Java version incompatibility may exist. Check your Minecraft Java requirements."],
+["Exit code: 1","Minecraft exited with code 1. More log details are needed."]
+]},
+tr:{
+subtitle:"Minecraft mod paketi sorunlarını bul ve çöz.",
+heading:"Hata Kaydı Analizi",paste:"Minecraft hata kaydını buraya yapıştır:",
+placeholder:"Hata kaydını buraya yapıştır...",upload:"Veya hata kaydı dosyası yükle:",
+drop:"📁 Dosya seç veya buraya sürükle",info:"En fazla 2 MB. Desteklenen biçimler: TXT ve LOG.",
+analyze:"Hata Kaydını Analiz Et",clear:"Temizle",copy:"Raporu Kopyala",
+initial:"Analiz sonucu burada görünecek.",empty:"Lütfen önce bir hata kaydı yapıştır veya yükle.",
+loaded:"Dosya yüklendi. Analiz Et butonuna bas.",
+large:"Dosya çok büyük. En fazla 2 MB olabilir.",
+invalid:"Lütfen TXT veya LOG dosyası yükle.",read:"Dosya okunamadı.",
+none:"Tanınan bir hata kalıbı bulunamadı. Daha gelişmiş analiz yakında!",
+found:"OLASI SORUNLAR:",note:"Bunlar olası nedenlerdir, kesin teşhis değildir.",
+footer:"Minecraft Modpack Doctor — Açık Kaynak Projesi",
+copied:"Rapor kopyalandı!",copyError:"Rapor kopyalanamadı.",
+issues:[
+["ModResolutionException","Mod bağımlılığı veya sürüm çakışması. Gerekli modları ve sürümlerini kontrol et."],
+["NoClassDefFoundError","Gerekli bir sınıf bulunamadı. Mod bağımlılıklarını kontrol et."],
+["MixinApplyError","Mixin uygulaması başarısız oldu. Uyumsuz modları kontrol et."],
+["OutOfMemoryError","Bellek hatası. Minecraft için yeterli bellek bulunmuyor olabilir."],
+["NoSuchMethodError","Gerekli bir metot bulunamadı. Mod ve kütüphane sürümlerini kontrol et."],
+["java.lang.NullPointerException","Bir mod veya oyun bileşeni beklenmeyen bir null değeriyle karşılaştı."],
+["NoSuchFieldError","Gerekli bir alan bulunamadı. Uyumsuz mod sürümlerini kontrol et."],
+["UnsupportedClassVersionError","Java sürümü uyumsuzluğu olabilir. Minecraft'ın Java gereksinimlerini kontrol et."],
+["Exit code: 1","Minecraft 1 hata koduyla kapandı. Daha fazla günlük bilgisi gerekiyor."]
+]},
+de:{
+subtitle:"Finde und behebe Probleme mit deinem Minecraft-Modpack.",
+heading:"Crash-Log-Analyse",paste:"Füge dein Minecraft-Crash-Log hier ein:",
+placeholder:"Crash-Log hier einfügen...",upload:"Oder lade eine Crash-Log-Datei hoch:",
+drop:"📁 Datei auswählen oder hierher ziehen",info:"Maximal 2 MB. Unterstützte Formate: TXT und LOG.",
+analyze:"Crash-Log analysieren",clear:"Leeren",copy:"Bericht kopieren",
+initial:"Deine Analyse erscheint hier.",empty:"Bitte füge zuerst ein Crash-Log ein oder lade es hoch.",
+loaded:"Datei erfolgreich geladen. Klicke auf Analysieren.",
+large:"Datei zu groß. Maximal 2 MB.",invalid:"Bitte eine TXT- oder LOG-Datei hochladen.",
+read:"Datei konnte nicht gelesen werden.",none:"Keine bekannten Fehlermuster gefunden.",
+found:"MÖGLICHE PROBLEME:",note:"Dies sind mögliche Ursachen, keine garantierte Diagnose.",
+footer:"Minecraft Modpack Doctor — Open-Source-Projekt",
+copied:"Bericht kopiert!",copyError:"Bericht konnte nicht kopiert werden.",
+issues:[
+["ModResolutionException","Mod-Abhängigkeit oder Versionskonflikt. Benötigte Mods prüfen."],
+["NoClassDefFoundError","Eine benötigte Klasse fehlt. Mod-Abhängigkeiten prüfen."],
+["MixinApplyError","Mixin-Anwendung fehlgeschlagen. Inkompatible Mods prüfen."],
+["OutOfMemoryError","Speicherfehler. Minecraft hat möglicherweise nicht genug Speicher."],
+["NoSuchMethodError","Eine Methode fehlt. Mod- und Bibliotheksversionen prüfen."],
+["java.lang.NullPointerException","Eine Mod-Komponente hat einen unerwarteten Nullwert erhalten."],
+["NoSuchFieldError","Ein benötigtes Feld fehlt. Mod-Versionen prüfen."],
+["UnsupportedClassVersionError","Möglicherweise ist die Java-Version inkompatibel."],
+["Exit code: 1","Minecraft wurde mit Fehlercode 1 beendet."]
+]},
+fr:{
+subtitle:"Trouvez et corrigez les problèmes de votre modpack Minecraft.",
+heading:"Analyse du journal de crash",paste:"Collez votre journal de crash Minecraft ici :",
+placeholder:"Collez votre journal ici...",upload:"Ou téléversez un fichier de journal :",
+drop:"📁 Choisir un fichier ou le déposer ici",info:"Taille maximale : 2 Mo. Formats : TXT et LOG.",
+analyze:"Analyser le journal",clear:"Effacer",copy:"Copier le rapport",
+initial:"Votre analyse apparaîtra ici.",empty:"Veuillez d'abord coller ou téléverser un journal.",
+loaded:"Fichier chargé. Cliquez sur Analyser.",
+large:"Fichier trop volumineux. Maximum : 2 Mo.",invalid:"Veuillez choisir un fichier TXT ou LOG.",
+read:"Impossible de lire ce fichier.",none:"Aucun modèle d'erreur reconnu.",
+found:"PROBLÈMES POSSIBLES :",note:"Causes possibles, pas un diagnostic garanti.",
+footer:"Minecraft Modpack Doctor — Projet open source",
+copied:"Rapport copié !",copyError:"Impossible de copier le rapport.",
+issues:[
+["ModResolutionException","Conflit de dépendance ou de version. Vérifiez les mods requis."],
+["NoClassDefFoundError","Une classe requise est absente. Vérifiez les dépendances."],
+["MixinApplyError","Échec de l'application Mixin. Vérifiez les mods incompatibles."],
+["OutOfMemoryError","Erreur de mémoire. Minecraft manque peut-être de mémoire."],
+["NoSuchMethodError","Une méthode est introuvable. Vérifiez les versions des mods."],
+["java.lang.NullPointerException","Un composant a rencontré une valeur inattendue."],
+["NoSuchFieldError","Un champ requis est introuvable. Vérifiez les versions."],
+["UnsupportedClassVersionError","La version de Java est peut-être incompatible."],
+["Exit code: 1","Minecraft s'est fermé avec le code 1."]
+]},
+es:{
+subtitle:"Encuentra y soluciona problemas de tu modpack de Minecraft.",
+heading:"Analizador de errores",paste:"Pega aquí el registro de errores de Minecraft:",
+placeholder:"Pega el registro aquí...",upload:"O sube un archivo de registro:",
+drop:"📁 Elige un archivo o arrástralo aquí",info:"Tamaño máximo: 2 MB. Formatos: TXT y LOG.",
+analyze:"Analizar registro",clear:"Limpiar",copy:"Copiar informe",
+initial:"Tu análisis aparecerá aquí.",empty:"Primero pega o sube un registro.",
+loaded:"Archivo cargado. Haz clic en Analizar.",
+large:"Archivo demasiado grande. Máximo: 2 MB.",invalid:"Sube un archivo TXT o LOG.",
+read:"No se pudo leer el archivo.",none:"No se encontraron patrones de error reconocidos.",
+found:"POSIBLES PROBLEMAS:",note:"Son causas posibles, no diagnósticos garantizados.",
+footer:"Minecraft Modpack Doctor — Proyecto de código abierto",
+copied:"¡Informe copiado!",copyError:"No se pudo copiar el informe.",
+issues:[
+["ModResolutionException","Conflicto de dependencias o versiones. Comprueba los mods necesarios."],
+["NoClassDefFoundError","Falta una clase necesaria. Comprueba las dependencias."],
+["MixinApplyError","Error al aplicar Mixin. Comprueba los mods incompatibles."],
+["OutOfMemoryError","Error de memoria. Minecraft podría necesitar más memoria."],
+["NoSuchMethodError","No se encontró un método. Comprueba las versiones."],
+["java.lang.NullPointerException","Un componente encontró un valor inesperado."],
+["NoSuchFieldError","Falta un campo necesario. Comprueba las versiones."],
+["UnsupportedClassVersionError","Puede existir una incompatibilidad de Java."],
+["Exit code: 1","Minecraft se cerró con el código 1."]
+]},
+ru:{
+subtitle:"Находите и исправляйте проблемы сборки Minecraft.",
+heading:"Анализ журнала ошибок",paste:"Вставьте журнал ошибок Minecraft:",
+placeholder:"Вставьте журнал сюда...",upload:"Или загрузите файл журнала:",
+drop:"📁 Выберите файл или перетащите его сюда",info:"Максимум 2 МБ. Форматы: TXT и LOG.",
+analyze:"Анализировать журнал",clear:"Очистить",copy:"Копировать отчёт",
+initial:"Результат анализа появится здесь.",empty:"Сначала вставьте или загрузите журнал.",
+loaded:"Файл загружен. Нажмите «Анализировать».",
+large:"Файл слишком большой. Максимум 2 МБ.",invalid:"Загрузите файл TXT или LOG.",
+read:"Не удалось прочитать файл.",none:"Известные шаблоны ошибок не найдены.",
+found:"ВОЗМОЖНЫЕ ПРОБЛЕМЫ:",note:"Это возможные причины, а не точный диагноз.",
+footer:"Minecraft Modpack Doctor — Открытый проект",
+copied:"Отчёт скопирован!",copyError:"Не удалось скопировать отчёт.",
+issues:[
+["ModResolutionException","Конфликт зависимостей или версий модов. Проверьте необходимые моды."],
+["NoClassDefFoundError","Не найден необходимый класс. Проверьте зависимости."],
+["MixinApplyError","Ошибка применения Mixin. Проверьте несовместимые моды."],
+["OutOfMemoryError","Ошибка памяти. Minecraft может не хватать памяти."],
+["NoSuchMethodError","Метод не найден. Проверьте версии модов."],
+["java.lang.NullPointerException","Компонент столкнулся с неожиданным пустым значением."],
+["NoSuchFieldError","Не найдено необходимое поле. Проверьте версии."],
+["UnsupportedClassVersionError","Возможна несовместимость версии Java."],
+["Exit code: 1","Minecraft завершился с кодом 1."]
+]}
+};
 
-fileInput.addEventListener("change", async () => {
-  const file = fileInput.files[0];
-  if (!file) return;
+let currentReport="";
+const $=id=>document.getElementById(id);
+const language=$("language");
 
-  if (file.size > 2 * 1024 * 1024) {
-    result.textContent = "File is too large. Maximum size is 2 MB.";
-    fileInput.value = "";
-    return;
-  }
+function setLanguage(lang){
+ const t=translations[lang]||translations.en;
+ document.documentElement.lang=lang;
+ $("subtitle").textContent=t.subtitle;
+ $("heading").textContent=t.heading;
+ $("pasteLabel").textContent=t.paste;
+ $("log").placeholder=t.placeholder;
+ $("uploadLabel").textContent=t.upload;
+ $("dropText").textContent=$("file").files[0]
+   ? $("file").files[0].name : t.drop;
+ $("fileInfo").textContent=t.info;
+ $("analyze").textContent=t.analyze;
+ $("clear").textContent=t.clear;
+ $("copy").textContent=t.copy;
+ $("footer").textContent=t.footer;
+ if(!currentReport)$("result").textContent=t.initial;
+}
 
-  try {
-    logInput.value = await file.text();
-    result.textContent = "File loaded successfully. Click Analyze Crash Log.";
-  } catch {
-    result.textContent = "Could not read this file.";
-  }
+language.addEventListener("change",()=>setLanguage(language.value));
+
+function loadFile(file){
+ const t=translations[language.value];
+ if(!file)return;
+ if(!/\.(txt|log)$/i.test(file.name)){
+ $("result").textContent=t.invalid;return;
+ }
+ if(file.size>2*1024*1024){
+ $("result").textContent=t.large;return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+ $("log").value=reader.result;
+ $("dropText").textContent=file.name;
+ $("result").textContent=t.loaded;
+ };
+ reader.onerror=()=>{$("result").textContent=t.read;};
+ reader.readAsText(file);
+}
+
+$("file").addEventListener("change",e=>loadFile(e.target.files[0]));
+
+const drop=$("dropArea");
+drop.addEventListener("dragover",e=>{
+ e.preventDefault();
+ drop.style.background="#203640";
+});
+drop.addEventListener("dragleave",()=>{
+ drop.style.background="#101e26";
+});
+drop.addEventListener("drop",e=>{
+ e.preventDefault();
+ drop.style.background="#101e26";
+ loadFile(e.dataTransfer.files[0]);
 });
 
-document.getElementById("analyzeButton").addEventListener("click", () => {
-  const log = logInput.value.toLowerCase();
-  const errors = [];
-
-  if (!log.trim()) {
-    result.textContent = "Please paste or upload a crash log first.";
-    return;
-  }
-
-  if (log.includes("modresolutionexception")) {
-    errors.push("Mod dependency or version conflict detected. Check whether all required mods are installed.");
-  }
-
-  if (log.includes("noclassdeffounderror")) {
-    errors.push("A required class could not be found. A missing or incompatible dependency may be responsible.");
-  }
-
-  if (log.includes("mixinapplyerror")) {
-    errors.push("A Mixin application failed. Check for incompatible mods or incorrect mod versions.");
-  }
-
-  if (log.includes("outofmemoryerror")) {
-    errors.push("Memory error detected. Minecraft may not have enough available memory.");
-  }
-
-  if (log.includes("nosuchmethoderror")) {
-    errors.push("A method could not be found. This can indicate incompatible mod or library versions.");
-  }
-
-  if (log.includes("java.lang.nullpointerexception")) {
-    errors.push("NullPointerException detected. A mod or game component may have encountered an unexpected value.");
-  }
-
-  if (log.includes("exit code: 1")) {
-    errors.push("Minecraft exited with code 1. More crash log details are needed to identify the cause.");
-  }
-
-  if (errors.length === 0) {
-    result.textContent = "No recognized error patterns found. A more advanced analysis system is coming soon.";
-    return;
-  }
-
-  result.textContent = "POSSIBLE PROBLEMS:\n\n" +
-    errors.map((error, index) => (index + 1) + ". " + error).join("\n\n") +
-    "\n\nNote: These are possible causes, not guaranteed diagnoses.";
+$("analyze").addEventListener("click",()=>{
+ const t=translations[language.value];
+ const log=$("log").value.toLowerCase();
+ if(!log.trim()){
+ currentReport="";
+ $("result").textContent=t.empty;return;
+ }
+ const found=t.issues.filter(([pattern])=>
+ log.includes(pattern.toLowerCase())
+ );
+ if(!found.length){
+ currentReport=t.none+"\n\n"+t.note;
+ $("result").textContent=currentReport;return;
+ }
+ currentReport=t.found+"\n\n"+
+ found.map((item,i)=>(i+1)+". "+item[0]+"\n"+item[1]).join("\n\n")+
+ "\n\n"+t.note;
+ $("result").textContent=currentReport;
 });
+
+$("clear").addEventListener("click",()=>{
+ $("log").value="";
+ $("file").value="";
+ currentReport="";
+ $("dropText").textContent=translations[language.value].drop;
+ $("result").textContent=translations[language.value].initial;
+});
+
+$("copy").addEventListener("click",async()=>{
+ const t=translations[language.value];
+ if(!currentReport)return;
+ try{
+ await navigator.clipboard.writeText(currentReport);
+ $("result").textContent=currentReport+"\n\n"+t.copied;
+ }catch{
+ $("result").textContent=currentReport+"\n\n"+t.copyError;
+ }
+});
+
+setLanguage("en");
 </script>
-
 </body>
 </html>
