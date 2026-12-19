@@ -4,7 +4,7 @@ This guide connects the existing GitHub Pages site to Supabase. The first milest
 
 ## 1. Create the Supabase project
 
-1. Ask a parent or guardian to review Supabase's current [Terms of Service](https://supabase.com/terms) and privacy terms. Supabase's terms describe a binding agreement and state that customers use the service for trade, business, craft or professional purposes. The adult should own and manage the project organization and billing; do not accept terms or enter payment details on someone else's behalf.
+1. Ask a parent or guardian to review Supabase's current [Terms of Service](https://supabase.com/terms) and privacy terms. Supabase's terms describe a binding agreement and state that customers use the service for trade, business, craft or professional purposes. The adult should own and manage the project organization and billing. They must also decide whether this creator-community project genuinely fits Supabase's stated professional-use requirement; do not misrepresent a hobby project to accept the terms. If it does not fit, stop here and choose a provider whose terms allow this use.
 2. The parent/guardian opens [Supabase](https://supabase.com/) and signs in or creates the account.
 3. The parent/guardian creates a new project named `minecraft-modpack-doctor`.
 4. Choose the no-cost option only after the adult reviews the current plan limits and terms. Do not add a paid plan or payment card during this initial setup.
