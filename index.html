@@ -577,28 +577,29 @@ const AI_CHAT_ENDPOINT="https://minecraft-modpack-ai.amil-hacizada.workers.dev/c
 function appendInlineMarkdown(parent,text){
  const tick=String.fromCharCode(96);
  const normalized=text.replace(/\\([*_])/g,"$1");
- const tokenPattern=new RegExp(tick+"[^"+tick+"]+"+tick+"|\\*\\*[^*]+\\*\\*|\\*[^*]+\\*","g");
+ const tokenPattern=new RegExp(tick+"[^"+tick+"]+"+tick+"|\\[[^\\]]+\\]\\(https:\\/\\/[^\\s)]+\\)|\\*\\*[^*]+\\*\\*|\\*[^*]+\\*","g");
  let last=0,match;
  while((match=tokenPattern.exec(normalized))!==null){
   if(match.index>last)parent.appendChild(document.createTextNode(normalized.slice(last,match.index)));
   const token=match[0];
   let node;
   if(token.startsWith(tick)){
-   node=document.createElement("code");
-   node.textContent=token.slice(1,-1);
+   node=document.createElement("code");node.textContent=token.slice(1,-1);
+  }else if(token.startsWith("[")){
+   const parts=token.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/);
+   if(parts){
+    node=document.createElement("a");node.textContent=parts[1];node.href=parts[2];
+    node.target="_blank";node.rel="noopener noreferrer";
+   }else{node=document.createTextNode(token);}
   }else if(token.startsWith("**")){
-   node=document.createElement("strong");
-   node.textContent=token.slice(2,-2);
+   node=document.createElement("strong");node.textContent=token.slice(2,-2);
   }else{
-   node=document.createElement("em");
-   node.textContent=token.slice(1,-1);
+   node=document.createElement("em");node.textContent=token.slice(1,-1);
   }
-  parent.appendChild(node);
-  last=tokenPattern.lastIndex;
+  parent.appendChild(node);last=tokenPattern.lastIndex;
  }
  if(last<normalized.length)parent.appendChild(document.createTextNode(normalized.slice(last)));
 }
-
 function renderMessageContent(container,content){
  const lines=content.replace(/\r/g,"").split("\n");
  let paragraph=[];
