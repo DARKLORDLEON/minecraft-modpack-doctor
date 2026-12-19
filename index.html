@@ -3072,7 +3072,7 @@ function translate(){
  $("profileVisibility").options[0].text=x.public;$("profileVisibility").options[1].text=x.private;
  buttonLabel();
 }
-function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=mode!=="up";$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");}
+function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=true;$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");}
 function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","authModeSignIn","authModeSignUp"].forEach(id=>$(id).disabled=v);}
 async function loadProfile(u){
  for(let i=0;i<3;i++){const {data,error}=await db.from("profiles").select("username,display_name,bio,avatar_key,profile_visibility").eq("id",u.id).maybeSingle();if(!error&&data)return data;if(i<2)await new Promise(r=>setTimeout(r,250));}
@@ -3098,13 +3098,12 @@ $("authModeSignIn").addEventListener("click",()=>setMode("in"));$("authModeSignU
 $("profileAvatar").addEventListener("change",()=>{$("accountAvatarPreview").textContent=avatarMap[$("profileAvatar").value]||avatarMap.avatar_01;});
 $("accountAuthForm").addEventListener("submit",async e=>{
  e.preventDefault();if(busy||!db)return;
- const email=$("authEmail").value.trim(),password=$("authPassword").value,username=$("authUsername").value.trim().toLowerCase();
- if(mode==="up"&&!/^[a-z0-9_]{3,20}$/.test(username)){status("authStatus",t().badUser,true);return;}
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
  setBusy(true);status("authStatus","");
  try{
   if(mode==="up"){
    const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
-   if(data.session&&data.user){const {error:pe}=await db.from("profiles").update({username}).eq("id",data.user.id);if(pe)throw pe;await refresh(data.user);status("profileStatus",t().welcome);}
+   if(data.session&&data.user){await refresh(data.user);status("profileStatus",t().welcome);}
    else status("authStatus",t().created);
   }else{
    const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await refresh(data.user);status("profileStatus",t().welcome);
