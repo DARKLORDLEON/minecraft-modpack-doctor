@@ -120,6 +120,7 @@ button.quick-prompt:hover{background:#19483a}
 
 <div class="actions">
 <button id="analyze">Analyze Crash Log</button>
+<button class="secondary" id="demoLog" type="button">Try demo log</button>
 <button class="secondary" id="clear">Clear</button>
 </div>
 
@@ -169,7 +170,7 @@ subtitle:"Find and fix your Minecraft modpack problems.",
 heading:"Crash Log Analyzer",paste:"Paste your Minecraft crash log below:",
 placeholder:"Paste your crash log here...",upload:"Or upload a crash log file:",
 drop:"📁 Choose a file or drag it here",info:"Maximum file size: 2 MB. Supported formats: TXT and LOG.",
-analyze:"Analyze Crash Log",clear:"Clear",copy:"Copy Report",
+analyze:"Analyze Crash Log",demo:"Try demo log",clear:"Clear",copy:"Copy Report",
 initial:"Your analysis will appear here.",empty:"Please paste or upload a crash log first.",
 loaded:"File loaded successfully. Click Analyze Crash Log.",
 large:"File is too large. Maximum size is 2 MB.",
@@ -194,7 +195,7 @@ subtitle:"Minecraft mod paketi sorunlarını bul ve çöz.",
 heading:"Hata Kaydı Analizi",paste:"Minecraft hata kaydını buraya yapıştır:",
 placeholder:"Hata kaydını buraya yapıştır...",upload:"Veya hata kaydı dosyası yükle:",
 drop:"📁 Dosya seç veya buraya sürükle",info:"En fazla 2 MB. Desteklenen biçimler: TXT ve LOG.",
-analyze:"Hata Kaydını Analiz Et",clear:"Temizle",copy:"Raporu Kopyala",
+analyze:"Hata Kaydını Analiz Et",demo:"Örnek günlüğü dene",clear:"Temizle",copy:"Raporu Kopyala",
 initial:"Analiz sonucu burada görünecek.",empty:"Lütfen önce bir hata kaydı yapıştır veya yükle.",
 loaded:"Dosya yüklendi. Analiz Et butonuna bas.",
 large:"Dosya çok büyük. En fazla 2 MB olabilir.",
@@ -219,7 +220,7 @@ subtitle:"Finde und behebe Probleme mit deinem Minecraft-Modpack.",
 heading:"Crash-Log-Analyse",paste:"Füge dein Minecraft-Crash-Log hier ein:",
 placeholder:"Crash-Log hier einfügen...",upload:"Oder lade eine Crash-Log-Datei hoch:",
 drop:"📁 Datei auswählen oder hierher ziehen",info:"Maximal 2 MB. Unterstützte Formate: TXT und LOG.",
-analyze:"Crash-Log analysieren",clear:"Leeren",copy:"Bericht kopieren",
+analyze:"Crash-Log analysieren",demo:"Beispielprotokoll testen",clear:"Leeren",copy:"Bericht kopieren",
 initial:"Deine Analyse erscheint hier.",empty:"Bitte füge zuerst ein Crash-Log ein oder lade es hoch.",
 loaded:"Datei erfolgreich geladen. Klicke auf Analysieren.",
 large:"Datei zu groß. Maximal 2 MB.",invalid:"Bitte eine TXT- oder LOG-Datei hochladen.",
@@ -243,7 +244,7 @@ subtitle:"Trouvez et corrigez les problèmes de votre modpack Minecraft.",
 heading:"Analyse du journal de crash",paste:"Collez votre journal de crash Minecraft ici :",
 placeholder:"Collez votre journal ici...",upload:"Ou téléversez un fichier de journal :",
 drop:"📁 Choisir un fichier ou le déposer ici",info:"Taille maximale : 2 Mo. Formats : TXT et LOG.",
-analyze:"Analyser le journal",clear:"Effacer",copy:"Copier le rapport",
+analyze:"Analyser le journal",demo:"Essayer un journal démo",clear:"Effacer",copy:"Copier le rapport",
 initial:"Votre analyse apparaîtra ici.",empty:"Veuillez d'abord coller ou téléverser un journal.",
 loaded:"Fichier chargé. Cliquez sur Analyser.",
 large:"Fichier trop volumineux. Maximum : 2 Mo.",invalid:"Veuillez choisir un fichier TXT ou LOG.",
@@ -267,7 +268,7 @@ subtitle:"Encuentra y soluciona problemas de tu modpack de Minecraft.",
 heading:"Analizador de errores",paste:"Pega aquí el registro de errores de Minecraft:",
 placeholder:"Pega el registro aquí...",upload:"O sube un archivo de registro:",
 drop:"📁 Elige un archivo o arrástralo aquí",info:"Tamaño máximo: 2 MB. Formatos: TXT y LOG.",
-analyze:"Analizar registro",clear:"Limpiar",copy:"Copiar informe",
+analyze:"Analizar registro",demo:"Probar registro de ejemplo",clear:"Limpiar",copy:"Copiar informe",
 initial:"Tu análisis aparecerá aquí.",empty:"Primero pega o sube un registro.",
 loaded:"Archivo cargado. Haz clic en Analizar.",
 large:"Archivo demasiado grande. Máximo: 2 MB.",invalid:"Sube un archivo TXT o LOG.",
@@ -291,7 +292,7 @@ subtitle:"Находите и исправляйте проблемы сборк
 heading:"Анализ журнала ошибок",paste:"Вставьте журнал ошибок Minecraft:",
 placeholder:"Вставьте журнал сюда...",upload:"Или загрузите файл журнала:",
 drop:"📁 Выберите файл или перетащите его сюда",info:"Максимум 2 МБ. Форматы: TXT и LOG.",
-analyze:"Анализировать журнал",clear:"Очистить",copy:"Копировать отчёт",
+analyze:"Анализировать журнал",demo:"Попробовать пример журнала",clear:"Очистить",copy:"Копировать отчёт",
 initial:"Результат анализа появится здесь.",empty:"Сначала вставьте или загрузите журнал.",
 loaded:"Файл загружен. Нажмите «Анализировать».",
 large:"Файл слишком большой. Максимум 2 МБ.",invalid:"Загрузите файл TXT или LOG.",
@@ -346,6 +347,7 @@ function setLanguage(lang){
  };
  $("privacyNote").textContent=privacyCopy[lang]||privacyCopy.en;
  $("analyze").textContent=t.analyze;
+ $("demoLog").textContent=t.demo;
  $("clear").textContent=t.clear;
  $("copy").textContent=t.copy;
  $("footerLabel").textContent=t.footer;
@@ -529,6 +531,24 @@ patterns:[{name:"Конфликт зависимости или версии м�
 }
 };
 const langAliases={en:"en",tr:"tr",de:"de",fr:"fr",es:"es",ru:"ru"};
+const DEMO_LOG = `[DEMO ONLY — FICTIONAL EXAMPLE]
+[21:14:02] [main/INFO]: Loading Minecraft 1.20.1 with Fabric Loader 0.15.11
+[21:14:03] [main/INFO]: Loading 42 mods:
+[21:14:04] [main/ERROR]: Mod resolution encountered an incompatible mod set!
+net.fabricmc.loader.impl.FormattedException: Mod resolution failed!
+Caused by: net.fabricmc.loader.impl.discovery.ModResolutionException: Mod 'Example Adventure' requires version 2.0.0 or later of 'Example Library', but only 1.4.0 is present!
+Minecraft Version: 1.20.1
+Java Version: 17.0.8
+`;
+
+$("demoLog").addEventListener("click",()=>{
+ $("log").value=DEMO_LOG;
+ $("file").value="";
+ $("dropText").textContent=translations[language.value].drop;
+ currentReport=analyzeLog(DEMO_LOG);
+ $("result").textContent=currentReport;
+});
+
 function analyzeLog(raw){
  const lang=langAliases[language.value]||"en",d=diagnosticText[lang]||diagnosticText.en;
  const meta={
