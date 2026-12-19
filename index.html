@@ -2715,8 +2715,13 @@ let scannerLastReport="";
 function scannerText(key){const pack=scannerCopy[language.value]||scannerCopy.en;return pack[key]??scannerCopy.en[key]??key;}
 function renderScannerCopy(){
  const t=scannerCopy[language.value]||scannerCopy.en;
- const ids={navScanner:"nav",scannerKicker:"kicker",scannerHeading:"heading",scannerIntro:"intro",scannerPrivacy:"privacy",scannerChooseTitle:"choose",scannerFolderLabel:"folder",scannerFolderHint:"folderHint",scannerFilesLabel:"files",scannerFilesHint:"filesHint",scannerVersionLabel:"version",scannerLoaderLabel:"loader",scannerTargetLabel:"target",runScanner:"scan",clearScanner:"clear",scannerLimit:"limit",scannerResultsKicker:"report",scannerResultsTitle:"reportTitle",copyScannerReport:"copy",scannerInventoryTitle:"inventory",scannerDisclaimer:"disclaimer"};
+ const ids={navScanner:"nav",scannerKicker:"kicker",scannerHeading:"heading",scannerIntro:"intro",scannerPrivacy:"privacy",scannerChooseTitle:"choose",scannerFolderLabel:"folder",scannerFolderHint:"folderHint",scannerFilesLabel:"files",scannerFilesHint:"filesHint",scannerVersionLabel:"version",scannerLoaderLabel:"loader",scannerTargetLabel:"target",runScanner:"scan",clearScanner:"clear",scannerLimit:"limit",scannerResultsKicker:"report",scannerResultsTitle:"reportTitle",copyScannerReport:"copy",askScannerAI:"askAI",scannerInventoryTitle:"inventory",scannerDisclaimer:"disclaimer"};
+ ids.askScannerAI="askAI";
  Object.entries(ids).forEach(([id,key])=>{const node=$(id);if(node)node.textContent=t[key];});
+ const loaderOptions=$("scannerLoader").options;
+ if(loaderOptions.length>=5){loaderOptions[0].textContent=t.auto;loaderOptions[1].textContent="Fabric";loaderOptions[2].textContent="Forge";loaderOptions[3].textContent="NeoForge";loaderOptions[4].textContent="Quilt";}
+ const targetOptions=$("scannerTarget").options;
+ if(targetOptions.length>=3){targetOptions[0].textContent=t.both;targetOptions[1].textContent=t.client;targetOptions[2].textContent=t.server;}
  if(!scannerSelectedFiles.length)$("scannerSelection").textContent=t.none;
  if(!$("scannerResultsPanel").hidden)$("scannerStatus").textContent=t.success;
 }
@@ -2971,7 +2976,7 @@ $("copyScannerReport").addEventListener("click",async()=>{
 });
 $("askScannerAI").addEventListener("click",()=>{
  if(!scannerLastReport){setScannerStatus(scannerText("noFile"),"error");return;}
- const prompt="Please review this local Minecraft modpack scan. Separate confirmed findings from possible warnings, prioritize the most important issue, and give safe next steps. Do not assume a warning is a crash.\\n\\n"+scannerLastReport.slice(0,3600);
+ const prompt="Please review this local Minecraft modpack scan. Separate confirmed findings from possible warnings, prioritize the most important issue, and give safe next steps. Do not assume a warning is a crash.\n\n"+scannerLastReport.slice(0,3600);
  activateSiteTab("doctor",true);
  $("chatInput").value=prompt;
  $("sendChat").click();
