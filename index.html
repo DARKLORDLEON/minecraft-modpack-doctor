@@ -470,6 +470,70 @@ header{gap:22px}
 .bedrock-install-steps li:before{content:counter(bedrockstep,decimal-leading-zero);position:absolute;left:12px;top:10px;color:#78e4ae;font:900 10px ui-monospace,monospace}
 .bedrock-install-note{margin:13px 0 0;padding:11px 12px;border-radius:9px;background:rgba(99,240,173,.06);color:#9bb7bd;font-size:10px;line-height:1.6}
 
+
+/* Skin Studio: organized UV painting and interactive 3D viewport */
+.skin-editor-shell{padding:clamp(18px,3vw,28px);border:1px solid rgba(142,180,190,.15);border-radius:22px;background:linear-gradient(145deg,rgba(17,34,45,.98),rgba(9,20,30,.98));box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.skin-editor-layout{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:22px;align-items:stretch}
+.skin-paint-panel,.skin-preview-side{min-width:0}
+.skin-part-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.skin-part-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.skin-part-tab,.skin-layer-toggle,.skin-view-button{border:1px solid rgba(130,170,185,.2);border-radius:9px;background:#112633;color:#a9c1c9;padding:9px 11px;font-size:10px;font-weight:750;transition:background .16s,border-color .16s,color .16s}
+.skin-part-tab:hover,.skin-layer-toggle:hover,.skin-view-button:hover{border-color:rgba(111,232,176,.42);color:#e6fff1;background:#173342}
+.skin-part-tab.active,.skin-layer-toggle[aria-pressed=true]{background:rgba(97,232,169,.14);border-color:rgba(97,232,169,.48);color:#bdffda}
+.skin-layer-toggle{white-space:nowrap}
+.skin-canvas-wrap{width:min(100%,520px);border-radius:14px;background-color:#101f2c;background-image:linear-gradient(45deg,#1b303d 25%,transparent 25%),linear-gradient(-45deg,#1b303d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b303d 75%),linear-gradient(-45deg,transparent 75%,#1b303d 75%);background-size:26px 26px;background-position:0 0,0 13px,13px -13px,-13px 0;box-shadow:inset 0 0 0 1px rgba(160,202,211,.1)}
+#skinPaintView{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+.skin-data-canvas{display:none!important}
+.skin-canvas-wrap:after{display:none}
+.skin-preview-side{display:flex;gap:12px;align-items:stretch;padding:14px;border:1px solid rgba(136,184,194,.15);border-radius:16px;background:linear-gradient(180deg,rgba(13,28,39,.95),rgba(8,19,29,.95));text-align:left}
+.skin-preview-heading{display:flex;align-items:center;gap:8px;min-height:28px}
+.skin-preview-heading>b{font-size:13px;color:#e9f8f1}
+.skin-live-dot{width:7px;height:7px;border-radius:50%;background:#68eab0;box-shadow:0 0 12px rgba(104,234,176,.6)}
+.skin-preview-mode{margin-left:auto;color:#7797a2;font:800 8px ui-monospace,monospace;letter-spacing:1px}
+.skin-character-preview{position:relative;display:grid;place-items:center;min-height:420px;width:100%;overflow:hidden;border:1px solid rgba(136,184,194,.12);border-radius:13px;background:#101f2b}
+#skin3DCanvas{display:block;width:100%;height:auto;aspect-ratio:11/12;max-height:480px;object-fit:contain;image-rendering:pixelated;touch-action:none;cursor:grab}
+#skin3DCanvas.is-dragging{cursor:grabbing}
+.skin-drag-hint{position:absolute;left:12px;bottom:10px;padding:7px 9px;border:1px solid rgba(140,180,193,.18);border-radius:8px;background:rgba(5,15,23,.76);color:#9cb4bc;font:700 8px ui-monospace,monospace;pointer-events:none}
+.skin-view-controls{display:flex;justify-content:center;gap:8px}
+.skin-view-button{min-width:42px}
+.skin-view-button:nth-child(2){flex:1}
+.skin-preview-side>p{margin:0;color:#94aeb8;font-size:11px;line-height:1.7}
+.skin-preview-side .skin-tip{margin-top:auto;width:100%}
+.skin-tool-group{gap:7px}
+.skin-tool{border-radius:9px;padding:9px 12px}
+.skin-palette{gap:8px;margin:14px 0}
+.skin-palette button{width:26px;height:26px;min-width:26px;border-radius:8px}
+.skin-file-actions{gap:8px}
+.skin-file-actions button{border-radius:9px}
+.skin-editor-status{font-size:11px}
+.skin-editor-top h3{font-size:clamp(22px,3vw,28px);letter-spacing:-.7px}
+.skin-editor-top p{max-width:640px;font-size:12px}
+.wiki-card{border-color:rgba(137,175,187,.15);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.wiki-card:hover{transform:translateY(-2px);border-color:rgba(99,240,173,.3);box-shadow:0 14px 32px rgba(0,0,0,.18)}
+.wiki-art{height:176px;padding:18px;background-size:cover;background-position:center}
+.wiki-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.8;z-index:0}
+.wiki-art:before{z-index:1;animation:none;opacity:.6}
+.wiki-art:after{inset:0;width:auto;height:auto;left:0;top:0;border-radius:0;border:0;box-shadow:none;background:linear-gradient(0deg,rgba(4,14,20,.92),rgba(4,14,20,.06) 82%);z-index:1}
+.wiki-art-orb{right:20px;top:16px;animation:none;z-index:2}
+.wiki-art-label,.wiki-art-title{z-index:2}
+.wiki-art-title{font-size:23px}
+.wiki-card-copy{padding:19px}
+.wiki-card h3{font-size:18px;letter-spacing:-.35px}
+.wiki-card p{font-size:12px;line-height:1.8}
+.wiki-details{border-color:rgba(140,180,190,.14)}
+.wiki-details summary{padding:4px 0}
+.wiki-basics-grid{gap:14px}
+.wiki-basic-card{border-radius:16px;padding:20px;background:rgba(15,31,42,.58)}
+.nav-link,.future-tile,.feature-card,.hero-button{transition:color .18s,background .18s,border-color .18s,box-shadow .18s}
+.nav-link:hover{transform:none}
+.nav-link:hover span{transform:none;text-shadow:none}
+.nav-link span{transition:color .18s}
+.future-tile:hover{transform:none;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.wiki-read:hover span{transform:translateX(2px)}
+.wiki-art-orb,.wiki-art:before{animation:none!important}
+@media(max-width:900px){.skin-editor-layout{grid-template-columns:1fr}.skin-preview-side{max-width:none}.skin-character-preview{min-height:360px}#skin3DCanvas{max-height:420px}}
+@media(max-width:540px){.skin-editor-shell{padding:14px}.skin-part-toolbar{align-items:stretch}.skin-part-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.skin-part-tab{padding:9px 5px}.skin-layer-toggle{width:100%}.skin-character-preview{min-height:300px}#skin3DCanvas{max-height:340px}.skin-preview-side{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -613,16 +677,17 @@ header{gap:22px}
   <div class="skin-editor-layout">
    <div class="skin-paint-panel">
     <div class="skin-toolbar">
-     <div class="skin-tool-group"><button type="button" class="skin-tool active" id="skinBrush" data-skin-tool="brush">✎ <span id="skinBrushLabel">Brush</span></button><button type="button" class="skin-tool" id="skinEraser" data-skin-tool="eraser">▱ <span id="skinEraserLabel">Eraser</span></button><button type="button" class="skin-tool" id="skinUndo">↶ <span id="skinUndoLabel">Undo</span></button></div>
+     <div class="skin-tool-group"><button type="button" class="skin-tool active" id="skinBrush" data-skin-tool="brush">✎ <span id="skinBrushLabel">Brush</span></button><button type="button" class="skin-tool" id="skinEraser" data-skin-tool="eraser">▱ <span id="skinEraserLabel">Eraser</span></button><button type="button" class="skin-tool" id="skinFill" data-skin-tool="fill">▨ <span id="skinFillLabel">Fill</span></button><button type="button" class="skin-tool" id="skinPicker" data-skin-tool="picker">⌖ <span id="skinPickerLabel">Pick</span></button><button type="button" class="skin-tool" id="skinUndo">↶ <span id="skinUndoLabel">Undo</span></button></div>
      <label class="skin-color-control"><span id="skinColorLabel">Color</span><input type="color" id="skinColor" value="#58b58a" aria-label="Choose skin color"></label><label class="skin-color-control"><span id="skinBrushSizeLabel">Size</span><select id="skinBrushSize"><option value="1">1 px</option><option value="2">2 px</option><option value="4">4 px</option></select></label>
     </div>
     <div class="skin-palette" aria-label="Quick color palette"><button type="button" data-skin-color="#243447" style="--swatch:#243447" aria-label="Deep blue"></button><button type="button" data-skin-color="#58b58a" style="--swatch:#58b58a" aria-label="Mint green"></button><button type="button" data-skin-color="#e6b88a" style="--swatch:#e6b88a" aria-label="Warm skin tone"></button><button type="button" data-skin-color="#eee7d5" style="--swatch:#eee7d5" aria-label="Cream"></button><button type="button" data-skin-color="#876bd1" style="--swatch:#876bd1" aria-label="Violet"></button><button type="button" data-skin-color="#db795e" style="--swatch:#db795e" aria-label="Coral"></button><button type="button" data-skin-color="#111820" style="--swatch:#111820" aria-label="Black"></button><button type="button" data-skin-color="#ffffff" style="--swatch:#ffffff" aria-label="White"></button></div>
-    <div class="skin-canvas-wrap"><canvas id="skinCanvas" width="64" height="64" aria-label="Editable 64 by 64 Minecraft skin texture"></canvas></div>
-    <div class="skin-canvas-caption"><span id="skinCanvasCaption">64 × 64 PNG texture</span><span id="skinPixelHint">Tap or drag to paint</span></div>
-    <div class="skin-file-actions"><button type="button" class="secondary" id="skinImportButton">↑ <span id="skinImportLabel">Import PNG</span></button><input type="file" id="skinImportFile" accept="image/png,.png" hidden><button type="button" class="secondary" id="skinClearButton">⌫ <span id="skinClearLabel">Clear</span></button><button type="button" class="secondary" id="skinTemplateButton">↺ <span id="skinTemplateLabel">Reset template</span></button><button type="button" id="skinExportButton">↓ <span id="skinExportLabel">Export PNG</span></button></div>
+    <div class="skin-part-toolbar"><div class="skin-part-tabs" role="group" aria-label="Choose body part"><button type="button" class="skin-part-tab active" data-skin-part="head" aria-pressed="true">Head</button><button type="button" class="skin-part-tab" data-skin-part="body" aria-pressed="false">Torso</button><button type="button" class="skin-part-tab" data-skin-part="rightArm" aria-pressed="false">Right arm</button><button type="button" class="skin-part-tab" data-skin-part="leftArm" aria-pressed="false">Left arm</button><button type="button" class="skin-part-tab" data-skin-part="rightLeg" aria-pressed="false">Right leg</button><button type="button" class="skin-part-tab" data-skin-part="leftLeg" aria-pressed="false">Left leg</button></div><button type="button" class="skin-layer-toggle" id="skinLayerToggle" aria-pressed="false">Base layer</button></div>
+    <div class="skin-canvas-wrap"><canvas id="skinPaintView" width="64" height="64" aria-label="Selected Minecraft skin body part texture"></canvas><canvas id="skinCanvas" class="skin-data-canvas" width="64" height="64" aria-hidden="true"></canvas></div>
+    <div class="skin-canvas-caption"><span id="skinCanvasCaption">Selected body part · UV faces</span><span id="skinPixelHint">Tap or drag to paint</span></div>
+    <div class="skin-file-actions"><button type="button" class="secondary" id="skinImportButton">↑ <span id="skinImportLabel">Import PNG</span></button><input type="file" id="skinImportFile" accept="image/png,.png" hidden><button type="button" class="secondary" id="skinClearPartButton">⌫ <span id="skinClearPartLabel">Clear part</span></button><button type="button" class="secondary" id="skinClearButton">× <span id="skinClearLabel">Clear all</span></button><button type="button" class="secondary" id="skinTemplateButton">↺ <span id="skinTemplateLabel">Reset template</span></button><button type="button" id="skinExportButton">↓ <span id="skinExportLabel">Export PNG</span></button></div>
     <p class="skin-editor-status" id="skinEditorStatus" role="status" aria-live="polite">Your skin is ready to edit.</p>
    </div>
-   <aside class="skin-preview-side"><div class="skin-character-preview"><canvas id="skinPreviewCanvas" width="32" height="64" aria-label="Front view character preview"></canvas></div><b id="skinCharacterPreviewLabel">Character preview</b><p id="skinPreviewHelp">This front preview updates as you paint. Select Classic or Slim for the model type you will choose when using the skin in Minecraft.</p><div class="skin-tip"><span>ⓘ</span><p id="skinFormatTip">Java Edition skins use a 64 × 64 PNG. The model type is selected separately in the Minecraft launcher.</p></div></aside>
+   <aside class="skin-preview-side"><div class="skin-preview-heading"><span class="skin-live-dot"></span><b id="skinCharacterPreviewLabel">Live 3D preview</b><span class="skin-preview-mode">3D VIEWPORT</span></div><div class="skin-character-preview"><canvas id="skin3DCanvas" width="440" height="480" aria-label="Rotatable three dimensional Minecraft character preview"></canvas><canvas id="skinPreviewCanvas" width="32" height="64" hidden aria-hidden="true"></canvas><span class="skin-drag-hint" id="skinDragHint">Drag to rotate · Scroll to zoom</span></div><div class="skin-view-controls"><button type="button" class="skin-view-button" id="skinRotateLeft" aria-label="Rotate left">↶</button><button type="button" class="skin-view-button" id="skinResetView">Reset view</button><button type="button" class="skin-view-button" id="skinRotateRight" aria-label="Rotate right">↷</button></div><p id="skinPreviewHelp">Your character updates while you paint. Drag the model to inspect every side.</p><div class="skin-tip"><span>ⓘ</span><p id="skinFormatTip">Export a 64 × 64 PNG skin. Choose Classic or Slim to match the arm model.</p></div></aside>
   </div>
  </div>
 </section></div></section>
@@ -916,12 +981,12 @@ const hubTranslations={
 };
 
 const WIKI_PACK_FACTS={
- dawncraft:{category:"rpg",version:"Minecraft 1.18.2 · Forge",release:"2.0.16_hf · 20 Nov 2025",source:"https://www.curseforge.com/minecraft/modpacks/dawn-craft",art:"dawn-art"},
- bettermc:{category:"vanilla",version:"Multiple BMC editions and loaders",release:"BMC6: 26.1.2 · BMC2/BMC4: 1.20.1",source:"https://www.curseforge.com/minecraft/modpacks/better-mc-bmc6",art:"better-art"},
- atm10:{category:"tech",version:"Minecraft 1.21.1 · NeoForge",release:"ATM10 8.7 · 8 Dec 2026",source:"https://www.curseforge.com/minecraft/modpacks/all-the-mods-10",art:"atm-art"},
- prominence:{category:"rpg",version:"Minecraft 1.20.1 · Fabric",release:"Hasturian Era 4.2.0 · 16 Dec 2026",source:"https://www.curseforge.com/minecraft/modpacks/prominence-2-hasturian-era",art:"prominence-art"},
- createab:{category:"tech",version:"Minecraft 1.16.5 · Forge",release:"Version 1.3 · 15 Dec 2021",source:"https://www.curseforge.com/minecraft/modpacks/create-above-and-beyond",art:"create-art"},
- rlcraft:{category:"hardcore",version:"Minecraft 1.12.2 · Forge",release:"RLCraft 2.9.3 · 27 Jun 2023",source:"https://www.curseforge.com/minecraft/modpacks/rlcraft",art:"rlcraft-art"}
+ dawncraft:{category:"rpg",version:"Minecraft 1.18.2 · Forge",release:"2.0.16_hf · 20 Nov 2025",source:"https://www.curseforge.com/minecraft/modpacks/dawn-craft",art:"dawn-art",image:"https://media.forgecdn.net/attachments/640/504/thedemonsgallows.png"},
+ bettermc:{category:"vanilla",version:"Multiple BMC editions and loaders",release:"BMC6: 26.1.2 · BMC2/BMC4: 1.20.1",source:"https://www.curseforge.com/minecraft/modpacks/better-mc-bmc6",art:"better-art",image:"https://i.imgur.com/2dfbMVK.png"},
+ atm10:{category:"tech",version:"Minecraft 1.21.1 · NeoForge",release:"ATM10 8.7 · 8 Dec 2026",source:"https://www.curseforge.com/minecraft/modpacks/all-the-mods-10",art:"atm-art",image:"https://media.forgecdn.net/attachments/980/939/2024-10-02_23.png"},
+ prominence:{category:"rpg",version:"Minecraft 1.20.1 · Fabric",release:"Hasturian Era 4.2.0 · 16 Dec 2026",source:"https://www.curseforge.com/minecraft/modpacks/prominence-2-hasturian-era",art:"prominence-art",image:"https://media.forgecdn.net/attachments/1849/685/1-webp.webp"},
+ createab:{category:"tech",version:"Minecraft 1.16.5 · Forge",release:"Version 1.3 · 15 Dec 2021",source:"https://www.curseforge.com/minecraft/modpacks/create-above-and-beyond",art:"create-art",image:"https://i.imgur.com/BT5KSpz.png"},
+ rlcraft:{category:"hardcore",version:"Minecraft 1.12.2 · Forge",release:"RLCraft 2.9.3 · 27 Jun 2023",source:"https://www.curseforge.com/minecraft/modpacks/rlcraft",art:"rlcraft-art",image:"https://bisecthosting.com/images/CF/RLCraft/BH_RL_Header.webp"}
 };
 const wikiCatalogTranslations={
  en:{
@@ -1055,7 +1120,8 @@ function renderWikiCatalog(lang){
   const orb=document.createElement("span");orb.className="wiki-art-orb";orb.textContent=pack.id==="dawncraft"?"✦":pack.id==="bettermc"?"☘":pack.id==="atm10"?"⚙":pack.id==="prominence"?"✧":pack.id==="createab"?"⌘":"▣";
   const artLabel=document.createElement("span");artLabel.className="wiki-art-label";artLabel.textContent=pack.tag;
   const artTitle=document.createElement("span");artTitle.className="wiki-art-title";artTitle.textContent=pack.title;
-  art.append(orb,artLabel,artTitle);
+  const cover=document.createElement("img");cover.className="wiki-art-image";cover.src=fact.image;cover.alt=pack.title+" artwork";cover.loading="lazy";cover.decoding="async";cover.referrerPolicy="no-referrer";cover.addEventListener("error",()=>cover.remove(),{once:true});
+  art.append(cover,orb,artLabel,artTitle);
   const copy=document.createElement("div");copy.className="wiki-card-copy";
   const meta=document.createElement("div");meta.className="wiki-meta";
   const category=document.createElement("span");category.textContent=pack.tag;
@@ -1230,6 +1296,7 @@ function setLanguage(lang){
  $("clearChat").textContent=extras[3];
  updateLandingCopy(lang);
  updateHubCopy(lang);
+ if(typeof renderSkinEditorLabels==="function")renderSkinEditorLabels(lang);
  if(typeof renderCreatorDrafts==="function")renderCreatorDrafts();
  if(typeof setCreatorStatus==="function")setCreatorStatus(creatorStatusKey,creatorStatusCustom);
  if(typeof skinStatus==="function")skinStatus(currentSkinStatusKey);
@@ -1988,6 +2055,12 @@ const skinCanvas=$("skinCanvas");
 const skinCtx=skinCanvas.getContext("2d",{willReadFrequently:true});
 const skinPreview=$("skinPreviewCanvas");
 const previewCtx=skinPreview.getContext("2d");
+const skinPaintView=$("skinPaintView");
+const skinPaintCtx=skinPaintView.getContext("2d");
+const skin3DCanvas=$("skin3DCanvas");
+const skin3DCtx=skin3DCanvas.getContext("2d");
+let activeSkinPart="head",activeSkinLayer="base",skinShowOuter=false,skinViewLayout={};
+let skinYaw=-.42,skinPitch=.07,skinZoom=1,skinRotating=false,skinPointerX=0,skinPointerY=0;
 let skinTool="brush";
 let skinDrawing=false;
 let skinStrokeSaved=false;
@@ -1998,19 +2071,163 @@ function skinStatus(key){
  const table=tabTranslations[language.value]||tabTranslations.en;
  $("skinEditorStatus").textContent=table[key]||tabTranslations.en[key]||"";
 }
-function drawSkinPreview(){
- previewCtx.clearRect(0,0,32,64);
- previewCtx.imageSmoothingEnabled=false;
- const armWidth=$("skinModel").value==="slim"?3:4;
- const destWidth=armWidth*2;
- const leftDestX=Math.floor((32-destWidth)/2)-8;
- const rightDestX=32-leftDestX-destWidth;
- previewCtx.drawImage(skinCanvas,8,8,8,8,8,0,16,16);
- previewCtx.drawImage(skinCanvas,20,20,8,12,8,16,16,24);
- previewCtx.drawImage(skinCanvas,44,20,armWidth,12,leftDestX,16,destWidth,24);
- previewCtx.drawImage(skinCanvas,36,52,armWidth,12,rightDestX,16,destWidth,24);
- previewCtx.drawImage(skinCanvas,4,20,4,12,8,40,8,24);
- previewCtx.drawImage(skinCanvas,20,52,4,12,16,40,8,24);
+function getSkinPartRegion(){
+ const regions={
+  head:{base:{x:0,y:0,w:32,h:16},outer:{x:32,y:0,w:32,h:16}},
+  body:{base:{x:16,y:16,w:24,h:16},outer:{x:16,y:32,w:24,h:16}},
+  rightArm:{base:{x:40,y:16,w:16,h:16},outer:{x:40,y:32,w:16,h:16}},
+  leftArm:{base:{x:32,y:48,w:16,h:16},outer:{x:48,y:48,w:16,h:16}},
+  rightLeg:{base:{x:0,y:16,w:16,h:16},outer:{x:0,y:32,w:16,h:16}},
+  leftLeg:{base:{x:16,y:48,w:16,h:16},outer:{x:0,y:48,w:16,h:16}}
+ };
+ return regions[activeSkinPart][activeSkinLayer];
+}
+function renderSkinEditorLabels(lang){
+ const labels={
+  en:{head:"Head",body:"Torso",rightArm:"Right arm",leftArm:"Left arm",rightLeg:"Right leg",leftLeg:"Left leg",base:"Base layer",outer:"Outer layer",drag:"Drag to rotate · Scroll to zoom",clearPart:"Clear part",clearAll:"Clear all",fill:"Fill",picker:"Pick",studioStatus:"SKIN STUDIO · LIVE 3D PREVIEW"},
+  tr:{head:"Kafa",body:"Gövde",rightArm:"Sağ kol",leftArm:"Sol kol",rightLeg:"Sağ bacak",leftLeg:"Sol bacak",base:"Alt katman",outer:"Dış katman",drag:"Döndürmek için sürükle · Yakınlaştırmak için tekerlek",clearPart:"Parçayı temizle",clearAll:"Tümünü temizle",fill:"Doldur",picker:"Renk seç",studioStatus:"SKIN STUDIO · CANLI 3D ÖNİZLEME"},
+  de:{head:"Kopf",body:"Torso",rightArm:"Rechter Arm",leftArm:"Linker Arm",rightLeg:"Rechtes Bein",leftLeg:"Linkes Bein",base:"Basisebene",outer:"Außenebene",drag:"Ziehen zum Drehen · Scrollen zum Zoomen",clearPart:"Teil leeren",clearAll:"Alles leeren",fill:"Füllen",picker:"Farbe wählen",studioStatus:"SKIN-STUDIO · LIVE-3D-VORSCHAU"},
+  fr:{head:"Tête",body:"Torse",rightArm:"Bras droit",leftArm:"Bras gauche",rightLeg:"Jambe droite",leftLeg:"Jambe gauche",base:"Couche de base",outer:"Couche externe",drag:"Glisser pour tourner · Défiler pour zoomer",clearPart:"Effacer la partie",clearAll:"Tout effacer",fill:"Remplir",picker:"Pipette",studioStatus:"ATELIER DE SKINS · APERÇU 3D"},
+  es:{head:"Cabeza",body:"Torso",rightArm:"Brazo derecho",leftArm:"Brazo izquierdo",rightLeg:"Pierna derecha",leftLeg:"Pierna izquierda",base:"Capa base",outer:"Capa exterior",drag:"Arrastra para girar · Desplaza para zoom",clearPart:"Borrar parte",clearAll:"Borrar todo",fill:"Rellenar",picker:"Selector",studioStatus:"SKIN STUDIO · VISTA 3D EN VIVO"},
+  ru:{head:"Голова",body:"Торс",rightArm:"Правая рука",leftArm:"Левая рука",rightLeg:"Правая нога",leftLeg:"Левая нога",base:"Основной слой",outer:"Внешний слой",drag:"Тяни для поворота · Прокрутка для масштаба",clearPart:"Очистить часть",clearAll:"Очистить всё",fill:"Заливка",picker:"Пипетка",studioStatus:"SKIN STUDIO · 3D-ПРЕДПРОСМОТР"}
+ };
+ const t=labels[lang]||labels.en;
+ document.querySelectorAll("[data-skin-part]").forEach(button=>{
+  button.textContent=t[button.dataset.skinPart]||button.dataset.skinPart;
+  const active=button.dataset.skinPart===activeSkinPart;
+  button.classList.toggle("active",active);button.setAttribute("aria-pressed",active?"true":"false");
+ });
+ $("skinLayerToggle").textContent=t[activeSkinLayer];
+ $("skinLayerToggle").setAttribute("aria-pressed",activeSkinLayer==="outer"?"true":"false");
+ $("skinDragHint").textContent=t.drag;
+ $("skinClearPartLabel").textContent=t.clearPart;
+ $("skinClearLabel").textContent=t.clearAll;
+ $("skinFillLabel").textContent=t.fill;
+ $("skinPickerLabel").textContent=t.picker;
+ $("skinPageStatus").textContent=t.studioStatus;
+}
+function drawSkinPaintView(){
+ const region=getSkinPartRegion();
+ const scale=Math.min(64/region.w,64/region.h);
+ const displayW=region.w*scale,displayH=region.h*scale;
+ const offsetX=(64-displayW)/2,offsetY=(64-displayH)/2;
+ skinViewLayout={...region,scale,offsetX,offsetY,displayW,displayH};
+ skinPaintCtx.clearRect(0,0,64,64);
+ skinPaintCtx.imageSmoothingEnabled=false;
+ skinPaintCtx.drawImage(skinCanvas,region.x,region.y,region.w,region.h,offsetX,offsetY,displayW,displayH);
+ skinPaintCtx.save();
+ skinPaintCtx.strokeStyle="rgba(200,235,228,.2)";skinPaintCtx.lineWidth=.045;
+ for(let x=0;x<=region.w;x++){const px=offsetX+x*scale;skinPaintCtx.beginPath();skinPaintCtx.moveTo(px,offsetY);skinPaintCtx.lineTo(px,offsetY+displayH);skinPaintCtx.stroke();}
+ for(let y=0;y<=region.h;y++){const py=offsetY+y*scale;skinPaintCtx.beginPath();skinPaintCtx.moveTo(offsetX,py);skinPaintCtx.lineTo(offsetX+displayW,py);skinPaintCtx.stroke();}
+ skinPaintCtx.strokeStyle="rgba(112,245,183,.82)";skinPaintCtx.lineWidth=.16;skinPaintCtx.strokeRect(offsetX,offsetY,displayW,displayH);
+ skinPaintCtx.restore();
+}
+function drawSkinPreview(){drawSkinPaintView();drawSkin3D();}
+function drawSkin3D(){
+ const ctx=skin3DCtx,w=skin3DCanvas.width,h=skin3DCanvas.height;
+ if(!ctx)return;
+ ctx.clearRect(0,0,w,h);
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#142936");bg.addColorStop(.55,"#0d1c28");bg.addColorStop(1,"#101f2a");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(w*.5,h*.48,10,w*.5,h*.48,210);glow.addColorStop(0,"rgba(94,231,166,.16)");glow.addColorStop(1,"rgba(94,231,166,0)");
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.translate(w/2,h*.88);ctx.scale(1,.28);ctx.fillStyle="rgba(0,0,0,.34)";ctx.beginPath();ctx.ellipse(0,0,95,38,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ const modelWidth=$("skinModel").value==="slim"?3:4;
+ const parts=[
+  {name:"head",x:0,y:18,z:0,w:8,h:8,d:8,outer:{front:[40,8,8,8],back:[56,8,8,8],right:[32,8,8,8],left:[48,8,8,8],top:[40,0,8,8],bottom:[48,0,8,8]},base:{front:[8,8,8,8],back:[24,8,8,8],right:[0,8,8,8],left:[16,8,8,8],top:[8,0,8,8],bottom:[16,0,8,8]}},
+  {name:"body",x:0,y:8,z:0,w:8,h:12,d:4,outer:{front:[20,36,8,12],back:[32,36,8,12],right:[16,36,4,12],left:[28,36,4,12],top:[20,32,8,4],bottom:[28,32,8,4]},base:{front:[20,20,8,12],back:[32,20,8,12],right:[16,20,4,12],left:[28,20,4,12],top:[20,16,8,4],bottom:[28,16,8,4]}},
+  {name:"rightArm",x:6,y:8,z:0,w:modelWidth,h:12,d:4,outer:{front:[44,36,modelWidth,12],back:[52,36,modelWidth,12],right:[40,36,4,12],left:[48,36,4,12],top:[44,32,4,4],bottom:[48,32,4,4]},base:{front:[44,20,modelWidth,12],back:[52,20,modelWidth,12],right:[40,20,4,12],left:[48,20,4,12],top:[44,16,4,4],bottom:[48,16,4,4]}},
+  {name:"leftArm",x:-6,y:8,z:0,w:modelWidth,h:12,d:4,outer:{front:[52,52,modelWidth,12],back:[60,52,modelWidth,12],right:[48,52,4,12],left:[56,52,4,12],top:[52,48,4,4],bottom:[56,48,4,4]},base:{front:[20,52,modelWidth,12],back:[28,52,modelWidth,12],right:[16,52,4,12],left:[24,52,4,12],top:[20,48,4,4],bottom:[24,48,4,4]}},
+  {name:"rightLeg",x:2,y:-4,z:0,w:4,h:12,d:4,outer:{front:[4,36,4,12],back:[12,36,4,12],right:[0,36,4,12],left:[8,36,4,12],top:[4,32,4,4],bottom:[8,32,4,4]},base:{front:[4,20,4,12],back:[12,20,4,12],right:[0,20,4,12],left:[8,20,4,12],top:[4,16,4,4],bottom:[8,16,4,4]}},
+  {name:"leftLeg",x:-2,y:-4,z:0,w:4,h:12,d:4,outer:{front:[4,52,4,12],back:[12,52,4,12],right:[0,52,4,12],left:[8,52,4,12],top:[4,48,4,4],bottom:[8,48,4,4]},base:{front:[20,52,4,12],back:[28,52,4,12],right:[16,52,4,12],left:[24,52,4,12],top:[20,48,4,4],bottom:[24,48,4,4]}}
+ ];
+ const facesFor=(p,layer)=>{
+  const b=layer==="outer"?{w:p.w+.38,h:p.h+.38,d:p.d+.38}:{w:p.w,h:p.h,d:p.d};
+  const x=p.x,y=p.y,z=p.z,hw=b.w/2,hh=b.h/2,hd=b.d/2,u=p[layer];
+  const defs=[
+   ["front",[[x-hw,y+hh,z+hd],[x+hw,y+hh,z+hd],[x+hw,y-hh,z+hd],[x-hw,y-hh,z+hd]],u.front,"rgba(0,0,0,.015)"],
+   ["back",[[x+hw,y+hh,z-hd],[x-hw,y+hh,z-hd],[x-hw,y-hh,z-hd],[x+hw,y-hh,z-hd]],u.back,"rgba(0,0,0,.16)"],
+   ["right",[[x+hw,y+hh,z+hd],[x+hw,y+hh,z-hd],[x+hw,y-hh,z-hd],[x+hw,y-hh,z+hd]],u.right,"rgba(0,0,0,.18)"],
+   ["left",[[x-hw,y+hh,z-hd],[x-hw,y+hh,z+hd],[x-hw,y-hh,z+hd],[x-hw,y-hh,z-hd]],u.left,"rgba(0,0,0,.10)"],
+   ["top",[[x-hw,y+hh,z+hd],[x+hw,y+hh,z+hd],[x+hw,y+hh,z-hd],[x-hw,y+hh,z-hd]],u.top,"rgba(255,255,255,.08)"],
+   ["bottom",[[x-hw,y-hh,z-hd],[x+hw,y-hh,z-hd],[x+hw,y-hh,z+hd],[x-hw,y-hh,z+hd]],u.bottom,"rgba(0,0,0,.24)"]
+  ];
+  return defs.map(([name,points,uv,shade])=>({name,points,uv,shade,layer}));
+ };
+ const project=point=>{
+  const [x,y,z]=point,cy=Math.cos(skinYaw),sy=Math.sin(skinYaw),cp=Math.cos(skinPitch),sp=Math.sin(skinPitch);
+  const rx=x*cy+z*sy,rz=-x*sy+z*cy,ry=y*cp-rz*sp,depth=y*sp+rz*cp;
+  const perspective=180/(180-depth);
+  const scale=11.1*perspective*skinZoom;
+  return {x:w/2+rx*scale,y:h*.49-(ry-6)*scale,z:depth};
+ };
+ const queue=[];
+ parts.forEach(p=>{
+  facesFor(p,"base").forEach(face=>queue.push(face));
+  if(skinShowOuter)facesFor(p,"outer").forEach(face=>queue.push(face));
+ });
+ queue.forEach(face=>{face.projected=face.points.map(project);face.depth=face.projected.reduce((sum,p)=>sum+p.z,0)/4;});
+ queue.sort((a,b)=>a.depth-b.depth);
+ ctx.imageSmoothingEnabled=false;
+ queue.forEach(face=>{
+  const uv=face.uv;if(!uv)return;
+  const points=face.projected,p0=points[0],p1=points[1],p3=points[3],sw=uv[2],sh=uv[3];
+  if(!sw||!sh)return;
+  const a=(p1.x-p0.x)/sw,b=(p1.y-p0.y)/sw,c=(p3.x-p0.x)/sh,d=(p3.y-p0.y)/sh;
+  const e=p0.x-a*uv[0]-c*uv[1],f=p0.y-b*uv[0]-d*uv[1];
+  ctx.save();ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+  for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
+  ctx.closePath();ctx.clip();ctx.setTransform(a,b,c,d,e,f);ctx.drawImage(skinCanvas,0,0,64,64);ctx.restore();
+  ctx.save();ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+  for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
+  ctx.closePath();ctx.fillStyle=face.shade;ctx.fill();ctx.strokeStyle="rgba(3,12,18,.48)";ctx.lineWidth=.85;ctx.stroke();ctx.restore();
+ });
+}
+function skinPointFromEvent(event){
+ const rect=skinPaintView.getBoundingClientRect();
+ const viewX=(event.clientX-rect.left)/rect.width*64,viewY=(event.clientY-rect.top)/rect.height*64,layout=skinViewLayout;
+ if(viewX<layout.offsetX||viewY<layout.offsetY||viewX>=layout.offsetX+layout.displayW||viewY>=layout.offsetY+layout.displayH)return null;
+ return {x:layout.x+Math.min(layout.w-1,Math.floor((viewX-layout.offsetX)/layout.scale)),y:layout.y+Math.min(layout.h-1,Math.floor((viewY-layout.offsetY)/layout.scale))};
+}
+function floodFillSkinAt(x,y){
+ const image=skinCtx.getImageData(0,0,64,64),data=image.data,start=(y*64+x)*4;
+ const target=[data[start],data[start+1],data[start+2],data[start+3]],color=$("skinColor").value;
+ const parsed=[parseInt(color.slice(1,3),16),parseInt(color.slice(3,5),16),parseInt(color.slice(5,7),16),255];
+ if(target.every((v,i)=>v===parsed[i]))return;
+ const seen=new Uint8Array(4096),stack=[y*64+x];
+ while(stack.length){
+  const index=stack.pop();if(index<0||index>=4096||seen[index])continue;seen[index]=1;
+  const pos=index*4;
+  if(data[pos]!==target[0]||data[pos+1]!==target[1]||data[pos+2]!==target[2]||data[pos+3]!==target[3])continue;
+  data[pos]=parsed[0];data[pos+1]=parsed[1];data[pos+2]=parsed[2];data[pos+3]=parsed[3];
+  const px=index%64,py=Math.floor(index/64);
+  if(px>0)stack.push(index-1);if(px<63)stack.push(index+1);if(py>0)stack.push(index-64);if(py<63)stack.push(index+64);
+ }
+ skinCtx.putImageData(image,0,0);
+}
+function paintSkinPoint(x,y){
+ const size=Number($("skinBrushSize").value)||1,offset=Math.floor((size-1)/2);
+ if(skinTool==="eraser")skinCtx.clearRect(x-offset,y-offset,size,size);
+ else{skinCtx.fillStyle=$("skinColor").value;skinCtx.fillRect(x-offset,y-offset,size,size);}
+}
+function paintSkinAt(event){
+ const point=skinPointFromEvent(event);if(!point)return;
+ if(skinTool==="fill"){floodFillSkinAt(point.x,point.y);drawSkinPreview();return;}
+ if(skinTool==="picker"){
+  const pixel=skinCtx.getImageData(point.x,point.y,1,1).data;
+  $("skinColor").value="#"+[pixel[0],pixel[1],pixel[2]].map(v=>v.toString(16).padStart(2,"0")).join("");
+  setSkinTool("brush");return;
+ }
+ if(lastSkinPoint){
+  let x0=lastSkinPoint.x,y0=lastSkinPoint.y;
+  const dx=Math.abs(point.x-x0),dy=Math.abs(point.y-y0),sx=x0<point.x?1:-1,sy=y0<point.y?1:-1;
+  let error=dx-dy;
+  while(x0!==point.x||y0!==point.y){
+   const twice=2*error;if(twice>-dy){error-=dy;x0+=sx;}if(twice<dx){error+=dx;y0+=sy;}
+   paintSkinPoint(x0,y0);
+  }
+ }else paintSkinPoint(point.x,point.y);
+ lastSkinPoint=point;drawSkinPreview();
 }
 function saveSkinUndo(){
  try{
@@ -2077,21 +2294,37 @@ function restoreSkinFromBrowser(){
   return true;
  }catch{return false;}
 }
-skinCanvas.addEventListener("pointerdown",event=>{
+skinPaintView.addEventListener("pointerdown",event=>{
  if(event.button!==0&&event.pointerType==="mouse")return;
- event.preventDefault();
- skinDrawing=true;skinStrokeSaved=false;lastSkinPoint=null;
+ event.preventDefault();skinDrawing=true;skinStrokeSaved=false;lastSkinPoint=null;
  if(!skinStrokeSaved){saveSkinUndo();skinStrokeSaved=true;}
- skinCanvas.setPointerCapture(event.pointerId);
- paintSkinAt(event);
+ skinPaintView.setPointerCapture(event.pointerId);paintSkinAt(event);
 });
-skinCanvas.addEventListener("pointermove",event=>{
- if(!skinDrawing)return;
+skinPaintView.addEventListener("pointermove",event=>{
+ if(!skinDrawing||skinTool==="fill"||skinTool==="picker")return;
  event.preventDefault();paintSkinAt(event);
 });
 function finishSkinStroke(){if(skinDrawing)saveSkinToBrowser();skinDrawing=false;skinStrokeSaved=false;lastSkinPoint=null;}
-skinCanvas.addEventListener("pointerup",finishSkinStroke);
-skinCanvas.addEventListener("pointercancel",finishSkinStroke);
+skinPaintView.addEventListener("pointerup",finishSkinStroke);
+skinPaintView.addEventListener("pointercancel",finishSkinStroke);
+document.querySelectorAll("[data-skin-part]").forEach(button=>button.addEventListener("click",()=>{
+ activeSkinPart=button.dataset.skinPart;document.querySelectorAll("[data-skin-part]").forEach(tab=>{const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-pressed",active?"true":"false");});drawSkinPreview();
+}));
+$("skinLayerToggle").addEventListener("click",()=>{
+ activeSkinLayer=activeSkinLayer==="base"?"outer":"base";skinShowOuter=activeSkinLayer==="outer";renderSkinEditorLabels(language.value);drawSkinPreview();
+});
+$("skinRotateLeft").addEventListener("click",()=>{skinYaw-=Math.PI/6;drawSkin3D();});
+$("skinRotateRight").addEventListener("click",()=>{skinYaw+=Math.PI/6;drawSkin3D();});
+$("skinResetView").addEventListener("click",()=>{skinYaw=-.42;skinPitch=.07;skinZoom=1;drawSkin3D();});
+skin3DCanvas.addEventListener("pointerdown",event=>{skinRotating=true;skinPointerX=event.clientX;skinPointerY=event.clientY;skin3DCanvas.setPointerCapture(event.pointerId);skin3DCanvas.classList.add("is-dragging");});
+skin3DCanvas.addEventListener("pointermove",event=>{
+ if(!skinRotating)return;
+ const dx=event.clientX-skinPointerX,dy=event.clientY-skinPointerY;skinPointerX=event.clientX;skinPointerY=event.clientY;
+ skinYaw+=dx*.012;skinPitch=Math.max(-.8,Math.min(.8,skinPitch+dy*.009));drawSkin3D();
+});
+function stopSkinRotate(){skinRotating=false;skin3DCanvas.classList.remove("is-dragging");}
+skin3DCanvas.addEventListener("pointerup",stopSkinRotate);skin3DCanvas.addEventListener("pointercancel",stopSkinRotate);
+skin3DCanvas.addEventListener("wheel",event=>{event.preventDefault();skinZoom=Math.max(.75,Math.min(1.3,skinZoom+(event.deltaY<0?.06:-.06)));drawSkin3D();},{passive:false});
 document.querySelectorAll("[data-skin-tool]").forEach(button=>button.addEventListener("click",()=>setSkinTool(button.dataset.skinTool)));
 document.querySelectorAll("[data-skin-color]").forEach(button=>button.addEventListener("click",()=>{
  $("skinColor").value=button.dataset.skinColor;
@@ -2101,6 +2334,9 @@ $("skinUndo").addEventListener("click",()=>{
  const previous=skinUndoStack.pop();
  if(!previous){skinStatus("skinNothingUndo");return;}
  skinCtx.putImageData(previous,0,0);drawSkinPreview();saveSkinToBrowser();skinStatus("skinUndoDone");
+});
+$("skinClearPartButton").addEventListener("click",()=>{
+ const region=getSkinPartRegion();saveSkinUndo();skinCtx.clearRect(region.x,region.y,region.w,region.h);drawSkinPreview();saveSkinToBrowser();skinStatus("skinCleared");
 });
 $("skinClearButton").addEventListener("click",()=>{
  saveSkinUndo();skinCtx.clearRect(0,0,64,64);drawSkinPreview();saveSkinToBrowser();skinStatus("skinCleared");
