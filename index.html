@@ -2818,7 +2818,7 @@ function parseForgeToml(raw,loader){
  }
  return id?{id,version,name,loader,deps,environment:"*",mixins:[]}:null;
 }
-function simpleVersionParts(v){return String(v||"").replace(/^[v=\s]+/i,"").split(/[.+\-_]/).map(x=>/^\d+$/.test(x)?Number(x):x.toLowerCase());}
+function simpleVersionParts(v){return String(v||"").split("+")[0].replace(/^[v=\s]+/i,"").split(/[.\-_]/).map(x=>/^\d+$/.test(x)?Number(x):x.toLowerCase());}
 function compareSimpleVersions(a,b){
  const aa=simpleVersionParts(a),bb=simpleVersionParts(b),n=Math.max(aa.length,bb.length);
  for(let i=0;i<n;i++){const x=aa[i]??0,y=bb[i]??0;if(x===y)continue;if(typeof x==="number"&&typeof y==="number")return x<y?-1:1;return String(x)<String(y)?-1:1;}return 0;
@@ -2887,7 +2887,7 @@ function renderScannerReport(report){
  stats.forEach(([value,label])=>{const box=document.createElement("div");box.className="scanner-stat";const strong=document.createElement("strong");strong.textContent=value;const span=document.createElement("span");span.textContent=label;box.append(strong,span);summary.append(box);});
  const findings=$("scannerFindings");findings.replaceChildren();
  report.findings.forEach(f=>createScannerFinding(findings,f.severity,f.title,f.detail));
- if(!report.findings.length)createScannerFinding(findings,"success",t.cleanTitle,t.noMods);
+ if(!report.findings.length)createScannerFinding(findings,"success",t.cleanTitle,t.cleanDetail||t.cleanTitle);
  const inventory=$("scannerInventory");inventory.replaceChildren();const grid=document.createElement("div");grid.className="scanner-inventory-grid";
  report.mods.forEach(m=>{const row=document.createElement("div");row.className="scanner-mod-row";const label=document.createElement("span");label.textContent=m.name+" · "+m.id;const ver=document.createElement("span");ver.textContent=m.version+" / "+m.loader;row.append(label,ver);grid.append(row);});
  report.unknownFiles.forEach(name=>{const row=document.createElement("div");row.className="scanner-mod-row";const label=document.createElement("span");label.textContent=name;const ver=document.createElement("span");ver.textContent=t.statusUnknown;row.append(label,ver);grid.append(row);});
