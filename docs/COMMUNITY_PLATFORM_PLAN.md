@@ -64,9 +64,12 @@ Rewarded advertising is deliberately excluded from the first release. It require
 
 ### Backend
 - Existing Cloudflare Worker becomes the API boundary.
-- Cloudflare D1 stores users, profiles, projects, reactions, comments, favorites, XP, wallet ledger and purchases.
-- Cloudflare R2 stores approved project assets and avatars.
-- Google OAuth/OIDC and verified email sign-in are handled server-side or through a well-supported identity provider.
+- Supabase Auth handles Google and verified email sign-in.
+- Supabase Postgres stores profiles, projects, reactions, comments, favorites, XP, wallet ledger and purchases.
+- Supabase Storage will hold approved project assets and avatars only after upload validation and moderation rules are implemented.
+- Row Level Security (RLS), explicit SQL grants and server-enforced database functions protect every exposed table.
+- The existing Cloudflare Worker remains the AI troubleshooting API. It can later handle trusted moderation/admin tasks using server-only secrets; no service-role key belongs in the browser.
+- The initial schema and setup steps live in `supabase/migrations/202612200001_community_foundation.sql` and `docs/SUPABASE_SETUP.md`.
 - Cloudflare Turnstile, per-IP and per-account limits, moderation queues and audit logs protect public endpoints.
 
 ### Core tables (initial proposal)
@@ -86,11 +89,12 @@ Rewarded advertising is deliberately excluded from the first release. It require
 ## 6. Delivery phases
 
 1. Database schema, API contract, auth provider and account/profile UI.
-2. Profiles, project publishing, moderation queue and safe asset uploads.
-3. Likes, dislikes, comments, replies, favorites and notifications.
-4. Server-side XP, levels, badges and creator dashboard.
-5. Dark Coins ledger, daily reward and project unlock/purchase flow.
-6. Security review, abuse testing, accessibility and launch checklist.
+2. Connect the frontend to Supabase Auth; implement sign-in, sign-out, session restore and profile editing.
+3. Add profile pages, project draft UI and trusted moderation/publishing tools.
+4. Add likes, dislikes, comments, favorites, reporting and moderation controls.
+5. Add server-enforced XP, levels and badges.
+6. Add Dark Coins display, daily reward UI and project unlock/purchase flow.
+7. Configure storage, then complete security review, abuse testing, accessibility and launch checklist.
 
 ## 7. Launch gates
 
