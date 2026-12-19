@@ -391,6 +391,57 @@ header{gap:22px}
 @media(max-width:700px){.skin-editor-layout{grid-template-columns:1fr}.skin-preview-side{display:grid;grid-template-columns:115px 1fr;column-gap:14px;text-align:left}.skin-character-preview{grid-row:span 3;min-height:190px}.skin-preview-side>b{align-self:end}.skin-preview-side>p{align-self:start}.skin-tip{grid-column:1/-1}}
 @media(max-width:540px){.creator-project-form{grid-template-columns:1fr}.creator-form-wide{grid-column:1}.creator-form-actions button{flex:1}.skin-editor-top{align-items:flex-start;flex-direction:column}.skin-preview-side{grid-template-columns:1fr;text-align:center}.skin-character-preview{grid-row:auto}.skin-tip{grid-column:auto}}
 
+
+/* Expanded searchable Wiki and interaction polish */
+.wiki-hub{padding-top:14px}
+.wiki-toolbar{display:grid;gap:12px;margin:20px 0 12px;padding:15px;border:1px solid rgba(112,159,177,.17);border-radius:16px;background:linear-gradient(145deg,rgba(17,36,48,.96),rgba(10,23,33,.96))}
+.wiki-search{display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid #304a58;border-radius:11px;background:#091721;color:#85eab7}
+.wiki-search>span{font-size:21px}
+.wiki-search input{width:100%;height:44px;border:0;outline:0;background:transparent;color:#eaf7fb;font-size:13px}
+.wiki-search input::placeholder{color:#6e8995}
+.wiki-filter-row{display:flex;flex-wrap:wrap;gap:7px}
+.wiki-filter{padding:8px 11px;border:1px solid rgba(112,159,177,.18);border-radius:999px;background:#102531;color:#9db5be;font-size:10px}
+.wiki-filter.active,.wiki-filter[aria-pressed=true]{background:rgba(99,240,173,.14);border-color:rgba(99,240,173,.4);color:#b8fbd4}
+.wiki-results-line{display:flex;justify-content:space-between;gap:12px;margin:8px 2px 15px;color:#78949f;font:800 9px ui-monospace,monospace;letter-spacing:.6px}
+.wiki-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wiki-card{min-width:0;display:flex;flex-direction:column}
+.wiki-card[hidden]{display:none!important}
+.wiki-card .wiki-art{height:142px}
+.wiki-card .wiki-card-copy{display:flex;flex-direction:column;flex:1}
+.wiki-card .wiki-card-copy>p{min-height:0;flex:1}
+.wiki-version{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 8px;border:1px solid rgba(103,217,245,.14);border-radius:7px;background:rgba(103,217,245,.05);color:#a2dfea;font:800 9px ui-monospace,monospace}
+.wiki-details{margin-top:13px;border-top:1px solid rgba(112,159,177,.13);padding-top:10px}
+.wiki-details summary{cursor:pointer;color:#8cebb9;font-size:10px;font-weight:850;list-style:none}
+.wiki-details summary::-webkit-details-marker{display:none}
+.wiki-details summary:after{content:"＋";float:right;color:#7ddfae}
+.wiki-details[open] summary:after{content:"−"}
+.wiki-details p{margin:10px 0;color:#a9bec5;font-size:11px;line-height:1.7}
+.wiki-details ul{margin:7px 0;padding-left:18px;color:#92abb5;font-size:10px;line-height:1.75}
+.wiki-details li{margin:5px 0}
+.wiki-source{display:inline-block;margin-top:8px;color:#86e7b4;font-size:9px;font-weight:800;text-decoration:none}
+.wiki-source:hover{text-decoration:underline}
+.wiki-no-results{margin:20px 0;padding:25px;text-align:center;border:1px dashed rgba(112,159,177,.25);border-radius:14px;color:#94adb7;font-size:12px}
+.wiki-basics-section{grid-column:1/-1;padding:28px 0 7px}
+.wiki-basics-heading{text-align:center;max-width:660px;margin:0 auto 18px}
+.wiki-basics-heading h2{margin:8px 0;color:#effbf6;font-size:clamp(23px,3vw,30px)}
+.wiki-basics-heading p{margin:0;color:#96b0ba;font-size:13px;line-height:1.65}
+.wiki-basics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wiki-basic-card{padding:18px;border:1px solid rgba(112,159,177,.16);border-radius:14px;background:rgba(15,31,42,.75)}
+.wiki-basic-card>span{color:#71e7ad;font:900 11px ui-monospace,monospace}
+.wiki-basic-card h3{margin:10px 0 7px;color:#eaf8f2;font-size:14px}
+.wiki-basic-card p{margin:0;color:#91aab5;font-size:11px;line-height:1.75}
+.wiki-disclaimer{margin:15px 2px 0;color:#758f9a;font-size:10px;line-height:1.65}
+.future-tile{color:inherit;text-decoration:none}
+.creator-draft-actions{display:flex;gap:7px;flex-wrap:wrap}
+.creator-draft-actions button{min-width:64px}
+.skin-brush-size-label select,.skin-color-control select{min-width:64px;height:30px;padding:3px 6px;border:1px solid #35515f;border-radius:8px;background:#0b1923;color:#eaf7fb;font-size:10px}
+.skin-file-actions{align-items:center}
+.skin-file-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.skin-preview-side{min-width:0}
+.skin-character-preview{overflow:hidden}
+@media(max-width:900px){.wiki-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-basics-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wiki-grid,.wiki-basics-grid{grid-template-columns:1fr}.wiki-results-line{align-items:flex-start;flex-direction:column}.wiki-filter-row{gap:6px}.wiki-filter{font-size:9px}.wiki-card .wiki-art{height:128px}}
+
 </style>
 </head>
 <body>
@@ -445,40 +496,40 @@ header{gap:22px}
 <section class="hub-future" id="futureSection">
  <div class="hub-future-copy"><span class="section-kicker" id="futureKicker">THE COMMUNITY IS NEXT</span><h2 id="futureHeading">A whole Minecraft hub is taking shape.</h2><p id="futureIntro">Mod discovery, a browser-based skin workshop and creator publishing are on the roadmap. We're building each part carefully.</p></div>
  <div class="future-tiles">
-  <div class="future-tile"><span>⌕</span><b id="futureMods">Mod discovery</b><small id="futureModsState">COMING NEXT</small></div>
-  <div class="future-tile"><span>◈</span><b id="futureSkins">Skin Studio</b><small id="futureSkinsState">IN DEVELOPMENT</small></div>
-  <div class="future-tile"><span>♧</span><b id="futureCreators">Creator Hub</b><small id="futureCreatorsState">PLANNED</small></div>
+  <a class="future-tile" href="#page-java" data-tab="java"><span>⌕</span><b id="futureMods">Mod discovery</b><small id="futureModsState">EXPLORE JAVA MODS</small></a>
+  <a class="future-tile" href="#page-skins" data-tab="skins"><span>◈</span><b id="futureSkins">Skin Studio</b><small id="futureSkinsState">OPEN STUDIO</small></a>
+  <a class="future-tile" href="#page-creators" data-tab="creators"><span>♧</span><b id="futureCreators">Creator Hub</b><small id="futureCreatorsState">OPEN HUB</small></a>
  </div>
 </section>
 </div></section>
-<section class="tab-page" id="page-wiki" data-page="wiki"><div class="page-grid single-page"><section class="hub-section" id="wikiSection" aria-labelledby="wikiHeading">
- <div class="hub-heading">
-  <div><span class="section-kicker" id="wikiKicker">THE MODDED MINECRAFT LIBRARY</span><h2 id="wikiHeading">Explore the Minecraft Wiki</h2><p id="wikiIntro">Learn the basics, discover popular modpacks and find your next adventure.</p></div>
-  <span class="hub-counter" id="wikiCounter">FIELD GUIDE / 01</span>
+<section class="tab-page" id="page-wiki" data-page="wiki">
+ <div class="page-grid single-page">
+  <section class="hub-section wiki-hub" id="wikiSection" aria-labelledby="wikiHeading">
+   <div class="hub-heading">
+    <div><span class="section-kicker" id="wikiKicker">THE MODDED MINECRAFT LIBRARY</span><h2 id="wikiHeading">Minecraft Modpack Wiki</h2><p id="wikiIntro">Detailed guides for popular modpacks, beginner routes and practical setup tips.</p></div>
+    <span class="hub-counter" id="wikiCounter">6 PACK GUIDES</span>
+   </div>
+   <div class="wiki-toolbar">
+    <label class="wiki-search" for="wikiSearch"><span aria-hidden="true">⌕</span><input id="wikiSearch" type="search" maxlength="100" placeholder="Search modpacks, versions or topics..." autocomplete="off"></label>
+    <div class="wiki-filter-row" role="group" aria-label="Filter modpacks">
+     <button class="wiki-filter active" type="button" data-wiki-filter="all" id="wikiFilterAll" aria-pressed="true">All</button>
+     <button class="wiki-filter" type="button" data-wiki-filter="rpg" id="wikiFilterRpg" aria-pressed="false">RPG & Adventure</button>
+     <button class="wiki-filter" type="button" data-wiki-filter="vanilla" id="wikiFilterVanilla" aria-pressed="false">Vanilla+</button>
+     <button class="wiki-filter" type="button" data-wiki-filter="tech" id="wikiFilterTech" aria-pressed="false">Technology</button>
+     <button class="wiki-filter" type="button" data-wiki-filter="hardcore" id="wikiFilterHardcore" aria-pressed="false">Hardcore</button>
+    </div>
+   </div>
+   <div class="wiki-results-line"><span id="wikiResultsLabel">Showing 6 guides</span><span id="wikiUpdatedLabel">Information checked: 19 Dec 2026</span></div>
+   <div class="wiki-grid" id="wikiGrid" aria-live="polite"></div>
+   <p class="wiki-no-results" id="wikiNoResults" hidden>No guides found. Try another search or category.</p>
+  </section>
+  <section class="wiki-basics-section">
+   <div class="wiki-basics-heading"><span class="section-kicker" id="wikiBasicsKicker">THE ESSENTIALS</span><h2 id="wikiBasicsHeading">Before you install a modpack</h2><p id="wikiBasicsIntro">A few checks prevent many avoidable crashes and lost worlds.</p></div>
+   <div class="wiki-basics-grid" id="wikiBasicsGrid"></div>
+  </section>
+  <p class="wiki-disclaimer" id="wikiDisclaimer">Pack contents and requirements change by release. Always match the exact pack version, Minecraft version and loader shown on its official project page.</p>
  </div>
- <div class="wiki-grid">
-  <article class="wiki-card wiki-featured">
-   <div class="wiki-art dawn-art"><span class="wiki-art-orb">✦</span><span class="wiki-art-label">RPG · ADVENTURE</span><span class="wiki-art-title">DAWNCRAFT</span></div>
-   <div class="wiki-card-copy"><div class="wiki-meta"><span id="dawnTag">FEATURED MODPACK</span><span>01 / 03</span></div><h3 id="dawnTitle">DawnCraft: Echoes of Legends</h3><p id="dawnBody">A quest-driven fantasy adventure focused on exploration, combat, bosses and a world full of discoveries.</p><a href="#dawnGuide" class="wiki-read" id="dawnLink">Read beginner guide <span>↗</span></a></div>
-  </article>
-  <article class="wiki-card">
-   <div class="wiki-art better-art"><span class="wiki-art-orb">☘</span><span class="wiki-art-label">VANILLA+ · EXPLORATION</span><span class="wiki-art-title">BETTER MC</span></div>
-   <div class="wiki-card-copy"><div class="wiki-meta"><span id="betterTag">POPULAR MODPACK</span><span>02 / 03</span></div><h3 id="betterTitle">Better MC</h3><p id="betterBody">A familiar Minecraft feel expanded with new places to explore, extra creatures, structures and quality-of-life changes.</p><a href="#betterGuide" class="wiki-read" id="betterLink">Read overview <span>↗</span></a></div>
-  </article>
-  <article class="wiki-card">
-   <div class="wiki-art atm-art"><span class="wiki-art-orb">⚙</span><span class="wiki-art-label">TECH · MAGIC · BUILDING</span><span class="wiki-art-title">ALL THE MODS</span></div>
-   <div class="wiki-card-copy"><div class="wiki-meta"><span id="atmTag">POPULAR MODPACK</span><span>03 / 03</span></div><h3 id="atmTitle">All the Mods</h3><p id="atmBody">A huge sandbox of technology, magic, automation and building, designed for long-term progression.</p><a href="#atmGuide" class="wiki-read" id="atmLink">Read overview <span>↗</span></a></div>
-  </article>
- </div>
- <div class="guide-list">
-  <article class="guide-row" id="dawnGuide"><span class="guide-index">01</span><div><span class="guide-type" id="dawnGuideType">BEGINNER GUIDE</span><h3 id="dawnGuideTitle">Starting your DawnCraft journey</h3><p id="dawnGuideBody">Start by following the quest book, gather basic supplies and explore carefully. Learn the combat system before taking on stronger enemies. Progression and recipes can vary between pack versions, so use the in-game quest book as your source of truth.</p></div><span class="guide-symbol">↗</span></article>
-  <article class="guide-row" id="betterGuide"><span class="guide-index">02</span><div><span class="guide-type" id="betterGuideType">MODPACK OVERVIEW</span><h3 id="betterGuideTitle">What to do first in Better MC</h3><p id="betterGuideBody">Begin with the usual survival essentials, then use your map and exploration tools to find structures and new biomes. Check the installed version's mod list because features differ between Better MC editions.</p></div><span class="guide-symbol">↗</span></article>
-  <article class="guide-row" id="atmGuide"><span class="guide-index">03</span><div><span class="guide-type" id="atmGuideType">MODPACK OVERVIEW</span><h3 id="atmGuideTitle">Finding your path in All the Mods</h3><p id="atmGuideBody">Pick one early goal—automation, storage, magic or exploration—and build from there. The quest book is a useful roadmap, but you do not need to complete every branch at once.</p></div><span class="guide-symbol">↗</span></article>
- </div>
- <p class="wiki-disclaimer" id="wikiDisclaimer">Modpack contents, recipes and progression can change between versions. Always check the version and in-game quest book for the pack you installed.</p>
-</section>
-</div></section>
-<section class="tab-page" id="page-java" data-page="java"><div class="page-grid single-page"><section class="discover-section" id="discoverSection" aria-labelledby="discoverHeading">
+</section><section class="tab-page" id="page-java" data-page="java"><div class="page-grid single-page"><section class="discover-section" id="discoverSection" aria-labelledby="discoverHeading">
  <div class="discover-heading">
   <div><span class="section-kicker" id="discoverKicker">EXPLORE THE MODRINTH CATALOG</span><h2 id="discoverHeading">Find your next Minecraft mod</h2><p id="discoverIntro">Search real projects, check supported versions and explore mods from the Modrinth community.</p></div>
   <div class="discover-live"><span class="discover-live-dot"></span><span id="discoverBadge">LIVE CATALOG</span></div>
@@ -526,12 +577,12 @@ header{gap:22px}
    <div class="skin-paint-panel">
     <div class="skin-toolbar">
      <div class="skin-tool-group"><button type="button" class="skin-tool active" id="skinBrush" data-skin-tool="brush">✎ <span id="skinBrushLabel">Brush</span></button><button type="button" class="skin-tool" id="skinEraser" data-skin-tool="eraser">▱ <span id="skinEraserLabel">Eraser</span></button><button type="button" class="skin-tool" id="skinUndo">↶ <span id="skinUndoLabel">Undo</span></button></div>
-     <label class="skin-color-control"><span id="skinColorLabel">Color</span><input type="color" id="skinColor" value="#58b58a" aria-label="Choose skin color"></label>
+     <label class="skin-color-control"><span id="skinColorLabel">Color</span><input type="color" id="skinColor" value="#58b58a" aria-label="Choose skin color"></label><label class="skin-color-control"><span id="skinBrushSizeLabel">Size</span><select id="skinBrushSize"><option value="1">1 px</option><option value="2">2 px</option><option value="4">4 px</option></select></label>
     </div>
     <div class="skin-palette" aria-label="Quick color palette"><button type="button" data-skin-color="#243447" style="--swatch:#243447" aria-label="Deep blue"></button><button type="button" data-skin-color="#58b58a" style="--swatch:#58b58a" aria-label="Mint green"></button><button type="button" data-skin-color="#e6b88a" style="--swatch:#e6b88a" aria-label="Warm skin tone"></button><button type="button" data-skin-color="#eee7d5" style="--swatch:#eee7d5" aria-label="Cream"></button><button type="button" data-skin-color="#876bd1" style="--swatch:#876bd1" aria-label="Violet"></button><button type="button" data-skin-color="#db795e" style="--swatch:#db795e" aria-label="Coral"></button><button type="button" data-skin-color="#111820" style="--swatch:#111820" aria-label="Black"></button><button type="button" data-skin-color="#ffffff" style="--swatch:#ffffff" aria-label="White"></button></div>
     <div class="skin-canvas-wrap"><canvas id="skinCanvas" width="64" height="64" aria-label="Editable 64 by 64 Minecraft skin texture"></canvas></div>
     <div class="skin-canvas-caption"><span id="skinCanvasCaption">64 × 64 PNG texture</span><span id="skinPixelHint">Tap or drag to paint</span></div>
-    <div class="skin-file-actions"><button type="button" class="secondary" id="skinImportButton">↑ <span id="skinImportLabel">Import PNG</span></button><input type="file" id="skinImportFile" accept="image/png,.png" hidden><button type="button" class="secondary" id="skinClearButton">⌫ <span id="skinClearLabel">Clear</span></button><button type="button" id="skinExportButton">↓ <span id="skinExportLabel">Export PNG</span></button></div>
+    <div class="skin-file-actions"><button type="button" class="secondary" id="skinImportButton">↑ <span id="skinImportLabel">Import PNG</span></button><input type="file" id="skinImportFile" accept="image/png,.png" hidden><button type="button" class="secondary" id="skinClearButton">⌫ <span id="skinClearLabel">Clear</span></button><button type="button" class="secondary" id="skinTemplateButton">↺ <span id="skinTemplateLabel">Reset template</span></button><button type="button" id="skinExportButton">↓ <span id="skinExportLabel">Export PNG</span></button></div>
     <p class="skin-editor-status" id="skinEditorStatus" role="status" aria-live="polite">Your skin is ready to edit.</p>
    </div>
    <aside class="skin-preview-side"><div class="skin-character-preview"><canvas id="skinPreviewCanvas" width="32" height="64" aria-label="Front view character preview"></canvas></div><b id="skinCharacterPreviewLabel">Character preview</b><p id="skinPreviewHelp">This front preview updates as you paint. Select Classic or Slim for the model type you will choose when using the skin in Minecraft.</p><div class="skin-tip"><span>ⓘ</span><p id="skinFormatTip">Java Edition skins use a 64 × 64 PNG. The model type is selected separately in the Minecraft launcher.</p></div></aside>
@@ -1567,6 +1618,20 @@ function setCreatorStatus(key,custom=""){
  creatorStatusCustom=custom;
  $("creatorDraftStatus").textContent=custom||(key?creatorMessage(key):"");
 }
+let editingCreatorDraftId=null;
+function fillCreatorForm(draft){
+ const form=$("creatorProjectForm");
+ ["projectName","creatorName","projectType","edition","versions","loader","projectUrl","description","credits"].forEach(key=>{
+  const node=form.elements.namedItem(key);
+  if(node)node.value=draft[key]||"";
+ });
+ $("creatorPermission").checked=!!draft.permissionConfirmed;
+ editingCreatorDraftId=draft.id;
+ $("creatorSaveDraft").textContent=creatorMessage("creatorUpdateDraft");
+ setCreatorStatus("creatorEditingDraft");
+ activateSiteTab("creators",true);
+ $("creatorProjectName").focus();
+}
 function renderCreatorDrafts(){
  const list=$("creatorDraftList");
  if(!list)return;
@@ -1584,14 +1649,18 @@ function renderCreatorDrafts(){
   const title=document.createElement("strong");title.textContent=draft.projectName;
   const meta=document.createElement("small");meta.textContent=(draft.projectType||"Project")+" · "+(draft.edition||"Minecraft")+" · "+new Date(draft.createdAt).toLocaleDateString();
   copy.append(title,meta);
+  const actions=document.createElement("div");actions.className="creator-draft-actions";
+  const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent=creatorMessage("creatorEditDraft");
+  edit.addEventListener("click",()=>fillCreatorForm(draft));
   const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="✕";
   remove.setAttribute("aria-label",creatorMessage("creatorDeleteDraft")+": "+draft.projectName);
   remove.addEventListener("click",()=>{
    creatorDrafts=creatorDrafts.filter(item=>item.id!==draft.id);
    const saved=writeCreatorDrafts();renderCreatorDrafts();
+   if(editingCreatorDraftId===draft.id){editingCreatorDraftId=null;$("creatorProjectForm").reset();}
    setCreatorStatus(saved?"creatorDraftDeleted":"creatorStorageError");
   });
-  row.append(copy,remove);list.appendChild(row);
+  actions.append(edit,remove);row.append(copy,actions);list.appendChild(row);
  });
 }
 function currentCreatorDraft(){
@@ -1604,7 +1673,7 @@ function currentCreatorDraft(){
  if(parsedUrl.protocol!=="https:")return {errorKey:"creatorInvalidUrl"};
  if(!$("creatorPermission").checked)return {errorKey:"creatorPermissionMissing"};
  return {
-  id:"draft-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
+  id:editingCreatorDraftId||("draft-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),
   projectName:String(data.projectName||"").trim(),
   creatorName:String(data.creatorName||"").trim(),
   projectType:data.projectType,
@@ -1615,25 +1684,29 @@ function currentCreatorDraft(){
   description:String(data.description||"").trim(),
   credits:String(data.credits||"").trim(),
   permissionConfirmed:true,
-  createdAt:new Date().toISOString()
+  createdAt:editingCreatorDraftId?(creatorDrafts.find(item=>item.id===editingCreatorDraftId)?.createdAt||new Date().toISOString()):new Date().toISOString()
  };
 }
 $("creatorProjectForm").addEventListener("submit",event=>{
  event.preventDefault();
  const draft=currentCreatorDraft();
  if(draft.errorKey){setCreatorStatus(draft.errorKey);return;}
- creatorDrafts=[draft,...creatorDrafts].slice(0,10);
+ if(editingCreatorDraftId)creatorDrafts=creatorDrafts.map(item=>item.id===draft.id?draft:item);
+ else creatorDrafts=[draft,...creatorDrafts].slice(0,10);
  if(!writeCreatorDrafts()){
   creatorDrafts=readCreatorDrafts();
   setCreatorStatus("creatorStorageError");
   return;
  }
  renderCreatorDrafts();
+ editingCreatorDraftId=null;
+ $("creatorSaveDraft").textContent=creatorMessage("creatorSaveDraft");
+ $("creatorProjectForm").reset();
  setCreatorStatus("creatorDraftSaved");
 });
 $("creatorDownloadDraft").addEventListener("click",()=>{
  const draft=currentCreatorDraft();
- if(draft.error){$("creatorDraftStatus").textContent=draft.error;return;}
+ if(draft.errorKey){setCreatorStatus(draft.errorKey);return;}
  const blob=new Blob([JSON.stringify(draft,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
  const anchor=document.createElement("a");anchor.href=url;
@@ -1643,7 +1716,7 @@ $("creatorDownloadDraft").addEventListener("click",()=>{
  setCreatorStatus("creatorDraftExported");
 });
 $("creatorProjectForm").addEventListener("reset",()=>{
- setTimeout(()=>setCreatorStatus("creatorDraftStatus"),0);
+ setTimeout(()=>{editingCreatorDraftId=null;$("creatorSaveDraft").textContent=creatorMessage("creatorSaveDraft");setCreatorStatus("creatorDraftStatus");},0);
 });
 renderCreatorDrafts();
 
@@ -1665,11 +1738,14 @@ function skinStatus(key){
 function drawSkinPreview(){
  previewCtx.clearRect(0,0,32,64);
  previewCtx.imageSmoothingEnabled=false;
- // Head, torso, arms and legs: front-facing UV regions of a standard 64x64 skin.
+ const armWidth=$("skinModel").value==="slim"?3:4;
+ const destWidth=armWidth*2;
+ const leftDestX=Math.floor((32-destWidth)/2)-8;
+ const rightDestX=32-leftDestX-destWidth;
  previewCtx.drawImage(skinCanvas,8,8,8,8,8,0,16,16);
  previewCtx.drawImage(skinCanvas,20,20,8,12,8,16,16,24);
- previewCtx.drawImage(skinCanvas,44,20,4,12,0,16,8,24);
- previewCtx.drawImage(skinCanvas,36,52,4,12,24,16,8,24);
+ previewCtx.drawImage(skinCanvas,44,20,armWidth,12,leftDestX,16,destWidth,24);
+ previewCtx.drawImage(skinCanvas,36,52,armWidth,12,rightDestX,16,destWidth,24);
  previewCtx.drawImage(skinCanvas,4,20,4,12,8,40,8,24);
  previewCtx.drawImage(skinCanvas,20,52,4,12,16,40,8,24);
 }
@@ -1693,18 +1769,55 @@ function setSkinTool(tool){
  skinTool=tool;
  document.querySelectorAll("[data-skin-tool]").forEach(button=>button.classList.toggle("active",button.dataset.skinTool===tool));
 }
-function paintSkinAt(event){
+let lastSkinPoint=null;
+function skinPointFromEvent(event){
  const rect=skinCanvas.getBoundingClientRect();
- const x=Math.max(0,Math.min(63,Math.floor((event.clientX-rect.left)/rect.width*64)));
- const y=Math.max(0,Math.min(63,Math.floor((event.clientY-rect.top)/rect.height*64)));
- if(skinTool==="eraser")skinCtx.clearRect(x,y,1,1);
- else{skinCtx.fillStyle=$("skinColor").value;skinCtx.fillRect(x,y,1,1);}
+ return {
+  x:Math.max(0,Math.min(63,Math.floor((event.clientX-rect.left)/rect.width*64))),
+  y:Math.max(0,Math.min(63,Math.floor((event.clientY-rect.top)/rect.height*64)))
+ };
+}
+function paintSkinPoint(x,y){
+ const size=Number($("skinBrushSize").value)||1;
+ const offset=Math.floor((size-1)/2);
+ if(skinTool==="eraser")skinCtx.clearRect(x-offset,y-offset,size,size);
+ else{skinCtx.fillStyle=$("skinColor").value;skinCtx.fillRect(x-offset,y-offset,size,size);}
+}
+function paintSkinAt(event){
+ const point=skinPointFromEvent(event);
+ if(lastSkinPoint){
+  let x0=lastSkinPoint.x,y0=lastSkinPoint.y;
+  const dx=Math.abs(point.x-x0),dy=Math.abs(point.y-y0);
+  const sx=x0<point.x?1:-1,sy=y0<point.y?1:-1;
+  let error=dx-dy;
+  while(x0!==point.x||y0!==point.y){
+   const twice=2*error;
+   if(twice>-dy){error-=dy;x0+=sx;}
+   if(twice<dx){error+=dx;y0+=sy;}
+   paintSkinPoint(x0,y0);
+  }
+ }else paintSkinPoint(point.x,point.y);
+ lastSkinPoint=point;
  drawSkinPreview();
+}
+function saveSkinToBrowser(){
+ try{localStorage.setItem("minecraft-modpack-doctor.skin.v1",skinCanvas.toDataURL("image/png"));}
+ catch{skinStatus("skinLocalSaveFailed");}
+}
+function restoreSkinFromBrowser(){
+ try{
+  const saved=localStorage.getItem("minecraft-modpack-doctor.skin.v1");
+  if(!saved)return false;
+  const image=new Image();
+  image.onload=()=>{skinCtx.clearRect(0,0,64,64);skinCtx.drawImage(image,0,0,64,64);drawSkinPreview();};
+  image.src=saved;
+  return true;
+ }catch{return false;}
 }
 skinCanvas.addEventListener("pointerdown",event=>{
  if(event.button!==0&&event.pointerType==="mouse")return;
  event.preventDefault();
- skinDrawing=true;skinStrokeSaved=false;
+ skinDrawing=true;skinStrokeSaved=false;lastSkinPoint=null;
  if(!skinStrokeSaved){saveSkinUndo();skinStrokeSaved=true;}
  skinCanvas.setPointerCapture(event.pointerId);
  paintSkinAt(event);
@@ -1713,7 +1826,7 @@ skinCanvas.addEventListener("pointermove",event=>{
  if(!skinDrawing)return;
  event.preventDefault();paintSkinAt(event);
 });
-function finishSkinStroke(){skinDrawing=false;skinStrokeSaved=false;}
+function finishSkinStroke(){if(skinDrawing)saveSkinToBrowser();skinDrawing=false;skinStrokeSaved=false;lastSkinPoint=null;}
 skinCanvas.addEventListener("pointerup",finishSkinStroke);
 skinCanvas.addEventListener("pointercancel",finishSkinStroke);
 document.querySelectorAll("[data-skin-tool]").forEach(button=>button.addEventListener("click",()=>setSkinTool(button.dataset.skinTool)));
@@ -1724,10 +1837,10 @@ document.querySelectorAll("[data-skin-color]").forEach(button=>button.addEventLi
 $("skinUndo").addEventListener("click",()=>{
  const previous=skinUndoStack.pop();
  if(!previous){skinStatus("skinNothingUndo");return;}
- skinCtx.putImageData(previous,0,0);drawSkinPreview();skinStatus("skinUndoDone");
+ skinCtx.putImageData(previous,0,0);drawSkinPreview();saveSkinToBrowser();skinStatus("skinUndoDone");
 });
 $("skinClearButton").addEventListener("click",()=>{
- saveSkinUndo();skinCtx.clearRect(0,0,64,64);drawSkinPreview();skinStatus("skinCleared");
+ saveSkinUndo();skinCtx.clearRect(0,0,64,64);drawSkinPreview();saveSkinToBrowser();skinStatus("skinCleared");
 });
 $("skinImportButton").addEventListener("click",()=>$("skinImportFile").click());
 $("skinImportFile").addEventListener("change",event=>{
@@ -1740,8 +1853,9 @@ $("skinImportFile").addEventListener("change",event=>{
   if(!((image.width===64&&image.height===64)||(image.width===64&&image.height===32))){
    skinStatus("skinBadImage");URL.revokeObjectURL(objectUrl);event.target.value="";return;
   }
-  saveSkinUndo();skinCtx.clearRect(0,0,64,64);skinCtx.drawImage(image,0,0);
-  drawSkinPreview();skinStatus("skinImported");
+  saveSkinUndo();skinCtx.clearRect(0,0,64,64);skinCtx.drawImage(image,0,0,64,Math.min(64,image.height));
+  if(image.height===32){skinCtx.drawImage(skinCanvas,44,20,4,12,36,52,4,12);skinCtx.drawImage(skinCanvas,4,20,4,12,20,52,4,12);}
+  drawSkinPreview();saveSkinToBrowser();skinStatus("skinImported");
   URL.revokeObjectURL(objectUrl);event.target.value="";
  };
  image.onerror=()=>{skinStatus("skinBadImage");URL.revokeObjectURL(objectUrl);event.target.value="";};
@@ -1757,7 +1871,12 @@ $("skinExportButton").addEventListener("click",()=>{
   skinStatus("skinExported");
  },"image/png");
 });
+$("skinModel").addEventListener("change",drawSkinPreview);
+$("skinTemplateButton").addEventListener("click",()=>{
+ saveSkinUndo();initializeSkinTemplate();saveSkinToBrowser();skinStatus("skinTemplateReset");
+});
 initializeSkinTemplate();
+restoreSkinFromBrowser();
 
 setLanguage("en");
 
