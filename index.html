@@ -250,6 +250,81 @@ header{gap:22px}
 @media(max-width:540px){.discover-controls{grid-template-columns:1fr 1fr;padding:12px}.discover-query{grid-column:1/-1}.discover-search-button{grid-column:1/-1;width:100%}.mod-results{grid-template-columns:1fr}.mod-card-description{min-height:0}.discover-meta{align-items:flex-start;flex-direction:column;gap:6px}.discover-live{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.discover-live-dot{animation:none}.mod-card{transition:none}.mod-card:hover{transform:none}}
 
+
+/* Distinct, single-view site sections */
+.tab-page{display:none;grid-column:1/-1;min-width:0;animation:pageEnter .28s ease both}
+.tab-page.is-active{display:block}
+.page-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+.page-grid.single-page{display:block}
+.doctor-grid .workflow-section{grid-column:1/-1}
+.nav-glyph{display:inline-grid;place-items:center;width:17px;font-size:15px;color:#7fe8b4;transition:transform .25s,text-shadow .25s}
+.nav-link[aria-current="page"]{color:#effff5;background:linear-gradient(120deg,rgba(99,240,173,.16),rgba(103,217,245,.08));border:1px solid rgba(99,240,173,.23);box-shadow:inset 0 1px rgba(255,255,255,.04),0 5px 20px rgba(46,180,126,.07)}
+.nav-link[aria-current="page"]:after{transform:scaleX(1)}
+.nav-link[aria-current="page"] .nav-glyph{color:#a4ffcc;text-shadow:0 0 14px rgba(99,240,173,.65)}
+@keyframes pageEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.mobile-hub-page{padding:4px 0 20px}
+.mobile-hub-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:clamp(24px,4vw,42px);border-radius:22px;border:1px solid rgba(99,240,173,.2);background:radial-gradient(ellipse at 82% 35%,rgba(64,177,145,.2),transparent 43%),linear-gradient(120deg,#123a36,#122b40 75%)}
+.mobile-hub-copy{position:relative;z-index:1}
+.mobile-hub-copy h2,.mobile-howto-copy h2{margin:10px 0;color:#f0fff8;font-size:clamp(27px,3.7vw,42px);letter-spacing:-1.1px;line-height:1.08}
+.mobile-hub-copy p,.mobile-howto-copy p{max-width:590px;color:#b0c9d0;font-size:14px;line-height:1.75}
+.mobile-platform-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.mobile-platform-tags span{padding:7px 10px;border:1px solid rgba(174,236,211,.2);border-radius:8px;background:rgba(5,20,28,.32);color:#c5f5dd;font-size:10px;font-weight:800}
+.mobile-hub-art{position:relative;min-height:210px;display:grid;place-items:center}
+.mobile-phone{position:relative;z-index:2;width:112px;height:166px;display:grid;place-items:center;border:4px solid #9ef0c6;border-radius:20px;background:linear-gradient(160deg,#285f56,#163949);box-shadow:0 20px 55px rgba(0,0,0,.35),inset 0 0 0 4px rgba(6,20,27,.55);color:#aaffd1;font-size:51px;transform:rotate(8deg);animation:phoneFloat 5s ease-in-out infinite}
+.mobile-orbit{position:absolute;width:200px;height:200px;border:1px solid rgba(136,240,188,.25);border-radius:50%;transform:rotate(-28deg) scaleY(.45)}
+.orbit-two{width:240px;height:240px;transform:rotate(50deg) scaleY(.42);border-color:rgba(108,215,242,.2)}
+.mobile-spark{position:absolute;color:#b7ffda;font-size:28px;text-shadow:0 0 18px #78f2b4;animation:twinkle 2.8s ease-in-out infinite}
+.spark-one{top:24px;right:22px}.spark-two{bottom:22px;left:28px;animation-delay:1s}
+.mobile-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.mobile-category-card{padding:20px;border-radius:16px;border:1px solid rgba(112,159,177,.17);background:linear-gradient(150deg,rgba(19,39,50,.96),rgba(10,23,33,.97))}
+.mobile-category-icon{width:40px;height:40px;display:grid;place-items:center;margin-bottom:13px;border-radius:12px;background:rgba(99,240,173,.1);color:#93f0bb;font-size:22px}
+.mobile-category-card h3{margin:0 0 8px;color:#eaf8f2;font-size:15px}
+.mobile-category-card p{min-height:60px;margin:0;color:#91aab5;font-size:11px;line-height:1.7}
+.mobile-category-state{display:inline-block;margin-top:14px;color:#7fdcac;font:800 8px ui-monospace,monospace;letter-spacing:.8px}
+.mobile-howto-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding:23px;border:1px solid rgba(103,217,245,.14);border-radius:17px;background:rgba(12,28,39,.72)}
+.mobile-howto-copy h2{font-size:27px}
+.mobile-format-card{display:grid;gap:12px}
+.format-row{display:flex;align-items:center;gap:13px;padding:14px;border-radius:12px;background:#0b1a25;border:1px solid rgba(112,159,177,.14)}
+.format-file{flex:0 0 88px;padding:8px 6px;border-radius:8px;text-align:center;background:rgba(99,240,173,.1);color:#9af2c2;font:900 10px ui-monospace,monospace}
+.format-row b,.format-row small{display:block}.format-row b{color:#e5f5f0;font-size:11px}.format-row small{margin-top:4px;color:#849faa;font-size:10px;line-height:1.5}
+.mobile-trust-note,.creator-rules{display:flex;gap:12px;margin-top:15px;padding:15px 17px;border:1px solid rgba(99,240,173,.15);border-radius:13px;background:rgba(99,240,173,.05);color:#9af0bd}
+.mobile-trust-note>span{font-size:17px}.mobile-trust-note b,.creator-rules b{color:#dff8ea;font-size:12px}.mobile-trust-note p,.creator-rules p{margin:5px 0 0;color:#94adb7;font-size:11px;line-height:1.65}
+.mobile-submit-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:17px 19px;border-radius:15px;background:linear-gradient(120deg,rgba(22,50,58,.9),rgba(14,34,46,.9));border:1px solid rgba(112,159,177,.16)}
+.mobile-submit-row h3{margin:0 0 5px;color:#effbf5;font-size:14px}.mobile-submit-row p{margin:0;color:#91aab5;font-size:11px}
+.coming-page{padding:4px 0 25px}
+.coming-hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,56px);border-radius:22px;border:1px solid rgba(99,240,173,.2);background:linear-gradient(120deg,#153d38,#12283d 70%);min-height:300px}
+.coming-hero:after{content:"";position:absolute;width:300px;height:300px;right:-65px;top:-125px;border-radius:50%;border:1px solid rgba(150,242,198,.12);box-shadow:0 0 0 24px rgba(150,242,198,.025),0 0 0 54px rgba(150,242,198,.02),0 0 75px rgba(99,240,173,.12)}
+.creator-hero-art{background:radial-gradient(ellipse at 80% 35%,rgba(61,174,140,.2),transparent 40%),linear-gradient(120deg,#153e38,#132b40 75%)}
+.skin-hero-art{background:radial-gradient(ellipse at 80% 35%,rgba(117,112,205,.2),transparent 40%),linear-gradient(120deg,#293353,#20314b 75%)}
+.coming-symbol{display:block;margin-bottom:20px;color:#a3f6c6;font-size:37px;text-shadow:0 0 26px rgba(112,244,175,.5)}
+.coming-hero h2{position:relative;z-index:1;max-width:720px;margin:11px 0;color:#f0fff8;font-size:clamp(30px,4.5vw,49px);letter-spacing:-1.4px}
+.coming-hero p{position:relative;z-index:1;max-width:680px;color:#b2c9d2;font-size:14px;line-height:1.8}
+.coming-pill{position:relative;z-index:1;display:inline-block;margin-top:14px;padding:9px 12px;border-radius:9px;background:rgba(6,22,29,.38);border:1px solid rgba(99,240,173,.2);color:#a5f0c6;font:800 9px ui-monospace,monospace;letter-spacing:1px}
+.creator-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:17px}
+.creator-steps article{padding:19px;border:1px solid rgba(112,159,177,.16);border-radius:15px;background:#112330}
+.creator-steps article>span{color:#71e4aa;font:900 12px ui-monospace,monospace}
+.creator-steps h3{margin:12px 0 7px;color:#e9f7f1;font-size:14px}
+.creator-steps p{margin:0;color:#91aab5;font-size:11px;line-height:1.7}
+.creator-rules{display:block}
+.skin-preview-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}
+.skin-preview-card,.skin-tools-list{min-height:220px;padding:20px;border-radius:16px;border:1px solid rgba(112,159,177,.16);background:rgba(15,31,42,.8)}
+.skin-preview-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 40%,rgba(113,128,210,.16),transparent 62%),rgba(15,31,42,.8)}
+.skin-preview-card>span{color:#7f9aa8;font:800 9px ui-monospace,monospace;letter-spacing:1px}
+.skin-avatar{position:relative;width:125px;height:145px;filter:drop-shadow(0 10px 15px rgba(0,0,0,.3));animation:avatarBob 3.8s ease-in-out infinite}
+.skin-avatar>div{position:absolute;background:linear-gradient(135deg,#5a9b8a,#36716f);border:2px solid rgba(176,247,218,.45);image-rendering:pixelated}
+.avatar-head{width:48px;height:48px;left:39px;top:0;background:linear-gradient(135deg,#e2b18b,#b97e64)!important}
+.avatar-body{width:48px;height:52px;left:39px;top:49px}
+.avatar-arm{width:22px;height:51px;top:50px}.avatar-arm.left{left:15px}.avatar-arm.right{right:15px}
+.avatar-leg{width:22px;height:48px;top:103px;background:linear-gradient(135deg,#385b9a,#263e71)!important}.avatar-leg.left{left:39px}.avatar-leg.right{right:16px}
+.skin-tools-list h3{margin:0 0 16px;color:#eaf8f2;font-size:16px}
+.skin-tools-list p{color:#a4bac2;font-size:12px;line-height:1.7}
+@keyframes phoneFloat{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes avatarBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:850px){.page-grid{grid-template-columns:1fr}.doctor-grid .workflow-section{grid-column:1}.nav-links{gap:2px}.nav-link{padding:8px 9px;font-size:10px}}
+@media(max-width:650px){.mobile-hub-hero{grid-template-columns:1fr}.mobile-hub-art{min-height:145px}.mobile-phone{width:80px;height:120px;font-size:38px}.mobile-category-grid,.creator-steps{grid-template-columns:1fr}.mobile-category-card p{min-height:0}.mobile-howto-grid,.skin-preview-layout{grid-template-columns:1fr}.mobile-submit-row{align-items:flex-start;flex-direction:column}.coming-hero{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.tab-page,.mobile-phone,.mobile-spark,.skin-avatar{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -257,26 +332,28 @@ header{gap:22px}
 <header>
 <div class="brand"><div class="brand-mark" aria-hidden="true">⚒</div><div class="brand-copy"><h1>Minecraft Modpack Doctor</h1><p id="subtitle">Find and fix your Minecraft modpack problems.</p></div></div>
 <nav class="site-nav" aria-label="Main navigation">
- <div class="nav-links">
-  <a class="nav-link" href="#wikiSection" id="navWiki"><span>▤</span> Wiki</a>
-  <a class="nav-link" href="#discoverSection" id="navMods"><span>⌕</span> Discover</a>
-  <a class="nav-link" href="#futureSection" id="navSkins"><span>◈</span> Skin Studio</a>
-  <a class="nav-link" href="#futureSection" id="navCreators"><span>♧</span> Creators</a>
-  <a class="nav-link nav-doctor" href="#analyzerPanel" id="navDoctor"><span>⚒</span> Doctor</a>
+ <div class="nav-links" role="navigation" aria-label="Site sections">
+  <a class="nav-link" href="#page-home" data-tab="home" aria-current="page"><span class="nav-glyph" aria-hidden="true">⌂</span><span id="navHome">Home</span></a>
+  <a class="nav-link" href="#page-wiki" data-tab="wiki"><span class="nav-glyph" aria-hidden="true">▤</span><span id="navWiki">Wiki</span></a>
+  <a class="nav-link" href="#page-java" data-tab="java"><span class="nav-glyph" aria-hidden="true">⌕</span><span id="navMods">Java Mods</span></a>
+  <a class="nav-link" href="#page-bedrock" data-tab="bedrock"><span class="nav-glyph" aria-hidden="true">▣</span><span id="navBedrock">Bedrock Mobile</span></a>
+  <a class="nav-link" href="#page-skins" data-tab="skins"><span class="nav-glyph" aria-hidden="true">◈</span><span id="navSkins">Skin Studio</span></a>
+  <a class="nav-link" href="#page-creators" data-tab="creators"><span class="nav-glyph" aria-hidden="true">♧</span><span id="navCreators">Creator Hub</span></a>
+  <a class="nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="nav-glyph" aria-hidden="true">⚒</span><span id="navDoctor">Doctor</span></a>
  </div>
  <select id="language" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select>
 </nav>
 </header>
 
 <main>
-<section class="hero">
+<section class="tab-page is-active" id="page-home" data-page="home"><div class="page-grid home-grid"><section class="hero">
 <div class="hero-layout">
  <div class="hero-content">
   <span class="eyebrow" id="heroEyebrow">YOUR MODPACK, UNDER CONTROL</span>
   <h2 id="heroTitle">Your Minecraft mods.<br><span>Without the headaches.</span></h2>
   <p id="heroDescription">Find what broke your modpack. Paste a crash log for instant clues, or ask the AI assistant to investigate compatibility and launch problems.</p>
   <div class="hero-chips"><span class="hero-chip" id="heroChip1">✦ Crash log analysis</span><span class="hero-chip" id="heroChip2">✦ AI troubleshooting</span><span class="hero-chip" id="heroChip3">✦ Fabric · Forge · NeoForge</span></div>
-  <div class="hero-actions"><a class="hero-button" href="#analyzerPanel" id="heroCtaAnalyzer">Analyze a log <span aria-hidden="true">↓</span></a><a class="hero-button secondary" href="#assistantPanel" id="heroCtaAI">Ask the AI <span aria-hidden="true">↗</span></a></div>
+  <div class="hero-actions"><a class="hero-button" href="#page-doctor" data-tab="doctor" id="heroCtaAnalyzer">Analyze a log <span aria-hidden="true">↓</span></a><a class="hero-button secondary" href="#page-doctor" data-tab="doctor" id="heroCtaAI">Ask the AI <span aria-hidden="true">↗</span></a></div>
  </div>
  <div class="hero-preview" aria-label="Diagnostic engine preview">
   <div class="preview-top"><span class="preview-dot"></span><span id="previewTitle">DIAGNOSTIC ENGINE</span><span class="preview-status" id="previewStatus">READY</span></div>
@@ -291,25 +368,6 @@ header{gap:22px}
 </div>
 </section>
 
-<section class="discover-section" id="discoverSection" aria-labelledby="discoverHeading">
- <div class="discover-heading">
-  <div><span class="section-kicker" id="discoverKicker">EXPLORE THE MODRINTH CATALOG</span><h2 id="discoverHeading">Find your next Minecraft mod</h2><p id="discoverIntro">Search real projects, check supported versions and explore mods from the Modrinth community.</p></div>
-  <div class="discover-live"><span class="discover-live-dot"></span><span id="discoverBadge">LIVE CATALOG</span></div>
- </div>
- <form class="discover-controls" id="modSearchForm">
-  <label class="discover-field discover-query" for="modQuery"><span id="modQueryLabel">Search projects</span><input id="modQuery" type="search" maxlength="100" placeholder="Search mods, e.g. Sodium..." autocomplete="off"></label>
-  <label class="discover-field" for="modType"><span id="modTypeLabel">Content</span><select id="modType"><option id="typeModsOption" value="mod">Mods</option><option id="typeModpacksOption" value="modpack">Modpacks</option></select></label>
-  <label class="discover-field" for="modLoader"><span id="modLoaderLabel">Mod loader</span><select id="modLoader"><option id="loaderAnyOption" value="">Any loader</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></label>
-  <label class="discover-field discover-version" for="modVersion"><span id="modVersionLabel">Minecraft version</span><input id="modVersion" type="text" maxlength="20" placeholder="e.g. 1.21.1" autocomplete="off"></label>
-  <label class="discover-field" for="modSort"><span id="modSortLabel">Sort by</span><select id="modSort"><option id="sortDownloadsOption" value="downloads">Most downloads</option><option id="sortRelevanceOption" value="relevance">Relevance</option><option id="sortFollowsOption" value="follows">Most followed</option><option id="sortNewestOption" value="newest">Newest</option><option id="sortUpdatedOption" value="updated">Recently updated</option></select></label>
-  <button class="discover-search-button" id="modSearchButton" type="submit">Search projects <span>↗</span></button>
- </form>
- <div class="discover-meta"><p id="modSearchHint">Filters are combined to find projects that match your setup.</p><a href="https://modrinth.com" target="_blank" rel="noopener noreferrer" id="modrinthSource">Powered by Modrinth ↗</a></div>
- <div class="mod-results-status" id="modResultsStatus" role="status" aria-live="polite">Loading popular projects from Modrinth…</div>
- <div class="mod-results" id="modResults" aria-live="polite"></div>
- <div class="discover-more-row"><button class="secondary" id="modLoadMore" type="button" hidden>Load more projects</button></div>
-</section>
-
 <section class="feature-section" aria-labelledby="featureHeading">
  <div class="section-heading"><span class="section-kicker" id="featureKicker">MADE FOR MODDERS</span><h2 id="featureHeading">Everything you need to troubleshoot</h2><p id="featureIntro">Start with a quick scan, then go deeper when the problem needs it.</p></div>
  <div class="feature-grid">
@@ -318,7 +376,16 @@ header{gap:22px}
   <article class="feature-card"><div class="feature-icon violet">⚙</div><h3 id="feature3Title">Multiple mod loaders</h3><p id="feature3Body">Get loader-aware clues for Fabric, Forge, NeoForge and Quilt modpacks.</p><span class="feature-label" id="feature3Tag">4 LOADER FAMILIES</span></article>
  </div>
 </section>
-<section class="hub-section" id="wikiSection" aria-labelledby="wikiHeading">
+<section class="hub-future" id="futureSection">
+ <div class="hub-future-copy"><span class="section-kicker" id="futureKicker">THE COMMUNITY IS NEXT</span><h2 id="futureHeading">A whole Minecraft hub is taking shape.</h2><p id="futureIntro">Mod discovery, a browser-based skin workshop and creator publishing are on the roadmap. We're building each part carefully.</p></div>
+ <div class="future-tiles">
+  <div class="future-tile"><span>⌕</span><b id="futureMods">Mod discovery</b><small id="futureModsState">COMING NEXT</small></div>
+  <div class="future-tile"><span>◈</span><b id="futureSkins">Skin Studio</b><small id="futureSkinsState">IN DEVELOPMENT</small></div>
+  <div class="future-tile"><span>♧</span><b id="futureCreators">Creator Hub</b><small id="futureCreatorsState">PLANNED</small></div>
+ </div>
+</section>
+</div></section>
+<section class="tab-page" id="page-wiki" data-page="wiki"><div class="page-grid single-page"><section class="hub-section" id="wikiSection" aria-labelledby="wikiHeading">
  <div class="hub-heading">
   <div><span class="section-kicker" id="wikiKicker">THE MODDED MINECRAFT LIBRARY</span><h2 id="wikiHeading">Explore the Minecraft Wiki</h2><p id="wikiIntro">Learn the basics, discover popular modpacks and find your next adventure.</p></div>
   <span class="hub-counter" id="wikiCounter">FIELD GUIDE / 01</span>
@@ -344,15 +411,57 @@ header{gap:22px}
  </div>
  <p class="wiki-disclaimer" id="wikiDisclaimer">Modpack contents, recipes and progression can change between versions. Always check the version and in-game quest book for the pack you installed.</p>
 </section>
-<section class="hub-future" id="futureSection">
- <div class="hub-future-copy"><span class="section-kicker" id="futureKicker">THE COMMUNITY IS NEXT</span><h2 id="futureHeading">A whole Minecraft hub is taking shape.</h2><p id="futureIntro">Mod discovery, a browser-based skin workshop and creator publishing are on the roadmap. We're building each part carefully.</p></div>
- <div class="future-tiles">
-  <div class="future-tile"><span>⌕</span><b id="futureMods">Mod discovery</b><small id="futureModsState">COMING NEXT</small></div>
-  <div class="future-tile"><span>◈</span><b id="futureSkins">Skin Studio</b><small id="futureSkinsState">IN DEVELOPMENT</small></div>
-  <div class="future-tile"><span>♧</span><b id="futureCreators">Creator Hub</b><small id="futureCreatorsState">PLANNED</small></div>
+</div></section>
+<section class="tab-page" id="page-java" data-page="java"><div class="page-grid single-page"><section class="discover-section" id="discoverSection" aria-labelledby="discoverHeading">
+ <div class="discover-heading">
+  <div><span class="section-kicker" id="discoverKicker">EXPLORE THE MODRINTH CATALOG</span><h2 id="discoverHeading">Find your next Minecraft mod</h2><p id="discoverIntro">Search real projects, check supported versions and explore mods from the Modrinth community.</p></div>
+  <div class="discover-live"><span class="discover-live-dot"></span><span id="discoverBadge">LIVE CATALOG</span></div>
  </div>
+ <form class="discover-controls" id="modSearchForm">
+  <label class="discover-field discover-query" for="modQuery"><span id="modQueryLabel">Search projects</span><input id="modQuery" type="search" maxlength="100" placeholder="Search mods, e.g. Sodium..." autocomplete="off"></label>
+  <label class="discover-field" for="modType"><span id="modTypeLabel">Content</span><select id="modType"><option id="typeModsOption" value="mod">Mods</option><option id="typeModpacksOption" value="modpack">Modpacks</option></select></label>
+  <label class="discover-field" for="modLoader"><span id="modLoaderLabel">Mod loader</span><select id="modLoader"><option id="loaderAnyOption" value="">Any loader</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></label>
+  <label class="discover-field discover-version" for="modVersion"><span id="modVersionLabel">Minecraft version</span><input id="modVersion" type="text" maxlength="20" placeholder="e.g. 1.21.1" autocomplete="off"></label>
+  <label class="discover-field" for="modSort"><span id="modSortLabel">Sort by</span><select id="modSort"><option id="sortDownloadsOption" value="downloads">Most downloads</option><option id="sortRelevanceOption" value="relevance">Relevance</option><option id="sortFollowsOption" value="follows">Most followed</option><option id="sortNewestOption" value="newest">Newest</option><option id="sortUpdatedOption" value="updated">Recently updated</option></select></label>
+  <button class="discover-search-button" id="modSearchButton" type="submit">Search projects <span>↗</span></button>
+ </form>
+ <div class="discover-meta"><p id="modSearchHint">Filters are combined to find projects that match your setup.</p><a href="https://modrinth.com" target="_blank" rel="noopener noreferrer" id="modrinthSource">Powered by Modrinth ↗</a></div>
+ <div class="mod-results-status" id="modResultsStatus" role="status" aria-live="polite">Loading popular projects from Modrinth…</div>
+ <div class="mod-results" id="modResults" aria-live="polite"></div>
+ <div class="discover-more-row"><button class="secondary" id="modLoadMore" type="button" hidden>Load more projects</button></div>
 </section>
-<section class="panel" id="analyzerPanel">
+
+</div></section>
+<section class="tab-page" id="page-bedrock" data-page="bedrock"><div class="page-grid single-page">
+<section class="mobile-hub-page" aria-labelledby="bedrockHeading">
+ <div class="mobile-hub-hero">
+  <div class="mobile-hub-copy"><span class="section-kicker" id="bedrockKicker">MADE FOR PHONE PLAYERS</span><h2 id="bedrockHeading">Free Bedrock content, built for mobile</h2><p id="bedrockIntro">Discover original community add-ons, textures and worlds for Minecraft Bedrock on Android and iOS.</p><div class="mobile-platform-tags"><span>Android</span><span>iOS</span><span>Bedrock Edition</span></div></div>
+  <div class="mobile-hub-art" aria-hidden="true"><span class="mobile-orbit orbit-one"></span><span class="mobile-orbit orbit-two"></span><span class="mobile-phone">▣</span><span class="mobile-spark spark-one">✦</span><span class="mobile-spark spark-two">✧</span></div>
+ </div>
+ <div class="mobile-category-grid">
+  <article class="mobile-category-card"><span class="mobile-category-icon">♞</span><h3 id="bedrockAddonsTitle">Add-ons & creatures</h3><p id="bedrockAddonsBody">Original mobs, items, tools and gameplay additions created for Bedrock Edition.</p><span class="mobile-category-state" id="bedrockAddonsState">COMMUNITY CATALOG COMING SOON</span></article>
+  <article class="mobile-category-card"><span class="mobile-category-icon">▧</span><h3 id="bedrockTexturesTitle">Textures & resource packs</h3><p id="bedrockTexturesBody">Fresh visual styles, UI packs and original textures for your worlds.</p><span class="mobile-category-state" id="bedrockTexturesState">COMMUNITY CATALOG COMING SOON</span></article>
+  <article class="mobile-category-card"><span class="mobile-category-icon">⌂</span><h3 id="bedrockWorldsTitle">Worlds & maps</h3><p id="bedrockWorldsBody">Adventure maps, survival challenges and original places to explore.</p><span class="mobile-category-state" id="bedrockWorldsState">COMMUNITY CATALOG COMING SOON</span></article>
+ </div>
+ <div class="mobile-howto-grid">
+  <div class="mobile-howto-copy"><span class="section-kicker" id="bedrockGuideKicker">EASY TO INSTALL</span><h2 id="bedrockGuideHeading">Made for your phone</h2><p id="bedrockGuideBody">Bedrock add-ons commonly use .mcpack and .mcaddon files. When a compatible file is opened on your device, Minecraft can import it. Exact steps differ between Android and iOS versions.</p></div>
+  <div class="mobile-format-card"><div class="format-row"><span class="format-file">.MCPACK</span><div><b id="bedrockFormatOne">Resource or behavior pack</b><small id="bedrockFormatOneBody">A pack you can import into a Bedrock world.</small></div></div><div class="format-row"><span class="format-file">.MCADDON</span><div><b id="bedrockFormatTwo">Add-on bundle</b><small id="bedrockFormatTwoBody">A packaged add-on that may include multiple packs.</small></div></div></div>
+ </div>
+ <div class="mobile-trust-note"><span>ⓘ</span><div><b id="bedrockTrustTitle">Free, original and permission-based</b><p id="bedrockTrustBody">We will only list content made by its creator or shared with permission. No paid Marketplace content reuploads, ripped packs or misleading download buttons.</p></div></div>
+ <div class="mobile-submit-row"><div><h3 id="bedrockSubmitTitle">Are you a Bedrock creator?</h3><p id="bedrockSubmitBody">Help us build a free, original mobile add-on library.</p></div><a class="hero-button" href="#page-creators" data-tab="creators" id="bedrockSubmitLink">Creator Hub ↗</a></div>
+</section></div></section>
+<section class="tab-page" id="page-skins" data-page="skins"><div class="page-grid single-page">
+<section class="coming-page" aria-labelledby="skinPageHeading">
+ <div class="coming-hero skin-hero-art"><span class="coming-symbol">◈</span><span class="section-kicker" id="skinPageKicker">MAKE IT YOURS</span><h2 id="skinPageHeading">Design a skin that feels like you.</h2><p id="skinPageIntro">A browser-based Minecraft skin workshop with a 3D preview, pixel tools, color palettes and PNG export.</p><span class="coming-pill" id="skinPageStatus">SKIN STUDIO IS ON THE ROADMAP</span></div>
+ <div class="skin-preview-layout"><div class="skin-preview-card"><div class="skin-avatar"><div class="avatar-head"></div><div class="avatar-body"></div><div class="avatar-arm left"></div><div class="avatar-arm right"></div><div class="avatar-leg left"></div><div class="avatar-leg right"></div></div><span id="skinPreviewCaption">WORKSHOP PREVIEW</span></div><div class="skin-tools-list"><h3 id="skinToolsTitle">Planned tools</h3><p id="skinToolOne">✦ 3D character preview</p><p id="skinToolTwo">✦ Pixel drawing and erase tools</p><p id="skinToolThree">✦ Classic and Slim model support</p><p id="skinToolFour">✦ Export skin as a PNG file</p></div></div>
+</section></div></section>
+<section class="tab-page" id="page-creators" data-page="creators"><div class="page-grid single-page">
+<section class="coming-page" aria-labelledby="creatorPageHeading">
+ <div class="coming-hero creator-hero-art"><span class="coming-symbol">♧</span><span class="section-kicker" id="creatorPageKicker">BUILT BY THE COMMUNITY</span><h2 id="creatorPageHeading">Your creations deserve a home.</h2><p id="creatorPageIntro">Publish your original Minecraft mods, modpacks, Bedrock add-ons and skins. Build a profile and share updates with players.</p><span class="coming-pill" id="creatorPageStatus">CREATOR PUBLISHING IS IN DEVELOPMENT</span></div>
+ <div class="creator-steps"><article><span>01</span><h3 id="creatorStepOneTitle">Create your profile</h3><p id="creatorStepOneBody">Choose a creator name and introduce your projects.</p></article><article><span>02</span><h3 id="creatorStepTwoTitle">Submit your project</h3><p id="creatorStepTwoBody">Add screenshots, version details, credits and a file you have permission to distribute.</p></article><article><span>03</span><h3 id="creatorStepThreeTitle">Review and publish</h3><p id="creatorStepThreeBody">Projects go through basic safety, ownership and community-rule checks before appearing publicly.</p></article></div>
+ <div class="creator-rules"><b id="creatorRulesTitle">Our publishing promise</b><p id="creatorRulesBody">No stolen uploads, cracked paid content, malware, misleading files or unauthorized re-uploads. We will provide a report process and clear creator attribution.</p></div>
+</section></div></section>
+<section class="tab-page" id="page-doctor" data-page="doctor"><div class="page-grid doctor-grid"><section class="panel" id="analyzerPanel">
 <h2 id="heading">Crash Log Analyzer</h2>
 <p id="pasteLabel">Paste your Minecraft crash log below:</p>
 <textarea id="log" placeholder="Paste your crash log here..."></textarea>
@@ -415,6 +524,7 @@ header{gap:22px}
  </div>
  <div class="workflow-note"><span class="workflow-note-icon">ⓘ</span><p id="workflowNote">Quick scan runs locally in your browser. AI analysis is optional and sends the selected log content to the provider you choose.</p></div>
 </section>
+</div></section>
 </main>
 
 <footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor — Open Source Project</span> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
@@ -614,12 +724,22 @@ const hubTranslations={
  ru:{navWiki:"Вики",navMods:"Моды",navSkins:"Редактор скинов",navCreators:"Авторы",navDoctor:"Доктор",wikiKicker:"БИБЛИОТЕКА МОДИФИЦИРОВАННОГО MINECRAFT",wikiHeading:"Исследуйте Minecraft Wiki",wikiIntro:"Изучайте основы, открывайте популярные сборки и находите новые приключения.",wikiCounter:"ПУТЕВОДИТЕЛЬ / 01",dawnTag:"РЕКОМЕНДУЕМАЯ СБОРКА",dawnTitle:"DawnCraft: Echoes of Legends",dawnBody:"Фэнтезийное приключение с заданиями, исследованием мира, боями и боссами.",dawnLink:"Читать руководство",betterTag:"ПОПУЛЯРНАЯ СБОРКА",betterTitle:"Better MC",betterBody:"Знакомый Minecraft с новыми местами, существами, структурами и улучшениями удобства.",betterLink:"Читать обзор",atmTag:"ПОПУЛЯРНАЯ СБОРКА",atmTitle:"All the Mods",atmBody:"Большая песочница с технологиями, магией, автоматизацией и строительством.",atmLink:"Читать обзор",dawnGuideType:"РУКОВОДСТВО ДЛЯ НОВИЧКОВ",dawnGuideTitle:"Начало приключения в DawnCraft",dawnGuideBody:"Следуйте книге заданий, соберите базовые ресурсы и исследуйте мир осторожно. Изучите боевую систему до встречи с сильными врагами. Содержание зависит от версии; ориентируйтесь на книгу заданий в игре.",betterGuideType:"ОБЗОР СБОРКИ",betterGuideTitle:"С чего начать в Better MC",betterGuideBody:"Начните с обычных задач выживания, затем используйте карту и инструменты исследования. Состав функций отличается в разных версиях Better MC.",atmGuideType:"ОБЗОР СБОРКИ",atmGuideTitle:"Выберите свой путь в All the Mods",atmGuideBody:"Выберите первую цель: автоматизация, хранение, магия или исследование. Книга заданий поможет с маршрутом, но не обязательно проходить всё сразу.",wikiDisclaimer:"Состав, рецепты и прогресс могут меняться между версиями. Проверяйте версию и книгу заданий установленной сборки.",futureKicker:"ДАЛЬШЕ — СООБЩЕСТВО",futureHeading:"Создаём полноценный Minecraft-хаб.",futureIntro:"Поиск модов, браузерный редактор скинов и публикация работ авторов уже в планах.",futureMods:"Поиск модов",futureModsState:"СЛЕДУЮЩИЙ ЭТАП",futureSkins:"Редактор скинов",futureSkinsState:"В РАЗРАБОТКЕ",futureCreators:"Creator Hub",futureCreatorsState:"В ПЛАНАХ"}
 };
 function updateHubCopy(lang){
- const copy={...(hubTranslations[lang]||hubTranslations.en),...(discoverTranslations[lang]||discoverTranslations.en)};
+ const copy={...(hubTranslations[lang]||hubTranslations.en),...(discoverTranslations[lang]||discoverTranslations.en),...(tabTranslations[lang]||tabTranslations.en)};
  Object.entries(copy).forEach(([id,value])=>{const node=$(id);if(node)node.textContent=value;});
- $("modQuery").placeholder=copy.queryPlaceholder;
- $("modVersion").placeholder=copy.versionPlaceholder;
+ if($("modQuery"))$("modQuery").placeholder=copy.queryPlaceholder;
+ if($("modVersion"))$("modVersion").placeholder=copy.versionPlaceholder;
 }
 
+
+
+const tabTranslations={
+ en:{navHome:"Home",navMods:"Java Mods",navBedrock:"Bedrock Mobile",bedrockKicker:"MADE FOR PHONE PLAYERS",bedrockHeading:"Free Bedrock content, built for mobile",bedrockIntro:"Discover original community add-ons, textures and worlds for Minecraft Bedrock on Android and iOS.",bedrockAddonsTitle:"Add-ons & creatures",bedrockAddonsBody:"Original mobs, items, tools and gameplay additions created for Bedrock Edition.",bedrockAddonsState:"COMMUNITY CATALOG COMING SOON",bedrockTexturesTitle:"Textures & resource packs",bedrockTexturesBody:"Fresh visual styles, UI packs and original textures for your worlds.",bedrockTexturesState:"COMMUNITY CATALOG COMING SOON",bedrockWorldsTitle:"Worlds & maps",bedrockWorldsBody:"Adventure maps, survival challenges and original places to explore.",bedrockWorldsState:"COMMUNITY CATALOG COMING SOON",bedrockGuideKicker:"EASY TO INSTALL",bedrockGuideHeading:"Made for your phone",bedrockGuideBody:"Bedrock add-ons commonly use .mcpack and .mcaddon files. When a compatible file is opened on your device, Minecraft can import it. Exact steps differ between Android and iOS versions.",bedrockFormatOne:"Resource or behavior pack",bedrockFormatOneBody:"A pack you can import into a Bedrock world.",bedrockFormatTwo:"Add-on bundle",bedrockFormatTwoBody:"A packaged add-on that may include multiple packs.",bedrockTrustTitle:"Free, original and permission-based",bedrockTrustBody:"We will only list content made by its creator or shared with permission. No paid Marketplace content reuploads, ripped packs or misleading download buttons.",bedrockSubmitTitle:"Are you a Bedrock creator?",bedrockSubmitBody:"Help us build a free, original mobile add-on library.",bedrockSubmitLink:"Creator Hub ↗",creatorPageKicker:"BUILT BY THE COMMUNITY",creatorPageHeading:"Your creations deserve a home.",creatorPageIntro:"Publish your original Minecraft mods, modpacks, Bedrock add-ons and skins. Build a profile and share updates with players.",creatorPageStatus:"CREATOR PUBLISHING IS IN DEVELOPMENT",creatorStepOneTitle:"Create your profile",creatorStepOneBody:"Choose a creator name and introduce your projects.",creatorStepTwoTitle:"Submit your project",creatorStepTwoBody:"Add screenshots, version details, credits and a file you have permission to distribute.",creatorStepThreeTitle:"Review and publish",creatorStepThreeBody:"Projects go through basic safety, ownership and community-rule checks before appearing publicly.",creatorRulesTitle:"Our publishing promise",creatorRulesBody:"No stolen uploads, cracked paid content, malware, misleading files or unauthorized re-uploads. We will provide a report process and clear creator attribution.",skinPageKicker:"MAKE IT YOURS",skinPageHeading:"Design a skin that feels like you.",skinPageIntro:"A browser-based Minecraft skin workshop with a 3D preview, pixel tools, color palettes and PNG export.",skinPageStatus:"SKIN STUDIO IS ON THE ROADMAP",skinPreviewCaption:"WORKSHOP PREVIEW",skinToolsTitle:"Planned tools",skinToolOne:"✦ 3D character preview",skinToolTwo:"✦ Pixel drawing and erase tools",skinToolThree:"✦ Classic and Slim model support",skinToolFour:"✦ Export skin as a PNG file"},
+ tr:{navHome:"Ana Sayfa",navMods:"Java Modları",navBedrock:"Bedrock Mobil",bedrockKicker:"MOBİL OYUNCULAR İÇİN",bedrockHeading:"Telefonlar için ücretsiz Bedrock içerikleri",bedrockIntro:"Android ve iOS'taki Minecraft Bedrock için özgün topluluk eklentilerini, dokuları ve dünyaları keşfet.",bedrockAddonsTitle:"Eklentiler ve yaratıklar",bedrockAddonsBody:"Bedrock Edition için hazırlanmış özgün yaratıklar, eşyalar, araçlar ve oynanış içerikleri.",bedrockAddonsState:"TOPLULUK KATALOĞU YAKINDA",bedrockTexturesTitle:"Dokular ve kaynak paketleri",bedrockTexturesBody:"Dünyaların için yeni görünümler, arayüz paketleri ve özgün dokular.",bedrockTexturesState:"TOPLULUK KATALOĞU YAKINDA",bedrockWorldsTitle:"Dünyalar ve haritalar",bedrockWorldsBody:"Macera haritaları, hayatta kalma mücadeleleri ve keşfedilecek özgün yerler.",bedrockWorldsState:"TOPLULUK KATALOĞU YAKINDA",bedrockGuideKicker:"KOLAY KURULUM",bedrockGuideHeading:"Telefonun için hazırlandı",bedrockGuideBody:"Bedrock eklentileri genellikle .mcpack ve .mcaddon dosyalarını kullanır. Uyumlu bir dosyayı cihazında açtığında Minecraft dosyayı içe aktarabilir. Adımlar Android ve iOS sürümüne göre değişebilir.",bedrockFormatOne:"Kaynak veya davranış paketi",bedrockFormatOneBody:"Bedrock dünyana aktarabileceğin bir paket.",bedrockFormatTwo:"Eklenti paketi",bedrockFormatTwoBody:"Birden fazla paket içerebilen bir eklenti dosyası.",bedrockTrustTitle:"Ücretsiz, özgün ve izinli içerikler",bedrockTrustBody:"Yalnızca üreticisinin yaptığı veya paylaşım izni verdiği içerikleri listeleyeceğiz. Ücretli Marketplace içeriklerini yeniden yüklemek, kopya paketler veya yanıltıcı indirme butonları olmayacak.",bedrockSubmitTitle:"Bedrock içerik üreticisi misin?",bedrockSubmitBody:"Ücretsiz ve özgün bir mobil eklenti kütüphanesi oluşturmamıza yardım et.",bedrockSubmitLink:"Creator Hub ↗",creatorPageKicker:"TOPLULUK TARAFINDAN",creatorPageHeading:"Üretimlerin kendine ait bir yeri hak ediyor.",creatorPageIntro:"Özgün Minecraft modlarını, mod paketlerini, Bedrock eklentilerini ve skinlerini paylaş. Profil oluştur ve oyuncularla güncellemelerini paylaş.",creatorPageStatus:"İÇERİK YAYINLAMA SİSTEMİ GELİŞTİRİLİYOR",creatorStepOneTitle:"Profilini oluştur",creatorStepOneBody:"Bir üretici adı seç ve projelerini tanıt.",creatorStepTwoTitle:"Projeni gönder",creatorStepTwoBody:"Ekran görüntüleri, sürüm bilgileri, katkıda bulunanlar ve dağıtım iznin olan dosyayı ekle.",creatorStepThreeTitle:"İnceleme ve yayın",creatorStepThreeBody:"Projeler herkese açılmadan önce temel güvenlik, sahiplik ve topluluk kurallarından geçer.",creatorRulesTitle:"Yayınlama sözümüz",creatorRulesBody:"Çalıntı yüklemeler, kırılmış ücretli içerikler, zararlı yazılımlar, yanıltıcı dosyalar ve izinsiz yeniden yüklemeler olmayacak. Şikâyet sistemi ve açık üretici atfı sağlayacağız.",skinPageKicker:"KENDİ TARZINI YARAT",skinPageHeading:"Tamamen sana ait bir skin tasarla.",skinPageIntro:"3D önizleme, piksel araçları, renk paletleri ve PNG dışa aktarma özelliklerine sahip tarayıcı tabanlı Minecraft skin atölyesi.",skinPageStatus:"SKIN ATÖLYESİ YOL HARİTASINDA",skinPreviewCaption:"ATÖLYE ÖNİZLEMESİ",skinToolsTitle:"Planlanan araçlar",skinToolOne:"✦ 3D karakter önizlemesi",skinToolTwo:"✦ Piksel boyama ve silme araçları",skinToolThree:"✦ Classic ve Slim model desteği",skinToolFour:"✦ Skin'i PNG olarak dışa aktarma"},
+ de:{navHome:"Start",navMods:"Java-Mods",navBedrock:"Bedrock Mobil",bedrockKicker:"FÜR MOBILE SPIELER",bedrockHeading:"Kostenlose Bedrock-Inhalte fürs Handy",bedrockIntro:"Entdecke originale Community-Add-ons, Texturen und Welten für Minecraft Bedrock auf Android und iOS.",bedrockAddonsTitle:"Add-ons und Kreaturen",bedrockAddonsBody:"Eigene Kreaturen, Gegenstände und Gameplay-Erweiterungen für Bedrock Edition.",bedrockAddonsState:"COMMUNITY-KATALOG FOLGT",bedrockTexturesTitle:"Texturen und Ressourcenpakete",bedrockTexturesBody:"Neue Designs, UI-Pakete und originale Texturen für deine Welten.",bedrockTexturesState:"COMMUNITY-KATALOG FOLGT",bedrockWorldsTitle:"Welten und Karten",bedrockWorldsBody:"Abenteuerkarten, Survival-Herausforderungen und neue Orte zum Erkunden.",bedrockWorldsState:"COMMUNITY-KATALOG FOLGT",bedrockGuideKicker:"EINFACH ZU INSTALLIEREN",bedrockGuideHeading:"Für dein Handy gemacht",bedrockGuideBody:"Bedrock-Add-ons verwenden häufig .mcpack- und .mcaddon-Dateien. Eine kompatible Datei kann beim Öffnen auf dem Gerät in Minecraft importiert werden. Die Schritte unterscheiden sich je nach Android- und iOS-Version.",bedrockFormatOne:"Ressourcen- oder Verhaltenspaket",bedrockFormatOneBody:"Ein Paket zum Import in eine Bedrock-Welt.",bedrockFormatTwo:"Add-on-Paket",bedrockFormatTwoBody:"Ein Paket, das mehrere Packs enthalten kann.",bedrockTrustTitle:"Kostenlos, original und mit Erlaubnis",bedrockTrustBody:"Wir listen nur Inhalte ihrer Urheber oder mit deren Erlaubnis. Keine Wiederveröffentlichung kostenpflichtiger Marketplace-Inhalte oder kopierter Pakete.",bedrockSubmitTitle:"Erstellst du Bedrock-Inhalte?",bedrockSubmitBody:"Hilf uns, eine kostenlose und originale Mobile-Bibliothek aufzubauen.",bedrockSubmitLink:"Creator Hub ↗",creatorPageKicker:"VON DER COMMUNITY",creatorPageHeading:"Deine Kreationen verdienen einen eigenen Platz.",creatorPageIntro:"Veröffentliche originale Minecraft-Mods, Modpacks, Bedrock-Add-ons und Skins. Erstelle ein Profil und teile Updates.",creatorPageStatus:"CREATOR-VERÖFFENTLICHUNG IN ENTWICKLUNG",creatorStepOneTitle:"Profil erstellen",creatorStepOneBody:"Wähle einen Creator-Namen und stelle deine Projekte vor.",creatorStepTwoTitle:"Projekt einreichen",creatorStepTwoBody:"Füge Screenshots, Versionsdetails, Credits und eine Datei hinzu, die du verbreiten darfst.",creatorStepThreeTitle:"Prüfen und veröffentlichen",creatorStepThreeBody:"Projekte werden vor der Veröffentlichung auf Sicherheit, Rechte und Community-Regeln geprüft.",creatorRulesTitle:"Unser Veröffentlichungsversprechen",creatorRulesBody:"Keine gestohlenen Uploads, geknackten Bezahlinhalte, Schadsoftware oder unerlaubten Re-Uploads.",skinPageKicker:"MACH ES ZU DEINEM",skinPageHeading:"Gestalte einen Skin ganz nach deinem Stil.",skinPageIntro:"Ein Skin-Editor im Browser mit 3D-Vorschau, Pixelwerkzeugen, Farbpaletten und PNG-Export.",skinPageStatus:"SKIN-STUDIO AUF DER ROADMAP",skinPreviewCaption:"EDITOR-VORSCHAU",skinToolsTitle:"Geplante Werkzeuge",skinToolOne:"✦ 3D-Charaktervorschau",skinToolTwo:"✦ Pixelzeichnen und Radieren",skinToolThree:"✦ Classic- und Slim-Modell",skinToolFour:"✦ Skin als PNG exportieren"},
+ fr:{navHome:"Accueil",navMods:"Mods Java",navBedrock:"Bedrock mobile",bedrockKicker:"POUR LES JOUEURS SUR MOBILE",bedrockHeading:"Du contenu Bedrock gratuit pour mobile",bedrockIntro:"Découvrez des add-ons, textures et mondes originaux pour Minecraft Bedrock sur Android et iOS.",bedrockAddonsTitle:"Add-ons et créatures",bedrockAddonsBody:"Des créatures, objets et ajouts de gameplay originaux pour Bedrock Edition.",bedrockAddonsState:"CATALOGUE COMMUNAUTAIRE BIENTÔT",bedrockTexturesTitle:"Textures et packs de ressources",bedrockTexturesBody:"De nouveaux styles, interfaces et textures originales pour vos mondes.",bedrockTexturesState:"CATALOGUE COMMUNAUTAIRE BIENTÔT",bedrockWorldsTitle:"Mondes et cartes",bedrockWorldsBody:"Cartes d'aventure, défis de survie et lieux originaux à explorer.",bedrockWorldsState:"CATALOGUE COMMUNAUTAIRE BIENTÔT",bedrockGuideKicker:"INSTALLATION FACILE",bedrockGuideHeading:"Conçu pour votre téléphone",bedrockGuideBody:"Les add-ons Bedrock utilisent souvent les fichiers .mcpack et .mcaddon. L'ouverture d'un fichier compatible peut l'importer dans Minecraft. Les étapes varient selon les versions Android et iOS.",bedrockFormatOne:"Pack de ressources ou de comportements",bedrockFormatOneBody:"Un pack à importer dans un monde Bedrock.",bedrockFormatTwo:"Pack d'add-on",bedrockFormatTwoBody:"Un add-on pouvant contenir plusieurs packs.",bedrockTrustTitle:"Gratuit, original et autorisé",bedrockTrustBody:"Nous ne proposerons que des contenus créés par leur auteur ou partagés avec autorisation. Pas de copies de contenus Marketplace payants.",bedrockSubmitTitle:"Vous créez du contenu Bedrock ?",bedrockSubmitBody:"Aidez-nous à créer une bibliothèque mobile gratuite et originale.",bedrockSubmitLink:"Creator Hub ↗",creatorPageKicker:"CRÉÉ PAR LA COMMUNAUTÉ",creatorPageHeading:"Vos créations méritent leur propre espace.",creatorPageIntro:"Publiez vos mods, modpacks, add-ons Bedrock et skins originaux. Créez un profil et partagez vos mises à jour.",creatorPageStatus:"PUBLICATION CRÉATEUR EN DÉVELOPPEMENT",creatorStepOneTitle:"Créer votre profil",creatorStepOneBody:"Choisissez un nom de créateur et présentez vos projets.",creatorStepTwoTitle:"Soumettre votre projet",creatorStepTwoBody:"Ajoutez des captures, versions, crédits et un fichier que vous pouvez distribuer.",creatorStepThreeTitle:"Vérifier et publier",creatorStepThreeBody:"Les projets sont vérifiés pour la sécurité, les droits et les règles communautaires avant publication.",creatorRulesTitle:"Notre engagement",creatorRulesBody:"Pas de fichiers volés, contenus payants piratés, logiciels malveillants ou re-publications non autorisées.",skinPageKicker:"CRÉEZ VOTRE STYLE",skinPageHeading:"Créez un skin qui vous ressemble.",skinPageIntro:"Un atelier de skins dans le navigateur avec aperçu 3D, outils pixel, palettes et export PNG.",skinPageStatus:"SKIN STUDIO EST AU PROGRAMME",skinPreviewCaption:"APERÇU DE L'ATELIER",skinToolsTitle:"Outils prévus",skinToolOne:"✦ Aperçu du personnage en 3D",skinToolTwo:"✦ Dessin et gomme pixel",skinToolThree:"✦ Modèles Classic et Slim",skinToolFour:"✦ Exporter le skin en PNG"},
+ es:{navHome:"Inicio",navMods:"Mods Java",navBedrock:"Bedrock móvil",bedrockKicker:"PARA JUGADORES MÓVILES",bedrockHeading:"Contenido Bedrock gratuito para móviles",bedrockIntro:"Descubre complementos, texturas y mundos originales para Minecraft Bedrock en Android e iOS.",bedrockAddonsTitle:"Complementos y criaturas",bedrockAddonsBody:"Criaturas, objetos y mejoras de juego originales para Bedrock Edition.",bedrockAddonsState:"CATÁLOGO COMUNITARIO PRÓXIMAMENTE",bedrockTexturesTitle:"Texturas y paquetes de recursos",bedrockTexturesBody:"Nuevos estilos visuales, interfaces y texturas originales para tus mundos.",bedrockTexturesState:"CATÁLOGO COMUNITARIO PRÓXIMAMENTE",bedrockWorldsTitle:"Mundos y mapas",bedrockWorldsBody:"Mapas de aventura, retos de supervivencia y lugares originales para explorar.",bedrockWorldsState:"CATÁLOGO COMUNITARIO PRÓXIMAMENTE",bedrockGuideKicker:"FÁCIL DE INSTALAR",bedrockGuideHeading:"Hecho para tu teléfono",bedrockGuideBody:"Los complementos de Bedrock suelen usar archivos .mcpack y .mcaddon. Al abrir un archivo compatible en tu dispositivo, Minecraft puede importarlo. Los pasos exactos varían entre Android e iOS.",bedrockFormatOne:"Paquete de recursos o comportamiento",bedrockFormatOneBody:"Un paquete que puedes importar a un mundo Bedrock.",bedrockFormatTwo:"Paquete de complementos",bedrockFormatTwoBody:"Un complemento que puede incluir varios paquetes.",bedrockTrustTitle:"Gratis, original y con permiso",bedrockTrustBody:"Solo mostraremos contenido creado por su autor o compartido con permiso. No habrá copias de contenido de pago de Marketplace.",bedrockSubmitTitle:"¿Creas contenido para Bedrock?",bedrockSubmitBody:"Ayúdanos a crear una biblioteca móvil gratuita y original.",bedrockSubmitLink:"Creator Hub ↗",creatorPageKicker:"HECHO POR LA COMUNIDAD",creatorPageHeading:"Tus creaciones merecen su propio espacio.",creatorPageIntro:"Publica mods, modpacks, complementos Bedrock y skins originales. Crea un perfil y comparte actualizaciones.",creatorPageStatus:"PUBLICACIÓN DE CREADORES EN DESARROLLO",creatorStepOneTitle:"Crea tu perfil",creatorStepOneBody:"Elige un nombre de creador y presenta tus proyectos.",creatorStepTwoTitle:"Envía tu proyecto",creatorStepTwoBody:"Añade capturas, versiones, créditos y un archivo que tengas permiso para distribuir.",creatorStepThreeTitle:"Revisión y publicación",creatorStepThreeBody:"Los proyectos se revisan por seguridad, propiedad y normas comunitarias antes de publicarse.",creatorRulesTitle:"Nuestro compromiso",creatorRulesBody:"No se permiten archivos robados, contenido de pago pirateado, malware ni republicaciones no autorizadas.",skinPageKicker:"HAZLO A TU MANERA",skinPageHeading:"Diseña un skin con tu propio estilo.",skinPageIntro:"Un taller de skins en el navegador con vista 3D, herramientas de píxeles, paletas de colores y exportación PNG.",skinPageStatus:"SKIN STUDIO ESTÁ EN LA HOJA DE RUTA",skinPreviewCaption:"VISTA PREVIA DEL TALLER",skinToolsTitle:"Herramientas previstas",skinToolOne:"✦ Vista previa 3D del personaje",skinToolTwo:"✦ Herramientas para dibujar y borrar píxeles",skinToolThree:"✦ Compatibilidad con modelos Classic y Slim",skinToolFour:"✦ Exportar skin como PNG"},
+ ru:{navHome:"Главная",navMods:"Моды Java",navBedrock:"Bedrock Mobile",bedrockKicker:"ДЛЯ ИГРОКОВ НА ТЕЛЕФОНАХ",bedrockHeading:"Бесплатный контент Bedrock для мобильных",bedrockIntro:"Открывайте оригинальные дополнения, текстуры и миры для Minecraft Bedrock на Android и iOS.",bedrockAddonsTitle:"Дополнения и существа",bedrockAddonsBody:"Оригинальные существа, предметы и игровые возможности для Bedrock Edition.",bedrockAddonsState:"КАТАЛОГ СООБЩЕСТВА СКОРО",bedrockTexturesTitle:"Текстуры и ресурспаки",bedrockTexturesBody:"Новые визуальные стили, интерфейсы и оригинальные текстуры для миров.",bedrockTexturesState:"КАТАЛОГ СООБЩЕСТВА СКОРО",bedrockWorldsTitle:"Миры и карты",bedrockWorldsBody:"Приключенческие карты, испытания на выживание и новые места для исследования.",bedrockWorldsState:"КАТАЛОГ СООБЩЕСТВА СКОРО",bedrockGuideKicker:"ПРОСТАЯ УСТАНОВКА",bedrockGuideHeading:"Создано для телефона",bedrockGuideBody:"Дополнения Bedrock часто используют файлы .mcpack и .mcaddon. При открытии совместимого файла на устройстве Minecraft может импортировать его. Шаги отличаются для Android и iOS.",bedrockFormatOne:"Ресурс-пак или пакет поведения",bedrockFormatOneBody:"Пакет для импорта в мир Bedrock.",bedrockFormatTwo:"Пакет дополнений",bedrockFormatTwoBody:"Дополнение, которое может содержать несколько пакетов.",bedrockTrustTitle:"Бесплатно, оригинально и с разрешения",bedrockTrustBody:"Мы будем публиковать только материалы авторов или с разрешения правообладателей. Никаких копий платного контента Marketplace.",bedrockSubmitTitle:"Создаёте контент для Bedrock?",bedrockSubmitBody:"Помогите создать бесплатную оригинальную мобильную библиотеку.",bedrockSubmitLink:"Creator Hub ↗",creatorPageKicker:"СОЗДАНО СООБЩЕСТВОМ",creatorPageHeading:"Ваши работы заслуживают своего места.",creatorPageIntro:"Публикуйте оригинальные моды, сборки, дополнения Bedrock и скины. Создайте профиль и делитесь обновлениями.",creatorPageStatus:"ПУБЛИКАЦИЯ АВТОРОВ В РАЗРАБОТКЕ",creatorStepOneTitle:"Создайте профиль",creatorStepOneBody:"Выберите имя автора и представьте свои проекты.",creatorStepTwoTitle:"Отправьте проект",creatorStepTwoBody:"Добавьте скриншоты, версии, авторство и файл, который разрешено распространять.",creatorStepThreeTitle:"Проверка и публикация",creatorStepThreeBody:"Перед публикацией проекты проходят базовую проверку безопасности, прав и правил сообщества.",creatorRulesTitle:"Наши правила публикации",creatorRulesBody:"Запрещены украденные файлы, пиратский платный контент, вредоносные программы и неразрешённые перезагрузки.",skinPageKicker:"СОЗДАЙТЕ СВОЙ СТИЛЬ",skinPageHeading:"Создайте скин в собственном стиле.",skinPageIntro:"Редактор скинов в браузере с 3D-просмотром, пиксельными инструментами, палитрами и экспортом PNG.",skinPageStatus:"SKIN STUDIO В ПЛАНАХ",skinPreviewCaption:"ПРЕДПРОСМОТР РЕДАКТОРА",skinToolsTitle:"Планируемые инструменты",skinToolOne:"✦ 3D-просмотр персонажа",skinToolTwo:"✦ Рисование и стирание пикселей",skinToolThree:"✦ Поддержка моделей Classic и Slim",skinToolFour:"✦ Экспорт скина в PNG"}
+};
 
 const discoverTranslations={
  en:{navMods:"Discover",discoverKicker:"EXPLORE THE MODRINTH CATALOG",discoverHeading:"Find your next Minecraft mod",discoverIntro:"Search real projects, check supported versions and explore mods from the Modrinth community.",discoverBadge:"LIVE CATALOG",modQueryLabel:"Search projects",modTypeLabel:"Content type",typeModsOption:"Mods",typeModpacksOption:"Modpacks",modLoaderLabel:"Mod loader",loaderAnyOption:"Any loader",modVersionLabel:"Minecraft version",modSortLabel:"Sort by",sortDownloadsOption:"Most downloads",sortRelevanceOption:"Relevance",sortFollowsOption:"Most followed",sortNewestOption:"Newest",sortUpdatedOption:"Recently updated",modSearchButton:"Search projects",modSearchHint:"Searches go directly to Modrinth. No game logs or files are uploaded.",modrinthSource:"Powered by Modrinth ↗",modLoadMore:"Load more projects",queryPlaceholder:"Search mods, e.g. Sodium...",versionPlaceholder:"e.g. 1.21.1",loadingProjects:"Searching Modrinth…",loadingMore:"Loading more projects…",noProjects:"No projects matched these filters. Try a different search.",searchFailed:"Could not load Modrinth projects. Check your connection and try again.",rateLimited:"Modrinth search is temporarily busy. Please try again in a little while.",invalidVersion:"Enter a Minecraft version such as 1.21.1, or leave the field blank.",showingProjects:"Showing {shown} of {total} projects.",downloadsLabel:"downloads",byLabel:"by",supportsLabel:"Supports",openProject:"View on Modrinth ↗",modTypeBadge:"MOD",modpackTypeBadge:"MODPACK",noDescription:"No description provided."},
@@ -1313,7 +1433,46 @@ $("analyzeWithAI").addEventListener("click",()=>{
 });
 
 setLanguage("en");
-searchModrinthProjects(true);
+
+const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","doctor"]);
+let modSearchHasLoaded=false;
+function activateSiteTab(name,updateHistory=true){
+ if(!VALID_SITE_TABS.has(name))name="home";
+ document.querySelectorAll(".tab-page").forEach(page=>{
+  const active=page.dataset.page===name;
+  page.classList.toggle("is-active",active);
+  page.setAttribute("aria-hidden",active?"false":"true");
+  if("inert" in page)page.inert=!active;
+ });
+ document.querySelectorAll(".nav-link[data-tab]").forEach(link=>{
+  if(link.dataset.tab===""+name)link.setAttribute("aria-current","page");
+  else link.removeAttribute("aria-current");
+ });
+ if(updateHistory&&location.hash!=="#page-"+name){
+  history.pushState({siteTab:name},"","#page-"+name);
+ }
+ if(name==="java"&&!modSearchHasLoaded){
+  modSearchHasLoaded=true;
+  searchModrinthProjects(true);
+ }
+ window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+document.querySelectorAll("[data-tab]").forEach(link=>{
+ link.addEventListener("click",event=>{
+  event.preventDefault();
+  activateSiteTab(link.dataset.tab,true);
+ });
+});
+window.addEventListener("popstate",()=>{
+ const name=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
+ activateSiteTab(name,false);
+});
+window.addEventListener("hashchange",()=>{
+ if(location.hash.startsWith("#page-"))activateSiteTab(location.hash.slice(6),false);
+});
+
+const initialTab=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
+activateSiteTab(initialTab,false);
 </script>
 </body>
 </html>
