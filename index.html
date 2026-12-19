@@ -3085,7 +3085,25 @@ renderScannerCopy();
 const URL="https://pgxgzpyqbwjxjzujdsls.supabase.co";
 const KEY="sb_publishable_-7zl_j2VMEl01LyJCSGU3Q_pwCdzSqm";
 const $=id=>document.getElementById(id);
-const avatarMap={avatar_01:"🧑‍🚀",avatar_02:"🧙",avatar_03:"🛡️",avatar_04:"🐺",avatar_05:"🦊",avatar_06:"🐉",avatar_07:"⚔️",avatar_08:"🌲"};
+const avatarMap={
+ avatar_01:{en:"Explorer",tr:"Kaşif",bg:"#244c42",face:"#d69a72",body:"#287a60",trim:"#9be6b8",top:'<path d="M15 25Q15 7 32 8Q48 8 49 25L44 21L39 17L21 18Z" fill="#4b3027"/>'},
+ avatar_02:{en:"Nether Mage",tr:"Nether Büyücüsü",bg:"#40305d",face:"#e0ad8d",body:"#6945a0",trim:"#c4a0ff",top:'<path d="M13 23L23 4L29 14L38 1L52 24Z" fill="#38234f"/><path d="M21 18L43 18L48 24L16 24Z" fill="#9870d5"/>'},
+ avatar_03:{en:"Emerald Knight",tr:"Zümrüt Şövalye",bg:"#294b48",face:"#c98f70",body:"#3a7063",trim:"#8ff2c0",top:'<path d="M14 25L17 10L25 12L32 5L39 12L47 9L50 25L44 21L20 21Z" fill="#92a99e"/><path d="M27 7L32 1L37 7L34 13L30 13Z" fill="#64dfa7"/>'},
+ avatar_04:{en:"Frost Ranger",tr:"Buz Kaşifi",bg:"#25455b",face:"#edc29c",body:"#3a7391",trim:"#b5efff",top:'<path d="M12 29Q10 9 31 5Q52 9 52 29L45 24L41 17L20 18Z" fill="#397a98"/><path d="M18 19L32 9L47 21" fill="none" stroke="#a8e8f7" stroke-width="4"/>'},
+ avatar_05:{en:"Redstone Tech",tr:"Redstone Teknisyeni",bg:"#563a2d",face:"#d99b74",body:"#8c5034",trim:"#f0ae61",top:'<path d="M15 24Q12 10 25 8Q42 2 50 18L47 26L42 18L22 18Z" fill="#b65c35"/><rect x="17" y="17" width="30" height="7" rx="3" fill="#e4a45e"/><circle cx="23" cy="20" r="4" fill="#5e4935"/><circle cx="41" cy="20" r="4" fill="#5e4935"/>'},
+ avatar_06:{en:"Ender Sentinel",tr:"Ender Muhafızı",bg:"#382d58",face:"#8f77ad",body:"#493a76",trim:"#c1a0ff",top:'<path d="M13 29L16 11L27 17L32 5L39 17L50 11L52 29L44 22L20 22Z" fill="#29213e"/><path d="M21 28L27 27M37 27L43 28" stroke="#c5a1ff" stroke-width="3" stroke-linecap="round"/>'},
+ avatar_07:{en:"Forest Warden",tr:"Orman Koruyucusu",bg:"#34472e",face:"#c58f68",body:"#426844",trim:"#a8d77e",top:'<path d="M14 28L16 14L25 16L22 7L31 13L37 4L40 15L49 10L51 29L43 21L20 21Z" fill="#344d32"/><path d="M18 17L12 10L20 12M43 14L52 7L47 17" stroke="#91bf67" stroke-width="4"/>'},
+ avatar_08:{en:"Sky Captain",tr:"Gökyüzü Kaptanı",bg:"#3b485d",face:"#e2b18c",body:"#315d78",trim:"#f2c36f",top:'<path d="M11 18Q32 4 53 18L50 25L14 25Z" fill="#60482f"/><path d="M19 17Q31 3 45 17Z" fill="#a37a48"/><rect x="12" y="23" width="40" height="4" rx="2" fill="#e3b45f"/>'}
+};
+function avatarSvg(key){const a=avatarMap[key]||avatarMap.avatar_01;return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+a.en+' avatar"><rect width="64" height="64" rx="10" fill="'+a.bg+'"/><circle cx="48" cy="13" r="17" fill="#fff" opacity=".06"/><path d="M5 64Q8 43 22 42H42Q57 44 60 64Z" fill="'+a.body+'"/><path d="M21 43L32 50L43 43L49 64H15Z" fill="'+a.trim+'" opacity=".34"/><rect x="26" y="36" width="12" height="11" rx="4" fill="'+a.face+'"/><rect x="17" y="15" width="30" height="29" rx="9" fill="'+a.face+'"/>'+a.top+'<path d="M21 31h5M38 31h5" stroke="#302b30" stroke-width="2.5" stroke-linecap="round"/><path d="M27 38Q32 41 37 38" fill="none" stroke="#9a5b54" stroke-width="1.8" stroke-linecap="round"/><path d="M12 56L18 49L23 56M52 56L46 49L41 56" fill="none" stroke="'+a.trim+'" stroke-width="2" opacity=".8"/><rect x="1" y="1" width="62" height="62" rx="9" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/></svg>';}
+function avatarName(key){return avatarMap[key]?.[language.value==="tr"?"tr":"en"]||"Explorer";}
+function renderAvatarGrid(id,selected,callback){const box=$(id);box.replaceChildren();Object.keys(avatarMap).forEach(key=>{const b=document.createElement("button");b.type="button";b.className="account-avatar-choice";b.setAttribute("aria-pressed",key===selected?"true":"false");b.setAttribute("aria-label",avatarName(key));b.title=avatarName(key);const art=document.createElement("span");art.className="account-avatar-art";art.innerHTML=avatarSvg(key);const name=document.createElement("span");name.textContent=avatarName(key);b.append(art,name);b.addEventListener("click",()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");callback(key);});box.append(b);});}
+function setAvatarPreview(id,key){$(id).innerHTML=avatarSvg(key);}
+function cleanUsername(value){let s=String(value||"").trim().toLowerCase();const m={ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"};s=s.replace(/[çğıöşü]/g,ch=>m[ch]).normalize("NFKD").replace(/[\u0300-\u036f]/g,"");return s.replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"").replace(/_+/g,"_").slice(0,20);}
+function bindUsername(inputId,hintId){const input=$(inputId),hint=$(hintId);input.addEventListener("input",()=>{const before=input.value,after=cleanUsername(before);if(before!==after)input.value=after;const valid=/^[a-z0-9_]{3,20}$/.test(after);hint.textContent=valid?(words[language.value]?.usernameReady||words.en.usernameReady):(!after?(words[language.value]?.usernameEmpty||words.en.usernameEmpty):(words[language.value]?.badUser||words.en.badUser));hint.classList.toggle("invalid",!valid);hint.classList.toggle("valid",valid);});}
+function friendlyError(err){if(err?.code==="23505")return words[language.value]?.taken||"That username is already taken.";if(err?.code==="23514")return words[language.value]?.badUser||words.en.badUser;return err?.message||words[language.value]?.generic||words.en.generic;}
+Object.assign(words.en,{confirm:"Confirm password",avatarSignup:"Choose your starter avatar",avatarNote:"Pick a look that represents you. You can change it later.",userHint:"3–20 characters. Lowercase English letters, numbers and underscores. Spaces become underscores; Turkish letters are converted.",displayHint:"1–32 characters. Spaces and Turkish characters are allowed.",passwordHint:"At least 8 characters. Use a unique password.",badEmail:"Enter a valid email address.",badPassword:"Use at least 8 characters for your password.",passwordMismatch:"The passwords do not match.",badDisplay:"Display name must contain 1–32 characters.",taken:"That username is already taken. Try another one.",usernameReady:"Looks good. Save to check whether this username is available.",usernameEmpty:"Choose a username using letters, numbers and underscores.",or:"OR",show:"Show",hide:"Hide"});
+Object.assign(words.tr,{confirm:"Şifreyi doğrula",avatarSignup:"Başlangıç avatarını seç",avatarNote:"Seni temsil eden görünümü seç. Daha sonra değiştirebilirsin.",userHint:"3–20 karakter. Küçük İngilizce harf, rakam ve alt çizgi. Boşluklar alt çizgiye; Türkçe harfler İngilizce karşılıklarına çevrilir.",displayHint:"1–32 karakter. Boşluk ve Türkçe karakter kullanabilirsin.",passwordHint:"En az 8 karakter. Başka yerde kullanmadığın bir şifre seç.",badEmail:"Geçerli bir e-posta adresi gir.",badPassword:"Şifren en az 8 karakter olmalı.",passwordMismatch:"Şifreler birbiriyle aynı değil.",badDisplay:"Görünen ad 1–32 karakter arasında olmalı.",taken:"Bu kullanıcı adı kullanımda. Başka bir ad dene.",usernameReady:"Uygun görünüyor. Kaydedince kullanıcı adının boşta olup olmadığı kontrol edilecek.",usernameEmpty:"Harf, rakam ve alt çizgi kullanarak bir kullanıcı adı seç.",or:"VEYA",show:"Göster",hide:"Gizle"});
 const words={
  en:{open:"Sign in",title:"Welcome to the community",intro:"Sign in or create an account to save your profile and join the community.",in:"Sign in",up:"Create account",username:"Username",email:"Email",password:"Password",google:"Continue with Google",display:"Display name",bio:"Bio",avatar:"Avatar",visibility:"Profile visibility",public:"Public",private:"Private",save:"Save profile",out:"Sign out",authNote:"Your email is used for sign-in and is not shown on your public profile.",profileNote:"Your email remains private.",created:"Account created. Check your inbox to confirm your email, then sign in.",welcome:"Signed in successfully.",saved:"Profile saved.",signedOut:"You have signed out.",badUser:"Use 3–20 lowercase letters, numbers or underscores.",loadError:"Could not load your profile. Refresh and try again.",googleError:"Google sign-in is not enabled yet. Enable Google under Supabase Authentication → Sign In / Providers.",generic:"Something went wrong. Please try again."},
  tr:{open:"Giriş yap",title:"Topluluğa hoş geldin",intro:"Profilini kaydetmek ve topluluğa katılmak için giriş yap veya hesap oluştur.",in:"Giriş yap",up:"Hesap oluştur",username:"Kullanıcı adı",email:"E-posta",password:"Şifre",google:"Google ile devam et",display:"Görünen ad",bio:"Hakkında",avatar:"Avatar",visibility:"Profil görünürlüğü",public:"Herkese açık",private:"Gizli",save:"Profili kaydet",out:"Çıkış yap",authNote:"E-posta adresin giriş için kullanılır, herkese açık profilinde gösterilmez.",profileNote:"E-posta adresin gizli kalır.",created:"Hesabın oluşturuldu. E-postanı doğrula, ardından giriş yap.",welcome:"Başarıyla giriş yaptın.",saved:"Profil kaydedildi.",signedOut:"Oturum kapatıldı.",badUser:"3–20 karakter: küçük harf, rakam veya alt çizgi kullan.",loadError:"Profil yüklenemedi. Sayfayı yenileyip tekrar dene.",googleError:"Google girişi henüz etkin değil. Supabase Authentication → Sign In / Providers bölümünden Google'ı aç.",generic:"Bir hata oluştu. Lütfen tekrar dene."}
@@ -3095,19 +3113,21 @@ const dialog=$("accountDialog"),open=$("accountOpen");
 let db=null,user=null,profile=null,mode="in",busy=false;
 const status=(id,msg,err=false)=>{$(id).textContent=msg||"";$(id).classList.toggle("error",err);};
 function buttonLabel(){
- const icon=document.createElement("span");icon.className="account-open-avatar";icon.textContent=avatarMap[profile?.avatar_key]||avatarMap.avatar_01;
+ const icon=document.createElement("span");icon.className="account-open-avatar";icon.innerHTML=avatarSvg(profile?.avatar_key||"avatar_01");
  const label=document.createElement("span");label.id="accountOpenLabel";label.textContent=user?(profile?.username||"Player"):t().open;
  open.replaceChildren(icon,label);open.setAttribute("aria-label",label.textContent);
 }
 function translate(){
  const x=t();
- const map={accountDialogTitle:"title",accountIntro:"intro",authModeSignIn:"in",authModeSignUp:"up",authUsernameLabel:"username",authEmailLabel:"email",authPasswordLabel:"password",googleSignInLabel:"google",profileUsernameLabel:"username",profileDisplayNameLabel:"display",profileBioLabel:"bio",profileAvatarLabel:"avatar",profileVisibilityLabel:"visibility",profileSave:"save",accountSignOut:"out",accountAuthNote:"authNote",accountProfileNote:"profileNote"};
- Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=x[k];});
- $("authSubmit").textContent=mode==="in"?x.in:x.up;$("accountOr").textContent="OR";
+ const map={accountDialogTitle:"title",accountIntro:"intro",authModeSignIn:"in",authModeSignUp:"up",authUsernameLabel:"username",authEmailLabel:"email",authPasswordLabel:"password",authConfirmLabel:"confirm",googleSignInLabel:"google",profileUsernameLabel:"username",profileDisplayNameLabel:"display",profileBioLabel:"bio",profileAvatarLabel:"avatar",signupAvatarLabel:"avatarSignup",signupAvatarNote:"avatarNote",profileAvatarNote:"avatarNote",profileVisibilityLabel:"visibility",profileSave:"save",accountSignOut:"out",accountAuthNote:"authNote",accountProfileNote:"profileNote",authPasswordHint:"passwordHint",authUsernameHint:"userHint",profileUsernameHint:"userHint",profileDisplayNameHint:"displayHint"};
+ Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=x[k]||"";});
+ $("authSubmit").textContent=mode==="in"?x.in:x.up;$("accountOr").textContent=x.or||"OR";$("authPasswordToggle").textContent=x.show||"Show";
  $("profileVisibility").options[0].text=x.public;$("profileVisibility").options[1].text=x.private;
  buttonLabel();
+ renderAvatarGrid("signupAvatarGrid",signupAvatar,key=>{signupAvatar=key;$("signupAvatar").value=key;});
+ renderAvatarGrid("profileAvatarGrid",profileAvatar,key=>{profileAvatar=key;$("profileAvatar").value=key;setAvatarPreview("accountAvatarPreview",key);});
 }
-function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=true;$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");}
+function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=mode!=="up";$("authUsernameHint").hidden=mode!=="up";$("signupAvatarWrap").hidden=mode!=="up";$("authConfirmWrap").hidden=mode!=="up";$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authPasswordHint").hidden=mode!=="up";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");}
 function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","authModeSignIn","authModeSignUp"].forEach(id=>$(id).disabled=v);}
 async function loadProfile(u){
  for(let i=0;i<3;i++){const {data,error}=await db.from("profiles").select("username,display_name,bio,avatar_key,profile_visibility").eq("id",u.id).maybeSingle();if(!error&&data)return data;if(i<2)await new Promise(r=>setTimeout(r,250));}
@@ -3116,34 +3136,51 @@ async function loadProfile(u){
 async function refresh(u){
  user=u||null;
  if(!user){profile=null;$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();return;}
- profile=await loadProfile(user);translate();
+ profile=await loadProfile(user);
+ if(profile){
+  const meta=user.user_metadata||{},requested=cleanUsername(meta.username||""),updates={};
+  if(/^player_[a-f0-9]{8}$/i.test(profile.username)&&/^[a-z0-9_]{3,20}$/.test(requested))updates.username=requested;
+  if((!profile.avatar_key||profile.avatar_key==="avatar_01")&&avatarMap[meta.avatar_key])updates.avatar_key=meta.avatar_key;
+  if(Object.keys(updates).length){const saved=await db.from("profiles").update(updates).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility").single();if(!saved.error)profile=saved.data;}
+ }
+ profileAvatar=profile?.avatar_key||"avatar_01";translate();
  if(!profile){$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;status("authStatus",t().loadError,true);return;}
  $("profileUsername").value=profile.username||"";$("profileDisplayName").value=profile.display_name||"";
- $("profileBio").value=profile.bio||"";$("profileAvatar").value=profile.avatar_key||"avatar_01";
+ $("profileBio").value=profile.bio||"";$("profileAvatar").value=profileAvatar;
  $("profileVisibility").value=profile.profile_visibility||"public";
- $("accountProfileName").textContent=profile.display_name||profile.username;
- $("accountProfileEmail").textContent=user.email||"";
- $("accountAvatarPreview").textContent=avatarMap[profile.avatar_key]||avatarMap.avatar_01;
+ $("accountProfileName").textContent=profile.display_name||profile.username;$("accountProfileEmail").textContent=user.email||"";
+ setAvatarPreview("accountAvatarPreview",profileAvatar);
+ renderAvatarGrid("profileAvatarGrid",profileAvatar,key=>{profileAvatar=key;$("profileAvatar").value=key;setAvatarPreview("accountAvatarPreview",key);});
  $("accountAuthView").hidden=true;$("accountProfileView").hidden=false;
 }
 open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();$("accountAuthView").hidden=!!(user&&profile);$("accountProfileView").hidden=!(user&&profile);});
 $("accountClose").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
 $("authModeSignIn").addEventListener("click",()=>setMode("in"));$("authModeSignUp").addEventListener("click",()=>setMode("up"));
-$("profileAvatar").addEventListener("change",()=>{$("accountAvatarPreview").textContent=avatarMap[$("profileAvatar").value]||avatarMap.avatar_01;});
+bindUsername("authUsername","authUsernameHint");bindUsername("profileUsername","profileUsernameHint");
+$("authPasswordToggle").addEventListener("click",()=>{const input=$("authPassword"),show=input.type==="password";input.type=show?"text":"password";$("authPasswordToggle").textContent=show?t().hide:t().show;});
 $("accountAuthForm").addEventListener("submit",async e=>{
  e.preventDefault();if(busy||!db)return;
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||!$("authEmail").checkValidity()){status("authStatus",t().badEmail||"Enter a valid email address.",true);return;}
+ if(mode==="up"&&password.length<8){status("authStatus",t().badPassword||"Use at least 8 characters.",true);return;}
+ let username="",avatarKey=signupAvatar;
+ if(mode==="up"){
+  username=cleanUsername($("authUsername").value);$("authUsername").value=username;
+  if(!/^[a-z0-9_]{3,20}$/.test(username)){status("authStatus",t().badUser,true);return;}
+  if(password!==$("authConfirmPassword").value){status("authStatus",t().passwordMismatch||"The passwords do not match.",true);return;}
+ }else if(!password){status("authStatus",t().badPassword||"Enter your password.",true);return;}
  setBusy(true);status("authStatus","");
  try{
   if(mode==="up"){
-   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{username,avatar_key:avatarKey},emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
    if(data.session&&data.user){await refresh(data.user);status("profileStatus",t().welcome);}
    else status("authStatus",t().created);
   }else{
    const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await refresh(data.user);status("profileStatus",t().welcome);
   }
- }catch(err){status("authStatus",err?.message||t().generic,true);}finally{setBusy(false);}
+ }catch(err){status("authStatus",friendlyError(err),true);}finally{setBusy(false);}
 });
 $("googleSignIn").addEventListener("click",async()=>{
  if(busy||!db)return;setBusy(true);status("authStatus","");
@@ -3152,11 +3189,17 @@ $("googleSignIn").addEventListener("click",async()=>{
 });
 $("accountProfileForm").addEventListener("submit",async e=>{
  e.preventDefault();if(busy||!db||!user)return;
- const username=$("profileUsername").value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(username)){status("profileStatus",t().badUser,true);return;}
- const changes={username,display_name:$("profileDisplayName").value.trim(),bio:$("profileBio").value.trim(),avatar_key:$("profileAvatar").value,profile_visibility:$("profileVisibility").value};
+ const username=cleanUsername($("profileUsername").value);$("profileUsername").value=username;
+ const displayName=$("profileDisplayName").value.trim();
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){status("profileStatus",t().badUser,true);return;}
+ if(!displayName||Array.from(displayName).length>32){status("profileStatus",t().badDisplay||"Display name must contain 1–32 characters.",true);return;}
+ const changes={username,display_name:displayName,bio:$("profileBio").value.trim(),avatar_key:$("profileAvatar").value,profile_visibility:$("profileVisibility").value};
  setBusy(true);status("profileStatus","");
- try{const {data,error}=await db.from("profiles").update(changes).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility").single();if(error)throw error;profile=data;translate();$("accountProfileName").textContent=data.display_name||data.username;$("accountAvatarPreview").textContent=avatarMap[data.avatar_key]||avatarMap.avatar_01;status("profileStatus",t().saved);}
- catch(err){status("profileStatus",err?.message||t().generic,true);}finally{setBusy(false);}
+ try{
+  const {data,error}=await db.from("profiles").update(changes).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility").single();
+  if(error)throw error;profile=data;profileAvatar=data.avatar_key||"avatar_01";translate();
+  $("accountProfileName").textContent=data.display_name||data.username;setAvatarPreview("accountAvatarPreview",profileAvatar);status("profileStatus",t().saved);
+ }catch(err){status("profileStatus",friendlyError(err),true);}finally{setBusy(false);}
 });
 $("accountSignOut").addEventListener("click",async()=>{
  if(busy||!db)return;setBusy(true);try{const {error}=await db.auth.signOut();if(error)throw error;await refresh(null);setMode("in");status("authStatus",t().signedOut);}catch(err){status("profileStatus",err?.message||t().generic,true);}finally{setBusy(false);}
