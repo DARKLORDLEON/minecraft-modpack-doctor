@@ -286,23 +286,163 @@ drop.addEventListener("drop",e=>{
  loadFile(e.dataTransfer.files[0]);
 });
 
+const diagnosticText={
+en:{
+empty:"Please paste or upload a log first.",
+normal:"No crash was detected in this log. It appears to show a normal game shutdown.",
+noMatch:"No known crash signature matched this log. It may be a normal log, an incomplete excerpt, or an error that this version does not recognize.",
+crash:"Crash-related indicators were found. Review the clues and suggestions below.",
+unknown:"Possible error indicators were found, but the exact cause could not be identified.",
+loader:"Detected mod loader:",mc:"Minecraft version:",java:"Java version:",
+findings:"POSSIBLE FINDINGS",evidence:"RELEVANT LOG LINES",next:"SUGGESTED NEXT STEPS",
+normalHint:"If the game did crash, upload the complete latest.log from the same session or a report from the crash-reports folder. Launcher logs are usually not the game log.",
+caution:"This is an offline, rule-based analysis. It is not an AI diagnosis and may miss causes or report possible causes incorrectly.",
+tips:{
+dependency:"Check the exact required dependency and version in the mod's official project page. Confirm it matches your Minecraft version and loader.",
+mixin:"Check the mod named near the first Mixin error. Verify that it supports your Minecraft version and loader, and check its compatibility notes.",
+memory:"Check the launcher's memory allocation and close other memory-heavy apps. Do not allocate all system RAM to Minecraft.",
+java:"Check the Java version required by your Minecraft release and mod loader. Use the launcher's supported Java runtime.",
+class:"A missing class or method can indicate a missing library or incompatible mod versions. Check the first mod-specific package in the stack trace.",
+duplicate:"Look for duplicate versions of the same mod in the mods folder. Back up your world before changing files.",
+loader:"Make sure every mod was built for the same loader: Fabric, Forge, or NeoForge. These builds are not interchangeable.",
+generic:"Find the first error in the log and inspect the following 'Caused by' section. The earliest underlying cause is often more useful than the final lines."
+},
+patterns:[
+{keys:["modresolutionexception","missing mandatory dependencies","could not find required mod","requires version","depends on"],name:"Mod dependency or version conflict",tip:"dependency",p:/modresolutionexception|missing mandatory dependencies|could not find required mod|requires version|depends on/i},
+{name:"Mixin compatibility failure",tip:"mixin",p:/mixinapplyerror|mixin apply failed|failed to apply mixin|critical injection failure/i},
+{name:"Java memory problem",tip:"memory",p:/outofmemoryerror|java heap space|gc overhead limit exceeded|unable to create new native thread/i},
+{name:"Java version incompatibility",tip:"java",p:/unsupportedclassversionerror|class file version .* is not supported/i},
+{name:"Missing class or method",tip:"class",p:/noclassdeffounderror|classnotfoundexception|nosuchmethoderror|nosuchfielderror|abstractmethoderror/i},
+{name:"Duplicate mod files",tip:"duplicate",p:/duplicatemodsfoundexception|duplicate mods found|duplicate mod/i},
+{name:"Mod loading failure",tip:"generic",p:/modloadingexception|failed to load mods|failed to load mod|could not load mod/i},
+{name:"Fabric loader or dependency clue",tip:"loader",p:/net\.fabricmc|fabricloader|fabric\.mod\.json/i},
+{name:"Forge loading clue",tip:"loader",p:/net\.minecraftforge|forge mod loader|fmlmod:/i},
+{name:"NeoForge loading clue",tip:"loader",p:/net\.neoforged/i},
+{name:"Null pointer exception",tip:"generic",p:/java\.lang\.nullpointerexception/i}
+]
+},
+tr:{
+empty:"Lütfen önce bir günlük kaydı yapıştır veya yükle.",
+normal:"Bu kayıtta çökme tespit edilmedi. Oyun normal şekilde kapanmış görünüyor.",
+noMatch:"Bilinen bir çökme işareti bulunamadı. Kayıt normal olabilir, eksik olabilir veya henüz tanımadığımız bir hata içerebilir.",
+crash:"Çökmeyle ilgili belirtiler bulundu. Aşağıdaki ipuçlarını ve önerileri incele.",
+unknown:"Olası hata belirtileri bulundu ancak kesin neden belirlenemedi.",
+loader:"Algılanan mod yükleyici:",mc:"Minecraft sürümü:",java:"Java sürümü:",
+findings:"OLASI BULGULAR",evidence:"İLGİLİ GÜNLÜK SATIRLARI",next:"ÖNERİLEN SONRAKİ ADIMLAR",
+normalHint:"Oyun gerçekten çöktüyse aynı oturuma ait tam latest.log dosyasını veya crash-reports klasöründeki raporu yükle. Launcher kayıtları genellikle oyun günlüğü değildir.",
+caution:"Bu araç çevrimdışı ve kurallara dayalı analiz yapar. Yapay zekâ teşhisi değildir; bazı nedenleri kaçırabilir veya olası nedenleri yanlış eşleştirebilir.",
+tips:{
+dependency:"Modun resmi sayfasındaki gerekli bağımlılıkları ve tam sürümlerini kontrol et. Minecraft ve mod yükleyici sürümünle eşleşsin.",
+mixin:"İlk Mixin hatasının yakınında adı geçen modu kontrol et. Minecraft sürümünü ve mod yükleyicini desteklediğinden emin ol.",
+memory:"Başlatıcının bellek ayarlarını kontrol et ve bellek kullanan diğer uygulamaları kapat. Sistem RAM'inin tamamını Minecraft'a ayırma.",
+java:"Minecraft sürümünün ve mod yükleyicinin istediği Java sürümünü kontrol et.",
+class:"Eksik sınıf veya metot, eksik kütüphaneye ya da uyumsuz mod sürümlerine işaret edebilir. Yığın izindeki ilk mod paketine bak.",
+duplicate:"Mods klasöründe aynı modun birden fazla sürümü olup olmadığını kontrol et. Dosyaları değiştirmeden önce dünyanı yedekle.",
+loader:"Bütün modların aynı mod yükleyicisi için olduğundan emin ol: Fabric, Forge veya NeoForge. Bu sürümler birbirinin yerine kullanılamaz.",
+generic:"Günlükteki ilk hatayı ve ardından gelen 'Caused by' bölümünü incele. Asıl neden genellikle son satırlarda değildir."
+},
+patterns:[
+{name:"Mod bağımlılığı veya sürüm çakışması",tip:"dependency",p:/modresolutionexception|missing mandatory dependencies|could not find required mod|requires version|depends on/i},
+{name:"Mixin uyumluluk hatası",tip:"mixin",p:/mixinapplyerror|mixin apply failed|failed to apply mixin|critical injection failure/i},
+{name:"Java bellek sorunu",tip:"memory",p:/outofmemoryerror|java heap space|gc overhead limit exceeded|unable to create new native thread/i},
+{name:"Java sürümü uyumsuzluğu",tip:"java",p:/unsupportedclassversionerror|class file version .* is not supported/i},
+{name:"Eksik sınıf veya metot",tip:"class",p:/noclassdeffounderror|classnotfoundexception|nosuchmethoderror|nosuchfielderror|abstractmethoderror/i},
+{name:"Yinelenen mod dosyaları",tip:"duplicate",p:/duplicatemodsfoundexception|duplicate mods found|duplicate mod/i},
+{name:"Mod yükleme hatası",tip:"generic",p:/modloadingexception|failed to load mods|failed to load mod|could not load mod/i},
+{name:"Fabric yükleyici veya bağımlılık ipucu",tip:"loader",p:/net\.fabricmc|fabricloader|fabric\.mod\.json/i},
+{name:"Forge yükleme ipucu",tip:"loader",p:/net\.minecraftforge|forge mod loader|fmlmod:/i},
+{name:"NeoForge yükleme ipucu",tip:"loader",p:/net\.neoforged/i},
+{name:"Null pointer hatası",tip:"generic",p:/java\.lang\.nullpointerexception/i}
+]
+},
+de:{
+empty:"Bitte füge zuerst ein Protokoll ein oder lade es hoch.",
+normal:"In diesem Protokoll wurde kein Absturz erkannt. Das Spiel scheint normal beendet worden zu sein.",
+noMatch:"Kein bekanntes Absturzmuster gefunden. Das Protokoll kann normal, unvollständig oder unbekannt sein.",
+crash:"Mögliche Absturzindikatoren gefunden. Prüfe die Hinweise und Vorschläge unten.",
+unknown:"Mögliche Fehlerindikatoren gefunden, Ursache nicht eindeutig.",
+loader:"Erkannter Mod-Loader:",mc:"Minecraft-Version:",java:"Java-Version:",
+findings:"MÖGLICHE ERGEBNISSE",evidence:"RELEVANTE PROTOKOLLZEILEN",next:"EMPFOHLENE NÄCHSTE SCHRITTE",
+normalHint:"Falls das Spiel abgestürzt ist, lade die vollständige latest.log derselben Sitzung oder einen Bericht aus crash-reports hoch.",
+caution:"Dies ist eine offline regelbasierte Analyse, keine KI-Diagnose und keine Garantie.",
+tips:{dependency:"Prüfe die benötigte Abhängigkeit und Version auf der offiziellen Mod-Seite.",mixin:"Prüfe die Mod neben dem ersten Mixin-Fehler und ihre Kompatibilität.",memory:"Prüfe die Speicherzuweisung des Launchers und schließe speicherintensive Apps.",java:"Prüfe die von Minecraft und dem Mod-Loader benötigte Java-Version.",class:"Eine fehlende Klasse oder Methode kann auf eine fehlende Bibliothek oder inkompatible Mods hinweisen.",duplicate:"Suche im Mods-Ordner nach doppelten Mod-Versionen und sichere vorher deine Welt.",loader:"Alle Mods müssen denselben Loader verwenden: Fabric, Forge oder NeoForge.",generic:"Prüfe den ersten Fehler und den folgenden 'Caused by'-Abschnitt."},
+patterns:[{name:"Mod-Abhängigkeit oder Versionskonflikt",tip:"dependency",p:/modresolutionexception|missing mandatory dependencies|could not find required mod|requires version|depends on/i},{name:"Mixin-Kompatibilitätsfehler",tip:"mixin",p:/mixinapplyerror|mixin apply failed|failed to apply mixin|critical injection failure/i},{name:"Java-Speicherproblem",tip:"memory",p:/outofmemoryerror|java heap space|gc overhead limit exceeded|unable to create new native thread/i},{name:"Java-Versionskonflikt",tip:"java",p:/unsupportedclassversionerror|class file version .* is not supported/i},{name:"Fehlende Klasse oder Methode",tip:"class",p:/noclassdeffounderror|classnotfoundexception|nosuchmethoderror|nosuchfielderror|abstractmethoderror/i},{name:"Doppelte Mod-Dateien",tip:"duplicate",p:/duplicatemodsfoundexception|duplicate mods found|duplicate mod/i},{name:"Mod-Ladefehler",tip:"generic",p:/modloadingexception|failed to load mods|failed to load mod|could not load mod/i},{name:"Fabric-Hinweis",tip:"loader",p:/net\.fabricmc|fabricloader|fabric\.mod\.json/i},{name:"Forge-Hinweis",tip:"loader",p:/net\.minecraftforge|forge mod loader|fmlmod:/i},{name:"NeoForge-Hinweis",tip:"loader",p:/net\.neoforged/i},{name:"Null-Pointer-Ausnahme",tip:"generic",p:/java\.lang\.nullpointerexception/i}]
+},
+fr:{
+empty:"Veuillez d'abord coller ou téléverser un journal.",
+normal:"Aucun crash détecté dans ce journal. Le jeu semble s'être fermé normalement.",
+noMatch:"Aucun motif de crash connu trouvé. Le journal peut être normal, incomplet ou contenir une erreur inconnue.",
+crash:"Des indices de crash ont été trouvés. Consultez les indications ci-dessous.",
+unknown:"Des indices d'erreur sont présents, mais la cause exacte reste inconnue.",
+loader:"Chargeur détecté :",mc:"Version Minecraft :",java:"Version Java :",findings:"RÉSULTATS POSSIBLES",evidence:"LIGNES DE JOURNAL PERTINENTES",next:"PROCHAINES ÉTAPES SUGGÉRÉES",
+normalHint:"Si le jeu a planté, téléversez le fichier latest.log complet de la même session ou un rapport de crash-reports.",
+caution:"Analyse hors ligne basée sur des règles, pas un diagnostic IA ni une certitude.",
+tips:{dependency:"Vérifiez la dépendance et la version requises sur la page officielle du mod.",mixin:"Vérifiez le mod nommé près de la première erreur Mixin et sa compatibilité.",memory:"Vérifiez la mémoire allouée dans le launcher et fermez les applications gourmandes.",java:"Vérifiez la version Java requise par Minecraft et le chargeur.",class:"Une classe ou méthode absente peut indiquer une bibliothèque manquante ou des mods incompatibles.",duplicate:"Recherchez les versions de mods en double et sauvegardez votre monde avant toute modification.",loader:"Tous les mods doivent utiliser le même chargeur : Fabric, Forge ou NeoForge.",generic:"Examinez la première erreur et la section 'Caused by' qui suit."},
+patterns:[{name:"Conflit de dépendance ou de version",tip:"dependency",p:/modresolutionexception|missing mandatory dependencies|could not find required mod|requires version|depends on/i},{name:"Échec de compatibilité Mixin",tip:"mixin",p:/mixinapplyerror|mixin apply failed|failed to apply mixin|critical injection failure/i},{name:"Problème de mémoire Java",tip:"memory",p:/outofmemoryerror|java heap space|gc overhead limit exceeded|unable to create new native thread/i},{name:"Incompatibilité de version Java",tip:"java",p:/unsupportedclassversionerror|class file version .* is not supported/i},{name:"Classe ou méthode manquante",tip:"class",p:/noclassdeffounderror|classnotfoundexception|nosuchmethoderror|nosuchfielderror|abstractmethoderror/i},{name:"Fichiers de mods en double",tip:"duplicate",p:/duplicatemodsfoundexception|duplicate mods found|duplicate mod/i},{name:"Échec du chargement d'un mod",tip:"generic",p:/modloadingexception|failed to load mods|failed to load mod|could not load mod/i},{name:"Indice Fabric",tip:"loader",p:/net\.fabricmc|fabricloader|fabric\.mod\.json/i},{name:"Indice Forge",tip:"loader",p:/net\.minecraftforge|forge mod loader|fmlmod:/i},{name:"Indice NeoForge",tip:"loader",p:/net\.neoforged/i},{name:"Exception de pointeur nul",tip:"generic",p:/java\.lang\.nullpointerexception/i}]
+},
+es:{
+empty:"Primero pega o sube un registro.",
+normal:"No se detectó un cierre inesperado. El juego parece haberse cerrado normalmente.",
+noMatch:"No se encontró un patrón conocido. El registro puede ser normal, incompleto o contener un error no reconocido.",
+crash:"Se encontraron indicios relacionados con un cierre inesperado. Revisa las pistas siguientes.",
+unknown:"Hay indicios de error, pero no se pudo determinar la causa exacta.",
+loader:"Cargador detectado:",mc:"Versión de Minecraft:",java:"Versión de Java:",findings:"POSIBLES RESULTADOS",evidence:"LÍNEAS RELEVANTES DEL REGISTRO",next:"SIGUIENTES PASOS SUGERIDOS",
+normalHint:"Si el juego se cerró por un error, sube el latest.log completo de esa misma sesión o un informe de crash-reports.",
+caution:"Este análisis funciona sin conexión mediante reglas. No es un diagnóstico de IA ni una garantía.",
+tips:{dependency:"Comprueba la dependencia y versión exactas en la página oficial del mod.",mixin:"Comprueba el mod mencionado cerca del primer error Mixin y su compatibilidad.",memory:"Revisa la memoria asignada en el launcher y cierra aplicaciones que consuman mucha memoria.",java:"Comprueba la versión de Java requerida por Minecraft y el cargador.",class:"Una clase o método ausente puede indicar una biblioteca faltante o mods incompatibles.",duplicate:"Busca versiones duplicadas del mismo mod y haz una copia de seguridad del mundo.",loader:"Todos los mods deben usar el mismo cargador: Fabric, Forge o NeoForge.",generic:"Revisa el primer error y la sección 'Caused by' que aparece después."},
+patterns:[{name:"Conflicto de dependencia o versión",tip:"dependency",p:/modresolutionexception|missing mandatory dependencies|could not find required mod|requires version|depends on/i},{name:"Error de compatibilidad Mixin",tip:"mixin",p:/mixinapplyerror|mixin apply failed|failed to apply mixin|critical injection failure/i},{name:"Problema de memoria Java",tip:"memory",p:/outofmemoryerror|java heap space|gc overhead limit exceeded|unable to create new native thread/i},{name:"Incompatibilidad de versión de Java",tip:"java",p:/unsupportedclassversionerror|class file version .* is not supported/i},{name:"Falta una clase o método",tip:"class",p:/noclassdeffounderror|classnotfoundexception|nosuchmethoderror|nosuchfielderror|abstractmethoderror/i},{name:"Archivos de mods duplicados",tip:"duplicate",p:/duplicatemodsfoundexception|duplicate mods found|duplicate mod/i},{name:"Error al cargar un mod",tip:"generic",p:/modloadingexception|failed to load mods|failed to load mod|could not load mod/i},{name:"Indicio de Fabric",tip:"loader",p:/net\.fabricmc|fabricloader|fabric\.mod\.json/i},{name:"Indicio de Forge",tip:"loader",p:/net\.minecraftforge|forge mod loader|fmlmod:/i},{name:"Indicio de NeoForge",tip:"loader",p:/net\.neoforged/i},{name:"Excepción de puntero nulo",tip:"generic",p:/java\.lang\.nullpointerexception/i}]
+},
+ru:{
+empty:"Сначала вставьте или загрузите журнал.",
+normal:"В журнале не обнаружен сбой. Похоже, игра завершилась нормально.",
+noMatch:"Известный шаблон сбоя не найден. Журнал может быть обычным, неполным или содержать неизвестную ошибку.",
+crash:"Найдены признаки возможного сбоя. Проверьте подсказки ниже.",
+unknown:"Обнаружены признаки ошибки, но точную причину определить не удалось.",
+loader:"Обнаруженный загрузчик:",mc:"Версия Minecraft:",java:"Версия Java:",findings:"ВОЗМОЖНЫЕ РЕЗУЛЬТАТЫ",evidence:"ВАЖНЫЕ СТРОКИ ЖУРНАЛА",next:"РЕКОМЕНДУЕМЫЕ ДЕЙСТВИЯ",
+normalHint:"Если игра действительно завершилась с ошибкой, загрузите полный latest.log этой сессии или отчёт из crash-reports.",
+caution:"Это автономный анализ по правилам, а не диагноз ИИ и не гарантия точности.",
+tips:{dependency:"Проверьте требуемую зависимость и её версию на официальной странице мода.",mixin:"Проверьте мод рядом с первой ошибкой Mixin и его совместимость.",memory:"Проверьте выделение памяти в лаунчере и закройте ресурсоёмкие приложения.",java:"Проверьте версию Java, необходимую для Minecraft и загрузчика.",class:"Отсутствующий класс или метод может указывать на библиотеку или несовместимые версии модов.",duplicate:"Проверьте папку mods на дубликаты и сделайте резервную копию мира.",loader:"Все моды должны быть для одного загрузчика: Fabric, Forge или NeoForge.",generic:"Найдите первую ошибку и следующий раздел 'Caused by'."},
+patterns:[{name:"Конфликт зависимости или версии мода",tip:"dependency",p:/modresolutionexception|missing mandatory dependencies|could not find required mod|requires version|depends on/i},{name:"Ошибка совместимости Mixin",tip:"mixin",p:/mixinapplyerror|mixin apply failed|failed to apply mixin|critical injection failure/i},{name:"Проблема с памятью Java",tip:"memory",p:/outofmemoryerror|java heap space|gc overhead limit exceeded|unable to create new native thread/i},{name:"Несовместимая версия Java",tip:"java",p:/unsupportedclassversionerror|class file version .* is not supported/i},{name:"Отсутствует класс или метод",tip:"class",p:/noclassdeffounderror|classnotfoundexception|nosuchmethoderror|nosuchfielderror|abstractmethoderror/i},{name:"Дубли файлов модов",tip:"duplicate",p:/duplicatemodsfoundexception|duplicate mods found|duplicate mod/i},{name:"Ошибка загрузки мода",tip:"generic",p:/modloadingexception|failed to load mods|failed to load mod|could not load mod/i},{name:"Признак Fabric",tip:"loader",p:/net\.fabricmc|fabricloader|fabric\.mod\.json/i},{name:"Признак Forge",tip:"loader",p:/net\.minecraftforge|forge mod loader|fmlmod:/i},{name:"Признак NeoForge",tip:"loader",p:/net\.neoforged/i},{name:"Null pointer exception",tip:"generic",p:/java\.lang\.nullpointerexception/i}]
+}
+};
+const langAliases={en:"en",tr:"tr",de:"de",fr:"fr",es:"es",ru:"ru"};
+function analyzeLog(raw){
+ const lang=langAliases[language.value]||"en",d=diagnosticText[lang]||diagnosticText.en;
+ const lines=raw.split(/\r?\n/),lower=raw.toLowerCase();
+ const normal=/minecraft finished normally|game ended|exited normally|shutdown complete|stopping server/i.test(raw);
+ const crashHeader=/---- minecraft crash report ----|the game crashed whilst|failed to start the minecraft server|exception in thread/i.test(raw);
+ const loader=lower.includes("net.fabricmc")||lower.includes("fabricloader")?"Fabric":lower.includes("net.neoforged")?"NeoForge":lower.includes("net.minecraftforge")||lower.includes("forge mod loader")?"Forge":lower.includes("org.quiltmc")?"Quilt":"Not identified";
+ const mc=(raw.match(/minecraft version[:= ]+([0-9][0-9.a-z-]+)/i)||raw.match(/minecraft(?: version)?\s+(1\.[0-9]+(?:\.[0-9]+)?)/i)||[])[1]||"Not identified";
+ const java=(raw.match(/(?:java version|openjdk version)\s+"?([^"\r\n]+)/i)||[])[1]||"Not identified";
+ const errors=d.patterns.filter(x=>x.p.test(raw));
+ const genericException=/(?:java\.lang\.[a-z]+exception|java\.lang\.[a-z]+error|fatal error|exception in thread)/i.test(raw);
+ const isCrash=crashHeader||errors.some(x=>!["Fabric loader or dependency clue","Forge loading clue","NeoForge loading clue","Fabric yükleyici veya bağımlılık ipucu","Forge yükleme ipucu","NeoForge yükleme ipucu"].includes(x.name))||genericException;
+ const out=[];
+ out.push(isCrash?d.crash:(normal?d.normal:d.noMatch));
+ out.push("\n"+d.loader+" "+loader+"\n"+d.mc+" "+mc+"\n"+d.java+" "+java);
+ if(errors.length){
+  out.push("\n"+d.findings);
+  errors.forEach((e,i)=>out.push("\n"+(i+1)+". "+e.name+"\n"+e.detail+"\n"+d.next+": "+d.tips[e.tip]));
+ } else if(isCrash){
+  out.push("\n"+d.unknown+"\n"+d.tips.generic);
+ }
+ const evidence=[];
+ for(const rx of [/---- minecraft crash report ----/i,/the game crashed whilst/i,/modresolutionexception/i,/mixinapplyerror/i,/outofmemoryerror/i,/unsupportedclassversionerror/i,/caused by:/i,/exception in thread/i,/fatal error/i]){
+  const idx=lines.findIndex(line=>rx.test(line));
+  if(idx>=0){
+   const line=lines[idx].trim().slice(0,240);
+   if(line&&!evidence.includes(line))evidence.push(line);
+  }
+ }
+ if(evidence.length)out.push("\n"+d.evidence+"\n"+evidence.slice(0,8).map(x=>"• "+x).join("\n"));
+ if(!isCrash)out.push("\n"+d.normalHint);
+ out.push("\n"+d.caution);
+ return out.join("\n");
+}
 $("analyze").addEventListener("click",()=>{
- const t=translations[language.value];
- const log=$("log").value.toLowerCase();
- if(!log.trim()){
- currentReport="";
- $("result").textContent=t.empty;return;
- }
- const found=t.issues.filter(([pattern])=>
- log.includes(pattern.toLowerCase())
- );
- if(!found.length){
- currentReport=t.none+"\n\n"+t.note;
- $("result").textContent=currentReport;return;
- }
- currentReport=t.found+"\n\n"+
- found.map((item,i)=>(i+1)+". "+item[0]+"\n"+item[1]).join("\n\n")+
- "\n\n"+t.note;
+ const raw=$("log").value;
+ if(!raw.trim()){currentReport=translations[language.value].empty;$("result").textContent=currentReport;return;}
+ currentReport=analyzeLog(raw);
  $("result").textContent=currentReport;
 });
 
