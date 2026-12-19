@@ -650,6 +650,33 @@ header{gap:22px}
 .account-dialog [hidden]{display:none!important}
 @media(max-width:1050px){.account-open{align-self:center}}@media(max-width:520px){.account-open{width:100%}.account-profile-actions{flex-direction:column}}
 
+
+/* Refined player identity and original voxel avatar picker */
+.account-dialog{width:min(560px,calc(100% - 24px));max-height:min(92vh,850px);border-radius:24px;background:radial-gradient(ellipse at 12% 0%,rgba(54,159,117,.19),transparent 38%),linear-gradient(160deg,#122432,#0a151e 78%);border:1px solid rgba(111,220,174,.28)}
+.account-shell{padding:clamp(18px,4vw,30px)}.account-top{display:flex;align-items:center;justify-content:space-between;min-height:42px;margin-bottom:15px}
+.account-brand-mark{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#1d765a,#17465a);border:1px solid rgba(112,255,193,.3);color:#b9f7d3;font-size:22px;box-shadow:0 0 26px rgba(78,230,165,.14)}
+.account-brand-mark i{position:absolute;width:4px;height:4px;border-radius:1px;background:#8ff5bc}.account-brand-mark i:nth-child(2){right:7px;top:8px}.account-brand-mark i:nth-child(3){left:7px;bottom:8px}.account-brand-mark i:nth-child(4){right:8px;bottom:9px}
+.account-heading{margin-bottom:20px}.account-kicker{color:#7ceab4;font:800 9px ui-monospace,monospace;letter-spacing:1.7px}.account-heading h2{margin:8px 0 7px;color:#f1fff8;font-size:clamp(22px,4vw,28px);letter-spacing:-.75px}.account-heading p{max-width:430px;margin:0;color:#92aab5;font-size:12px;line-height:1.65}
+.account-switch{gap:8px;padding:5px;background:rgba(5,17,25,.72);border:1px solid rgba(112,159,177,.16);border-radius:13px;margin-bottom:17px}
+.account-switch button{padding:11px 9px;border-radius:9px;font-size:11px}.account-switch button.active{background:linear-gradient(130deg,rgba(99,240,173,.18),rgba(103,217,245,.09));border-color:rgba(99,240,173,.3);color:#dffff0}
+.account-form{gap:10px}.account-field{gap:7px;color:#b5cbd2;font-size:10px;letter-spacing:.55px;text-transform:uppercase}
+.account-field input,.account-field textarea,.account-field select{padding:12px 13px;border:1px solid #304b59;border-radius:11px;background:rgba(5,17,25,.8);color:#eff9fc;font-size:13px;letter-spacing:0;text-transform:none;transition:border-color .15s,box-shadow .15s}
+.account-field input:focus,.account-field textarea:focus,.account-field select:focus{border-color:#69e6ad;outline:0;box-shadow:0 0 0 3px rgba(99,240,173,.11)}
+.account-password-line{display:flex;gap:8px}.account-password-line input{flex:1;min-width:0}.account-password-toggle{min-width:63px;padding:8px 11px;background:#18313e;border:1px solid #36515e;color:#b9d0d8;font-size:10px}
+.account-field-help{margin:-5px 0 4px;color:#78939f;font-size:10px;line-height:1.55}.account-field-help.invalid{color:#ff9a9a}.account-field-help.valid{color:#8cebb7}
+.account-avatar-section{display:grid;gap:10px;margin:4px 0 2px}.account-avatar-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.account-avatar-heading>span{color:#b5cbd2;font-size:10px;font-weight:850;letter-spacing:.55px;text-transform:uppercase}.account-avatar-heading small{color:#78939f;font-size:9px}
+.account-avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.account-avatar-choice{display:grid;justify-items:center;gap:5px;min-width:0;padding:7px 4px;border:1px solid rgba(112,159,177,.18);border-radius:12px;background:rgba(5,17,25,.62);color:#a9c0c9;font-size:9px;font-weight:750;transition:border-color .16s,background .16s,transform .16s}
+.account-avatar-choice:hover{transform:translateY(-2px);border-color:rgba(99,240,173,.42);background:rgba(99,240,173,.07)}.account-avatar-choice[aria-pressed="true"]{border-color:#6ce9ad;background:linear-gradient(145deg,rgba(99,240,173,.15),rgba(103,217,245,.07));box-shadow:0 0 0 1px rgba(99,240,173,.13),0 8px 20px rgba(0,0,0,.16);color:#dffff0}
+.account-avatar-art{display:block;width:min(100%,76px);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#142b37}.account-avatar-art svg{display:block;width:100%;height:100%}
+.account-profile-head{align-items:center;padding:14px;border-radius:15px;background:linear-gradient(120deg,rgba(99,240,173,.09),rgba(103,217,245,.04));border:1px solid rgba(99,240,173,.2)}
+.account-profile-avatar{display:grid;place-items:center;width:58px;height:58px;overflow:hidden;border-radius:15px;background:#142b37;border:1px solid rgba(99,240,173,.28)}.account-profile-avatar svg{width:100%;height:100%}
+.account-profile-meta strong{font-size:15px}.account-primary{width:100%;padding:13px 16px;margin-top:2px;box-shadow:0 8px 22px rgba(59,207,143,.12)}
+.account-google{min-height:43px;border-radius:11px;background:#f6f8fa;color:#25313a;border:1px solid #d7e0e5;font-size:11px;font-weight:850}.account-google:hover{background:#fff;filter:none;transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.15)}
+.account-google-mark{width:21px;height:21px;border-radius:6px;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);display:grid;place-items:center}.account-google-mark b{width:15px;height:15px;border-radius:4px;background:#fff;color:#4285f4;font:900 12px/15px Arial;text-align:center}
+.account-divider{margin:13px 0}.account-note{font-size:10px;color:#7e98a4}.account-status{margin:4px 0;min-height:18px}.account-status.error{padding:9px 11px;border-radius:9px;border:1px solid rgba(255,127,127,.22);background:rgba(255,105,105,.07);color:#ffaaaa}
+.account-open-avatar{width:26px;height:26px;overflow:hidden}.account-open-avatar svg{width:100%;height:100%;display:block}.account-close{border-radius:10px}.account-hidden-value{display:none!important}.account-dialog [hidden]{display:none!important}
+@media(max-width:520px){.account-dialog{width:calc(100% - 16px);max-height:94vh;border-radius:18px}.account-shell{padding:17px}.account-avatar-grid{gap:6px}.account-avatar-choice{padding:6px 3px;font-size:8px}.account-avatar-art{width:min(100%,64px)}.account-avatar-heading{align-items:flex-start;flex-direction:column;gap:3px}}
+
 </style>
 </head>
 <body>
@@ -947,25 +974,33 @@ header{gap:22px}
 
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
  <div class="account-shell">
-  <div class="account-top"><div><span class="account-kicker" id="accountKicker">PLAYER ACCOUNT</span><h2 id="accountDialogTitle">Welcome to the community</h2><p id="accountIntro">Sign in or create an account to save your profile and join the community.</p></div><button type="button" class="account-close" id="accountClose" aria-label="Close">×</button></div>
+  <div class="account-top"><div class="account-brand-mark" aria-hidden="true"><span>⚒</span><i></i><i></i><i></i></div><button type="button" class="account-close" id="accountClose" aria-label="Close">×</button></div>
+  <div class="account-heading"><span class="account-kicker" id="accountKicker">PLAYER IDENTITY</span><h2 id="accountDialogTitle">Welcome to the community</h2><p id="accountIntro">Create your player identity and join the Minecraft Modpack Doctor community.</p></div>
   <section id="accountAuthView">
    <div class="account-switch"><button type="button" id="authModeSignIn" class="active">Sign in</button><button type="button" id="authModeSignUp">Create account</button></div>
-   <form id="accountAuthForm" class="account-form">
-    <label class="account-field" id="authUsernameWrap" hidden><span id="authUsernameLabel">Username</span><input id="authUsername" minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" autocomplete="username" placeholder="letters, numbers and _"></label>
-    <label class="account-field"><span id="authEmailLabel">Email</span><input id="authEmail" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
-    <label class="account-field"><span id="authPasswordLabel">Password</span><input id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="current-password" required placeholder="At least 8 characters"></label>
+   <form id="accountAuthForm" class="account-form" novalidate>
+    <label class="account-field" id="authUsernameWrap" hidden><span id="authUsernameLabel">Player username</span><input id="authUsername" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="authUsernameHint" placeholder="your_player_name"></label>
+    <p class="account-field-help" id="authUsernameHint" hidden>3–20 characters: lowercase English letters, numbers and underscores. Spaces become underscores.</p>
+    <label class="account-field"><span id="authEmailLabel">Email address</span><input id="authEmail" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
+    <label class="account-field"><span id="authPasswordLabel">Password</span><div class="account-password-line"><input id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="current-password" required placeholder="At least 8 characters"><button type="button" class="account-password-toggle" id="authPasswordToggle">Show</button></div></label>
+    <p class="account-field-help" id="authPasswordHint">At least 8 characters. Use a unique password.</p>
+    <label class="account-field" id="authConfirmWrap" hidden><span id="authConfirmLabel">Confirm password</span><input id="authConfirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Repeat your password"></label>
+    <div class="account-avatar-section" id="signupAvatarWrap" hidden><div class="account-avatar-heading"><span id="signupAvatarLabel">Choose your starter avatar</span><small id="signupAvatarNote">You can change it later.</small></div><input id="signupAvatar" type="hidden" value="avatar_01"><div class="account-avatar-grid" id="signupAvatarGrid" role="group" aria-label="Choose an avatar"></div></div>
     <p id="authStatus" class="account-status" role="status" aria-live="polite"></p><button type="submit" class="account-primary" id="authSubmit">Sign in</button>
    </form>
-   <div class="account-divider" id="accountOr">OR</div><button type="button" class="account-google" id="googleSignIn"><span class="account-google-mark" aria-hidden="true">G</span><span id="googleSignInLabel">Continue with Google</span></button>
-   <p class="account-note" id="accountAuthNote">Your email is used for sign-in and is not shown on your public profile.</p>
+   <div class="account-divider" id="accountOr">OR</div>
+   <button type="button" class="account-google" id="googleSignIn"><span class="account-google-mark" aria-hidden="true"><b>G</b></span><span id="googleSignInLabel">Continue with Google</span></button>
+   <p class="account-note" id="accountAuthNote">Your email is used for sign-in and is never shown on your public profile.</p>
   </section>
   <section id="accountProfileView" hidden>
-   <div class="account-profile-head"><div class="account-profile-avatar" id="accountAvatarPreview">🧑‍🚀</div><div class="account-profile-meta"><strong id="accountProfileName">Player</strong><span id="accountProfileEmail"></span></div></div>
-   <form id="accountProfileForm" class="account-form">
-    <label class="account-field"><span id="profileUsernameLabel">Username</span><input id="profileUsername" minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" required autocomplete="username"></label>
-    <label class="account-field"><span id="profileDisplayNameLabel">Display name</span><input id="profileDisplayName" maxlength="32" required></label>
-    <label class="account-field"><span id="profileBioLabel">Bio</span><textarea id="profileBio" maxlength="240"></textarea></label>
-    <label class="account-field"><span id="profileAvatarLabel">Avatar</span><select id="profileAvatar"><option value="avatar_01">🧑‍🚀 Explorer</option><option value="avatar_02">🧙 Mage</option><option value="avatar_03">🛡️ Knight</option><option value="avatar_04">🐺 Wolf</option><option value="avatar_05">🦊 Fox</option><option value="avatar_06">🐉 Dragon</option><option value="avatar_07">⚔️ Warrior</option><option value="avatar_08">🌲 Ranger</option></select></label>
+   <div class="account-profile-head"><div class="account-profile-avatar" id="accountAvatarPreview" aria-hidden="true"></div><div class="account-profile-meta"><strong id="accountProfileName">Player</strong><span id="accountProfileEmail"></span></div></div>
+   <form id="accountProfileForm" class="account-form" novalidate>
+    <label class="account-field"><span id="profileUsernameLabel">Player username</span><input id="profileUsername" type="text" minlength="3" maxlength="20" required autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="profileUsernameHint"></label>
+    <p class="account-field-help" id="profileUsernameHint">3–20 characters. Lowercase English letters, numbers and underscores.</p>
+    <label class="account-field"><span id="profileDisplayNameLabel">Display name</span><input id="profileDisplayName" maxlength="32" required aria-describedby="profileDisplayNameHint"></label>
+    <p class="account-field-help" id="profileDisplayNameHint">1–32 characters. Spaces and Turkish characters are allowed.</p>
+    <label class="account-field"><span id="profileBioLabel">About you</span><textarea id="profileBio" maxlength="240"></textarea></label>
+    <div class="account-avatar-section"><div class="account-avatar-heading"><span id="profileAvatarLabel">Your character</span><small id="profileAvatarNote">Pick a look that represents you.</small></div><input id="profileAvatar" class="account-hidden-value" type="hidden" value="avatar_01"><div class="account-avatar-grid" id="profileAvatarGrid" role="group" aria-label="Choose an avatar"></div></div>
     <label class="account-field"><span id="profileVisibilityLabel">Profile visibility</span><select id="profileVisibility"><option value="public">Public</option><option value="private">Private</option></select></label>
     <p id="profileStatus" class="account-status" role="status" aria-live="polite"></p><button type="submit" class="account-primary" id="profileSave">Save profile</button>
    </form>
