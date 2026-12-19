@@ -4,12 +4,12 @@ This guide connects the existing GitHub Pages site to Supabase. The first milest
 
 ## 1. Create the Supabase project
 
-1. Open [Supabase](https://supabase.com/) and sign in.
-2. Create a new project named `minecraft-modpack-doctor`.
-3. Choose the Free plan for initial development. Do not add a paid plan or payment card for this setup. Supabase currently lists its Free tier at $0; Free projects can pause after one week of inactivity, so a paused development project may need to be resumed from the dashboard. Check the current plan page before making any billing decision.
-4. Choose a region reasonably close to the expected audience (a European region is a sensible starting point if available).
-5. Generate a strong database password and keep it private. Do not put it in GitHub, the browser, or this chat.
-6. Review the service terms before accepting them. If you are not authorized to accept a binding service agreement yourself, have a parent or guardian review and manage the account.
+1. Ask a parent or guardian to review Supabase's current [Terms of Service](https://supabase.com/terms) and privacy terms. Supabase's terms describe a binding agreement and state that customers use the service for trade, business, craft or professional purposes. The adult should own and manage the project organization and billing; do not accept terms or enter payment details on someone else's behalf.
+2. The parent/guardian opens [Supabase](https://supabase.com/) and signs in or creates the account.
+3. The parent/guardian creates a new project named `minecraft-modpack-doctor`.
+4. Choose the no-cost option only after the adult reviews the current plan limits and terms. Do not add a paid plan or payment card during this initial setup.
+5. Choose a region reasonably close to the expected audience, if available.
+6. Generate a strong database password. The adult should keep it private and never put it in GitHub, the browser, or this chat.
 
 ## 2. Apply the database migration
 
@@ -55,16 +55,16 @@ Do not share the Google Client Secret. Do not add it to GitHub, `index.html`, or
 
 ## 5. Get the two frontend values
 
-In your Supabase project, open **Project Settings → API** (or the project's **Connect** panel).
+In your Supabase project, open the **Connect** dialog or go to **Settings → API Keys**. Supabase's current dashboard documentation uses the API Keys settings page for managing keys.
 
 We will need only:
 
 - **Project URL**, similar to `https://abcdefgh.supabase.co`
-- **Publishable key**, which currently starts with `sb_publishable_` (older projects may label the public key `anon`)
+- **Publishable key**, which starts with `sb_publishable_` (older projects may show the legacy public `anon` key)
 
 These are intended for the browser when Row Level Security is correctly configured. They are not the database password and not the secret/service-role key. Never share a key labelled **secret** or **service_role**.
 
-Send only the Project URL and Publishable key when the project is ready. I will wire them into a separate public frontend config file and then build the sign-in/profile interface. Do not send passwords, Google Client Secrets, or secret/service-role keys.
+Once the adult has created and configured the project, the Project URL and Publishable key may be placed in the frontend config. The publishable key is intentionally public, but do not post the Google Client Secret, database password, or Supabase secret/service-role key in chat, GitHub, or frontend code. We can wire the public values into the site config after the project exists.
 
 ## 6. Initial security model
 
