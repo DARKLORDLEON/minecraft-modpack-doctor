@@ -215,6 +215,40 @@ $$;
 revoke all on function public.submit_project_for_review(uuid) from public, anon;
 grant execute on function public.submit_project_for_review(uuid) to authenticated;
 
+-- Project versions and moderation audit records are created now but remain
+-- server/admin-only until the upload and moderation workflows are ready.
+create table if not exists public.project_versions (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  version_label text not null check (char_length(version_label) between 1 and 64),
+  asset_key text not null check (char_length(asset_key) between 1 and 500),
+  changelog text not null default '' check (char_length(changelog) <= 4000),
+  review_status text not null default 'pending'
+    check (review_status in ('pending', 'approved', 'rejected', 'removed')),
+  created_at timestamptz not null default now(),
+  approved_at timestamptz,
+  unique (project_id, version_label)
+);
+alter table public.project_versions enable row level security;
+revoke all on public.project_versions from anon, authenticated;
+
+create table if not exists public.moderation_actions (
+  id uuid primary key default gen_random_uuid(),
+  moderator_id uuid references public.profiles(id) on delete set null,
+  target_type text not null
+    check (target_type in ('project', 'project_version', 'comment', 'report', 'profile')),
+  target_id uuid not null,
+  action text not null
+    check (action in ('approve', 'reject', 'remove', 'restore', 'warn',
+                      'suspend', 'resolve_report', 'dismiss_report')),
+  notes text not null default '' check (char_length(notes) <= 2000),
+  created_at timestamptz not null default now()
+);
+create index if not exists moderation_actions_target_idx
+  on public.moderation_actions (target_type, target_id, created_at desc);
+alter table public.moderation_actions enable row level security;
+revoke all on public.moderation_actions from anon, authenticated;
+
 -- Comments start pending and become public only after moderation.
 create table if not exists public.comments (
   id uuid primary key default gen_random_uuid(),
