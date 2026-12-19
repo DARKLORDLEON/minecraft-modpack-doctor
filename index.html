@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Modpack Doctor</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: white;
+}
+header {
+  padding: 25px;
+  text-align: center;
+  background: #172630;
+  border-bottom: 1px solid #344b59;
+}
+h1 { color: #55e69a; }
+main {
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 25px;
+}
+.panel {
+  background: #1b2b36;
+  padding: 25px;
+  border-radius: 14px;
+}
+textarea {
+  width: 100%;
+  height: 180px;
+  padding: 15px;
+  border-radius: 8px;
+  background: #101820;
+  color: white;
+  border: 1px solid #526674;
+  resize: vertical;
+}
+button {
+  margin-top: 15px;
+  padding: 13px 22px;
+  background: #36c982;
+  color: #102019;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#result {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  color: #91a4af;
+  padding: 30px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚒ Minecraft Modpack Doctor</h1>
+  <p>Modpack sorunlarını bul ve çöz!</p>
+</header>
+
+<main>
+  <div class="panel">
+    <h2>Modpack Analizi</h2>
+    <p>Crash logunu aşağıya yapıştır:</p>
+    <textarea id="log" placeholder="Minecraft crash logunu buraya yapıştır..."></textarea>
+    <button onclick="analyze()">Analiz Et</button>
+    <div id="result"></div>
+  </div>
+</main>
+
+<footer>
+  Minecraft Modpack Doctor — Open Source Project
+</footer>
+
+<script>
+function analyze() {
+  const log = document.getElementById("log").value;
+  const result = document.getElementById("result");
+
+  if (!log.trim()) {
+    result.textContent = "Lütfen önce bir crash logu gir.";
+    return;
+  }
+
+  const errors = [];
+
+  if (log.includes("ModResolutionException"))
+    errors.push("Mod bağımlılığı veya sürüm uyumsuzluğu olabilir.");
+
+  if (log.includes("NoClassDefFoundError"))
+    errors.push("Eksik bir sınıf veya mod bağımlılığı olabilir.");
+
+  if (log.includes("MixinApplyError"))
+    errors.push("Bir modun Mixin uygulamasında sorun oluşmuş olabilir.");
+
+  if (log.includes("OutOfMemoryError"))
+    errors.push("Bellek yetersizliği hatası tespit edildi.");
+
+  result.innerHTML = errors.length
+    ? "<h3>Olası sorunlar:</h3><ul>" + errors.map(e => "<li>" + e + "</li>").join("") + "</ul>"
+    : "Bu basit sürüm bilinen bir hata kalıbı bulamadı. Daha kapsamlı analiz yakında!";
+}
+</script>
+</body>
+</html>
