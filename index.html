@@ -204,6 +204,52 @@ header{gap:22px}
 @media(max-width:520px){.site-nav{align-items:stretch;flex-direction:column}.nav-links{width:100%}.nav-link{padding:9px 10px;font-size:11px}.wiki-grid{grid-template-columns:1fr}.wiki-card:last-child{grid-column:auto}.wiki-card p{min-height:0}.future-tiles{grid-template-columns:1fr}.future-tile{display:grid;grid-template-columns:28px 1fr;align-items:center}.future-tile small{grid-column:2}.guide-row{grid-template-columns:28px minmax(0,1fr) 16px;padding:14px 12px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.wiki-card,.future-tile,.nav-link,.wiki-art-orb,.wiki-art:before{animation:none!important;transition:none!important}.wiki-card:hover,.future-tile:hover,.nav-link:hover{transform:none}}
 
+
+/* Live Modrinth discovery */
+.discover-section{grid-column:1/-1;padding:28px 0 12px;scroll-margin-top:24px}
+.discover-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+.discover-heading h2{margin:8px 0;color:#effbf6;font-size:clamp(25px,3vw,34px);letter-spacing:-1px}
+.discover-heading p{margin:0;color:#96b0ba;font-size:14px;line-height:1.7}
+.discover-live{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:9px 12px;border:1px solid rgba(99,240,173,.2);border-radius:10px;background:rgba(99,240,173,.06);color:#a2f3c7;font:800 9px ui-monospace,monospace;letter-spacing:1px}
+.discover-live-dot{width:7px;height:7px;border-radius:50%;background:#65efad;box-shadow:0 0 12px #65efad;animation:discoverPulse 1.8s ease-in-out infinite}
+.discover-controls{display:grid;grid-template-columns:minmax(190px,1.7fr) minmax(105px,.8fr) minmax(120px,.9fr) minmax(115px,.85fr) minmax(130px,1fr) auto;gap:10px;align-items:end;padding:16px;border:1px solid rgba(112,159,177,.19);border-radius:17px;background:linear-gradient(145deg,rgba(18,37,49,.96),rgba(10,24,34,.96));box-shadow:0 15px 35px rgba(0,0,0,.16)}
+.discover-field{display:grid;gap:7px;min-width:0;color:#9bb5bf;font-size:10px;font-weight:800;letter-spacing:.5px}
+.discover-field input,.discover-field select{width:100%;min-width:0;height:42px;padding:0 11px;border-radius:10px;border:1px solid #304b59;background:#091721;color:#eaf7fb;font:12px ui-sans-serif,system-ui,sans-serif;outline:none}
+.discover-field input:focus,.discover-field select:focus{border-color:#67e6ad;box-shadow:0 0 0 3px rgba(99,240,173,.1)}
+.discover-field input::placeholder{color:#647f8b}
+.discover-search-button{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:0 16px}
+.discover-search-button span{font-size:15px}
+.discover-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 2px 16px}
+.discover-meta p{margin:0;color:#78929e;font-size:10px;line-height:1.5}
+.discover-meta a{color:#8be9ba;text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap}
+.discover-meta a:hover{text-decoration:underline}
+.mod-results-status{min-height:22px;margin:8px 2px 13px;color:#9ab2bc;font-size:12px}
+.mod-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.mod-card{min-width:0;display:flex;flex-direction:column;padding:16px;border:1px solid rgba(112,159,177,.17);border-radius:16px;background:linear-gradient(155deg,rgba(20,39,51,.96),rgba(10,23,33,.98));transition:transform .22s,border-color .22s,box-shadow .22s}
+.mod-card:hover{transform:translateY(-4px);border-color:rgba(99,240,173,.34);box-shadow:0 16px 34px rgba(0,0,0,.2)}
+.mod-card-head{display:flex;align-items:center;gap:12px;min-width:0}
+.mod-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,rgba(99,240,173,.17),rgba(103,217,245,.12));border:1px solid rgba(99,240,173,.14);color:#a1f1c5;font-size:20px;font-weight:900}
+.mod-icon img{width:100%;height:100%;object-fit:cover}
+.mod-card-title{min-width:0}
+.mod-card-type{margin-bottom:5px;color:#76dfae;font:800 8px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
+.mod-card-title h3{margin:0;color:#effbf6;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.mod-card-author{display:block;margin-top:4px;color:#7895a1;font-size:10px;overflow-wrap:anywhere}
+.mod-card-description{flex:1;min-height:61px;margin:13px 0 10px;color:#9bb1bb;font-size:11px;line-height:1.65}
+.mod-card-tags{display:flex;flex-wrap:wrap;gap:5px;min-height:23px}
+.mod-tag{padding:4px 7px;border-radius:6px;background:rgba(103,217,245,.07);border:1px solid rgba(103,217,245,.12);color:#9bdceb;font-size:8px}
+.mod-card-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:11px;border-top:1px solid rgba(112,159,177,.13)}
+.mod-downloads{color:#86a1ac;font-size:9px}
+.mod-project-link{color:#8cebb9;text-decoration:none;font-size:10px;font-weight:850;white-space:nowrap}
+.mod-project-link:hover{text-decoration:underline;text-underline-offset:3px}
+.discover-more-row{display:flex;justify-content:center;margin-top:18px}
+.discover-more-row button{min-width:180px}
+.discover-more-row button[hidden]{display:none!important}
+@keyframes discoverPulse{0%,100%{opacity:1;box-shadow:0 0 12px #65efad}50%{opacity:.45;box-shadow:0 0 3px #65efad}}
+@media(max-width:1050px){.discover-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.discover-query{grid-column:span 2}.discover-search-button{align-self:end}}
+@media(max-width:760px){.mod-results{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-heading{align-items:start;flex-direction:column}}
+@media(max-width:540px){.discover-controls{grid-template-columns:1fr 1fr;padding:12px}.discover-query{grid-column:1/-1}.discover-search-button{grid-column:1/-1;width:100%}.mod-results{grid-template-columns:1fr}.mod-card-description{min-height:0}.discover-meta{align-items:flex-start;flex-direction:column;gap:6px}.discover-live{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.discover-live-dot{animation:none}.mod-card{transition:none}.mod-card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -213,7 +259,7 @@ header{gap:22px}
 <nav class="site-nav" aria-label="Main navigation">
  <div class="nav-links">
   <a class="nav-link" href="#wikiSection" id="navWiki"><span>▤</span> Wiki</a>
-  <a class="nav-link" href="#futureSection" id="navMods"><span>✦</span> Mods</a>
+  <a class="nav-link" href="#discoverSection" id="navMods"><span>⌕</span> Discover</a>
   <a class="nav-link" href="#futureSection" id="navSkins"><span>◈</span> Skin Studio</a>
   <a class="nav-link" href="#futureSection" id="navCreators"><span>♧</span> Creators</a>
   <a class="nav-link nav-doctor" href="#analyzerPanel" id="navDoctor"><span>⚒</span> Doctor</a>
@@ -244,6 +290,26 @@ header{gap:22px}
  </div>
 </div>
 </section>
+
+<section class="discover-section" id="discoverSection" aria-labelledby="discoverHeading">
+ <div class="discover-heading">
+  <div><span class="section-kicker" id="discoverKicker">EXPLORE THE MODRINTH CATALOG</span><h2 id="discoverHeading">Find your next Minecraft mod</h2><p id="discoverIntro">Search real projects, check supported versions and explore mods from the Modrinth community.</p></div>
+  <div class="discover-live"><span class="discover-live-dot"></span><span id="discoverBadge">LIVE CATALOG</span></div>
+ </div>
+ <form class="discover-controls" id="modSearchForm">
+  <label class="discover-field discover-query" for="modQuery"><span id="modQueryLabel">Search projects</span><input id="modQuery" type="search" maxlength="100" placeholder="Search mods, e.g. Sodium..." autocomplete="off"></label>
+  <label class="discover-field" for="modType"><span id="modTypeLabel">Content</span><select id="modType"><option id="typeModsOption" value="mod">Mods</option><option id="typeModpacksOption" value="modpack">Modpacks</option></select></label>
+  <label class="discover-field" for="modLoader"><span id="modLoaderLabel">Mod loader</span><select id="modLoader"><option id="loaderAnyOption" value="">Any loader</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></label>
+  <label class="discover-field discover-version" for="modVersion"><span id="modVersionLabel">Minecraft version</span><input id="modVersion" type="text" maxlength="20" placeholder="e.g. 1.21.1" autocomplete="off"></label>
+  <label class="discover-field" for="modSort"><span id="modSortLabel">Sort by</span><select id="modSort"><option id="sortDownloadsOption" value="downloads">Most downloads</option><option id="sortRelevanceOption" value="relevance">Relevance</option><option id="sortFollowsOption" value="follows">Most followed</option><option id="sortNewestOption" value="newest">Newest</option><option id="sortUpdatedOption" value="updated">Recently updated</option></select></label>
+  <button class="discover-search-button" id="modSearchButton" type="submit">Search projects <span>↗</span></button>
+ </form>
+ <div class="discover-meta"><p id="modSearchHint">Filters are combined to find projects that match your setup.</p><a href="https://modrinth.com" target="_blank" rel="noopener noreferrer" id="modrinthSource">Powered by Modrinth ↗</a></div>
+ <div class="mod-results-status" id="modResultsStatus" role="status" aria-live="polite">Loading popular projects from Modrinth…</div>
+ <div class="mod-results" id="modResults" aria-live="polite"></div>
+ <div class="discover-more-row"><button class="secondary" id="modLoadMore" type="button" hidden>Load more projects</button></div>
+</section>
+
 <section class="feature-section" aria-labelledby="featureHeading">
  <div class="section-heading"><span class="section-kicker" id="featureKicker">MADE FOR MODDERS</span><h2 id="featureHeading">Everything you need to troubleshoot</h2><p id="featureIntro">Start with a quick scan, then go deeper when the problem needs it.</p></div>
  <div class="feature-grid">
@@ -548,9 +614,21 @@ const hubTranslations={
  ru:{navWiki:"Вики",navMods:"Моды",navSkins:"Редактор скинов",navCreators:"Авторы",navDoctor:"Доктор",wikiKicker:"БИБЛИОТЕКА МОДИФИЦИРОВАННОГО MINECRAFT",wikiHeading:"Исследуйте Minecraft Wiki",wikiIntro:"Изучайте основы, открывайте популярные сборки и находите новые приключения.",wikiCounter:"ПУТЕВОДИТЕЛЬ / 01",dawnTag:"РЕКОМЕНДУЕМАЯ СБОРКА",dawnTitle:"DawnCraft: Echoes of Legends",dawnBody:"Фэнтезийное приключение с заданиями, исследованием мира, боями и боссами.",dawnLink:"Читать руководство",betterTag:"ПОПУЛЯРНАЯ СБОРКА",betterTitle:"Better MC",betterBody:"Знакомый Minecraft с новыми местами, существами, структурами и улучшениями удобства.",betterLink:"Читать обзор",atmTag:"ПОПУЛЯРНАЯ СБОРКА",atmTitle:"All the Mods",atmBody:"Большая песочница с технологиями, магией, автоматизацией и строительством.",atmLink:"Читать обзор",dawnGuideType:"РУКОВОДСТВО ДЛЯ НОВИЧКОВ",dawnGuideTitle:"Начало приключения в DawnCraft",dawnGuideBody:"Следуйте книге заданий, соберите базовые ресурсы и исследуйте мир осторожно. Изучите боевую систему до встречи с сильными врагами. Содержание зависит от версии; ориентируйтесь на книгу заданий в игре.",betterGuideType:"ОБЗОР СБОРКИ",betterGuideTitle:"С чего начать в Better MC",betterGuideBody:"Начните с обычных задач выживания, затем используйте карту и инструменты исследования. Состав функций отличается в разных версиях Better MC.",atmGuideType:"ОБЗОР СБОРКИ",atmGuideTitle:"Выберите свой путь в All the Mods",atmGuideBody:"Выберите первую цель: автоматизация, хранение, магия или исследование. Книга заданий поможет с маршрутом, но не обязательно проходить всё сразу.",wikiDisclaimer:"Состав, рецепты и прогресс могут меняться между версиями. Проверяйте версию и книгу заданий установленной сборки.",futureKicker:"ДАЛЬШЕ — СООБЩЕСТВО",futureHeading:"Создаём полноценный Minecraft-хаб.",futureIntro:"Поиск модов, браузерный редактор скинов и публикация работ авторов уже в планах.",futureMods:"Поиск модов",futureModsState:"СЛЕДУЮЩИЙ ЭТАП",futureSkins:"Редактор скинов",futureSkinsState:"В РАЗРАБОТКЕ",futureCreators:"Creator Hub",futureCreatorsState:"В ПЛАНАХ"}
 };
 function updateHubCopy(lang){
- const copy=hubTranslations[lang]||hubTranslations.en;
+ const copy={...(hubTranslations[lang]||hubTranslations.en),...(discoverTranslations[lang]||discoverTranslations.en)};
  Object.entries(copy).forEach(([id,value])=>{const node=$(id);if(node)node.textContent=value;});
+ $("modQuery").placeholder=copy.queryPlaceholder;
+ $("modVersion").placeholder=copy.versionPlaceholder;
 }
+
+
+const discoverTranslations={
+ en:{navMods:"Discover",discoverKicker:"EXPLORE THE MODRINTH CATALOG",discoverHeading:"Find your next Minecraft mod",discoverIntro:"Search real projects, check supported versions and explore mods from the Modrinth community.",discoverBadge:"LIVE CATALOG",modQueryLabel:"Search projects",modTypeLabel:"Content type",typeModsOption:"Mods",typeModpacksOption:"Modpacks",modLoaderLabel:"Mod loader",loaderAnyOption:"Any loader",modVersionLabel:"Minecraft version",modSortLabel:"Sort by",sortDownloadsOption:"Most downloads",sortRelevanceOption:"Relevance",sortFollowsOption:"Most followed",sortNewestOption:"Newest",sortUpdatedOption:"Recently updated",modSearchButton:"Search projects",modSearchHint:"Combine filters to find projects that match your setup.",modrinthSource:"Powered by Modrinth ↗",modLoadMore:"Load more projects",queryPlaceholder:"Search mods, e.g. Sodium...",versionPlaceholder:"e.g. 1.21.1",loadingProjects:"Searching Modrinth…",loadingMore:"Loading more projects…",noProjects:"No projects matched these filters. Try a different search.",searchFailed:"Could not load Modrinth projects. Check your connection and try again.",rateLimited:"Modrinth search is temporarily busy. Please try again in a little while.",invalidVersion:"Enter a Minecraft version such as 1.21.1, or leave the field blank.",showingProjects:"Showing {shown} of {total} projects.",downloadsLabel:"downloads",byLabel:"by",supportsLabel:"Supports",openProject:"View on Modrinth ↗",modTypeBadge:"MOD",modpackTypeBadge:"MODPACK",noDescription:"No description provided."},
+ tr:{navMods:"Keşfet",discoverKicker:"MODRINTH KATALOĞUNU KEŞFET",discoverHeading:"Yeni Minecraft modunu bul",discoverIntro:"Gerçek projelerde ara, desteklenen sürümleri kontrol et ve Modrinth topluluğunu keşfet.",discoverBadge:"CANLI KATALOG",modQueryLabel:"Proje ara",modTypeLabel:"İçerik türü",typeModsOption:"Modlar",typeModpacksOption:"Mod paketleri",modLoaderLabel:"Mod yükleyici",loaderAnyOption:"Tüm yükleyiciler",modVersionLabel:"Minecraft sürümü",modSortLabel:"Sıralama",sortDownloadsOption:"En çok indirilen",sortRelevanceOption:"Alaka düzeyi",sortFollowsOption:"En çok takip edilen",sortNewestOption:"En yeni",sortUpdatedOption:"Son güncellenen",modSearchButton:"Projeleri ara",modSearchHint:"Kurulumuna uygun projeleri bulmak için filtreleri birleştir.",modrinthSource:"Modrinth tarafından desteklenir ↗",modLoadMore:"Daha fazla göster",queryPlaceholder:"Mod ara, ör. Sodium...",versionPlaceholder:"Örn. 1.21.1",loadingProjects:"Modrinth aranıyor…",loadingMore:"Diğer projeler yükleniyor…",noProjects:"Bu filtrelerle eşleşen proje bulunamadı. Başka bir arama dene.",searchFailed:"Modrinth projeleri yüklenemedi. Bağlantını kontrol edip tekrar dene.",rateLimited:"Modrinth araması şu anda yoğun. Biraz sonra tekrar dene.",invalidVersion:"Minecraft sürümünü 1.21.1 gibi yaz veya alanı boş bırak.",showingProjects:"{total} projeden {shown} tanesi gösteriliyor.",downloadsLabel:"indirme",byLabel:"geliştirici:",supportsLabel:"Desteklenenler",openProject:"Modrinth'te görüntüle ↗",modTypeBadge:"MOD",modpackTypeBadge:"MOD PAKETİ",noDescription:"Açıklama eklenmemiş."},
+ de:{navMods:"Entdecken",discoverKicker:"DEN MODRINTH-KATALOG ENTDECKEN",discoverHeading:"Finde dein nächstes Minecraft-Mod",discoverIntro:"Durchsuche echte Projekte, prüfe unterstützte Versionen und entdecke die Modrinth-Community.",discoverBadge:"LIVE-KATALOG",modQueryLabel:"Projekte suchen",modTypeLabel:"Inhaltstyp",typeModsOption:"Mods",typeModpacksOption:"Modpacks",modLoaderLabel:"Mod-Loader",loaderAnyOption:"Alle Loader",modVersionLabel:"Minecraft-Version",modSortLabel:"Sortieren",sortDownloadsOption:"Meiste Downloads",sortRelevanceOption:"Relevanz",sortFollowsOption:"Meistgefolgt",sortNewestOption:"Neueste",sortUpdatedOption:"Kürzlich aktualisiert",modSearchButton:"Projekte suchen",modSearchHint:"Kombiniere Filter für passende Projekte.",modrinthSource:"Mit Modrinth-Daten ↗",modLoadMore:"Mehr Projekte laden",queryPlaceholder:"Mods suchen, z. B. Sodium…",versionPlaceholder:"z. B. 1.21.1",loadingProjects:"Modrinth wird durchsucht…",loadingMore:"Weitere Projekte werden geladen…",noProjects:"Keine passenden Projekte gefunden. Ändere deine Suche.",searchFailed:"Modrinth-Projekte konnten nicht geladen werden. Prüfe deine Verbindung.",rateLimited:"Die Modrinth-Suche ist gerade ausgelastet. Versuche es später erneut.",invalidVersion:"Gib eine Minecraft-Version wie 1.21.1 ein oder lasse das Feld leer.",showingProjects:"{shown} von {total} Projekten angezeigt.",downloadsLabel:"Downloads",byLabel:"von",supportsLabel:"Unterstützt",openProject:"Auf Modrinth ansehen ↗",modTypeBadge:"MOD",modpackTypeBadge:"MODPACK",noDescription:"Keine Beschreibung vorhanden."},
+ fr:{navMods:"Découvrir",discoverKicker:"EXPLORER LE CATALOGUE MODRINTH",discoverHeading:"Trouvez votre prochain mod Minecraft",discoverIntro:"Recherchez des projets, vérifiez les versions prises en charge et explorez la communauté Modrinth.",discoverBadge:"CATALOGUE EN DIRECT",modQueryLabel:"Rechercher des projets",modTypeLabel:"Type de contenu",typeModsOption:"Mods",typeModpacksOption:"Modpacks",modLoaderLabel:"Chargeur de mods",loaderAnyOption:"Tous les chargeurs",modVersionLabel:"Version Minecraft",modSortLabel:"Trier par",sortDownloadsOption:"Plus téléchargés",sortRelevanceOption:"Pertinence",sortFollowsOption:"Plus suivis",sortNewestOption:"Plus récents",sortUpdatedOption:"Récemment mis à jour",modSearchButton:"Rechercher",modSearchHint:"Combinez les filtres pour trouver les projets adaptés.",modrinthSource:"Données fournies par Modrinth ↗",modLoadMore:"Afficher plus de projets",queryPlaceholder:"Rechercher des mods, ex. Sodium…",versionPlaceholder:"ex. 1.21.1",loadingProjects:"Recherche sur Modrinth…",loadingMore:"Chargement d'autres projets…",noProjects:"Aucun projet ne correspond. Essayez une autre recherche.",searchFailed:"Impossible de charger les projets Modrinth. Vérifiez votre connexion.",rateLimited:"La recherche Modrinth est temporairement occupée. Réessayez bientôt.",invalidVersion:"Saisissez une version comme 1.21.1 ou laissez le champ vide.",showingProjects:"{shown} projets affichés sur {total}.",downloadsLabel:"téléchargements",byLabel:"par",supportsLabel:"Compatible",openProject:"Voir sur Modrinth ↗",modTypeBadge:"MOD",modpackTypeBadge:"MODPACK",noDescription:"Aucune description fournie."},
+ es:{navMods:"Descubrir",discoverKicker:"EXPLORA EL CATÁLOGO DE MODRINTH",discoverHeading:"Encuentra tu próximo mod de Minecraft",discoverIntro:"Busca proyectos reales, consulta las versiones compatibles y explora la comunidad de Modrinth.",discoverBadge:"CATÁLOGO EN DIRECTO",modQueryLabel:"Buscar proyectos",modTypeLabel:"Tipo de contenido",typeModsOption:"Mods",typeModpacksOption:"Modpacks",modLoaderLabel:"Cargador de mods",loaderAnyOption:"Cualquier cargador",modVersionLabel:"Versión de Minecraft",modSortLabel:"Ordenar por",sortDownloadsOption:"Más descargados",sortRelevanceOption:"Relevancia",sortFollowsOption:"Más seguidos",sortNewestOption:"Más recientes",sortUpdatedOption:"Actualizados recientemente",modSearchButton:"Buscar proyectos",modSearchHint:"Combina filtros para encontrar proyectos compatibles con tu configuración.",modrinthSource:"Datos de Modrinth ↗",modLoadMore:"Cargar más proyectos",queryPlaceholder:"Buscar mods, p. ej. Sodium…",versionPlaceholder:"p. ej. 1.21.1",loadingProjects:"Buscando en Modrinth…",loadingMore:"Cargando más proyectos…",noProjects:"No hay proyectos con estos filtros. Prueba otra búsqueda.",searchFailed:"No se pudieron cargar los proyectos de Modrinth. Comprueba tu conexión.",rateLimited:"La búsqueda de Modrinth está ocupada temporalmente. Inténtalo más tarde.",invalidVersion:"Escribe una versión como 1.21.1 o deja el campo vacío.",showingProjects:"Mostrando {shown} de {total} proyectos.",downloadsLabel:"descargas",byLabel:"por",supportsLabel:"Compatible con",openProject:"Ver en Modrinth ↗",modTypeBadge:"MOD",modpackTypeBadge:"MODPACK",noDescription:"No hay descripción disponible."},
+ ru:{navMods:"Каталог",discoverKicker:"КАТАЛОГ MODRINTH",discoverHeading:"Найдите новый мод для Minecraft",discoverIntro:"Ищите реальные проекты, проверяйте поддерживаемые версии и изучайте сообщество Modrinth.",discoverBadge:"ЖИВОЙ КАТАЛОГ",modQueryLabel:"Поиск проектов",modTypeLabel:"Тип содержимого",typeModsOption:"Моды",typeModpacksOption:"Сборки",modLoaderLabel:"Загрузчик модов",loaderAnyOption:"Любой загрузчик",modVersionLabel:"Версия Minecraft",modSortLabel:"Сортировка",sortDownloadsOption:"По загрузкам",sortRelevanceOption:"По релевантности",sortFollowsOption:"По подпискам",sortNewestOption:"Сначала новые",sortUpdatedOption:"Недавно обновлённые",modSearchButton:"Найти проекты",modSearchHint:"Объединяйте фильтры, чтобы находить подходящие проекты.",modrinthSource:"Данные Modrinth ↗",modLoadMore:"Загрузить ещё",queryPlaceholder:"Поиск модов, например Sodium…",versionPlaceholder:"например 1.21.1",loadingProjects:"Поиск на Modrinth…",loadingMore:"Загрузка следующих проектов…",noProjects:"По этим фильтрам ничего не найдено. Измените запрос.",searchFailed:"Не удалось загрузить проекты Modrinth. Проверьте подключение.",rateLimited:"Поиск Modrinth временно перегружен. Попробуйте позже.",invalidVersion:"Введите версию, например 1.21.1, или оставьте поле пустым.",showingProjects:"Показано {shown} из {total} проектов.",downloadsLabel:"загрузок",byLabel:"автор:",supportsLabel:"Поддерживает",openProject:"Открыть на Modrinth ↗",modTypeBadge:"МОД",modpackTypeBadge:"СБОРКА",noDescription:"Описание отсутствует."}
+};
 
 function updateLandingCopy(lang){
  const copy=landingCopy[lang]||landingCopy.en;
@@ -876,6 +954,171 @@ const chatTranslations={
  ru:{heading:"ИИ-помощник по Minecraft",description:"Задавайте вопросы о Minecraft или отправьте журнал для анализа.",provider:"Поставщик ИИ:",placeholder:"Опишите проблему Minecraft...",send:"Отправить",analyze:"Попросить ИИ проанализировать журнал",welcome:"Здравствуйте! Опишите проблему Minecraft или отправьте журнал.",note:"Запросы используют выбранного поставщика. Не отправляйте пароли или API-ключи.",thinking:"Подготовка ответа...",empty:"Сначала напишите сообщение.",noLog:"Сначала вставьте или загрузите журнал.",tooMany:"Слишком много запросов. Подождите около минуты.",trimmed:"Журнал был длинным; отправлены начальный и конечный фрагменты.",failed:"Запрос ИИ не выполнен.",done:"Ответ получен."}
 };
 const chatHistory=[];
+
+const MODRINTH_SEARCH_ENDPOINT="https://api.modrinth.com/v2/search";
+const MODRINTH_PAGE_SIZE=12;
+let modSearchOffset=0;
+let modSearchTotal=0;
+let modSearchController=null;
+let modSearchSequence=0;
+
+function discoverText(){
+ return discoverTranslations[language.value]||discoverTranslations.en;
+}
+function safeModrinthIcon(value){
+ if(typeof value!=="string"||!value)return "";
+ try{
+  const parsed=new URL(value);
+  if(parsed.protocol!=="https:"||!(parsed.hostname==="cdn.modrinth.com"||parsed.hostname.endsWith(".modrinth.com")))return "";
+  return parsed.href;
+ }catch{return "";}
+}
+function makeModTag(label){
+ const tag=document.createElement("span");
+ tag.className="mod-tag";
+ tag.textContent=label;
+ return tag;
+}
+function createModrinthCard(project){
+ const t=discoverText();
+ const card=document.createElement("article");
+ card.className="mod-card";
+ const head=document.createElement("div");
+ head.className="mod-card-head";
+ const icon=document.createElement("div");
+ icon.className="mod-icon";
+ icon.textContent="✦";
+ const iconUrl=safeModrinthIcon(project.icon_url);
+ if(iconUrl){
+  const image=document.createElement("img");
+  image.src=iconUrl;
+  image.alt="";
+  image.loading="lazy";
+  image.onerror=()=>{image.remove();icon.textContent="✦";};
+  icon.replaceChildren(image);
+ }
+ const titleBox=document.createElement("div");
+ titleBox.className="mod-card-title";
+ const type=document.createElement("div");
+ type.className="mod-card-type";
+ type.textContent=project.project_type==="modpack"?t.modpackTypeBadge:t.modTypeBadge;
+ const title=document.createElement("h3");
+ title.textContent=typeof project.title==="string"?project.title:"Untitled project";
+ const author=document.createElement("span");
+ author.className="mod-card-author";
+ author.textContent=t.byLabel+" "+(project.author||"Unknown");
+ titleBox.append(type,title,author);
+ head.append(icon,titleBox);
+ card.appendChild(head);
+ const description=document.createElement("p");
+ description.className="mod-card-description";
+ description.textContent=project.description||t.noDescription;
+ card.appendChild(description);
+ const tags=document.createElement("div");
+ tags.className="mod-card-tags";
+ const categories=Array.isArray(project.display_categories)?project.display_categories:(Array.isArray(project.categories)?project.categories:[]);
+ categories.slice(0,3).forEach(category=>tags.appendChild(makeModTag(String(category).replace(/[-_]/g," "))));
+ const versions=Array.isArray(project.versions)?project.versions:[];
+ if(versions.length){
+  const shortVersions=versions.slice(-3).reverse();
+  tags.appendChild(makeModTag(t.supportsLabel+": "+shortVersions.join(", ")));
+ }
+ card.appendChild(tags);
+ const footer=document.createElement("div");
+ footer.className="mod-card-footer";
+ const downloads=document.createElement("span");
+ downloads.className="mod-downloads";
+ downloads.textContent="↓ "+new Intl.NumberFormat(language.value).format(Number(project.downloads)||0)+" "+t.downloadsLabel;
+ const link=document.createElement("a");
+ link.className="mod-project-link";
+ link.textContent=t.openProject;
+ const safeType=project.project_type==="modpack"?"modpack":"mod";
+ const slug=typeof project.slug==="string"&&project.slug?project.slug:project.project_id;
+ link.href="https://modrinth.com/"+safeType+"/"+encodeURIComponent(slug||"");
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ footer.append(downloads,link);
+ card.appendChild(footer);
+ return card;
+}
+function setModSearchStatus(message){
+ $("modResultsStatus").textContent=message;
+}
+async function searchModrinthProjects(reset){
+ const t=discoverText();
+ const version=$("modVersion").value.trim();
+ if(version&&!/^\d{1,3}\.\d+(?:\.\d+)?$/.test(version)){
+  setModSearchStatus(t.invalidVersion);
+  $("modVersion").focus();
+  return;
+ }
+ if(reset){
+  modSearchOffset=0;
+  modSearchTotal=0;
+  $("modResults").replaceChildren();
+ }
+ if(modSearchController)modSearchController.abort();
+ const controller=new AbortController();
+ modSearchController=controller;
+ const sequence=++modSearchSequence;
+ const params=new URLSearchParams();
+ const query=$("modQuery").value.trim();
+ if(query)params.set("query",query);
+ const facets=[["project_type:"+$("modType").value]];
+ const loader=$("modLoader").value;
+ if(loader)facets.push(["categories:"+loader]);
+ if(version)facets.push(["versions:"+version]);
+ params.set("facets",JSON.stringify(facets));
+ params.set("index",$("modSort").value);
+ params.set("limit",String(MODRINTH_PAGE_SIZE));
+ params.set("offset",String(modSearchOffset));
+ setModSearchStatus(reset?t.loadingProjects:t.loadingMore);
+ $("modSearchButton").disabled=true;
+ $("modLoadMore").disabled=true;
+ try{
+  const response=await fetch(MODRINTH_SEARCH_ENDPOINT+"?"+params.toString(),{
+   method:"GET",
+   headers:{Accept:"application/json"},
+   signal:controller.signal
+  });
+  if(!response.ok){
+   if(response.status===429)throw new Error("RATE_LIMIT");
+   throw new Error("HTTP_"+response.status);
+  }
+  const data=await response.json();
+  if(sequence!==modSearchSequence)return;
+  const hits=Array.isArray(data.hits)?data.hits:[];
+  if(!hits.length&&reset){
+   setModSearchStatus(t.noProjects);
+   $("modLoadMore").hidden=true;
+   return;
+  }
+  const fragment=document.createDocumentFragment();
+  hits.forEach(project=>fragment.appendChild(createModrinthCard(project)));
+  $("modResults").appendChild(fragment);
+  modSearchOffset+=hits.length;
+  modSearchTotal=Number(data.total_hits)||modSearchOffset;
+  const status=t.showingProjects.replace("{shown}",String(modSearchOffset)).replace("{total}",new Intl.NumberFormat(language.value).format(modSearchTotal));
+  setModSearchStatus(status);
+  $("modLoadMore").hidden=modSearchOffset>=modSearchTotal||hits.length===0;
+ }catch(error){
+  if(error.name==="AbortError")return;
+  if(sequence!==modSearchSequence)return;
+  setModSearchStatus(error.message==="RATE_LIMIT"?t.rateLimited:t.searchFailed);
+  if(reset)$("modLoadMore").hidden=true;
+ }finally{
+  if(sequence===modSearchSequence){
+   $("modSearchButton").disabled=false;
+   $("modLoadMore").disabled=false;
+  }
+ }
+}
+$("modSearchForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ searchModrinthProjects(true);
+});
+$("modLoadMore").addEventListener("click",()=>searchModrinthProjects(false));
+
 const AI_CHAT_ENDPOINT="https://minecraft-modpack-ai.amil-hacizada.workers.dev/chat";
 
 function appendInlineMarkdown(parent,text){
@@ -1065,6 +1308,7 @@ $("analyzeWithAI").addEventListener("click",()=>{
 });
 
 setLanguage("en");
+searchModrinthProjects(true);
 </script>
 </body>
 </html>
