@@ -623,6 +623,33 @@ header{gap:22px}
 @media(max-width:700px){.scanner-options{grid-template-columns:1fr}.scanner-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.scanner-inventory-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.scanner-pick-grid{grid-template-columns:1fr}.scanner-results-head{align-items:flex-start;flex-direction:column}.scanner-results-head button{width:100%}}
 
+
+/* Supabase player accounts */
+.account-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid rgba(99,240,173,.28);border-radius:11px;background:rgba(99,240,173,.09);color:#c9f9df;font-size:11px;font-weight:850;white-space:nowrap}
+.account-open-avatar{display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:rgba(99,240,173,.14);font-size:15px}
+.account-dialog{width:min(520px,calc(100% - 28px));max-width:520px;max-height:88vh;padding:0;border:1px solid rgba(99,240,173,.25);border-radius:22px;background:#0e1c27;color:#eff8fb;box-shadow:0 28px 90px #0009;overflow:auto}
+.account-dialog::backdrop{background:#02080dcc;backdrop-filter:blur(8px)}
+.account-shell{padding:clamp(20px,4vw,30px)}.account-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px}
+.account-kicker{color:#7ceab4;font:800 9px ui-monospace,monospace;letter-spacing:1.6px}.account-top h2{margin:8px 0 6px;color:#f1fff8;font-size:25px}.account-top p{margin:0;color:#92aab5;font-size:12px;line-height:1.6}
+.account-close{width:34px;height:34px;min-width:34px;padding:0;border:1px solid #304b59;background:#152a36;color:#d8e9ee;font-size:21px}
+.account-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border:1px solid #ffffff1d;border-radius:12px;background:#091721;margin-bottom:17px}
+.account-switch button{padding:10px 8px;background:transparent;border:1px solid transparent;color:#93aab4;font-size:11px}
+.account-switch button.active{background:#63f0ad20;border-color:#63f0ad40;color:#cffff0;box-shadow:none}
+.account-form{display:grid;gap:12px}.account-field{display:grid;gap:6px;color:#aac0c8;font-size:10px;font-weight:800;letter-spacing:.35px}
+.account-field input,.account-field textarea,.account-field select{width:100%;min-width:0;padding:12px;border:1px solid #304b59;border-radius:10px;background:#091721;color:#eaf7fb;font:13px/1.5 system-ui,sans-serif}
+.account-field textarea{min-height:78px;resize:vertical}.account-field input:focus,.account-field textarea:focus,.account-field select:focus{border-color:#69e6ad;outline:2px solid #63f0ad20}
+.account-primary{width:100%;justify-content:center}.account-google{width:100%;display:flex;justify-content:center;gap:10px;background:#172d39;border:1px solid #38515e;color:#e5f3f6}
+.account-google-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#f4f7f8;color:#4285f4;font-weight:900}
+.account-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:#708b98;font:800 9px ui-monospace,monospace}
+.account-divider:before,.account-divider:after{content:"";height:1px;flex:1;background:#ffffff1d}
+.account-note{margin:13px 0 0;color:#8099a5;font-size:10px;line-height:1.6}.account-status{min-height:18px;margin:4px 0 0;color:#91e6b7;font-size:11px;line-height:1.5}
+.account-status.error{color:#ff9b9b}.account-profile-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:13px;border:1px solid #63f0ad30;border-radius:13px;background:#63f0ad0d}
+.account-profile-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#1d765a,#17465a);font-size:26px}
+.account-profile-meta strong,.account-profile-meta span{display:block;overflow-wrap:anywhere}.account-profile-meta strong{color:#effff6;font-size:14px}.account-profile-meta span{margin-top:4px;color:#809aa6;font-size:10px}
+.account-profile-actions{display:flex;gap:9px;margin-top:12px}.account-profile-actions button{flex:1}
+.account-dialog [hidden]{display:none!important}
+@media(max-width:1050px){.account-open{align-self:center}}@media(max-width:520px){.account-open{width:100%}.account-profile-actions{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -640,6 +667,7 @@ header{gap:22px}
   <a class="nav-link" href="#page-scanner" data-tab="scanner"><span class="nav-glyph" aria-hidden="true">▦</span><span id="navScanner">Scanner</span></a>
   <a class="nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="nav-glyph" aria-hidden="true">⚒</span><span id="navDoctor">Doctor</span></a>
  </div>
+ <button type="button" class="account-open" id="accountOpen" aria-haspopup="dialog" aria-controls="accountDialog"><span class="account-open-avatar" aria-hidden="true">🧑‍🚀</span><span id="accountOpenLabel">Sign in</span></button>
  <select id="language" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select>
 </nav>
 </header>
@@ -916,6 +944,35 @@ header{gap:22px}
 </main>
 
 <footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor — Open Source Project</span> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
+
+<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
+ <div class="account-shell">
+  <div class="account-top"><div><span class="account-kicker" id="accountKicker">PLAYER ACCOUNT</span><h2 id="accountDialogTitle">Welcome to the community</h2><p id="accountIntro">Sign in or create an account to save your profile and join the community.</p></div><button type="button" class="account-close" id="accountClose" aria-label="Close">×</button></div>
+  <section id="accountAuthView">
+   <div class="account-switch"><button type="button" id="authModeSignIn" class="active">Sign in</button><button type="button" id="authModeSignUp">Create account</button></div>
+   <form id="accountAuthForm" class="account-form">
+    <label class="account-field" id="authUsernameWrap" hidden><span id="authUsernameLabel">Username</span><input id="authUsername" minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" autocomplete="username" placeholder="letters, numbers and _"></label>
+    <label class="account-field"><span id="authEmailLabel">Email</span><input id="authEmail" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
+    <label class="account-field"><span id="authPasswordLabel">Password</span><input id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="current-password" required placeholder="At least 8 characters"></label>
+    <p id="authStatus" class="account-status" role="status" aria-live="polite"></p><button type="submit" class="account-primary" id="authSubmit">Sign in</button>
+   </form>
+   <div class="account-divider" id="accountOr">OR</div><button type="button" class="account-google" id="googleSignIn"><span class="account-google-mark" aria-hidden="true">G</span><span id="googleSignInLabel">Continue with Google</span></button>
+   <p class="account-note" id="accountAuthNote">Your email is used for sign-in and is not shown on your public profile.</p>
+  </section>
+  <section id="accountProfileView" hidden>
+   <div class="account-profile-head"><div class="account-profile-avatar" id="accountAvatarPreview">🧑‍🚀</div><div class="account-profile-meta"><strong id="accountProfileName">Player</strong><span id="accountProfileEmail"></span></div></div>
+   <form id="accountProfileForm" class="account-form">
+    <label class="account-field"><span id="profileUsernameLabel">Username</span><input id="profileUsername" minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" required autocomplete="username"></label>
+    <label class="account-field"><span id="profileDisplayNameLabel">Display name</span><input id="profileDisplayName" maxlength="32" required></label>
+    <label class="account-field"><span id="profileBioLabel">Bio</span><textarea id="profileBio" maxlength="240"></textarea></label>
+    <label class="account-field"><span id="profileAvatarLabel">Avatar</span><select id="profileAvatar"><option value="avatar_01">🧑‍🚀 Explorer</option><option value="avatar_02">🧙 Mage</option><option value="avatar_03">🛡️ Knight</option><option value="avatar_04">🐺 Wolf</option><option value="avatar_05">🦊 Fox</option><option value="avatar_06">🐉 Dragon</option><option value="avatar_07">⚔️ Warrior</option><option value="avatar_08">🌲 Ranger</option></select></label>
+    <label class="account-field"><span id="profileVisibilityLabel">Profile visibility</span><select id="profileVisibility"><option value="public">Public</option><option value="private">Private</option></select></label>
+    <p id="profileStatus" class="account-status" role="status" aria-live="polite"></p><button type="submit" class="account-primary" id="profileSave">Save profile</button>
+   </form>
+   <div class="account-profile-actions"><button type="button" class="secondary" id="accountSignOut">Sign out</button></div><p class="account-note" id="accountProfileNote">Your email remains private.</p>
+  </section>
+ </div>
+</dialog>
 
 <script>
 const translations={
@@ -2983,6 +3040,101 @@ $("askScannerAI").addEventListener("click",()=>{
 });
 
 renderScannerCopy();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+(function(){
+"use strict";
+const URL="https://pgxgzpyqbwjxjzujdsls.supabase.co";
+const KEY="sb_publishable_-7zl_j2VMEl01LyJCSGU3Q_pwCdzSqm";
+const $=id=>document.getElementById(id);
+const avatarMap={avatar_01:"🧑‍🚀",avatar_02:"🧙",avatar_03:"🛡️",avatar_04:"🐺",avatar_05:"🦊",avatar_06:"🐉",avatar_07:"⚔️",avatar_08:"🌲"};
+const words={
+ en:{open:"Sign in",title:"Welcome to the community",intro:"Sign in or create an account to save your profile and join the community.",in:"Sign in",up:"Create account",username:"Username",email:"Email",password:"Password",google:"Continue with Google",display:"Display name",bio:"Bio",avatar:"Avatar",visibility:"Profile visibility",public:"Public",private:"Private",save:"Save profile",out:"Sign out",authNote:"Your email is used for sign-in and is not shown on your public profile.",profileNote:"Your email remains private.",created:"Account created. Check your inbox to confirm your email, then sign in.",welcome:"Signed in successfully.",saved:"Profile saved.",signedOut:"You have signed out.",badUser:"Use 3–20 lowercase letters, numbers or underscores.",loadError:"Could not load your profile. Refresh and try again.",googleError:"Google sign-in is not enabled yet. Enable Google under Supabase Authentication → Sign In / Providers.",generic:"Something went wrong. Please try again."},
+ tr:{open:"Giriş yap",title:"Topluluğa hoş geldin",intro:"Profilini kaydetmek ve topluluğa katılmak için giriş yap veya hesap oluştur.",in:"Giriş yap",up:"Hesap oluştur",username:"Kullanıcı adı",email:"E-posta",password:"Şifre",google:"Google ile devam et",display:"Görünen ad",bio:"Hakkında",avatar:"Avatar",visibility:"Profil görünürlüğü",public:"Herkese açık",private:"Gizli",save:"Profili kaydet",out:"Çıkış yap",authNote:"E-posta adresin giriş için kullanılır, herkese açık profilinde gösterilmez.",profileNote:"E-posta adresin gizli kalır.",created:"Hesabın oluşturuldu. E-postanı doğrula, ardından giriş yap.",welcome:"Başarıyla giriş yaptın.",saved:"Profil kaydedildi.",signedOut:"Oturum kapatıldı.",badUser:"3–20 karakter: küçük harf, rakam veya alt çizgi kullan.",loadError:"Profil yüklenemedi. Sayfayı yenileyip tekrar dene.",googleError:"Google girişi henüz etkin değil. Supabase Authentication → Sign In / Providers bölümünden Google'ı aç.",generic:"Bir hata oluştu. Lütfen tekrar dene."}
+};
+const t=()=>words[$("language")?.value]||words.en;
+const dialog=$("accountDialog"),open=$("accountOpen");
+let db=null,user=null,profile=null,mode="in",busy=false;
+const status=(id,msg,err=false)=>{$(id).textContent=msg||"";$(id).classList.toggle("error",err);};
+function buttonLabel(){
+ const icon=document.createElement("span");icon.className="account-open-avatar";icon.textContent=avatarMap[profile?.avatar_key]||avatarMap.avatar_01;
+ const label=document.createElement("span");label.id="accountOpenLabel";label.textContent=user?(profile?.username||"Player"):t().open;
+ open.replaceChildren(icon,label);open.setAttribute("aria-label",label.textContent);
+}
+function translate(){
+ const x=t();
+ const map={accountDialogTitle:"title",accountIntro:"intro",authModeSignIn:"in",authModeSignUp:"up",authUsernameLabel:"username",authEmailLabel:"email",authPasswordLabel:"password",googleSignInLabel:"google",profileUsernameLabel:"username",profileDisplayNameLabel:"display",profileBioLabel:"bio",profileAvatarLabel:"avatar",profileVisibilityLabel:"visibility",profileSave:"save",accountSignOut:"out",accountAuthNote:"authNote",accountProfileNote:"profileNote"};
+ Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=x[k];});
+ $("authSubmit").textContent=mode==="in"?x.in:x.up;$("accountOr").textContent="OR";
+ $("profileVisibility").options[0].text=x.public;$("profileVisibility").options[1].text=x.private;
+ buttonLabel();
+}
+function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=mode!=="up";$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");}
+function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","authModeSignIn","authModeSignUp"].forEach(id=>$(id).disabled=v);}
+async function loadProfile(u){
+ for(let i=0;i<3;i++){const {data,error}=await db.from("profiles").select("username,display_name,bio,avatar_key,profile_visibility").eq("id",u.id).maybeSingle();if(!error&&data)return data;if(i<2)await new Promise(r=>setTimeout(r,250));}
+ return null;
+}
+async function refresh(u){
+ user=u||null;
+ if(!user){profile=null;$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();return;}
+ profile=await loadProfile(user);translate();
+ if(!profile){$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;status("authStatus",t().loadError,true);return;}
+ $("profileUsername").value=profile.username||"";$("profileDisplayName").value=profile.display_name||"";
+ $("profileBio").value=profile.bio||"";$("profileAvatar").value=profile.avatar_key||"avatar_01";
+ $("profileVisibility").value=profile.profile_visibility||"public";
+ $("accountProfileName").textContent=profile.display_name||profile.username;
+ $("accountProfileEmail").textContent=user.email||"";
+ $("accountAvatarPreview").textContent=avatarMap[profile.avatar_key]||avatarMap.avatar_01;
+ $("accountAuthView").hidden=true;$("accountProfileView").hidden=false;
+}
+open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();$("accountAuthView").hidden=!!(user&&profile);$("accountProfileView").hidden=!(user&&profile);});
+$("accountClose").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+$("authModeSignIn").addEventListener("click",()=>setMode("in"));$("authModeSignUp").addEventListener("click",()=>setMode("up"));
+$("profileAvatar").addEventListener("change",()=>{$("accountAvatarPreview").textContent=avatarMap[$("profileAvatar").value]||avatarMap.avatar_01;});
+$("accountAuthForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy||!db)return;
+ const email=$("authEmail").value.trim(),password=$("authPassword").value,username=$("authUsername").value.trim().toLowerCase();
+ if(mode==="up"&&!/^[a-z0-9_]{3,20}$/.test(username)){status("authStatus",t().badUser,true);return;}
+ setBusy(true);status("authStatus","");
+ try{
+  if(mode==="up"){
+   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+   if(data.session&&data.user){const {error:pe}=await db.from("profiles").update({username}).eq("id",data.user.id);if(pe)throw pe;await refresh(data.user);status("profileStatus",t().welcome);}
+   else status("authStatus",t().created);
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await refresh(data.user);status("profileStatus",t().welcome);
+  }
+ }catch(err){status("authStatus",err?.message||t().generic,true);}finally{setBusy(false);}
+});
+$("googleSignIn").addEventListener("click",async()=>{
+ if(busy||!db)return;setBusy(true);status("authStatus","");
+ try{const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
+ catch(err){status("authStatus",/provider.*(not enabled|disabled)|Unsupported provider/i.test(err?.message||"")?t().googleError:(err?.message||t().generic),true);setBusy(false);}
+});
+$("accountProfileForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy||!db||!user)return;
+ const username=$("profileUsername").value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(username)){status("profileStatus",t().badUser,true);return;}
+ const changes={username,display_name:$("profileDisplayName").value.trim(),bio:$("profileBio").value.trim(),avatar_key:$("profileAvatar").value,profile_visibility:$("profileVisibility").value};
+ setBusy(true);status("profileStatus","");
+ try{const {data,error}=await db.from("profiles").update(changes).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility").single();if(error)throw error;profile=data;translate();$("accountProfileName").textContent=data.display_name||data.username;$("accountAvatarPreview").textContent=avatarMap[data.avatar_key]||avatarMap.avatar_01;status("profileStatus",t().saved);}
+ catch(err){status("profileStatus",err?.message||t().generic,true);}finally{setBusy(false);}
+});
+$("accountSignOut").addEventListener("click",async()=>{
+ if(busy||!db)return;setBusy(true);try{const {error}=await db.auth.signOut();if(error)throw error;await refresh(null);setMode("in");status("authStatus",t().signedOut);}catch(err){status("profileStatus",err?.message||t().generic,true);}finally{setBusy(false);}
+});
+$("language").addEventListener("change",translate);setMode("in");translate();
+try{
+ if(!window.supabase?.createClient)throw new Error("Supabase client library did not load.");
+ db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ db.auth.onAuthStateChange((event,session)=>window.setTimeout(()=>refresh(session?.user||null),0));
+ db.auth.getSession().then(({data,error})=>{if(error)throw error;refresh(data.session?.user||null);}).catch(err=>status("authStatus",err?.message||t().generic,true));
+}catch(err){status("authStatus",err?.message||t().generic,true);open.disabled=true;}
+})();
 
 </script>
 </body>
