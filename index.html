@@ -354,6 +354,7 @@ header{gap:22px}
 .creator-wallet-actions{display:grid;gap:7px}
 .creator-wallet-actions button,.creator-form-actions button{min-height:38px}
 .creator-wallet-actions span{min-height:14px;color:#9bb4bd;font-size:10px;line-height:1.5}
+.creator-wallet-disclaimer{margin:7px 0 0;color:#8da5ae;font-size:9px;line-height:1.5}
 .creator-projects-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .creator-project-feed,.creator-my-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .creator-project-card,.creator-my-project-card{min-width:0;padding:15px;border:1px solid rgba(112,159,177,.17);border-radius:13px;background:rgba(5,17,26,.62)}
@@ -913,8 +914,8 @@ header{gap:22px}
   <div class="creator-live-heading"><span class="section-kicker" id="creatorWalletKicker">PLAYER WALLET</span><h3 id="creatorWalletTitle">Dark Coins</h3><p id="creatorWalletIntro">Earn free coins each day and use them for eligible community projects in a future update.</p></div>
   <div class="creator-wallet-content">
    <div class="creator-wallet-number"><strong id="creatorWalletBalance">0</strong><span>DC</span></div>
-   <div class="creator-wallet-meta"><span><b id="creatorWalletXp">0</b> XP</span><span id="creatorWalletUserState">Sign in to use your wallet.</span></div>
-   <div class="creator-wallet-actions"><button type="button" id="creatorDailyReward">Claim daily +10 DC</button><span id="creatorWalletStatus" role="status" aria-live="polite"></span></div>
+   <div class="creator-wallet-meta"><span><b id="creatorWalletXp">0</b> XP</span><span id="creatorWalletUserState">Sign in to use your wallet.</span></div><p class="creator-wallet-disclaimer" id="creatorWalletDisclaimer">Dark Coins are in-site points, not cash. Coin purchases and paid downloads are not enabled yet.</p>
+   <div class="creator-wallet-actions><button type="button" id="creatorDailyReward">Claim daily +10 DC</button><span id="creatorWalletStatus" role="status" aria-live="polite"></span></div>
   </div>
  </section>
  <section class="creator-live-panel creator-projects-panel" aria-labelledby="creatorCommunityTitle">
@@ -1524,7 +1525,7 @@ Object.assign(tabTranslations.en,{
  creatorFeedEmpty:"No approved community projects yet. Be the first to submit one!",
  creatorFeedError:"Could not load community projects. Try refreshing.",
  creatorRefreshProjects:"Refresh",creatorWalletSignIn:"Sign in to view your Dark Coins and claim the daily reward.",
- creatorWalletReady:"Your Dark Coins wallet is ready.",creatorWalletKicker:"PLAYER WALLET",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Earn free coins each day and use them for eligible community projects in a future update.",creatorWalletXp:"XP",creatorWalletUserState:"Sign in to use your wallet.",creatorDailyReward:"Claim daily +10 DC",creatorCommunityKicker:"COMMUNITY LIBRARY",creatorCommunityTitle:"Community projects",creatorCommunityIntro:"Discover approved projects shared by creators. Downloads open the creator official project page.",creatorMyProjectsKicker:"YOUR CREATOR SPACE",creatorMyProjectsTitle:"Your submissions",creatorMyProjectsIntro:"Your saved cloud drafts and review status appear here.",creatorRewardClaimed:"Daily reward claimed: +10 Dark Coins!",
+ creatorWalletReady:"Your Dark Coins wallet is ready.",creatorWalletKicker:"PLAYER WALLET",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Earn free coins each day. Dark Coins are in-site points, not cash; coin purchases and paid downloads are not enabled yet.",creatorWalletDisclaimer:"Dark Coins are in-site points, not cash. Coin purchases and paid downloads are not enabled yet.",creatorWalletXp:"XP",creatorWalletUserState:"Sign in to use your wallet.",creatorDailyReward:"Claim daily +10 DC",creatorCommunityKicker:"COMMUNITY LIBRARY",creatorCommunityTitle:"Community projects",creatorCommunityIntro:"Discover approved projects shared by creators. Downloads open the creator official project page.",creatorMyProjectsKicker:"YOUR CREATOR SPACE",creatorMyProjectsTitle:"Your submissions",creatorMyProjectsIntro:"Your saved cloud drafts and review status appear here.",creatorRewardClaimed:"Daily reward claimed: +10 Dark Coins!",
  creatorRewardAlready:"Today's daily reward has already been claimed.",
  creatorRewardError:"Could not claim the daily reward.",creatorCommentPlaceholder:"Write a comment…",
  creatorCommentSend:"Send",creatorCommentPending:"Comment sent for review.",creatorCommentSignIn:"Sign in to comment.",
@@ -1544,7 +1545,7 @@ Object.assign(tabTranslations.tr,{
  creatorFeedEmpty:"Henüz onaylanmış proje yok. İlk projeyi sen gönder!",
  creatorFeedError:"Topluluk projeleri yüklenemedi. Yenilemeyi dene.",
  creatorRefreshProjects:"Yenile",creatorWalletSignIn:"Dark Coins bakiyeni görmek ve günlük ödülünü almak için giriş yap.",
- creatorWalletReady:"Dark Coins cüzdanın hazır.",creatorWalletKicker:"OYUNCU CÜZDANI",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Her gün ücretsiz coin kazan; uygun topluluk projelerinde kullanma özelliği sonraki güncellemelerde eklenecek.",creatorWalletXp:"XP",creatorWalletUserState:"Cüzdanını kullanmak için giriş yap.",creatorDailyReward:"Günlük +10 DC al",creatorCommunityKicker:"TOPLULUK KÜTÜPHANESİ",creatorCommunityTitle:"Topluluk projeleri",creatorCommunityIntro:"Üreticilerin paylaştığı onaylı projeleri keşfet. İndirme bağlantıları üreticinin resmî sayfasını açar.",creatorMyProjectsKicker:"ÜRETİCİ ALANIN",creatorMyProjectsTitle:"Gönderilerin",creatorMyProjectsIntro:"Buluta kaydettiğin taslaklar ve inceleme durumları burada görünür.",creatorRewardClaimed:"Günlük ödül alındı: +10 Dark Coins!",
+ creatorWalletReady:"Dark Coins cüzdanın hazır.",creatorWalletKicker:"OYUNCU CÜZDANI",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Her gün ücretsiz coin kazan. Dark Coins site içi puanlardır, gerçek para değildir; coin satın alma ve ücretli indirme henüz açık değil.",creatorWalletDisclaimer:"Dark Coins site içi puanlardır, gerçek para değildir. Coin satın alma ve ücretli indirme henüz açık değil.",creatorWalletXp:"XP",creatorWalletUserState:"Cüzdanını kullanmak için giriş yap.",creatorDailyReward:"Günlük +10 DC al",creatorCommunityKicker:"TOPLULUK KÜTÜPHANESİ",creatorCommunityTitle:"Topluluk projeleri",creatorCommunityIntro:"Üreticilerin paylaştığı onaylı projeleri keşfet. İndirme bağlantıları üreticinin resmî sayfasını açar.",creatorMyProjectsKicker:"ÜRETİCİ ALANIN",creatorMyProjectsTitle:"Gönderilerin",creatorMyProjectsIntro:"Buluta kaydettiğin taslaklar ve inceleme durumları burada görünür.",creatorRewardClaimed:"Günlük ödül alındı: +10 Dark Coins!",
  creatorRewardAlready:"Bugünün günlük ödülünü zaten aldın.",
  creatorRewardError:"Günlük ödül alınamadı.",creatorCommentPlaceholder:"Yorum yaz…",
  creatorCommentSend:"Gönder",creatorCommentPending:"Yorum incelemeye gönderildi.",
@@ -2281,6 +2282,7 @@ function setCreatorStatus(key,custom=""){
 }
 let editingCreatorDraftId=null;
 function fillCreatorForm(draft){
+ editingServerProjectId=null;
  const form=$("creatorProjectForm");
  ["projectName","creatorName","projectType","edition","versions","loader","projectUrl","description","credits"].forEach(key=>{
   const node=form.elements.namedItem(key);
@@ -2377,7 +2379,7 @@ $("creatorDownloadDraft").addEventListener("click",()=>{
  setCreatorStatus("creatorDraftExported");
 });
 $("creatorProjectForm").addEventListener("reset",()=>{
- setTimeout(()=>{editingCreatorDraftId=null;$("creatorSaveDraft").textContent=creatorMessage("creatorSaveDraft");setCreatorStatus("creatorDraftStatus");},0);
+ setTimeout(()=>{editingCreatorDraftId=null;editingServerProjectId=null;$("creatorSaveDraft").textContent=creatorMessage("creatorSaveDraft");setCreatorStatus("creatorDraftStatus");},0);
 });
 renderCreatorDrafts();
 
@@ -2553,7 +2555,7 @@ function renderCreatorMine(){
     send.disabled=true;
     try{
      const {error}=await db.rpc("submit_project_for_review",{p_project_id:project.id});if(error)throw error;
-     $("creatorWalletStatus").textContent=creatorUi("creatorSentForReview");await loadCreatorCommunity();
+     $("creatorWalletStatus").textContent=creatorUi("creatorSentForReview");editingServerProjectId=null;$("creatorProjectForm").reset();await loadCreatorCommunity();
     }catch(error){$("creatorWalletStatus").textContent=creatorUi("creatorSubmitError");}finally{send.disabled=false;}
    });actions.append(send);
   }
@@ -2563,7 +2565,7 @@ function renderCreatorMine(){
 async function loadCreatorCommunity(){
  if(!db)throw new Error("Community service is not ready.");
  const fields="id,owner_id,slug,title,summary,description,project_type,loader,game_version,source_url,price_dc,review_status,created_at,updated_at";
- const pub=await db.from("projects").select(fields).eq("review_status","approved").order("published_at",{ascending:false}).limit(24);
+ const pub=await db.from("projects").select(fields).eq("review_status","approved").order("created_at",{ascending:false}).limit(24);
  if(pub.error)throw pub.error;
  creatorPublicProjects=pub.data||[];
  creatorMyCloudProjects=[];
@@ -2585,7 +2587,7 @@ async function loadCreatorCommunity(){
    db.from("profiles").select("id,username,display_name").in("id",Array.from(new Set(creatorPublicProjects.map(p=>p.owner_id))))
   ]);
   if(reactions.error)throw reactions.error;if(comments.error)throw comments.error;
-  const map=new Map();(reactions.data||[]).forEach(row=>{const v=map.get(row.project_id)||{count:0,mine:null};v.count++;if(user&&row.user_id===user.id)v.mine=row.reaction;map.set(row.project_id,v);});creatorReactions=map;
+  const map=new Map();(reactions.data||[]).forEach(row=>{const v=map.get(row.project_id)||{count:0,mine:null};if(row.reaction==="like")v.count++;if(user&&row.user_id===user.id)v.mine=row.reaction;map.set(row.project_id,v);});creatorReactions=map;
   const grouped=new Map();(comments.data||[]).forEach(c=>{const a=grouped.get(c.project_id)||[];a.push(c);grouped.set(c.project_id,a);});
   const owners=new Map((creatorProfiles.data||[]).map(p=>[p.id,p.display_name||p.username||"Creator"]));
   creatorPublicProjects.forEach(p=>{p._comments=grouped.get(p.id)||[];p._creator=owners.get(p.owner_id)||creatorUi("creatorCreator");});
@@ -2621,6 +2623,7 @@ $("creatorSubmitCloudProject").addEventListener("click",async()=>{
 });
 $("creatorDailyReward").addEventListener("click",()=>void claimCreatorDailyReward());
 $("creatorRefreshProjects").addEventListener("click",()=>void openCreatorHub());
+window.addEventListener("load",()=>{if(location.hash==="#page-creators")void openCreatorHub();});
 document.querySelectorAll('[data-tab="creators"]').forEach(node=>node.addEventListener("click",()=>{void openCreatorHub();}));
 
 /* 64x64 Minecraft skin texture editor */
