@@ -338,6 +338,42 @@ header{gap:22px}
 @media(max-width:600px){.creator-intake-card{grid-template-columns:1fr}.creator-submit-button{width:100%;justify-content:center}.creator-submit-note{grid-column:1}}
 
 
+
+/* Community Hub, wallet and live project catalogue */
+.creator-live-panel{margin-top:18px;padding:22px;border:1px solid rgba(112,159,177,.2);border-radius:18px;background:linear-gradient(145deg,rgba(17,36,48,.97),rgba(8,20,29,.97));box-shadow:0 18px 45px rgba(0,0,0,.14)}
+.creator-live-heading{margin-bottom:16px}
+.creator-live-heading h3{margin:5px 0 7px;color:#ecf8fb;font-size:20px}
+.creator-live-heading p{margin:0;max-width:680px;color:#9bb2bd;font-size:12px;line-height:1.65}
+.creator-wallet-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:24px;align-items:center}
+.creator-wallet-content{padding:17px;border:1px solid rgba(98,230,173,.2);border-radius:14px;background:rgba(79,209,151,.055)}
+.creator-wallet-number{display:flex;align-items:baseline;gap:8px}
+.creator-wallet-number strong{color:#91f1bc;font-size:38px;letter-spacing:-1.4px}
+.creator-wallet-number span{color:#91c7ac;font-size:13px;font-weight:900}
+.creator-wallet-meta{display:flex;gap:12px;flex-wrap:wrap;margin:5px 0 12px;color:#9bb4bd;font-size:10px}
+.creator-wallet-meta b{color:#d3e9ef}
+.creator-wallet-actions{display:grid;gap:7px}
+.creator-wallet-actions button,.creator-form-actions button{min-height:38px}
+.creator-wallet-actions span{min-height:14px;color:#9bb4bd;font-size:10px;line-height:1.5}
+.creator-projects-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.creator-project-feed,.creator-my-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.creator-project-card,.creator-my-project-card{min-width:0;padding:15px;border:1px solid rgba(112,159,177,.17);border-radius:13px;background:rgba(5,17,26,.62)}
+.creator-project-card h4,.creator-my-project-card h4{margin:0 0 7px;color:#e9f7fb;font-size:14px;overflow-wrap:anywhere}
+.creator-project-card p,.creator-my-project-card p{margin:0 0 10px;color:#9bb2bd;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.creator-project-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+.creator-project-meta span,.creator-status-pill{padding:4px 7px;border:1px solid rgba(112,159,177,.18);border-radius:999px;color:#9db8c1;font-size:9px;font-weight:800}
+.creator-project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.creator-project-actions button,.creator-project-actions a{min-height:32px;padding:7px 9px;border:1px solid rgba(112,159,177,.22);border-radius:8px;background:#102532;color:#d9f1f6;font:700 10px ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.creator-project-actions button:disabled{opacity:.55;cursor:not-allowed}
+.creator-project-actions a{display:inline-flex;align-items:center}
+.creator-feed-empty{grid-column:1/-1;margin:0;padding:15px;border:1px dashed rgba(112,159,177,.22);border-radius:12px;color:#8fa8b3;font-size:11px;line-height:1.6}
+.creator-comment-list{display:grid;gap:6px;margin-top:10px}
+.creator-comment{padding:8px;border-left:2px solid rgba(105,230,173,.4);background:rgba(255,255,255,.025);color:#9bb2bd;font-size:10px;line-height:1.55}
+.creator-comment-form{display:flex;gap:7px;margin-top:10px}
+.creator-comment-form input{flex:1;min-width:0;padding:8px 9px;border:1px solid #304b59;border-radius:8px;background:#091721;color:#eaf7fb;font:11px ui-sans-serif,system-ui,sans-serif}
+.creator-my-project-card{display:grid;gap:8px}
+.creator-my-project-card .creator-project-actions{margin-top:2px}
+@media(max-width:700px){.creator-wallet-panel{grid-template-columns:1fr}.creator-project-feed,.creator-my-projects{grid-template-columns:1fr}.creator-live-panel{padding:16px}.creator-projects-heading{align-items:flex-start}.creator-projects-heading button{flex:none}}
+
 /* Functional browser-based skin editor */
 .creator-workspace{display:block}
 .creator-workspace .creator-intake-copy{margin-bottom:18px}
@@ -867,12 +903,28 @@ header{gap:22px}
    <label class="creator-form-field creator-form-wide"><span id="creatorDescriptionLabel">Project description</span><textarea id="creatorDescription" name="description" rows="3" required maxlength="1400" placeholder="What does your project add to Minecraft?"></textarea></label>
    <label class="creator-form-field creator-form-wide"><span id="creatorCreditsLabel">Credits and permission details</span><textarea id="creatorCredits" name="credits" rows="2" required maxlength="900" placeholder="List collaborators and explain any third-party permissions."></textarea></label>
    <label class="creator-permission-check creator-form-wide"><input id="creatorPermission" type="checkbox" required><span id="creatorPermissionText">I created this project or have permission to submit it, and I am not uploading stolen or paid Marketplace content.</span></label>
-   <div class="creator-form-actions creator-form-wide"><button type="submit" id="creatorSaveDraft">Save draft on this device</button><button type="button" class="secondary" id="creatorDownloadDraft">Download JSON</button><button type="reset" class="secondary" id="creatorClearForm">Clear form</button></div>
+   <div class="creator-form-actions creator-form-wide"><button type="submit" id="creatorSaveDraft">Save draft on this device</button><button type="button" id="creatorSaveCloudDraft">Save to account</button><button type="button" id="creatorSubmitCloudProject" class="secondary">Send for review</button><button type="button" class="secondary" id="creatorDownloadDraft">Download JSON</button><button type="reset" class="secondary" id="creatorClearForm">Clear form</button></div>
    <p class="creator-draft-status creator-form-wide" id="creatorDraftStatus" role="status" aria-live="polite">Drafts remain on this device. Publishing and file uploads will be connected after secure server storage is ready.</p>
   </form>
   <div class="creator-saved-area"><div class="creator-saved-heading"><b id="creatorSavedTitle">Your saved drafts</b><span id="creatorDraftCount">0</span></div><div id="creatorDraftList" class="creator-draft-list"><p id="creatorNoDrafts">No saved drafts on this device yet.</p></div></div>
   <p class="creator-submit-note" id="creatorSubmitNote">This is a private local draft, not a public submission. Do not enter passwords, private contact details or personal information.</p>
  </div>
+ <section class="creator-live-panel creator-wallet-panel" aria-labelledby="creatorWalletTitle">
+  <div class="creator-live-heading"><span class="section-kicker" id="creatorWalletKicker">PLAYER WALLET</span><h3 id="creatorWalletTitle">Dark Coins</h3><p id="creatorWalletIntro">Earn free coins each day and use them for eligible community projects in a future update.</p></div>
+  <div class="creator-wallet-content">
+   <div class="creator-wallet-number"><strong id="creatorWalletBalance">0</strong><span>DC</span></div>
+   <div class="creator-wallet-meta"><span><b id="creatorWalletXp">0</b> XP</span><span id="creatorWalletUserState">Sign in to use your wallet.</span></div>
+   <div class="creator-wallet-actions"><button type="button" id="creatorDailyReward">Claim daily +10 DC</button><span id="creatorWalletStatus" role="status" aria-live="polite"></span></div>
+  </div>
+ </section>
+ <section class="creator-live-panel creator-projects-panel" aria-labelledby="creatorCommunityTitle">
+  <div class="creator-live-heading creator-projects-heading"><div><span class="section-kicker" id="creatorCommunityKicker">COMMUNITY LIBRARY</span><h3 id="creatorCommunityTitle">Community projects</h3><p id="creatorCommunityIntro">Discover approved projects shared by creators. Downloads open the creator's official project page.</p></div><button type="button" class="secondary" id="creatorRefreshProjects">Refresh</button></div>
+  <div id="creatorProjectFeed" class="creator-project-feed" aria-live="polite"><p class="creator-feed-empty" id="creatorProjectFeedStatus">Open Creator Hub to load community projects.</p></div>
+ </section>
+ <section class="creator-live-panel creator-myprojects-panel" aria-labelledby="creatorMyProjectsTitle">
+  <div class="creator-live-heading"><span class="section-kicker" id="creatorMyProjectsKicker">YOUR CREATOR SPACE</span><h3 id="creatorMyProjectsTitle">Your submissions</h3><p id="creatorMyProjectsIntro">Your saved cloud drafts and review status appear here.</p></div>
+  <div id="creatorMyProjects" class="creator-my-projects"><p class="creator-feed-empty" id="creatorMyProjectsStatus">Sign in to manage your submissions.</p></div>
+ </section>
  <div class="creator-steps"><article><span>01</span><h3 id="creatorStepOneTitle">Create your profile</h3><p id="creatorStepOneBody">Choose a creator name and introduce your projects.</p></article><article><span>02</span><h3 id="creatorStepTwoTitle">Submit your project</h3><p id="creatorStepTwoBody">Add screenshots, version details, credits and a file you have permission to distribute.</p></article><article><span>03</span><h3 id="creatorStepThreeTitle">Review and publish</h3><p id="creatorStepThreeBody">Projects go through basic safety, ownership and community-rule checks before appearing publicly.</p></article></div>
  <div class="creator-rules"><b id="creatorRulesTitle">Our publishing promise</b><p id="creatorRulesBody">No stolen uploads, cracked paid content, malware, misleading files or unauthorized re-uploads. We will provide a report process and clear creator attribution.</p></div>
 </section></div></section>
@@ -1463,6 +1515,48 @@ const tabTranslations={
  ru:{navHome:"Главная",navMods:"Моды Java",navBedrock:"Bedrock Mobile",bedrockKicker:"ДЛЯ ИГРОКОВ НА ТЕЛЕФОНАХ",bedrockHeading:"Бесплатный контент Bedrock для мобильных",bedrockIntro:"Открывайте оригинальные дополнения, текстуры и миры для Minecraft Bedrock на Android и iOS.",bedrockAddonsTitle:"Дополнения и существа",bedrockAddonsBody:"Оригинальные существа, предметы и игровые возможности для Bedrock Edition.",bedrockAddonsState:"КАТАЛОГ СООБЩЕСТВА СКОРО",bedrockTexturesTitle:"Текстуры и ресурспаки",bedrockTexturesBody:"Новые визуальные стили, интерфейсы и оригинальные текстуры для миров.",bedrockTexturesState:"КАТАЛОГ СООБЩЕСТВА СКОРО",bedrockWorldsTitle:"Миры и карты",bedrockWorldsBody:"Приключенческие карты, испытания на выживание и новые места для исследования.",bedrockWorldsState:"КАТАЛОГ СООБЩЕСТВА СКОРО",bedrockGuideKicker:"ПРОСТАЯ УСТАНОВКА",bedrockGuideHeading:"Создано для телефона",bedrockGuideBody:"Дополнения Bedrock часто используют файлы .mcpack и .mcaddon. При открытии совместимого файла на устройстве Minecraft может импортировать его. Шаги отличаются для Android и iOS.",bedrockFormatOne:"Ресурс-пак или пакет поведения",bedrockFormatOneBody:"Пакет для импорта в мир Bedrock.",bedrockFormatTwo:"Пакет дополнений",bedrockFormatTwoBody:"Дополнение, которое может содержать несколько пакетов.",bedrockTrustTitle:"Бесплатно, оригинально и с разрешения",bedrockTrustBody:"Мы будем публиковать только материалы авторов или с разрешения правообладателей. Никаких копий платного контента Marketplace.",bedrockSubmitTitle:"Создаёте контент для Bedrock?",bedrockSubmitBody:"Помогите создать бесплатную оригинальную мобильную библиотеку.",bedrockSubmitLink:"Creator Hub ↗",creatorPageKicker:"СОЗДАНО СООБЩЕСТВОМ",creatorPageHeading:"Ваши работы заслуживают своего места.",creatorPageIntro:"Публикуйте оригинальные моды, сборки, дополнения Bedrock и скины. Создайте профиль и делитесь обновлениями.",creatorPageStatus:"ЛОКАЛЬНЫЕ ЧЕРНОВИКИ ПРОЕКТОВ ДОСТУПНЫ",creatorSubmitEyebrow:"РАБОЧЕЕ ПРОСТРАНСТВО ПРОЕКТОВ",creatorSubmitTitle:"Подготовьте заявку проекта",creatorSubmitBody:"Заполните поля. Пока черновик сохраняется только в этом браузере; он не публикуется и файлы не загружаются.",creatorSubmitButton:"Отправить проект ↗",creatorSubmitNote:"Это личный локальный черновик, а не публичная заявка. Не указывайте пароли и личные данные.",creatorStepOneTitle:"Создайте профиль",creatorStepOneBody:"Выберите имя автора и представьте свои проекты.",creatorStepTwoTitle:"Отправьте проект",creatorStepTwoBody:"Добавьте скриншоты, версии, авторство и файл, который разрешено распространять.",creatorStepThreeTitle:"Проверка и публикация",creatorStepThreeBody:"Перед публикацией проекты проходят базовую проверку безопасности, прав и правил сообщества.",creatorRulesTitle:"Наши правила публикации",creatorRulesBody:"Запрещены украденные файлы, пиратский платный контент, вредоносные программы и неразрешённые перезагрузки.",skinPageKicker:"СОЗДАЙТЕ СВОЙ СТИЛЬ",skinPageHeading:"Создайте скин в собственном стиле.",skinPageIntro:"Браузерная студия скинов Minecraft с редактором 64×64, вращаемым 3D-просмотром персонажа и импортом/экспортом PNG.",skinPageStatus:"3D-СТУДИЯ СКИНОВ — УЖЕ ДОСТУПНА",skinPreviewCaption:"ПРЕДПРОСМОТР РЕДАКТОРА",skinToolsTitle:"Возможности студии",skinToolOne:"✦ Вращаемый 3D-просмотр персонажа",skinToolTwo:"✦ Рисование, стирание и заливка пикселей",skinToolThree:"✦ Поддержка моделей Classic и Slim",skinToolFour:"✦ Экспорт скина в PNG",creatorProjectNameLabel:"Название проекта",creatorCreatorNameLabel:"Имя автора",creatorTypeLabel:"Тип проекта",creatorEditionLabel:"Издание Minecraft",creatorVersionLabel:"Поддерживаемые версии",creatorLoaderLabel:"Загрузчик / платформа",creatorUrlLabel:"Официальная страница проекта (https://)",creatorDescriptionLabel:"Описание проекта",creatorCreditsLabel:"Авторы и разрешения",creatorPermissionText:"Я создал этот проект или имею разрешение на отправку; я не загружаю украденный или платный контент Marketplace.",creatorSaveDraft:"Сохранить черновик на устройстве",creatorDownloadDraft:"Скачать JSON",creatorClearForm:"Очистить форму",creatorDraftStatus:"Черновики останутся на этом устройстве, пока не будет готово безопасное серверное хранилище.",creatorSavedTitle:"Сохранённые черновики",creatorNoDrafts:"На этом устройстве пока нет черновиков.",creatorDraftSaved:"Черновик сохранён в браузере.",creatorDraftExported:"JSON-файл скачан.",creatorDraftDeleted:"Черновик удалён из браузера.",creatorInvalidUrl:"Укажите действительную общедоступную HTTPS-страницу проекта.",creatorNoDraft:"Сначала сохраните черновик, затем скачайте JSON.",skinEditorKicker:"МАСТЕРСКАЯ СКИНОВ 64 × 64",skinEditorTitle:"Создайте свой скин Minecraft",skinEditorIntro:"Раскрашивайте текстуру пиксель за пикселем. Работа остаётся в браузере до экспорта.",skinModelLabel:"Модель",skinBrushLabel:"Кисть",skinEraserLabel:"Ластик",skinUndoLabel:"Отменить",skinColorLabel:"Цвет",skinCanvasCaption:"Текстура PNG 64 × 64",skinPixelHint:"Нажмите или проведите для рисования",skinImportLabel:"Импорт PNG",skinClearLabel:"Очистить",skinExportLabel:"Экспорт PNG",skinCharacterPreviewLabel:"Предпросмотр персонажа",skinPreviewHelp:"3D-персонаж обновляется во время рисования. Перетаскивайте его, чтобы повернуть, и выберите Classic или Slim для Minecraft.",skinFormatTip:"Скины Java Edition используют PNG 64 × 64. Тип модели выбирается отдельно в лаунчере.",skinReady:"Скин готов к редактированию.",skinImported:"PNG скина импортирован.",skinBadImage:"Используйте PNG 64 × 64 или старый формат 64 × 32.",skinExported:"PNG скина экспортирован.",skinCleared:"Холст очищен.",skinNothingUndo:"Нечего отменять.",skinUndoDone:"Последнее действие отменено.",creatorOptJavaMod:"Мод Java",creatorOptJavaModpack:"Сборка Java",creatorOptBedrockAddon:"Дополнение Bedrock",creatorOptBedrockResource:"Ресурспак Bedrock",creatorOptWorld:"Мир или карта",creatorOptSkin:"Скин или набор скинов",creatorOptJava:"Java Edition",creatorOptBedrock:"Bedrock Edition",creatorOptBoth:"Оба",creatorOptFabric:"Fabric",creatorOptForge:"Forge",creatorOptNeoForge:"NeoForge",creatorOptQuilt:"Quilt",creatorOptVanilla:"Vanilla / без загрузчика",skinOptClassic:"Classic / широкий",skinOptSlim:"Slim",creatorProjectNamePlaceholder:"Название проекта",creatorCreatorNamePlaceholder:"Публичное имя автора",creatorVersionPlaceholder:"например 1.21.1",creatorUrlPlaceholder:"https://...",creatorDescriptionPlaceholder:"Что добавляет ваш проект в Minecraft?",creatorCreditsPlaceholder:"Укажите соавторов и разрешения третьих лиц.",creatorDeleteDraft:"Удалить",creatorRequiredFields:"Сначала заполните обязательные поля.",creatorPermissionMissing:"Подтвердите, что вы создали проект или имеете разрешение на его отправку.",creatorStorageError:"Хранилище браузера недоступно. Проверьте настройки браузера.",skinBrushSizeLabel:"Размер кисти",skinTemplateLabel:"Сбросить шаблон",skinTemplateReset:"Шаблон восстановлен.",skinLocalSaveFailed:"Не удалось сохранить скин в этом браузере.",creatorEditDraft:"Изменить",creatorUpdateDraft:"Обновить черновик",creatorEditingDraft:"Редактирование сохранённого черновика.",futureModsState:"ОТКРЫТЬ МОДЫ JAVA",futureSkinsState:"ОТКРЫТЬ РЕДАКТОР",futureCreatorsState:"ОТКРЫТЬ ХАБ"}
 };
 
+
+Object.assign(tabTranslations.en,{
+ creatorSaveCloudDraft:"Save to account",creatorSubmitCloudProject:"Send for review",
+ creatorCloudSaved:"Cloud draft saved to your account.",creatorCloudSaveError:"Could not save the cloud draft.",
+ creatorSignInForCloud:"Sign in to save and submit projects.",creatorSentForReview:"Submitted for review. It will appear publicly after approval.",
+ creatorSubmitError:"Could not send this project for review.",creatorFeedLoading:"Loading community projects…",
+ creatorFeedEmpty:"No approved community projects yet. Be the first to submit one!",
+ creatorFeedError:"Could not load community projects. Try refreshing.",
+ creatorRefreshProjects:"Refresh",creatorWalletSignIn:"Sign in to view your Dark Coins and claim the daily reward.",
+ creatorWalletReady:"Your Dark Coins wallet is ready.",creatorRewardClaimed:"Daily reward claimed: +10 Dark Coins!",
+ creatorRewardAlready:"Today's daily reward has already been claimed.",
+ creatorRewardError:"Could not claim the daily reward.",creatorCommentPlaceholder:"Write a comment…",
+ creatorCommentSend:"Send",creatorCommentPending:"Comment sent for review.",creatorCommentSignIn:"Sign in to comment.",
+ creatorCommentError:"Could not send comment.",creatorNoComments:"No approved comments yet.",
+ creatorMyProjectsSignIn:"Sign in to view your submissions.",creatorMyProjectsEmpty:"You have no cloud submissions yet.",
+ creatorReviewPending:"Pending review",creatorStatusDraft:"Draft",creatorStatusRejected:"Needs changes",
+ creatorEditCloud:"Edit draft",creatorSubmitAgain:"Resubmit",creatorOfficialPage:"Official page",
+ creatorFavorite:"Save",creatorFavorited:"Saved",creatorLike:"Like",creatorLiked:"Liked",
+ creatorPriceFree:"Free",creatorCreator:"Creator",creatorWalletLoading:"Loading wallet…"
+});
+Object.assign(tabTranslations.tr,{
+ creatorSaveCloudDraft:"Hesabıma kaydet",creatorSubmitCloudProject:"İncelemeye gönder",
+ creatorCloudSaved:"Taslak hesabına kaydedildi.",creatorCloudSaveError:"Bulut taslağı kaydedilemedi.",
+ creatorSignInForCloud:"Projeleri kaydetmek ve göndermek için giriş yap.",
+ creatorSentForReview:"İncelemeye gönderildi. Onaylandıktan sonra herkese açık olacak.",
+ creatorSubmitError:"Proje incelemeye gönderilemedi.",creatorFeedLoading:"Topluluk projeleri yükleniyor…",
+ creatorFeedEmpty:"Henüz onaylanmış proje yok. İlk projeyi sen gönder!",
+ creatorFeedError:"Topluluk projeleri yüklenemedi. Yenilemeyi dene.",
+ creatorRefreshProjects:"Yenile",creatorWalletSignIn:"Dark Coins bakiyeni görmek ve günlük ödülünü almak için giriş yap.",
+ creatorWalletReady:"Dark Coins cüzdanın hazır.",creatorRewardClaimed:"Günlük ödül alındı: +10 Dark Coins!",
+ creatorRewardAlready:"Bugünün günlük ödülünü zaten aldın.",
+ creatorRewardError:"Günlük ödül alınamadı.",creatorCommentPlaceholder:"Yorum yaz…",
+ creatorCommentSend:"Gönder",creatorCommentPending:"Yorum incelemeye gönderildi.",
+ creatorCommentSignIn:"Yorum yapmak için giriş yap.",creatorCommentError:"Yorum gönderilemedi.",
+ creatorNoComments:"Henüz onaylanmış yorum yok.",
+ creatorMyProjectsSignIn:"Gönderilerini görmek için giriş yap.",
+ creatorMyProjectsEmpty:"Henüz buluta kaydettiğin bir gönderi yok.",
+ creatorReviewPending:"İncelemede",creatorStatusDraft:"Taslak",creatorStatusRejected:"Düzenleme gerekli",
+ creatorEditCloud:"Taslağı düzenle",creatorSubmitAgain:"Tekrar gönder",creatorOfficialPage:"Resmî sayfa",
+ creatorFavorite:"Kaydet",creatorFavorited:"Kaydedildi",creatorLike:"Beğen",creatorLiked:"Beğenildi",
+ creatorPriceFree:"Ücretsiz",creatorCreator:"Üretici",creatorWalletLoading:"Cüzdan yükleniyor…"
+});
 const discoverTranslations={
  en:{navMods:"Discover",discoverKicker:"EXPLORE THE MODRINTH CATALOG",discoverHeading:"Find your next Minecraft mod",discoverIntro:"Search real projects, check supported versions and explore mods from the Modrinth community.",discoverBadge:"LIVE CATALOG",modQueryLabel:"Search projects",modTypeLabel:"Content type",typeModsOption:"Mods",typeModpacksOption:"Modpacks",modLoaderLabel:"Mod loader",loaderAnyOption:"Any loader",modVersionLabel:"Minecraft version",modSortLabel:"Sort by",sortDownloadsOption:"Most downloads",sortRelevanceOption:"Relevance",sortFollowsOption:"Most followed",sortNewestOption:"Newest",sortUpdatedOption:"Recently updated",modSearchButton:"Search projects",modSearchHint:"Searches go directly to Modrinth. No game logs or files are uploaded.",modrinthSource:"Powered by Modrinth ↗",modLoadMore:"Load more projects",queryPlaceholder:"Search mods, e.g. Sodium...",versionPlaceholder:"e.g. 1.21.1",loadingProjects:"Searching Modrinth…",loadingMore:"Loading more projects…",noProjects:"No projects matched these filters. Try a different search.",searchFailed:"Could not load Modrinth projects. Check your connection and try again.",rateLimited:"Modrinth search is temporarily busy. Please try again in a little while.",invalidVersion:"Enter a Minecraft version such as 1.21.1, or leave the field blank.",showingProjects:"Showing {shown} of {total} projects.",downloadsLabel:"downloads",byLabel:"by",supportsLabel:"Supports",openProject:"View on Modrinth ↗",modTypeBadge:"MOD",modpackTypeBadge:"MODPACK",noDescription:"No description provided."},
  tr:{navMods:"Keşfet",discoverKicker:"MODRINTH KATALOĞUNU KEŞFET",discoverHeading:"Yeni Minecraft modunu bul",discoverIntro:"Gerçek projelerde ara, desteklenen sürümleri kontrol et ve Modrinth topluluğunu keşfet.",discoverBadge:"CANLI KATALOG",modQueryLabel:"Proje ara",modTypeLabel:"İçerik türü",typeModsOption:"Modlar",typeModpacksOption:"Mod paketleri",modLoaderLabel:"Mod yükleyici",loaderAnyOption:"Tüm yükleyiciler",modVersionLabel:"Minecraft sürümü",modSortLabel:"Sıralama",sortDownloadsOption:"En çok indirilen",sortRelevanceOption:"Alaka düzeyi",sortFollowsOption:"En çok takip edilen",sortNewestOption:"En yeni",sortUpdatedOption:"Son güncellenen",modSearchButton:"Projeleri ara",modSearchHint:"Aramalar doğrudan Modrinth’e gider. Oyun günlükleri veya dosyalar yüklenmez.",modrinthSource:"Modrinth tarafından desteklenir ↗",modLoadMore:"Daha fazla göster",queryPlaceholder:"Mod ara, ör. Sodium...",versionPlaceholder:"Örn. 1.21.1",loadingProjects:"Modrinth aranıyor…",loadingMore:"Diğer projeler yükleniyor…",noProjects:"Bu filtrelerle eşleşen proje bulunamadı. Başka bir arama dene.",searchFailed:"Modrinth projeleri yüklenemedi. Bağlantını kontrol edip tekrar dene.",rateLimited:"Modrinth araması şu anda yoğun. Biraz sonra tekrar dene.",invalidVersion:"Minecraft sürümünü 1.21.1 gibi yaz veya alanı boş bırak.",showingProjects:"{total} projeden {shown} tanesi gösteriliyor.",downloadsLabel:"indirme",byLabel:"geliştirici:",supportsLabel:"Desteklenenler",openProject:"Modrinth'te görüntüle ↗",modTypeBadge:"MOD",modpackTypeBadge:"MOD PAKETİ",noDescription:"Açıklama eklenmemiş."},
@@ -2286,6 +2380,243 @@ $("creatorProjectForm").addEventListener("reset",()=>{
  setTimeout(()=>{editingCreatorDraftId=null;$("creatorSaveDraft").textContent=creatorMessage("creatorSaveDraft");setCreatorStatus("creatorDraftStatus");},0);
 });
 renderCreatorDrafts();
+
+/* Live community hub and Dark Coins wallet */
+let creatorCommunityPromise=null;
+let creatorPublicProjects=[];
+let creatorMyCloudProjects=[];
+let creatorFavorites=new Set();
+let creatorReactions=new Map();
+let editingServerProjectId=null;
+function creatorUi(key){return creatorMessage(key)||tabTranslations.en[key]||key;}
+function creatorTextNode(tag,className,value){
+ const el=document.createElement(tag);if(className)el.className=className;el.textContent=value;return el;
+}
+function creatorProjectTypeForDb(value){
+ return ({ "java-mod":"mod","java-modpack":"modpack","bedrock-addon":"other",
+  "bedrock-resource-pack":"resource_pack","world-map":"world","skin":"skin" })[value]||"other";
+}
+function creatorLoaderForDb(value){
+ return ({Fabric:"fabric",Forge:"forge",NeoForge:"neoforge",Quilt:"quilt",Bedrock:"bedrock","Vanilla":"vanilla"})[value]||"other";
+}
+function creatorSlug(value){
+ let slug=String(value||"project").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,58);
+ if(slug.length<3)slug="project";
+ return slug+"-"+Math.random().toString(36).slice(2,7);
+}
+function creatorProjectPayload(draft,existing){
+ const baseDescription=String(draft.description||"").trim();
+ const creditText=String(draft.credits||"").trim();
+ const fullDescription=(baseDescription+(creditText?"\n\nCredits and permissions:\n"+creditText:"")).slice(0,12000);
+ return {
+  owner_id:user.id,
+  slug:existing?.slug||creatorSlug(draft.projectName),
+  title:draft.projectName.slice(0,90),
+  summary:(baseDescription||draft.projectName).slice(0,300),
+  description:fullDescription,
+  project_type:creatorProjectTypeForDb(draft.projectType),
+  loader:creatorLoaderForDb(draft.loader),
+  game_version:String(draft.versions||"").slice(0,32),
+  source_url:draft.projectUrl
+ };
+}
+async function saveCreatorCloudDraft(){
+ if(!user||!db){setCreatorStatus("",creatorUi("creatorSignInForCloud"));return null;}
+ const draft=currentCreatorDraft();if(draft.errorKey){setCreatorStatus(draft.errorKey);return null;}
+ const existing=editingServerProjectId?creatorMyCloudProjects.find(p=>p.id===editingServerProjectId):null;
+ const payload=creatorProjectPayload(draft,existing);
+ let result;
+ if(existing){
+  result=await db.from("projects").update(payload).eq("id",existing.id).eq("owner_id",user.id).in("review_status",["draft","rejected"]).select("id,slug,review_status").single();
+ }else{
+  result=await db.from("projects").insert(payload).select("id,slug,review_status").single();
+ }
+ if(result.error)throw result.error;
+ editingServerProjectId=result.data.id;
+ await loadCreatorCommunity();
+ setCreatorStatus("",creatorUi("creatorCloudSaved"));
+ return result.data;
+}
+function editCreatorCloudProject(project){
+ const form=$("creatorProjectForm");
+ const typeMap={mod:"java-mod",modpack:"java-modpack",resource_pack:"bedrock-resource-pack",skin:"skin",world:"world-map",other:project.loader==="bedrock"?"bedrock-addon":"java-mod"};
+ const loaderMap={fabric:"Fabric",forge:"Forge",neoforge:"NeoForge",quilt:"Quilt",bedrock:"Bedrock",vanilla:"Vanilla",other:"Vanilla"};
+ const desc=String(project.description||"");
+ const split=desc.split("\n\nCredits and permissions:\n");
+ const values={
+  projectName:project.title,creatorName:profile?.display_name||profile?.username||"Creator",
+  projectType:typeMap[project.project_type]||"java-mod",
+  edition:project.loader==="bedrock"?"Bedrock":"Java",
+  versions:project.game_version||"",loader:loaderMap[project.loader]||"Vanilla",
+  projectUrl:project.source_url||"",description:split[0]||"",
+  credits:split[1]||"No additional credits listed."
+ };
+ Object.entries(values).forEach(([key,value])=>{const node=form.elements.namedItem(key);if(node)node.value=value;});
+ $("creatorPermission").checked=true;
+ editingServerProjectId=project.id;editingCreatorDraftId=null;
+ $("creatorSaveDraft").textContent=creatorMessage("creatorSaveDraft");
+ setCreatorStatus("",creatorUi("creatorEditingDraft"));
+ activateSiteTab("creators",true);$("creatorProjectName").focus();
+}
+function creatorStatusLabel(status){
+ return status==="pending"?creatorUi("creatorReviewPending"):status==="rejected"?creatorUi("creatorStatusRejected"):creatorUi("creatorStatusDraft");
+}
+async function loadCreatorWallet(){
+ const balance=$("creatorWalletBalance"),xp=$("creatorWalletXp"),state=$("creatorWalletUserState");
+ if(!user||!db){balance.textContent="0";xp.textContent="0";state.textContent=creatorUi("creatorWalletSignIn");$("creatorDailyReward").disabled=true;return;}
+ state.textContent=creatorUi("creatorWalletLoading");$("creatorDailyReward").disabled=true;
+ const [wallet,xpRows]=await Promise.all([
+  db.rpc("get_wallet_balance"),
+  db.from("creator_xp_ledger").select("xp_delta").eq("user_id",user.id)
+ ]);
+ if(wallet.error)throw wallet.error;if(xpRows.error)throw xpRows.error;
+ balance.textContent=String(Number(wallet.data)||0);
+ xp.textContent=String((xpRows.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0));
+ state.textContent=creatorUi("creatorWalletReady");$("creatorDailyReward").disabled=false;
+}
+async function claimCreatorDailyReward(){
+ if(!user||!db){$("creatorWalletStatus").textContent=creatorUi("creatorWalletSignIn");return;}
+ const button=$("creatorDailyReward");button.disabled=true;$("creatorWalletStatus").textContent=creatorUi("creatorWalletLoading");
+ try{
+  const {data,error}=await db.rpc("claim_daily_reward");if(error)throw error;
+  $("creatorWalletStatus").textContent=Number(data)>0?creatorUi("creatorRewardClaimed"):creatorUi("creatorRewardAlready");
+  await loadCreatorWallet();
+ }catch(error){$("creatorWalletStatus").textContent=creatorUi("creatorRewardError");}
+ finally{button.disabled=!user;}
+}
+function renderCreatorPublicProjects(){
+ const feed=$("creatorProjectFeed");feed.replaceChildren();
+ if(!creatorPublicProjects.length){feed.append(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedEmpty")));return;}
+ creatorPublicProjects.forEach(project=>{
+  const card=creatorTextNode("article","creator-project-card","");
+  const title=creatorTextNode("h4","",project.title);card.append(title);
+  const desc=creatorTextNode("p","",project.summary);card.append(desc);
+  const meta=creatorTextNode("div","creator-project-meta","");
+  [project.project_type,project.loader||"Minecraft",project.game_version||"Version n/a",Number(project.price_dc)>0?project.price_dc+" DC":creatorUi("creatorPriceFree")].forEach(value=>meta.append(creatorTextNode("span","",value)));
+  card.append(meta);
+  const actions=creatorTextNode("div","creator-project-actions","");
+  const open=document.createElement("a");open.href=project.source_url;open.target="_blank";open.rel="noopener noreferrer";open.textContent=creatorUi("creatorOfficialPage");actions.append(open);
+  const fav=document.createElement("button");const isFav=creatorFavorites.has(project.id);fav.textContent=isFav?creatorUi("creatorFavorited"):creatorUi("creatorFavorite");fav.disabled=!user;fav.addEventListener("click",async()=>{
+   if(!user)return;
+   fav.disabled=true;
+   try{
+    if(creatorFavorites.has(project.id)){const {error}=await db.from("favorites").delete().eq("project_id",project.id).eq("user_id",user.id);if(error)throw error;creatorFavorites.delete(project.id);}
+    else{const {error}=await db.from("favorites").insert({project_id:project.id,user_id:user.id});if(error&&error.code!=="23505")throw error;creatorFavorites.add(project.id);}
+    fav.textContent=creatorFavorites.has(project.id)?creatorUi("creatorFavorited"):creatorUi("creatorFavorite");
+   }catch(error){$("creatorWalletStatus").textContent="Could not update saved projects.";}finally{fav.disabled=!user;}
+  });actions.append(fav);
+  const like=document.createElement("button");const react=creatorReactions.get(project.id);like.textContent=(react?.count||0)+" · "+(react?.mine==="like"?creatorUi("creatorLiked"):creatorUi("creatorLike"));like.disabled=!user;like.addEventListener("click",async()=>{
+   if(!user)return;like.disabled=true;
+   try{
+    const current=creatorReactions.get(project.id)||{count:0,mine:null};
+    if(current.mine==="like"){
+     const {error}=await db.from("reactions").delete().eq("project_id",project.id).eq("user_id",user.id);if(error)throw error;
+    }else{
+     const {error}=await db.from("reactions").upsert({project_id:project.id,user_id:user.id,reaction:"like"},{onConflict:"user_id,project_id"});if(error)throw error;
+    }
+    await loadCreatorCommunity();
+   }catch(error){$("creatorWalletStatus").textContent="Could not update reaction.";}finally{like.disabled=!user;}
+  });actions.append(like);
+  card.append(actions);
+  const commentWrap=creatorTextNode("div","creator-comment-list","");
+  const comments=project._comments||[];
+  if(comments.length){comments.slice(0,3).forEach(comment=>commentWrap.append(creatorTextNode("div","creator-comment",comment.body)));}
+  else commentWrap.append(creatorTextNode("div","creator-comment",creatorUi("creatorNoComments")));
+  card.append(commentWrap);
+  const form=creatorTextNode("form","creator-comment-form","");
+  const input=document.createElement("input");input.maxLength=1000;input.placeholder=creatorUi("creatorCommentPlaceholder");input.setAttribute("aria-label",creatorUi("creatorCommentPlaceholder"));input.disabled=!user;
+  const submit=document.createElement("button");submit.type="submit";submit.textContent=creatorUi("creatorCommentSend");submit.disabled=!user;
+  form.append(input,submit);form.addEventListener("submit",async event=>{
+   event.preventDefault();const body=input.value.trim();if(!body)return;
+   if(!user){$("creatorWalletStatus").textContent=creatorUi("creatorCommentSignIn");return;}
+   submit.disabled=true;
+   try{
+    const {error}=await db.from("comments").insert({project_id:project.id,user_id:user.id,body});if(error)throw error;
+    input.value="";$("creatorWalletStatus").textContent=creatorUi("creatorCommentPending");await loadCreatorCommunity();
+   }catch(error){$("creatorWalletStatus").textContent=creatorUi("creatorCommentError");}finally{submit.disabled=!user;}
+  });card.append(form);
+  feed.append(card);
+ });
+}
+function renderCreatorMine(){
+ const target=$("creatorMyProjects");target.replaceChildren();
+ if(!user){target.append(creatorTextNode("p","creator-feed-empty",creatorUi("creatorMyProjectsSignIn")));return;}
+ if(!creatorMyCloudProjects.length){target.append(creatorTextNode("p","creator-feed-empty",creatorUi("creatorMyProjectsEmpty")));return;}
+ creatorMyCloudProjects.forEach(project=>{
+  const card=creatorTextNode("article","creator-my-project-card","");
+  card.append(creatorTextNode("h4","",project.title),creatorTextNode("p","",project.summary));
+  const status=creatorTextNode("span","creator-status-pill",creatorStatusLabel(project.review_status));card.append(status);
+  const actions=creatorTextNode("div","creator-project-actions","");
+  if(["draft","rejected"].includes(project.review_status)){
+   const edit=document.createElement("button");edit.type="button";edit.textContent=creatorUi("creatorEditCloud");edit.addEventListener("click",()=>editCreatorCloudProject(project));actions.append(edit);
+   const send=document.createElement("button");send.type="button";send.textContent=creatorUi("creatorSubmitAgain");send.addEventListener("click",async()=>{
+    send.disabled=true;
+    try{
+     const {error}=await db.rpc("submit_project_for_review",{p_project_id:project.id});if(error)throw error;
+     $("creatorWalletStatus").textContent=creatorUi("creatorSentForReview");await loadCreatorCommunity();
+    }catch(error){$("creatorWalletStatus").textContent=creatorUi("creatorSubmitError");}finally{send.disabled=false;}
+   });actions.append(send);
+  }
+  card.append(actions);target.append(card);
+ });
+}
+async function loadCreatorCommunity(){
+ if(!db)throw new Error("Community service is not ready.");
+ const fields="id,owner_id,slug,title,summary,description,project_type,loader,game_version,source_url,price_dc,review_status,created_at,updated_at";
+ const pub=await db.from("projects").select(fields).eq("review_status","approved").order("published_at",{ascending:false}).limit(24);
+ if(pub.error)throw pub.error;
+ creatorPublicProjects=pub.data||[];
+ creatorMyCloudProjects=[];
+ creatorFavorites=new Set();creatorReactions=new Map();
+ if(user){
+  const mine=await db.from("projects").select(fields).eq("owner_id",user.id).order("updated_at",{ascending:false}).limit(30);
+  if(mine.error)throw mine.error;creatorMyCloudProjects=mine.data||[];
+  const ids=creatorPublicProjects.map(p=>p.id);
+  if(ids.length){
+   const [favs,reactions,comments]=await Promise.all([
+    db.from("favorites").select("project_id").eq("user_id",user.id).in("project_id",ids),
+    db.from("reactions").select("project_id,reaction").in("project_id",ids),
+    db.from("comments").select("id,project_id,user_id,body,created_at").in("project_id",ids).eq("status","visible").order("created_at",{ascending:false}).limit(100)
+   ]);
+   if(favs.error)throw favs.error;if(reactions.error)throw reactions.error;if(comments.error)throw comments.error;
+   creatorFavorites=new Set((favs.data||[]).map(x=>x.project_id));
+   const map=new Map();(reactions.data||[]).forEach(row=>{const v=map.get(row.project_id)||{count:0,mine:null};v.count++;if(row.user_id===user.id)v.mine=row.reaction;map.set(row.project_id,v);});creatorReactions=map;
+   const grouped=new Map();(comments.data||[]).forEach(c=>{const a=grouped.get(c.project_id)||[];a.push(c);grouped.set(c.project_id,a);});
+   creatorPublicProjects.forEach(p=>p._comments=grouped.get(p.id)||[]);
+  }
+ }else{
+  creatorPublicProjects.forEach(p=>p._comments=[]);
+ }
+ renderCreatorPublicProjects();renderCreatorMine();await loadCreatorWallet();
+}
+async function openCreatorHub(){
+ if(creatorCommunityPromise)return creatorCommunityPromise;
+ creatorCommunityPromise=(async()=>{
+  $("creatorProjectFeed").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedLoading")));
+  try{await ensureSupabaseClient();await loadCreatorCommunity();}
+  catch(error){$("creatorProjectFeed").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedError")));$("creatorMyProjects").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedError")));}
+  finally{creatorCommunityPromise=null;}
+ })();
+ return creatorCommunityPromise;
+}
+$("creatorSaveCloudDraft").addEventListener("click",async()=>{
+ const button=$("creatorSaveCloudDraft");button.disabled=true;
+ try{await ensureSupabaseClient();await saveCreatorCloudDraft();}
+ catch(error){setCreatorStatus("",creatorUi("creatorCloudSaveError"));}
+ finally{button.disabled=false;}
+});
+$("creatorSubmitCloudProject").addEventListener("click",async()=>{
+ const button=$("creatorSubmitCloudProject");button.disabled=true;
+ try{
+  await ensureSupabaseClient();const saved=await saveCreatorCloudDraft();if(!saved)return;
+  const {error}=await db.rpc("submit_project_for_review",{p_project_id:saved.id});if(error)throw error;
+  editingServerProjectId=null;setCreatorStatus("",creatorUi("creatorSentForReview"));await loadCreatorCommunity();
+ }catch(error){setCreatorStatus("",creatorUi("creatorSubmitError"));}
+ finally{button.disabled=false;}
+});
+$("creatorDailyReward").addEventListener("click",()=>void claimCreatorDailyReward());
+$("creatorRefreshProjects").addEventListener("click",()=>void openCreatorHub());
+document.querySelectorAll('[data-tab="creators"]').forEach(node=>node.addEventListener("click",()=>{void openCreatorHub();}));
 
 /* 64x64 Minecraft skin texture editor */
 const skinCanvas=$("skinCanvas");
