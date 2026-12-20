@@ -70,7 +70,7 @@ begin
   insert into public.account_deletion_requests (user_id, note)
   values (v_user_id, pg_catalog.left(pg_catalog.btrim(coalesce(p_note, '')), 500))
   on conflict (user_id) where status in ('pending', 'processing')
-  do update set requested_at = public.account_deletion_requests.requested_at
+  do update set note = excluded.note
   returning id into v_request_id;
 
   return v_request_id;
