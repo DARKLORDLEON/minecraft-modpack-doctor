@@ -109,7 +109,7 @@ The Project URL and Publishable key are configured in the public frontend. The p
 - **Frontend wired:** email/password sign-up and sign-in, Google OAuth button, session persistence, redesigned account dialog, live username normalization and validation, display name, bio, eight original voxel avatar presets, custom profile-photo upload from the device, and public/private profile visibility.
 - **Needs dashboard configuration:** Site URL and Redirect URL must be added as described above. Google OAuth needs a Google Web OAuth client and must be enabled in Supabase; the button will return a clear provider-not-enabled message until then.
 - **Username rules:** the public username is 3–20 characters and uses lowercase English letters (`a-z`), digits (`0-9`) and underscores (`_`). Spaces become underscores and common Turkish letters are converted to their Latin equivalents. The separate display name allows spaces and Turkish characters (1–32 characters). A username must also be unique.
-- **Not live yet:** public creator publishing, file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
+- **Not live yet:** public creator publishing, project file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
 
 Do not treat the account UI as production-ready until a real confirmation email, sign-in, sign-out, profile update, and Google OAuth flow have been tested.
 
