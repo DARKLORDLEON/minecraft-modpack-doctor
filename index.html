@@ -627,7 +627,7 @@ header{gap:22px}
 .account-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid rgba(99,240,173,.28);border-radius:11px;background:rgba(99,240,173,.09);color:#c9f9df;font-size:11px;font-weight:850;white-space:nowrap}
 .account-open-avatar{display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:rgba(99,240,173,.14);font-size:15px}
 .account-dialog{width:min(520px,calc(100% - 28px));max-width:520px;max-height:88vh;padding:0;border:1px solid rgba(99,240,173,.25);border-radius:22px;background:#0e1c27;color:#eff8fb;box-shadow:0 28px 90px #0009;overflow:auto}
-.account-dialog::backdrop{background:#02080dcc;backdrop-filter:blur(8px)}
+.account-dialog::backdrop{background:rgba(2,8,13,.9);backdrop-filter:none}
 .account-shell{padding:clamp(20px,4vw,30px)}.account-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px}
 .account-kicker{color:#7ceab4;font:800 9px ui-monospace,monospace;letter-spacing:1.6px}.account-top h2{margin:8px 0 6px;color:#f1fff8;font-size:25px}.account-top p{margin:0;color:#92aab5;font-size:12px;line-height:1.6}
 .account-close{width:34px;height:34px;min-width:34px;padding:0;border:1px solid #304b59;background:#152a36;color:#d8e9ee;font-size:21px}
@@ -3093,12 +3093,11 @@ $("askScannerAI").addEventListener("click",()=>{
 renderScannerCopy();
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
 (function(){
 "use strict";
-const URL="https://pgxgzpyqbwjxjzujdsls.supabase.co";
+const SUPABASE_URL="https://pgxgzpyqbwjxjzujdsls.supabase.co";
 const KEY="sb_publishable_-7zl_j2VMEl01LyJCSGU3Q_pwCdzSqm";
 const $=id=>document.getElementById(id);
 const avatarMap={
@@ -3178,10 +3177,43 @@ Object.assign(words.en,{uploadAvatar:"Upload a photo",avatarUploadHint:"JPG, PNG
 Object.assign(words.tr,{uploadAvatar:"Bilgisayardan fotoğraf seç",avatarUploadHint:"JPG, PNG veya WebP · en fazla 6 MB. Fotoğrafın 256 × 256 boyutuna getirilir.",avatarReady:"Fotoğraf seçildi. Yüklemek için profilini kaydet.",badAvatarType:"JPG, PNG veya WebP formatında bir fotoğraf seç.",badAvatarSize:"Fotoğraf çok büyük. En fazla 6 MB olabilir.",badAvatarImage:"Bu fotoğraf açılamadı. Başka bir fotoğraf dene.",avatarUploading:"Fotoğraf hazırlanıyor ve yükleniyor…"});
 const t=()=>words[$("language")?.value]||words.en;
 const dialog=$("accountDialog"),open=$("accountOpen");
-let db=null,user=null,profile=null,mode="in",busy=false;
+let db=null,user=null,profile=null,mode="in",busy=false,supabaseLoadPromise=null;
 let signupAvatar="avatar_01",profileAvatar="avatar_01",profileAvatarPath=null,profileAvatarUrl=null;
 let pendingAvatarFile=null,pendingAvatarPreviewUrl=null,refreshVersion=0;
 const status=(id,msg,err=false)=>{$(id).textContent=msg||"";$(id).classList.toggle("error",err);};
+function ensureSupabaseClient(){
+ if(db)return Promise.resolve(db);
+ if(supabaseLoadPromise)return supabaseLoadPromise;
+ supabaseLoadPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  script.async=true;
+  script.onload=()=>{
+   try{
+    if(!window.supabase?.createClient)throw new Error("Supabase client library did not load.");
+    db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    db.auth.onAuthStateChange((event,session)=>{if(event==="INITIAL_SESSION"||event==="SIGNED_OUT"||event==="USER_UPDATED")void refresh(session?.user||null);});
+    resolve(db);
+   }catch(error){supabaseLoadPromise=null;reject(error);}
+  };
+  script.onerror=()=>{supabaseLoadPromise=null;script.remove();reject(new Error("Could not load the account service. Check your connection and retry."));};
+  document.head.append(script);
+ });
+ return supabaseLoadPromise;
+}
+function chooseSignupAvatar(key){
+ signupAvatar=key;$("signupAvatar").value=key;
+ renderAvatarGrid("signupAvatarGrid",signupAvatar,chooseSignupAvatar);
+}
+function chooseProfileAvatar(key){
+ profileAvatar=key;profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();
+ $("profileAvatar").value=key;$("profileAvatarUpload").value="";
+ setAvatarPreview("accountAvatarPreview",key,null);buttonLabel();status("profileStatus","");
+ renderAvatarGrid("profileAvatarGrid",key,chooseProfileAvatar);
+}
+function renderProfileAvatarGrid(){
+ renderAvatarGrid("profileAvatarGrid",profileAvatarUrl?null:profileAvatar,chooseProfileAvatar);
+}
 function buttonLabel(){
  const icon=document.createElement("span");icon.className="account-open-avatar";
  if(profileAvatarUrl){const img=document.createElement("img");img.src=profileAvatarUrl;img.alt="";img.decoding="async";icon.append(img);}
@@ -3197,14 +3229,10 @@ function translate(){
  $("authSubmit").textContent=mode==="in"?x.in:x.up;$("accountOr").textContent=x.or||"OR";$("authPasswordToggle").textContent=x.show||"Show";
  $("profileVisibility").options[0].text=x.public;$("profileVisibility").options[1].text=x.private;
  buttonLabel();
- renderAvatarGrid("signupAvatarGrid",signupAvatar,key=>{signupAvatar=key;$("signupAvatar").value=key;});
- renderAvatarGrid("profileAvatarGrid",profileAvatarUrl?null:profileAvatar,key=>{
-  profileAvatar=key;profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();
-  $("profileAvatar").value=key;$("profileAvatarUpload").value="";
-  setAvatarPreview("accountAvatarPreview",key,null);buttonLabel();status("profileStatus","");
- });
+ if($("signupAvatarGrid").dataset.avatarGridReady)renderAvatarGrid("signupAvatarGrid",signupAvatar,chooseSignupAvatar);
+ if($("profileAvatarGrid").dataset.avatarGridReady)renderProfileAvatarGrid();
 }
-function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=mode!=="up";$("authUsernameHint").hidden=mode!=="up";$("signupAvatarWrap").hidden=mode!=="up";$("authConfirmWrap").hidden=mode!=="up";$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authPasswordHint").hidden=mode!=="up";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");}
+function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=mode!=="up";$("authUsernameHint").hidden=mode!=="up";$("signupAvatarWrap").hidden=mode!=="up";$("authConfirmWrap").hidden=mode!=="up";$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authPasswordHint").hidden=mode!=="up";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");if(mode==="up")renderAvatarGrid("signupAvatarGrid",signupAvatar,chooseSignupAvatar);}
 function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","authModeSignIn","authModeSignUp","profileAvatarUpload"].forEach(id=>$(id).disabled=v);}
 async function loadProfile(u){
  const {data,error}=await db.from("profiles").select("username,display_name,bio,avatar_key,profile_visibility,avatar_path").eq("id",u.id).maybeSingle();
@@ -3230,7 +3258,7 @@ async function refresh(u){
   }
   if(request!==refreshVersion)return;
   profileAvatar=profile?.avatar_key||"avatar_01";profileAvatarPath=profile?.avatar_path||null;profileAvatarUrl=storedAvatarUrl(profileAvatarPath);
-  translate();
+  renderProfileAvatarGrid();translate();
   if(!profile){$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;status("authStatus",t().loadError,true);return;}
   $("profileUsername").value=profile.username||"";$("profileDisplayName").value=profile.display_name||"";
   $("profileBio").value=profile.bio||"";$("profileAvatar").value=profileAvatar;$("profileVisibility").value=profile.profile_visibility||"public";
@@ -3244,14 +3272,14 @@ async function refresh(u){
   status("authStatus",friendlyError(err),true);
  }
 }
-open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();$("accountAuthView").hidden=!!(user&&profile);$("accountProfileView").hidden=!(user&&profile);});
+open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();$("accountAuthView").hidden=!!(user&&profile);$("accountProfileView").hidden=!(user&&profile);if(!db)ensureSupabaseClient().catch(err=>status("authStatus",err?.message||t().generic,true));});
 $("accountClose").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
 $("authModeSignIn").addEventListener("click",()=>setMode("in"));$("authModeSignUp").addEventListener("click",()=>setMode("up"));
 bindUsername("authUsername","authUsernameHint");bindUsername("profileUsername","profileUsernameHint");
 $("authPasswordToggle").addEventListener("click",()=>{const input=$("authPassword"),show=input.type==="password";input.type=show?"text":"password";$("authPasswordToggle").textContent=show?t().hide:t().show;});
 $("accountAuthForm").addEventListener("submit",async e=>{
- e.preventDefault();if(busy)return;if(!db){status("authStatus",t().generic,true);return;}
+ e.preventDefault();if(busy)return;
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!$("authEmail").checkValidity()){status("authStatus",t().badEmail||"Enter a valid email address.",true);return;}
  if(mode==="up"&&password.length<8){status("authStatus",t().badPassword||"Use at least 8 characters.",true);return;}
@@ -3263,24 +3291,25 @@ $("accountAuthForm").addEventListener("submit",async e=>{
  }else if(!password){status("authStatus",t().badPassword||"Enter your password.",true);return;}
  setBusy(true);status("authStatus","");
  try{
+  const client=await ensureSupabaseClient();
   if(mode==="up"){
-   const {data,error}=await db.auth.signUp({email,password,options:{data:{username,avatar_key:avatarKey},emailRedirectTo:location.origin+location.pathname}});
+   const {data,error}=await client.auth.signUp({email,password,options:{data:{username,avatar_key:avatarKey},emailRedirectTo:location.origin+location.pathname}});
    if(error)throw error;
    if(data.session&&data.user){await refresh(data.user);status("profileStatus",t().welcome);}
    else status("authStatus",t().created);
   }else{
-   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await refresh(data.user);status("profileStatus",t().welcome);
+   const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await refresh(data.user);status("profileStatus",t().welcome);
   }
  }catch(err){status("authStatus",friendlyError(err),true);}finally{setBusy(false);}
 });
 $("googleSignIn").addEventListener("click",async()=>{
- if(busy)return;if(!db){status("authStatus",t().generic,true);return;}setBusy(true);status("authStatus","");
- try{const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
+ if(busy)return;setBusy(true);status("authStatus","");
+ try{const client=await ensureSupabaseClient();const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
  catch(err){status("authStatus",/provider.*(not enabled|disabled)|Unsupported provider/i.test(err?.message||"")?t().googleError:(err?.message||t().generic),true);setBusy(false);}
 });
 $("profileAvatarUpload").addEventListener("change",event=>{
  const file=event.target.files?.[0];if(!file)return;
- renderAvatarGrid("profileAvatarGrid",null,key=>{profileAvatar=key;profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();$("profileAvatar").value=key;$("profileAvatarUpload").value="";setAvatarPreview("accountAvatarPreview",key,null);buttonLabel();});
+ renderAvatarGrid("profileAvatarGrid",null,chooseProfileAvatar);
  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){event.target.value="";status("profileStatus",t().badAvatarType,true);return;}
  if(file.size>6*1024*1024){event.target.value="";status("profileStatus",t().badAvatarSize,true);return;}
  releasePendingAvatarPreview();pendingAvatarFile=file;pendingAvatarPreviewUrl=URL.createObjectURL(file);profileAvatarUrl=pendingAvatarPreviewUrl;
@@ -3309,11 +3338,7 @@ $("accountSignOut").addEventListener("click",async()=>{
  if(busy||!db)return;setBusy(true);try{const {error}=await db.auth.signOut();if(error)throw error;await refresh(null);setMode("in");status("authStatus",t().signedOut);}catch(err){status("profileStatus",err?.message||t().generic,true);}finally{setBusy(false);}
 });
 $("language").addEventListener("change",translate);setMode("in");translate();
-try{
- if(!window.supabase?.createClient)throw new Error("Supabase client library did not load.");
- db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- db.auth.onAuthStateChange((event,session)=>{if(event==="INITIAL_SESSION"||event==="SIGNED_OUT"||event==="USER_UPDATED")void refresh(session?.user||null);});
-}catch(err){status("authStatus",err?.message||t().generic,true);open.disabled=false;}
+
 })();
 
 </script>
