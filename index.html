@@ -3458,9 +3458,9 @@ async function claimEmeraldDailyReward(){
    user=null;
    $("emeraldWalletSignIn").hidden=false;
    $("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
-   $("homeEmeraldStatus").textContent=creatorUi("emeraldNoSession");
+   if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi("emeraldNoSession");
    $("homeDailyRewardStatus").textContent=creatorUi("emeraldNoSession");
-   $("dashboardClaimButton").textContent=creatorUi("dashboardSignInClaim");
+   $("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
    $("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
    if(homeBannerButton)homeBannerButton.disabled=false;
    if(button)button.disabled=true;
@@ -3481,7 +3481,6 @@ async function claimEmeraldDailyReward(){
   catch(refreshError){console.warn("Emerald balance refresh failed after reward claim:",refreshError);}
   const resultKey=awarded?"emeraldRewardSuccess":"emeraldAlreadyClaimed";
   $("emeraldDailyStatus").textContent=creatorUi(resultKey);
-  $("homeEmeraldStatus").textContent=creatorUi(resultKey);
   if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi(resultKey);
   if($("dashboardClaimButton"))$("dashboardClaimButton").textContent=creatorUi("dashboardRewardClaimed");
   if($("homeDailyClaimLabel"))$("homeDailyClaimLabel").textContent=creatorUi("dashboardRewardClaimed");
@@ -3490,7 +3489,6 @@ async function claimEmeraldDailyReward(){
   console.error("Emerald daily reward claim failed:",error);
   const detail=String(error?.message||"").trim().slice(0,180);
   $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
-  $("homeEmeraldStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
   if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
   if(button)button.disabled=false;if($("homeEmeraldClaim"))$("homeEmeraldClaim").disabled=false;if(homeBannerButton)homeBannerButton.disabled=false;
  }
