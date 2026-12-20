@@ -11,7 +11,7 @@
 - [x] Public catalogue queries only return projects with `review_status = 'approved'`; project owners can see their own drafts and pending submissions.
 - [x] Community comments are inserted as pending; likes/reactions and private favorites are connected to Supabase.
 - [x] Project reporting is connected to the private reports table; operator review is still manual.
-- [x] Dark Coins balance and daily +10 DC reward are connected to database functions; the database enforces one claim per UTC day. Creator XP is read from a separate ledger.
+- [x] Emeralds balance and daily +10 Emeralds reward are connected to database functions; the database enforces one claim per UTC day. Creator XP is read from a separate ledger.
 - [x] Inline JavaScript passed syntax checks after the latest Creator Hub changes.
 - [x] Creator attribution, canonical URL, privacy notice, community guidelines, and preview terms are included in the repository.
 
@@ -34,9 +34,9 @@
 - [ ] Confirm a private project contact route and review the privacy notice, terms, and community guidelines before broad promotion.
 - [ ] Review the separate AI Worker implementation. It is not in this repository, so its secrets, provider forwarding, rate limits, abuse controls, logging, and retention behaviour have not been verified.
 
-### Dark Coins and creator progression
+### Emeralds and creator progression
 - [ ] Test wallet balance, daily reward, duplicate-claim handling, and ledger consistency with real signed-in test accounts.
-- [ ] Keep Dark Coins as non-cash platform points. No cash-out, real-money payments, or coin purchases are enabled.
+- [ ] Keep Emeralds as non-cash platform points. No cash-out, real-money payments, or coin purchases are enabled.
 - [ ] Do not enable paid project downloads until the project-asset delivery and purchase-entitlement workflow is implemented and tested.
 - [ ] Define and test server-controlled creator XP awards, anti-farming rules, levels, and badges before presenting them as active rewards.
 
@@ -48,7 +48,7 @@
 
 ## Current preview scope
 
-The site supports project metadata submissions, manual review status, an approved-project catalogue, comments held for review, likes, private favorites, a Dark Coins balance, and the daily +10 DC reward. Project downloads currently link to the creator's official page. It does not host user JAR/ZIP files, operate a paid marketplace, or accept real-money payments.
+The site supports project metadata submissions, manual review status, an approved-project catalogue, comments held for review, likes, private favorites, a Emeralds balance, and the daily +10 Emeralds reward. Project downloads currently link to the creator's official page. It does not host user JAR/ZIP files, operate a paid marketplace, or accept real-money payments.
 
 ## Test record
 
