@@ -32,6 +32,19 @@ This guide connects the existing GitHub Pages site to Supabase. The first milest
 
 Do not paste the SQL into the AI Assistant, project settings, or a terminal. Run it only in the SQL Editor.
 
+### Profile photo storage migration
+
+After the community foundation migration succeeds, run this second migration once:
+
+`supabase/migrations/202612200002_profile_avatars.sql`
+
+Use the same SQL Editor → New query steps above. Copy the entire second file from GitHub Raw, paste it into a new query, and click **Run**. It adds the profile avatar storage path, creates the `profile-avatars` storage bucket, temporarily allows public display of profile photos and restricts uploads/replacements to the signed-in owner. Run migration 003 immediately afterward to make the bucket private; do not leave the bucket public for a public launch. Do not rerun the first migration and do not create a service-role key for the browser.
+
+The website accepts JPG, PNG, or WebP images up to 6 MB, crops and resizes them to 256 × 256 WebP in the browser, and uploads only the optimized image. Choosing one of the built-in voxel avatars again removes the custom photo from the profile.
+
+The migration creates profiles, project listings, comments, reactions, private favorites, reports, wallet and XP ledgers, and purchases. It also enables Row Level Security and limits client permissions. Daily reward and project purchase operations are enforced by database functions, not by browser-supplied balances or prices.
+
+
 ### Private profile photos and account-deletion requests
 
 A third migration is now included:
@@ -44,17 +57,6 @@ This migration must run only after the first two migrations. It changes the `pro
 
 An account-deletion request is not an instant deletion. The authorised project operator must review the request, remove the user's stored avatar object if one exists, and then delete the Auth user in Supabase. Associated profile and deletion-request rows are removed through their database foreign-key rules. Do not expose a service-role key in the browser.
 
-### Profile photo storage migration
-
-After the community foundation migration succeeds, run this second migration once:
-
-`supabase/migrations/202612200002_profile_avatars.sql`
-
-Use the same SQL Editor → New query steps above. Copy the entire second file from GitHub Raw, paste it into a new query, and click **Run**. It adds the profile avatar storage path, creates the `profile-avatars` storage bucket, allows public display of profile photos, and restricts uploads/replacements to the signed-in owner. Do not rerun the first migration and do not create a service-role key for the browser.
-
-The website accepts JPG, PNG, or WebP images up to 6 MB, crops and resizes them to 256 × 256 WebP in the browser, and uploads only the optimized image. Choosing one of the built-in voxel avatars again removes the custom photo from the profile.
-
-The migration creates profiles, project listings, comments, reactions, private favorites, reports, wallet and XP ledgers, and purchases. It also enables Row Level Security and limits client permissions. Daily reward and project purchase operations are enforced by database functions, not by browser-supplied balances or prices.
 
 ## 3. Set the site redirect URL (required before testing)
 
