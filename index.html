@@ -3198,7 +3198,7 @@ function translate(){
  $("profileVisibility").options[0].text=x.public;$("profileVisibility").options[1].text=x.private;
  buttonLabel();
  renderAvatarGrid("signupAvatarGrid",signupAvatar,key=>{signupAvatar=key;$("signupAvatar").value=key;});
- renderAvatarGrid("profileAvatarGrid",profileAvatar,key=>{
+ renderAvatarGrid("profileAvatarGrid",profileAvatarUrl?null:profileAvatar,key=>{
   profileAvatar=key;profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();
   $("profileAvatar").value=key;$("profileAvatarUpload").value="";
   setAvatarPreview("accountAvatarPreview",key,null);buttonLabel();status("profileStatus","");
@@ -3280,6 +3280,7 @@ $("googleSignIn").addEventListener("click",async()=>{
 });
 $("profileAvatarUpload").addEventListener("change",event=>{
  const file=event.target.files?.[0];if(!file)return;
+ renderAvatarGrid("profileAvatarGrid",null,key=>{profileAvatar=key;profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();$("profileAvatar").value=key;$("profileAvatarUpload").value="";setAvatarPreview("accountAvatarPreview",key,null);buttonLabel();});
  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){event.target.value="";status("profileStatus",t().badAvatarType,true);return;}
  if(file.size>6*1024*1024){event.target.value="";status("profileStatus",t().badAvatarSize,true);return;}
  releasePendingAvatarPreview();pendingAvatarFile=file;pendingAvatarPreviewUrl=URL.createObjectURL(file);profileAvatarUrl=pendingAvatarPreviewUrl;
