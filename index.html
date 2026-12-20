@@ -1663,7 +1663,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
  .home-announcements .home-section-heading{grid-column:1/-1}
 }
 @media(max-width:740px){
- .site-header{height:auto;min-height:70px;flex-wrap:wrap;gap:4px;padding:8px 12px 0}
+ .site-header{position:relative;height:auto;min-height:70px;flex-wrap:wrap;gap:4px;padding:8px 12px 0}
  .site-header .brand{flex:1 0 210px;padding-bottom:5px}.brand-mark-image{width:40px;height:40px}
  .site-top-nav{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none}.site-top-nav::-webkit-scrollbar{display:none}
  .top-nav-link,.top-nav-more>summary{min-height:36px;padding:0 9px;font-size:9px}.top-nav-link:after{bottom:0;left:8px;right:8px;height:2px}
@@ -1697,6 +1697,19 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
 }
 @media(prefers-reduced-motion:reduce){.home-showcase-card,.home-quick-card,.home-hero-primary{transition:none!important}}
 
+
+.site-header .brand-copy strong{font-size:17px;letter-spacing:-.3px}
+.site-header .brand-copy b{font-size:18px;letter-spacing:-.8px}
+.home-brand-title strong{font-size:clamp(29px,3.5vw,51px)}
+.home-hero-callout-secondary{display:grid;gap:2px}
+.home-hero-callout-secondary strong{color:#b9a7ff;font-size:8px}
+.home-wallet-card,.home-xp-card{box-shadow:0 12px 30px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.025)}
+.home-daily-card{box-shadow:0 13px 36px rgba(24,173,83,.11),inset 0 1px rgba(255,255,255,.07)}
+@media(max-width:740px){
+ .site-header .brand-copy strong{font-size:14px}
+ .site-header .brand-copy b{font-size:14px}
+}
+
 </style>
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
@@ -1710,7 +1723,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
  <nav class="site-top-nav" aria-label="Primary navigation">
   <a class="top-nav-link nav-link" href="#page-home" data-tab="home" aria-current="page"><span class="top-nav-icon">⌂</span><span id="navHome">Home</span></a>
   <a class="top-nav-link nav-link" href="#page-creators" data-tab="creators"><span class="top-nav-icon">♧</span><span id="navCreators">Creator Hub</span><em class="top-new-tag">NEW</em></a>
-  <a class="top-nav-link nav-link" href="#page-creators"><span class="top-nav-icon">♧</span><span id="topNavCommunity">Community</span></a>
+  <a class="top-nav-link nav-link" href="#page-creators" data-tab="creators"><span class="top-nav-icon">♧</span><span id="topNavCommunity">Community</span></a>
   <a class="top-nav-link nav-link" href="#page-java" data-tab="java"><span class="top-nav-icon">▣</span><span id="navMods">Mods</span></a>
   <button class="top-nav-link top-nav-soon" type="button" id="topNavStoreButton" aria-haspopup="dialog" aria-controls="premiumInfoDialog"><span class="top-nav-icon">🛒</span><span id="topNavStore">Store</span><em id="topNavStoreTag">Soon</em></button>
   <a class="top-nav-link nav-link" href="#page-skins" data-tab="skins"><span class="top-nav-icon">◈</span><span id="navSkins">Skin Studio</span></a>
@@ -1765,6 +1778,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
   </form>
   <div class="topbar-actions">
    <select id="language" aria-label="Language"><option value="en">EN</option><option value="tr">TR</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option><option value="ru">RU</option></select>
+   <button type="button" class="topbar-notifications" id="headerNotificationsOpen" aria-label="Open notifications" aria-controls="notificationsDialog"><span aria-hidden="true">♧</span><b>3</b></button>
    <button type="button" class="emerald-wallet-open" id="emeraldWalletOpen" aria-haspopup="dialog" aria-controls="emeraldWalletDialog">
     <img src="https://blockrender.dev/render/item/emerald.png?size=512" alt="" width="25" height="25"><span id="emeraldTopBalance">—</span><span id="emeraldTopCurrency">Emeralds</span>
    </button>
@@ -1775,7 +1789,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
 <main>
 <section class="tab-page is-active" id="page-home" data-page="home">
  <div class="home-dashboard">
-  <section class="home-hero-banner" aria-labelledby="dashboardHeroTitle">
+  <section class="home-hero-banner" data-scene="fortress" aria-labelledby="dashboardHeroTitle">
    <div class="home-hero-banner-image"></div>
    <div class="home-hero-banner-shade"></div>
    <div class="home-hero-banner-copy">
@@ -1788,7 +1802,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
     <span class="home-hero-callout-kicker" id="homeHeroCalloutKicker">FIX · CREATE · PLAY</span>
     <p id="homeHeroCalloutText">Discover your next modpack, share your own creations and make Minecraft even better.</p>
     <a href="#page-java" data-tab="java" class="home-hero-primary" id="dashboardExploreLink"><span id="homeHeroCalloutButton">Explore now</span><b>›</b></a>
-    <a href="#page-doctor" data-tab="doctor" class="home-hero-callout-secondary" id="dashboardDoctorLink">Need help with a crash? <span>Open Doctor ↗</span></a>
+    <a href="#page-doctor" data-tab="doctor" class="home-hero-callout-secondary" id="dashboardDoctorLink"><span id="homeHeroCalloutSecondaryText">Need help with a crash?</span><strong id="homeHeroCalloutSecondaryLabel">Open Doctor ↗</strong></a>
    </aside>
    <div class="home-hero-scene-picker" aria-label="Choose world scene">
     <button type="button" class="home-hero-scene-dot is-active" data-hero-scene="fortress" aria-label="Castle courtyard" aria-pressed="true"></button>
@@ -2833,6 +2847,14 @@ Object.assign(tabTranslations.ru,{
  settingsLanguageTitle:"Язык интерфейса",settingsLanguageDescription:"Выберите язык сайта."
 });
 
+
+Object.assign(tabTranslations.en,{homeHeroCalloutSecondaryText:"Need help with a crash?",homeHeroCalloutSecondaryLabel:"Open Doctor ↗"});
+Object.assign(tabTranslations.tr,{homeHeroCalloutSecondaryText:"Çökme hatası mı aldın?",homeHeroCalloutSecondaryLabel:"Doctor'ı aç ↗"});
+Object.assign(tabTranslations.de,{homeHeroCalloutSecondaryText:"Hilfe bei einem Absturz?",homeHeroCalloutSecondaryLabel:"Doctor öffnen ↗"});
+Object.assign(tabTranslations.fr,{homeHeroCalloutSecondaryText:"Besoin d’aide après un crash ?",homeHeroCalloutSecondaryLabel:"Ouvrir Doctor ↗"});
+Object.assign(tabTranslations.es,{homeHeroCalloutSecondaryText:"¿Necesitas ayuda con un cierre?",homeHeroCalloutSecondaryLabel:"Abrir Doctor ↗"});
+Object.assign(tabTranslations.ru,{homeHeroCalloutSecondaryText:"Нужна помощь после сбоя?",homeHeroCalloutSecondaryLabel:"Открыть Doctor ↗"});
+
 function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
@@ -2892,7 +2914,7 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
+ const dashboardTextIds=["topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeHeroCalloutSecondaryText","homeHeroCalloutSecondaryLabel","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroDescription","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
  const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
@@ -4143,9 +4165,10 @@ async function loadCreatorWallet(){
   const level=Math.floor(xpTotal/1000)+1,levelProgress=xpTotal%1000;
   const levelWords={en:"LEVEL",tr:"SEVİYE",de:"LEVEL",fr:"NIVEAU",es:"NIVEL",ru:"УРОВЕНЬ"};
   if($("homePlayerLevel"))$("homePlayerLevel").textContent=(levelWords[language.value]||"LEVEL")+" "+level;
+  if($("homeXpLevelNumber"))$("homeXpLevelNumber").textContent=String(level);
   if($("homeXpBalance"))$("homeXpBalance").textContent=String(levelProgress);
   if($("homeXpProgress"))$("homeXpProgress").style.width=(levelProgress/10)+"%";
- }else{if(xp)xp.textContent="—";if($("homeXpBalance"))$("homeXpBalance").textContent="—";if($("homeXpProgress"))$("homeXpProgress").style.width="0%";if($("homePlayerLevel"))$("homePlayerLevel").textContent="—";console.warn("Emerald wallet XP could not load:",xpResult.reason||xpResult.value?.error);}
+ }else{if(xp)xp.textContent="—";if($("homeXpBalance"))$("homeXpBalance").textContent="—";if($("homeXpProgress"))$("homeXpProgress").style.width="0%";if($("homePlayerLevel"))$("homePlayerLevel").textContent="—";if($("homeXpLevelNumber"))$("homeXpLevelNumber").textContent="—";console.warn("Emerald wallet XP could not load:",xpResult.reason||xpResult.value?.error);}
  if(historyResult.status==="fulfilled"&&!historyResult.value.error){
   renderEmeraldActivity(historyResult.value.data||[]);
  }else{
@@ -4964,6 +4987,7 @@ $("homeOpenEmerald").addEventListener("click",()=>void openEmeraldWallet());
 $("homeWalletHistory").addEventListener("click",()=>void openEmeraldWallet());
 $("homeWalletDetails").addEventListener("click",()=>void openEmeraldWallet());
 $("sideNotificationsOpen").addEventListener("click",()=>{if(!$("notificationsDialog").open)$("notificationsDialog").showModal();});
+$("headerNotificationsOpen").addEventListener("click",()=>{if(!$("notificationsDialog").open)$("notificationsDialog").showModal();});
 $("sideSettingsOpen").addEventListener("click",()=>{
  $("settingsLanguage").value=language.value;
  if(!$("settingsDialog").open)$("settingsDialog").showModal();
@@ -4995,7 +5019,7 @@ $("sideLogout").addEventListener("click",async()=>{
 });
 
 $("homeDailyClaimButton").addEventListener("click",()=>void claimEmeraldDailyReward());
-const heroSceneRoot=$("page-home")?.querySelector(".home-hero");
+const heroSceneRoot=$("page-home")?.querySelector(".home-hero-banner");
 document.querySelectorAll("[data-hero-scene]").forEach((button,index)=>{
  button.addEventListener("click",()=>{
   const scene=button.dataset.heroScene;
