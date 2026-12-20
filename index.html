@@ -6,14 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Diagnose Minecraft modpack crashes, find mod conflicts, and get AI-powered troubleshooting for Fabric, Forge, and NeoForge.">
 <meta name="theme-color" content="#080f16">
+<meta name="author" content="DARKLORDLEON">
+<meta name="application-name" content="Minecraft Modpack Doctor">
+<link rel="canonical" href="https://darklordleon.github.io/minecraft-modpack-doctor/">
+<meta property="og:site_name" content="Minecraft Modpack Doctor">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Minecraft Modpack Doctor">
+<meta property="og:title" content="Minecraft Modpack Doctor — by DARKLORDLEON">
 <meta property="og:description" content="Find what broke your Minecraft modpack with crash-log analysis and AI troubleshooting.">
 <meta property="og:url" content="https://darklordleon.github.io/minecraft-modpack-doctor/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Minecraft Modpack Doctor">
+<meta name="twitter:title" content="Minecraft Modpack Doctor — by DARKLORDLEON">
 <meta name="twitter:description" content="Crash-log analysis and AI troubleshooting for Minecraft modpacks.">
-<title>Minecraft Modpack Doctor</title>
+<title>Minecraft Modpack Doctor — by DARKLORDLEON</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0d151b;color:#edf5f7;font-family:Arial,sans-serif}
@@ -645,7 +649,7 @@ header{gap:22px}
 .account-status.error{color:#ff9b9b}.account-profile-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:13px;border:1px solid #63f0ad30;border-radius:13px;background:#63f0ad0d}
 .account-profile-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#1d765a,#17465a);font-size:26px}
 .account-profile-meta strong,.account-profile-meta span{display:block;overflow-wrap:anywhere}.account-profile-meta strong{color:#effff6;font-size:14px}.account-profile-meta span{margin-top:4px;color:#809aa6;font-size:10px}
-.account-profile-actions{display:flex;gap:9px;margin-top:12px}.account-profile-actions button{flex:1}
+.account-profile-actions{display:flex;gap:9px;margin-top:12px}.account-profile-actions button{flex:1}.account-profile-actions .account-delete-request{border-color:rgba(255,130,130,.35);color:#ffb7b7;background:rgba(120,35,35,.18)}
 .account-dialog [hidden]{display:none!important}
 @media(max-width:1050px){.account-open{align-self:center}}@media(max-width:520px){.account-open{width:100%}.account-profile-actions{flex-direction:column}}
 
@@ -978,7 +982,7 @@ header{gap:22px}
 </div></section>
 </main>
 
-<footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor — Open Source Project</span> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
+<footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor · Created by DARKLORDLEON</span> <span class="footer-sep">·</span> <a href="privacy.html">Privacy</a> <span class="footer-sep">·</span> <a href="community-guidelines.html">Community guidelines</a> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Open-source code ↗</a></footer>
 
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
  <div class="account-shell">
@@ -1013,7 +1017,7 @@ header{gap:22px}
     <label class="account-field"><span id="profileVisibilityLabel">Profile visibility</span><select id="profileVisibility"><option value="public">Public</option><option value="private">Private</option></select></label>
     <p id="profileStatus" class="account-status" role="status" aria-live="polite"></p><button type="submit" class="account-primary" id="profileSave">Save profile</button>
    </form>
-   <div class="account-profile-actions"><button type="button" class="secondary" id="accountSignOut">Sign out</button></div><p class="account-note" id="accountProfileNote">Your email remains private.</p>
+   <div class="account-profile-actions"><button type="button" class="secondary account-delete-request" id="accountDeleteRequest">Request account deletion</button><button type="button" class="secondary" id="accountSignOut">Sign out</button></div><p class="account-note" id="accountProfileNote">Your email remains private.</p>
   </section>
  </div>
 </dialog>
@@ -3138,10 +3142,11 @@ function setAvatarPreview(id,key,url=null){
  else box.innerHTML=avatarSvg(key);
 }
 function releasePendingAvatarPreview(){if(pendingAvatarPreviewUrl){URL.revokeObjectURL(pendingAvatarPreviewUrl);pendingAvatarPreviewUrl=null;}}
-function storedAvatarUrl(path,cacheBust=false){
- if(!path||!db)return null;
- const url=db.storage.from("profile-avatars").getPublicUrl(path).data?.publicUrl||null;
- return url&&cacheBust?url+(url.includes("?")?"&":"?")+"v="+Date.now():url;
+async function storedAvatarUrl(path){
+ if(!path||!db||!user)return null;
+ const {data,error}=await db.storage.from("profile-avatars").createSignedUrl(path,3600);
+ if(error)throw error;
+ return data?.signedUrl||null;
 }
 async function makeAvatarWebp(file){
  return new Promise((resolve,reject)=>{
@@ -3161,7 +3166,7 @@ async function uploadProfileAvatar(file){
  const blob=await makeAvatarWebp(file),path=user.id+"/avatar.webp";
  const {error}=await db.storage.from("profile-avatars").upload(path,blob,{contentType:"image/webp",cacheControl:"60",upsert:true});
  if(error)throw error;
- return {path,url:storedAvatarUrl(path,true)};
+ return {path,url:await storedAvatarUrl(path)};
 }
 function cleanUsername(value){let s=String(value||"").trim().toLowerCase();const m={ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"};s=s.replace(/[çğıöşü]/g,ch=>m[ch]).normalize("NFKD").replace(/[\u0300-\u036f]/g,"");return s.replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"").replace(/_+/g,"_").slice(0,20);}
 function bindUsername(inputId,hintId){const input=$(inputId),hint=$(hintId);input.addEventListener("input",()=>{const before=input.value,after=cleanUsername(before);if(before!==after)input.value=after;const valid=/^[a-z0-9_]{3,20}$/.test(after);hint.textContent=valid?(words[language.value]?.usernameReady||words.en.usernameReady):(!after?(words[language.value]?.usernameEmpty||words.en.usernameEmpty):(words[language.value]?.badUser||words.en.badUser));hint.classList.toggle("invalid",!valid);hint.classList.toggle("valid",valid);});}
@@ -3173,8 +3178,8 @@ const words={
 Object.assign(words.en,{confirm:"Confirm password",avatarSignup:"Choose your starter avatar",avatarNote:"Pick a look that represents you. You can change it later.",userHint:"3–20 characters. Lowercase English letters, numbers and underscores. Spaces become underscores; Turkish letters are converted.",displayHint:"1–32 characters. Spaces and Turkish characters are allowed.",passwordHint:"At least 8 characters. Use a unique password.",badEmail:"Enter a valid email address.",badPassword:"Use at least 8 characters for your password.",passwordMismatch:"The passwords do not match.",badDisplay:"Display name must contain 1–32 characters.",taken:"That username is already taken. Try another one.",usernameReady:"Looks good. Save to check whether this username is available.",usernameEmpty:"Choose a username using letters, numbers and underscores.",or:"OR",show:"Show",hide:"Hide"});
 Object.assign(words.tr,{confirm:"Şifreyi doğrula",avatarSignup:"Başlangıç avatarını seç",avatarNote:"Seni temsil eden görünümü seç. Daha sonra değiştirebilirsin.",userHint:"3–20 karakter. Küçük İngilizce harf, rakam ve alt çizgi. Boşluklar alt çizgiye; Türkçe harfler İngilizce karşılıklarına çevrilir.",displayHint:"1–32 karakter. Boşluk ve Türkçe karakter kullanabilirsin.",passwordHint:"En az 8 karakter. Başka yerde kullanmadığın bir şifre seç.",badEmail:"Geçerli bir e-posta adresi gir.",badPassword:"Şifren en az 8 karakter olmalı.",passwordMismatch:"Şifreler birbiriyle aynı değil.",badDisplay:"Görünen ad 1–32 karakter arasında olmalı.",taken:"Bu kullanıcı adı kullanımda. Başka bir ad dene.",usernameReady:"Uygun görünüyor. Kaydedince kullanıcı adının boşta olup olmadığı kontrol edilecek.",usernameEmpty:"Harf, rakam ve alt çizgi kullanarak bir kullanıcı adı seç.",or:"VEYA",show:"Göster",hide:"Gizle"});
 
-Object.assign(words.en,{uploadAvatar:"Upload a photo",avatarUploadHint:"JPG, PNG or WebP · up to 6 MB. Your photo is resized to 256 × 256.",avatarReady:"Photo selected. Save your profile to upload it.",badAvatarType:"Choose a JPG, PNG or WebP image.",badAvatarSize:"The image is too large. Maximum file size is 6 MB.",badAvatarImage:"This image could not be opened. Try another photo.",avatarUploading:"Preparing and uploading your photo…"});
-Object.assign(words.tr,{uploadAvatar:"Bilgisayardan fotoğraf seç",avatarUploadHint:"JPG, PNG veya WebP · en fazla 6 MB. Fotoğrafın 256 × 256 boyutuna getirilir.",avatarReady:"Fotoğraf seçildi. Yüklemek için profilini kaydet.",badAvatarType:"JPG, PNG veya WebP formatında bir fotoğraf seç.",badAvatarSize:"Fotoğraf çok büyük. En fazla 6 MB olabilir.",badAvatarImage:"Bu fotoğraf açılamadı. Başka bir fotoğraf dene.",avatarUploading:"Fotoğraf hazırlanıyor ve yükleniyor…"});
+Object.assign(words.en,{uploadAvatar:"Upload a photo",avatarUploadHint:"JPG, PNG or WebP · up to 6 MB. Your photo is resized to 256 × 256.",avatarReady:"Photo selected. Save your profile to upload it.",badAvatarType:"Choose a JPG, PNG or WebP image.",badAvatarSize:"The image is too large. Maximum file size is 6 MB.",badAvatarImage:"This image could not be opened. Try another photo.",avatarUploading:"Preparing and uploading your photo…",deleteRequest:"Request account deletion",deleteConfirm:"Send an account deletion request? Your account will stay active until the site owner reviews and processes it.",deleteQueued:"Your deletion request has been recorded. The site owner must review and process it; your account has not been deleted yet."});
+Object.assign(words.tr,{uploadAvatar:"Bilgisayardan fotoğraf seç",avatarUploadHint:"JPG, PNG veya WebP · en fazla 6 MB. Fotoğrafın 256 × 256 boyutuna getirilir.",avatarReady:"Fotoğraf seçildi. Yüklemek için profilini kaydet.",badAvatarType:"JPG, PNG veya WebP formatında bir fotoğraf seç.",badAvatarSize:"Fotoğraf çok büyük. En fazla 6 MB olabilir.",badAvatarImage:"Bu fotoğraf açılamadı. Başka bir fotoğraf dene.",avatarUploading:"Fotoğraf hazırlanıyor ve yükleniyor…",deleteRequest:"Hesabımı silme talebi gönder",deleteConfirm:"Hesabının silinmesi için talep gönderilsin mi? Site sahibi inceleyip işleme alana kadar hesabın açık kalacak.",deleteQueued:"Silme talebin kaydedildi. Site sahibinin inceleyip işlemesi gerekiyor; hesabın henüz silinmedi."});
 const t=()=>words[$("language")?.value]||words.en;
 const dialog=$("accountDialog"),open=$("accountOpen");
 let db=null,user=null,profile=null,mode="in",busy=false,supabaseLoadPromise=null;
@@ -3224,7 +3229,7 @@ function buttonLabel(){
 }
 function translate(){
  const x=t();
- const map={accountDialogTitle:"title",accountIntro:"intro",authModeSignIn:"in",authModeSignUp:"up",authUsernameLabel:"username",authEmailLabel:"email",authPasswordLabel:"password",authConfirmLabel:"confirm",googleSignInLabel:"google",profileUsernameLabel:"username",profileDisplayNameLabel:"display",profileBioLabel:"bio",profileAvatarLabel:"avatar",signupAvatarLabel:"avatarSignup",signupAvatarNote:"avatarNote",profileAvatarNote:"avatarNote",profileVisibilityLabel:"visibility",profileAvatarUploadLabel:"uploadAvatar",profileAvatarUploadHint:"avatarUploadHint",profileSave:"save",accountSignOut:"out",accountAuthNote:"authNote",accountProfileNote:"profileNote",authPasswordHint:"passwordHint",authUsernameHint:"userHint",profileUsernameHint:"userHint",profileDisplayNameHint:"displayHint"};
+ const map={accountDialogTitle:"title",accountIntro:"intro",authModeSignIn:"in",authModeSignUp:"up",authUsernameLabel:"username",authEmailLabel:"email",authPasswordLabel:"password",authConfirmLabel:"confirm",googleSignInLabel:"google",profileUsernameLabel:"username",profileDisplayNameLabel:"display",profileBioLabel:"bio",profileAvatarLabel:"avatar",signupAvatarLabel:"avatarSignup",signupAvatarNote:"avatarNote",profileAvatarNote:"avatarNote",profileVisibilityLabel:"visibility",profileAvatarUploadLabel:"uploadAvatar",profileAvatarUploadHint:"avatarUploadHint",profileSave:"save",accountSignOut:"out",accountAuthNote:"authNote",accountProfileNote:"profileNote",accountDeleteRequest:"deleteRequest",authPasswordHint:"passwordHint",authUsernameHint:"userHint",profileUsernameHint:"userHint",profileDisplayNameHint:"displayHint"};
  Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=x[k]||"";});
  $("authSubmit").textContent=mode==="in"?x.in:x.up;$("accountOr").textContent=x.or||"OR";$("authPasswordToggle").textContent=x.show||"Show";
  $("profileVisibility").options[0].text=x.public;$("profileVisibility").options[1].text=x.private;
@@ -3233,7 +3238,7 @@ function translate(){
  if($("profileAvatarGrid").dataset.avatarGridReady)renderProfileAvatarGrid();
 }
 function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=mode!=="up";$("authUsernameHint").hidden=mode!=="up";$("signupAvatarWrap").hidden=mode!=="up";$("authConfirmWrap").hidden=mode!=="up";$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authPasswordHint").hidden=mode!=="up";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");if(mode==="up")renderAvatarGrid("signupAvatarGrid",signupAvatar,chooseSignupAvatar);}
-function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","authModeSignIn","authModeSignUp","profileAvatarUpload"].forEach(id=>$(id).disabled=v);}
+function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","accountDeleteRequest","authModeSignIn","authModeSignUp","profileAvatarUpload"].forEach(id=>$(id).disabled=v);}
 async function loadProfile(u){
  const {data,error}=await db.from("profiles").select("username,display_name,bio,avatar_key,profile_visibility,avatar_path").eq("id",u.id).maybeSingle();
  if(error)throw error;return data;
@@ -3257,7 +3262,8 @@ async function refresh(u){
    }
   }
   if(request!==refreshVersion)return;
-  profileAvatar=profile?.avatar_key||"avatar_01";profileAvatarPath=profile?.avatar_path||null;profileAvatarUrl=storedAvatarUrl(profileAvatarPath);
+  profileAvatar=profile?.avatar_key||"avatar_01";profileAvatarPath=profile?.avatar_path||null;profileAvatarUrl=await storedAvatarUrl(profileAvatarPath);
+  if(request!==refreshVersion)return;
   renderProfileAvatarGrid();translate();
   if(!profile){$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;status("authStatus",t().loadError,true);return;}
   $("profileUsername").value=profile.username||"";$("profileDisplayName").value=profile.display_name||"";
@@ -3323,16 +3329,30 @@ $("accountProfileForm").addEventListener("submit",async e=>{
  if(!displayName||Array.from(displayName).length>32){status("profileStatus",t().badDisplay||"Display name must contain 1–32 characters.",true);return;}
  setBusy(true);status("profileStatus","");
  try{
+  const previousAvatarPath=profile?.avatar_path||null;
   let avatarPath=profileAvatarPath,nextAvatarUrl=profileAvatarUrl;
   if(pendingAvatarFile){status("profileStatus",t().avatarUploading);const uploaded=await uploadProfileAvatar(pendingAvatarFile);avatarPath=uploaded.path;nextAvatarUrl=uploaded.url;}
   const changes={username,display_name:displayName,bio:$("profileBio").value.trim(),avatar_key:profileAvatar,avatar_path:avatarPath,profile_visibility:$("profileVisibility").value};
   const {data,error}=await db.from("profiles").update(changes).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility,avatar_path").single();
   if(error)throw error;
-  profile=data;profileAvatar=data.avatar_key||"avatar_01";profileAvatarPath=data.avatar_path||null;profileAvatarUrl=nextAvatarUrl||storedAvatarUrl(profileAvatarPath);
+  profile=data;profileAvatar=data.avatar_key||"avatar_01";profileAvatarPath=data.avatar_path||null;profileAvatarUrl=nextAvatarUrl||await storedAvatarUrl(profileAvatarPath);
+  if(previousAvatarPath&&!data.avatar_path){const removed=await db.storage.from("profile-avatars").remove([previousAvatarPath]);if(removed.error)status("profileStatus","Profile saved, but the old photo could not be removed. Please retry or contact the project owner.",true);}
   pendingAvatarFile=null;releasePendingAvatarPreview();$("profileAvatarUpload").value="";
   translate();$("accountProfileName").textContent=data.display_name||data.username;
   setAvatarPreview("accountAvatarPreview",profileAvatar,profileAvatarUrl);buttonLabel();status("profileStatus",t().saved);
  }catch(err){status("profileStatus",friendlyError(err),true);}finally{setBusy(false);}
+});
+$("accountDeleteRequest").addEventListener("click",async()=>{
+ if(busy||!db||!user)return;
+ if(!window.confirm(t().deleteConfirm))return;
+ setBusy(true);status("profileStatus","");
+ try{
+  const {error}=await db.rpc("request_account_deletion",{p_note:"Requested from account settings"});
+  if(error)throw error;
+  status("profileStatus",t().deleteQueued);
+  $("accountDeleteRequest").disabled=true;
+ }catch(err){status("profileStatus",friendlyError(err),true);}
+ finally{setBusy(false);}
 });
 $("accountSignOut").addEventListener("click",async()=>{
  if(busy||!db)return;setBusy(true);try{const {error}=await db.auth.signOut();if(error)throw error;await refresh(null);setMode("in");status("authStatus",t().signedOut);}catch(err){status("profileStatus",err?.message||t().generic,true);}finally{setBusy(false);}
