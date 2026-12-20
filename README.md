@@ -25,7 +25,7 @@ The site is an evolving community preview, not a finished public marketplace. Co
 - Project submissions enter a pending-review queue; they become public only after manual approval. Project reports are connected to a manual review queue; there is no in-site moderator dashboard or comment-reporting workflow yet.
 - Project files (JAR/ZIP and other assets) are not uploaded or hosted by this preview. The catalogue opens the creator's official project page.
 - Comments are held for review before they appear publicly. Likes and private favorites are connected to account records.
-- Emeralds currently support a 10 Emeralds daily reward and balance display. Coin purchases, paid downloads, real-money payments, and cash-out are not enabled.
+- Emeralds currently support a daily reward of 10 Emeralds and balance display. Coin purchases, paid downloads, real-money payments, and cash-out are not enabled.
 - Creator XP is displayed from the separate ledger; automated creator rewards and public levels/badges are not enabled.
 - Creator drafts can remain local or be saved to the signed-in user's Supabase account.
 - The external AI Worker implementation is not in this repository, so its secrets, rate limits, logging, and data-retention behaviour have not been independently reviewed.
