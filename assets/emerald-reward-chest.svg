@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" role="img" aria-labelledby="title desc">
+<title id="title">Emerald reward chest</title><desc id="desc">A voxel treasure chest filled with emeralds, surrounded by green magical light.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153a2c"/><stop offset=".52" stop-color="#0d271f"/><stop offset="1" stop-color="#081b1a"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#25f18b" stop-opacity=".34"/><stop offset="1" stop-color="#25f18b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c98b43"/><stop offset=".48" stop-color="#8f5526"/><stop offset="1" stop-color="#4f301d"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#e4ac42"/><stop offset="1" stop-color="#87501e"/></linearGradient>
+ <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2ffe6"/><stop offset=".32" stop-color="#35f28f"/><stop offset="1" stop-color="#00783f"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="520" height="250" rx="20" fill="url(#bg)"/>
+<ellipse cx="270" cy="150" rx="190" ry="105" fill="url(#halo)" filter="url(#blur)"/>
+<g opacity=".25" fill="#56ffae"><circle cx="60" cy="48" r="3"/><circle cx="430" cy="45" r="4"/><circle cx="465" cy="174" r="3"/><circle cx="100" cy="194" r="4"/><circle cx="350" cy="24" r="2"/></g>
+<g transform="translate(106 34)">
+ <path d="M54 93 91 36 281 36 319 93 285 131 87 131Z" fill="#3b2619" stroke="#271a12" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M68 90 98 48 273 48 303 90 273 119 98 119Z" fill="#1b3928" stroke="#5e3b22" stroke-width="6"/>
+ <g stroke="#064d2e" stroke-width="4" stroke-linejoin="round">
+  <path d="m111 87 22-33 23 33-23 26Z" fill="url(#gem)"/><path d="m151 79 21-41 25 41-25 31Z" fill="url(#gem)"/>
+  <path d="m197 83 20-33 23 33-23 27Z" fill="url(#gem)"/><path d="m241 87 17-25 18 25-18 22Z" fill="url(#gem)"/>
+  <path d="m91 93 14-22 16 22-16 17Z" fill="url(#gem)"/>
+ </g>
+ <path d="M38 95 38 159 80 194 293 194 338 159 338 95 304 129 76 129Z" fill="url(#wood)" stroke="#3b2416" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M38 95 80 129 293 129 338 95 338 154 293 181 80 181 38 154Z" fill="#a96a31" stroke="#4b2d1b" stroke-width="6"/>
+ <path d="M80 129 80 181M293 129 293 181M38 95 80 129 293 129 338 95" fill="none" stroke="#e2a85b" stroke-width="7"/>
+ <path d="M38 154 80 181 293 181 338 154" fill="none" stroke="#3d2618" stroke-width="7"/>
+ <path d="M172 127h39v58h-39z" fill="url(#gold)" stroke="#6b421c" stroke-width="5"/>
+ <path d="M181 137h21v24h-21z" fill="#4b331d"/><circle cx="191.5" cy="149" r="5" fill="#ffe9a2"/>
+ <path d="M53 108 65 116V155L53 148ZM321 108 309 116V155L321 148Z" fill="url(#gold)" stroke="#70451f" stroke-width="3"/>
+</g>
+<g fill="url(#gem)" stroke="#075a35" stroke-width="3" stroke-linejoin="round">
+ <path d="m75 165 18-26 19 26-19 24Z"/><path d="m392 157 16-25 18 25-18 23Z"/><path d="m355 62 11-17 13 17-13 17Z"/>
+</g>
+<g fill="#c9ffe1"><path d="m74 41 4-10 4 10 10 4-10 4-4 10-4-10-10-4Z"/><path d="m445 76 3-8 3 8 8 3-8 3-3 8-3-8-8-3Z"/><circle cx="462" cy="193" r="3"/></g>
+</svg>
