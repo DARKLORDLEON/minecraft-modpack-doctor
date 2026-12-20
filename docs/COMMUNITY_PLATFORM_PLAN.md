@@ -100,4 +100,10 @@ Rewarded advertising is deliberately excluded from the first release. It require
 
 Do not present account creation, Google sign-in, publishing, reactions, balances, purchases or public uploads as live until the backend is configured and tested end-to-end.
 
-Before public launch: publish community rules, privacy notice, moderation/reporting process, account deletion path, content takedown process and transparent virtual-currency terms. Collect only the minimum personal data needed.
+Before public launch:
+- Review the current age, intended-use, acceptable-use, and privacy terms for every external provider. Do not bypass age or account requirements or misrepresent the project's purpose.
+- Confirm that the selected backend and worker providers permit this project's actual operating model. The current Supabase Terms describe a primarily business/professional service, and Cloudflare's current privacy materials state its services are not intended for people under 16. If the current arrangement is not permitted, select a compliant alternative before public account or AI launch.
+- Publish an adult-reviewed privacy notice, terms, and community rules; provide a private contact route, moderation/reporting, account deletion, and content takedown process.
+- Keep user-generated uploads disabled until file validation, malware controls, human moderation, and removal workflows have been tested.
+- Provide transparent virtual-currency terms only if a real economy is built; no purchases or cash-out should be advertised in the preview.
+- Collect only the minimum personal data needed and disclose each external provider that receives it.
