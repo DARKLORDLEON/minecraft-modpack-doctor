@@ -727,6 +727,62 @@ header{gap:22px}
 .account-avatar-art img,.account-profile-avatar img,.account-open-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .account-avatar-art{overflow:hidden}
 .account-avatar-grid{content-visibility:auto;contain-intrinsic-size:1px 220px}
+
+/* Emerald wallet and daily reward menu */
+.emerald-wallet-open{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 11px;border:1px solid rgba(64,238,142,.38);border-radius:12px;background:linear-gradient(145deg,rgba(16,81,51,.42),rgba(8,39,33,.76));color:#b9ffd4;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:inset 0 1px rgba(255,255,255,.06),0 0 22px rgba(15,220,115,.07);cursor:pointer}
+.emerald-wallet-open img{width:25px;height:25px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(40,255,135,.35))}
+.emerald-wallet-open:hover{border-color:#67f5a7;background:linear-gradient(145deg,rgba(24,115,69,.62),rgba(8,48,36,.9));transform:translateY(-1px)}
+.emerald-wallet-open #emeraldTopBalance{color:#f0fff6;font-size:13px;font-variant-numeric:tabular-nums}
+.emerald-wallet-open #emeraldTopCurrency{color:#8feeb6;font-size:10px}
+.emerald-wallet-dialog{width:min(620px,calc(100% - 24px));max-width:620px;max-height:min(90vh,850px);padding:0;border:1px solid rgba(78,235,147,.35);border-radius:23px;background:#0b1b19;color:#effff5;box-shadow:0 32px 100px rgba(0,0,0,.78);overflow:auto}
+.emerald-wallet-dialog::backdrop{background:rgba(1,8,7,.82);backdrop-filter:blur(5px)}
+.emerald-wallet-shell{position:relative;padding:clamp(17px,4vw,27px);background:radial-gradient(ellipse at 92% 0%,rgba(28,178,91,.16),transparent 38%),linear-gradient(150deg,#10251e,#0b1919 62%,#101a20)}
+.emerald-wallet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px}
+.emerald-kicker{color:#72e9a6;font:900 9px ui-monospace,monospace;letter-spacing:1.7px}
+.emerald-wallet-top h2{margin:7px 0 5px;color:#f1fff6;font-size:25px;letter-spacing:-.7px}
+.emerald-wallet-top p{margin:0;color:#9ab8aa;font-size:11px;line-height:1.6}
+.emerald-close{display:grid;place-items:center;width:36px;height:36px;min-width:36px;padding:0;border:1px solid rgba(140,214,173,.24);border-radius:11px;background:#173027;color:#d7f8e2;font-size:23px;cursor:pointer}
+.emerald-balance-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:147px;padding:22px 25px;border:1px solid rgba(80,240,150,.38);border-radius:18px;background:linear-gradient(112deg,rgba(13,83,48,.94),rgba(9,46,38,.94) 55%,rgba(10,36,35,.94));overflow:hidden;box-shadow:inset 0 1px rgba(255,255,255,.1),0 15px 40px rgba(5,151,76,.1)}
+.emerald-balance-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(139,255,184,.08) 50%,transparent 78%);pointer-events:none}
+.emerald-balance-copy{position:relative;z-index:1;display:grid;gap:7px}
+.emerald-balance-copy>span{color:#a7e8c0;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.emerald-balance-copy>div{display:flex;align-items:baseline;gap:9px}
+.emerald-balance-copy strong{color:#f3fff7;font-size:clamp(36px,8vw,52px);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 20px rgba(72,255,145,.2)}
+.emerald-balance-copy>div span{color:#8df2b4;font-size:12px;font-weight:850}
+.emerald-balance-copy small{max-width:340px;color:#a8cbb7;font-size:10px;line-height:1.55}
+.emerald-balance-gem{position:relative;z-index:1;width:clamp(76px,18vw,112px);height:auto;filter:drop-shadow(0 0 18px rgba(44,255,132,.44));animation:emeraldFloat 4s ease-in-out infinite}
+.emerald-balance-glow{position:absolute;width:170px;height:130px;right:0;top:8px;border-radius:50%;background:rgba(27,246,122,.14);filter:blur(34px)}
+@keyframes emeraldFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.emerald-daily-card{display:grid;grid-template-columns:minmax(130px,.85fr) minmax(0,1.15fr);align-items:center;gap:14px;margin-top:15px;padding:14px;border:1px solid rgba(91,225,143,.2);border-radius:17px;background:linear-gradient(135deg,rgba(18,53,39,.9),rgba(12,32,31,.96))}
+.emerald-chest-art{display:block;width:100%;height:auto;max-height:150px;object-fit:contain;border-radius:11px}
+.emerald-daily-copy h3{margin:6px 0;color:#eafff1;font-size:17px;line-height:1.25}
+.emerald-daily-copy>p:not(.emerald-daily-status){margin:0 0 12px;color:#a5c5b1;font-size:10px;line-height:1.6}
+.emerald-daily-copy button,.emerald-signin button{min-height:40px;padding:10px 15px;border:1px solid rgba(196,255,213,.5);border-radius:10px;background:linear-gradient(100deg,#55e58c,#9cf6a9);color:#082718;font-size:11px;font-weight:950;box-shadow:0 6px 24px rgba(49,223,112,.19);cursor:pointer}
+.emerald-daily-copy button:disabled{opacity:.55;filter:saturate(.5);cursor:not-allowed;box-shadow:none}
+.emerald-daily-status{min-height:14px;margin:8px 0 0;color:#9fe5b8;font-size:9px;line-height:1.5}
+.emerald-activity-section{margin-top:19px}
+.emerald-activity-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.emerald-activity-heading h3{margin:5px 0 0;color:#e9fff0;font-size:16px}
+.emerald-history-tag{padding:5px 8px;border:1px solid rgba(116,201,151,.2);border-radius:999px;color:#8fc5a3;font:800 8px ui-monospace,monospace;letter-spacing:.8px}
+.emerald-activity-list{display:grid;gap:7px}
+.emerald-activity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid rgba(141,194,160,.13);border-radius:11px;background:rgba(255,255,255,.025)}
+.emerald-activity-main{display:grid;gap:3px;min-width:0}
+.emerald-activity-main strong{color:#d9f4e2;font-size:10px}
+.emerald-activity-main small{color:#829d8c;font-size:9px}
+.emerald-activity-amount{flex:none;color:#7ef0a7;font-size:12px;font-weight:950;font-variant-numeric:tabular-nums}
+.emerald-activity-amount.negative{color:#ffb4a9}
+.emerald-activity-empty{margin:0;padding:13px;border:1px dashed rgba(141,194,160,.22);border-radius:10px;color:#8ca99a;font-size:10px;line-height:1.6}
+.emerald-signin{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding:12px;border:1px solid rgba(108,221,149,.22);border-radius:12px;background:rgba(65,162,99,.08)}
+.emerald-signin[hidden]{display:none}
+.emerald-signin p{margin:0;color:#b3cdbb;font-size:10px;line-height:1.5}
+.emerald-footnote{margin:14px 0 0;color:#779387;font-size:9px;line-height:1.55}
+.creator-wallet-number{display:flex;align-items:center;gap:9px}
+.creator-wallet-number img{filter:drop-shadow(0 0 10px rgba(43,255,132,.25))}
+.creator-wallet-number span{color:#91c7ac;font-size:12px;font-weight:900}
+@media(max-width:760px){.site-nav{flex-wrap:wrap}.emerald-wallet-open{min-height:38px}}
+@media(max-width:520px){.site-nav{align-items:stretch;flex-direction:column}.emerald-wallet-open,.account-open{justify-content:center;width:100%}.emerald-daily-card{grid-template-columns:1fr}.emerald-chest-art{max-height:125px}.emerald-daily-copy h3{font-size:15px}.emerald-wallet-top h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.emerald-balance-gem{animation:none}}
+
 </style>
 </head>
 <body>
@@ -744,6 +800,9 @@ header{gap:22px}
   <a class="nav-link" href="#page-scanner" data-tab="scanner"><span class="nav-glyph" aria-hidden="true">▦</span><span id="navScanner">Scanner</span></a>
   <a class="nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="nav-glyph" aria-hidden="true">⚒</span><span id="navDoctor">Doctor</span></a>
  </div>
+ <button type="button" class="emerald-wallet-open" id="emeraldWalletOpen" aria-haspopup="dialog" aria-controls="emeraldWalletDialog">
+  <img src="assets/emerald.svg" alt="" width="25" height="25"><span id="emeraldTopBalance">0</span><span id="emeraldTopCurrency">Emeralds</span>
+ </button>
  <button type="button" class="account-open" id="accountOpen" aria-haspopup="dialog" aria-controls="accountDialog"><span class="account-open-avatar" aria-hidden="true">🧑‍🚀</span><span id="accountOpenLabel">Sign in</span></button>
  <select id="language" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select>
 </nav>
@@ -912,11 +971,12 @@ header{gap:22px}
   <p class="creator-submit-note" id="creatorSubmitNote">This is a private local draft, not a public submission. Do not enter passwords, private contact details or personal information.</p>
  </div>
  <section class="creator-live-panel creator-wallet-panel" aria-labelledby="creatorWalletTitle">
-  <div class="creator-live-heading"><span class="section-kicker" id="creatorWalletKicker">PLAYER WALLET</span><h3 id="creatorWalletTitle">Dark Coins</h3><p id="creatorWalletIntro">Earn free coins each day and use them for eligible community projects in a future update.</p></div>
+  <div class="creator-live-heading"><span class="section-kicker" id="creatorWalletKicker">PLAYER WALLET</span><h3 id="creatorWalletTitle">Emerald Wallet</h3><p id="creatorWalletIntro">Collect Emeralds from daily rewards and community contributions.</p></div>
   <div class="creator-wallet-content">
-   <div class="creator-wallet-number"><strong id="creatorWalletBalance">0</strong><span>DC</span></div>
-   <div class="creator-wallet-meta"><span><b id="creatorWalletXp">0</b> XP</span><span id="creatorWalletUserState">Sign in to use your wallet.</span></div><p class="creator-wallet-disclaimer" id="creatorWalletDisclaimer">Dark Coins are in-site points, not cash. Coin purchases and paid downloads are not enabled yet.</p>
-   <div class="creator-wallet-actions><button type="button" id="creatorDailyReward">Claim daily +10 DC</button><span id="creatorWalletStatus" role="status" aria-live="polite"></span></div>
+   <div class="creator-wallet-number"><img src="assets/emerald.svg" alt="" width="42" height="42"><strong id="creatorWalletBalance">0</strong><span id="creatorWalletUnit">Emeralds</span></div>
+   <div class="creator-wallet-meta"><span><b id="creatorWalletXp">0</b> XP</span><span id="creatorWalletUserState">Sign in to use your wallet.</span></div>
+   <p class="creator-wallet-disclaimer" id="creatorWalletDisclaimer">Emeralds are in-site points, not cash. Purchases and paid downloads are not enabled yet.</p>
+   <div class="creator-wallet-actions"><button type="button" id="creatorDailyReward">Open Emerald wallet</button><span id="creatorWalletStatus" role="status" aria-live="polite"></span></div>
   </div>
  </section>
  <section class="creator-live-panel creator-projects-panel" aria-labelledby="creatorCommunityTitle">
@@ -1073,6 +1133,39 @@ header{gap:22px}
    </form>
    <div class="account-profile-actions"><button type="button" class="secondary account-delete-request" id="accountDeleteRequest">Request account deletion</button><button type="button" class="secondary" id="accountSignOut">Sign out</button></div><p class="account-note" id="accountProfileNote">Your email remains private.</p>
   </section>
+ </div>
+</dialog>
+
+<dialog id="emeraldWalletDialog" class="emerald-wallet-dialog" aria-labelledby="emeraldDialogTitle">
+ <div class="emerald-wallet-shell">
+  <div class="emerald-wallet-top">
+   <div><span class="emerald-kicker" id="emeraldDialogKicker">PLAYER TREASURY</span><h2 id="emeraldDialogTitle">Emerald Wallet</h2><p id="emeraldDialogIntro">Your rewards, balance and recent activity in one place.</p></div>
+   <button type="button" class="emerald-close" id="emeraldWalletClose" aria-label="Close wallet">×</button>
+  </div>
+  <section class="emerald-balance-card">
+   <div class="emerald-balance-copy"><span id="emeraldBalanceLabel">YOUR BALANCE</span><div><strong id="emeraldWalletBalance">0</strong><span id="emeraldWalletUnit">Emeralds</span></div><small id="emeraldWalletLevel">Earn Emeralds by checking in and contributing to the community.</small></div>
+   <img class="emerald-balance-gem" src="assets/emerald.svg" alt="Emerald crystal" width="112" height="112">
+   <span class="emerald-balance-glow" aria-hidden="true"></span>
+  </section>
+  <section class="emerald-daily-card" aria-labelledby="emeraldDailyTitle">
+   <img class="emerald-chest-art" src="assets/emerald-reward-chest.svg" alt="Treasure chest filled with Emeralds" width="250" height="120">
+   <div class="emerald-daily-copy">
+    <span class="emerald-kicker" id="emeraldDailyKicker">DAILY REWARD</span>
+    <h3 id="emeraldDailyTitle">A little Emerald every day</h3>
+    <p id="emeraldDailyBody">Claim 10 Emeralds once per UTC day. Your reward refreshes at midnight UTC.</p>
+    <button type="button" id="emeraldClaimDaily">Claim +10 Emeralds</button>
+    <p class="emerald-daily-status" id="emeraldDailyStatus" role="status" aria-live="polite">Sign in to claim your daily reward.</p>
+   </div>
+  </section>
+  <section class="emerald-activity-section" aria-labelledby="emeraldActivityTitle">
+   <div class="emerald-activity-heading"><div><span class="emerald-kicker" id="emeraldActivityKicker">YOUR TREASURE TRAIL</span><h3 id="emeraldActivityTitle">Recent activity</h3></div><span class="emerald-history-tag" id="emeraldHistoryTag">LATEST 6</span></div>
+   <div class="emerald-activity-list" id="emeraldActivityList"><p class="emerald-activity-empty" id="emeraldActivityEmpty">Sign in to view your Emerald history.</p></div>
+  </section>
+  <div class="emerald-signin" id="emeraldWalletSignIn" hidden>
+   <p id="emeraldSignInBody">Sign in to see your balance and collect daily rewards.</p>
+   <button type="button" id="emeraldSignInButton">Sign in to your account</button>
+  </div>
+  <p class="emerald-footnote" id="emeraldFootnote">Emeralds are virtual points for this website only. They have no cash value and cannot be withdrawn.</p>
  </div>
 </dialog>
 
@@ -2384,7 +2477,100 @@ $("creatorProjectForm").addEventListener("reset",()=>{
 });
 renderCreatorDrafts();
 
-/* Live community hub and Dark Coins wallet */
+
+/* Emerald wallet language labels */
+Object.assign(tabTranslations.en,{
+ creatorWalletSignIn:"Sign in to view your Emeralds and collect the daily reward.",creatorWalletReady:"Your Emerald wallet is ready.",
+ creatorWalletKicker:"PLAYER WALLET",creatorWalletTitle:"Emerald Wallet",creatorWalletIntro:"Collect Emeralds from daily rewards and community contributions.",
+ creatorWalletDisclaimer:"Emeralds are in-site points, not cash. Purchases and paid downloads are not enabled yet.",creatorWalletUnit:"Emeralds",creatorDailyReward:"Open Emerald wallet",
+ emeraldTopCurrency:"Emeralds",emeraldDialogKicker:"PLAYER TREASURY",emeraldDialogTitle:"Emerald Wallet",emeraldDialogIntro:"Your rewards, balance and recent activity in one place.",
+ emeraldBalanceLabel:"YOUR BALANCE",emeraldWalletLevel:"Earn Emeralds by checking in and contributing to the community.",
+ emeraldDailyKicker:"DAILY REWARD",emeraldDailyTitle:"A little Emerald every day",emeraldDailyBody:"Claim 10 Emeralds once per UTC day. Your reward refreshes at midnight UTC.",
+ emeraldClaimDaily:"Claim +10 Emeralds",emeraldActivityKicker:"YOUR TREASURE TRAIL",emeraldActivityTitle:"Recent activity",emeraldHistoryTag:"LATEST 6",
+ emeraldDailyReady:"Your +10 Emerald reward is ready to claim.",emeraldAlreadyClaimed:"Today's reward has already been claimed. Come back after 00:00 UTC.",
+ emeraldRewardSuccess:"You collected 10 Emeralds. Nice!",emeraldRewardError:"The daily reward could not be claimed. Please try again.",
+ emeraldWalletLoading:"Loading your Emerald wallet…",emeraldWalletSignInTitle:"Your treasury is waiting",emeraldSignInBody:"Sign in to see your balance, review your activity and collect daily rewards.",
+ emeraldSignInButton:"Sign in to your account",emeraldFootnote:"Emeralds are virtual points for this website only. They have no cash value and cannot be withdrawn.",
+ emeraldHistoryEmpty:"No Emerald activity yet. Claim your first daily reward!",emeraldActivityDaily:"Daily reward",emeraldActivityCreator:"Creator reward",
+ emeraldActivityPurchase:"Project purchase",emeraldActivityRefund:"Purchase refund",emeraldActivityAdjustment:"Balance adjustment",emeraldNoSession:"Sign in to use your Emerald wallet."
+});
+Object.assign(tabTranslations.tr,{
+ creatorWalletSignIn:"Zümrütlerini görmek ve günlük ödülünü almak için giriş yap.",creatorWalletReady:"Zümrüt cüzdanın hazır.",
+ creatorWalletKicker:"OYUNCU CÜZDANI",creatorWalletTitle:"Zümrüt Cüzdanı",creatorWalletIntro:"Günlük ödüller ve topluluk katkılarıyla Zümrüt biriktir.",
+ creatorWalletDisclaimer:"Zümrütler site içi puanlardır, gerçek para değildir. Satın alma ve ücretli indirme henüz açık değil.",creatorWalletUnit:"Zümrüt",creatorDailyReward:"Zümrüt cüzdanını aç",
+ emeraldTopCurrency:"Zümrüt",emeraldDialogKicker:"OYUNCU HAZİNESİ",emeraldDialogTitle:"Zümrüt Cüzdanı",emeraldDialogIntro:"Ödüllerin, bakiyen ve son hareketlerin tek yerde.",
+ emeraldBalanceLabel:"TOPLAM BAKİYEN",emeraldWalletLevel:"Her gün giriş yaparak ve topluluğa katkıda bulunarak Zümrüt kazan.",
+ emeraldDailyKicker:"GÜNLÜK ÖDÜL",emeraldDailyTitle:"Her gün biraz daha Zümrüt",emeraldDailyBody:"UTC takvim gününde bir kez 10 Zümrüt al. Ödül gece 00.00 UTC'de yenilenir.",
+ emeraldClaimDaily:"+10 Zümrüt al",emeraldActivityKicker:"HAZİNE GEÇMİŞİN",emeraldActivityTitle:"Son hareketler",emeraldHistoryTag:"SON 6",
+ emeraldDailyReady:"+10 Zümrüt günlük ödülün seni bekliyor.",emeraldAlreadyClaimed:"Bugünün ödülünü zaten aldın. 00.00 UTC sonrasında tekrar gel.",
+ emeraldRewardSuccess:"10 Zümrüt kazandın. Güzel!",emeraldRewardError:"Günlük ödül alınamadı. Tekrar dene.",
+ emeraldWalletLoading:"Zümrüt cüzdanın yükleniyor…",emeraldWalletSignInTitle:"Hazinen seni bekliyor",emeraldSignInBody:"Bakiyeni görmek, hareketlerini incelemek ve günlük ödülünü almak için giriş yap.",
+ emeraldSignInButton:"Hesabıma giriş yap",emeraldFootnote:"Zümrütler yalnızca bu site içinde kullanılan sanal puanlardır. Gerçek para değeri yoktur ve çekilemez.",
+ emeraldHistoryEmpty:"Henüz Zümrüt hareketin yok. İlk günlük ödülünü al!",emeraldActivityDaily:"Günlük ödül",emeraldActivityCreator:"Üretici ödülü",
+ emeraldActivityPurchase:"Proje satın alma",emeraldActivityRefund:"Satın alma iadesi",emeraldActivityAdjustment:"Bakiye düzenlemesi",emeraldNoSession:"Zümrüt cüzdanını kullanmak için giriş yap."
+});
+Object.assign(tabTranslations.de,{
+ creatorWalletSignIn:"Melde dich an, um deine Smaragde und die tägliche Belohnung zu sehen.",creatorWalletReady:"Dein Smaragd-Wallet ist bereit.",
+ creatorWalletKicker:"SPIELER-WALLET",creatorWalletTitle:"Smaragd-Wallet",creatorWalletIntro:"Sammle Smaragde durch tägliche Belohnungen und Community-Beiträge.",
+ creatorWalletDisclaimer:"Smaragde sind Punkte innerhalb der Website, kein Geld. Käufe und kostenpflichtige Downloads sind nicht aktiviert.",creatorWalletUnit:"Smaragde",creatorDailyReward:"Smaragd-Wallet öffnen",
+ emeraldTopCurrency:"Smaragde",emeraldDialogKicker:"SPIELERSCHATZ",emeraldDialogTitle:"Smaragd-Wallet",emeraldDialogIntro:"Belohnungen, Kontostand und letzte Aktivitäten an einem Ort.",
+ emeraldBalanceLabel:"DEIN KONTOSTAND",emeraldWalletLevel:"Sammle Smaragde durch tägliche Besuche und Community-Beiträge.",emeraldDailyKicker:"TÄGLICHE BELOHNUNG",
+ emeraldDailyTitle:"Jeden Tag ein paar Smaragde",emeraldDailyBody:"Hole dir einmal pro UTC-Kalendertag 10 Smaragde. Um 00:00 UTC wird die Belohnung erneuert.",
+ emeraldClaimDaily:"+10 Smaragde abholen",emeraldActivityKicker:"DEINE SCHATZSPUR",emeraldActivityTitle:"Letzte Aktivitäten",emeraldHistoryTag:"LETZTE 6",
+ emeraldDailyReady:"Deine tägliche Belohnung von +10 Smaragden wartet.",emeraldAlreadyClaimed:"Die heutige Belohnung wurde bereits abgeholt. Komm nach 00:00 UTC wieder.",
+ emeraldRewardSuccess:"Du hast 10 Smaragde erhalten!",emeraldRewardError:"Die tägliche Belohnung konnte nicht abgeholt werden.",emeraldWalletLoading:"Smaragd-Wallet wird geladen…",
+ emeraldWalletSignInTitle:"Dein Schatz wartet",emeraldSignInBody:"Melde dich an, um dein Guthaben und deine Aktivitäten zu sehen und tägliche Belohnungen abzuholen.",
+ emeraldSignInButton:"Anmelden",emeraldFootnote:"Smaragde sind virtuelle Punkte nur für diese Website. Sie haben keinen Geldwert und können nicht ausgezahlt.",
+ emeraldHistoryEmpty:"Noch keine Aktivitäten. Hole dir deine erste tägliche Belohnung!",emeraldActivityDaily:"Tägliche Belohnung",emeraldActivityCreator:"Creator-Belohnung",
+ emeraldActivityPurchase:"Projektkauf",emeraldActivityRefund:"Kaufrückerstattung",emeraldActivityAdjustment:"Kontostandsanpassung",emeraldNoSession:"Melde dich an, um dein Smaragd-Wallet zu nutzen."
+});
+Object.assign(tabTranslations.fr,{
+ creatorWalletSignIn:"Connectez-vous pour voir vos émeraudes et récupérer la récompense quotidienne.",creatorWalletReady:"Votre portefeuille d’émeraudes est prêt.",
+ creatorWalletKicker:"PORTEFEUILLE JOUEUR",creatorWalletTitle:"Portefeuille d’émeraudes",creatorWalletIntro:"Gagnez des émeraudes grâce aux récompenses quotidiennes et à la communauté.",
+ creatorWalletDisclaimer:"Les émeraudes sont des points du site, pas de l’argent. Les achats et téléchargements payants ne sont pas activés.",creatorWalletUnit:"Émeraudes",creatorDailyReward:"Ouvrir le portefeuille",
+ emeraldTopCurrency:"Émeraudes",emeraldDialogKicker:"TRÉSOR DU JOUEUR",emeraldDialogTitle:"Portefeuille d’émeraudes",emeraldDialogIntro:"Vos récompenses, votre solde et vos activités récentes au même endroit.",
+ emeraldBalanceLabel:"VOTRE SOLDE",emeraldWalletLevel:"Gagnez des émeraudes en revenant chaque jour et en contribuant à la communauté.",emeraldDailyKicker:"RÉCOMPENSE QUOTIDIENNE",
+ emeraldDailyTitle:"Quelques émeraudes chaque jour",emeraldDailyBody:"Récupérez 10 émeraudes une fois par jour UTC. La récompense revient à 00:00 UTC.",
+ emeraldClaimDaily:"Récupérer +10 émeraudes",emeraldActivityKicker:"VOTRE HISTORIQUE",emeraldActivityTitle:"Activité récente",emeraldHistoryTag:"6 DERNIÈRES",
+ emeraldDailyReady:"Votre récompense quotidienne de +10 émeraudes vous attend.",emeraldAlreadyClaimed:"La récompense du jour a déjà été récupérée. Revenez après 00:00 UTC.",
+ emeraldRewardSuccess:"Vous avez gagné 10 émeraudes !",emeraldRewardError:"Impossible de récupérer la récompense quotidienne.",emeraldWalletLoading:"Chargement du portefeuille…",
+ emeraldWalletSignInTitle:"Votre trésor vous attend",emeraldSignInBody:"Connectez-vous pour voir votre solde, vos activités et récupérer vos récompenses.",
+ emeraldSignInButton:"Se connecter",emeraldFootnote:"Les émeraudes sont des points virtuels réservés à ce site. Elles n’ont aucune valeur monétaire et ne sont pas retirables.",
+ emeraldHistoryEmpty:"Aucune activité. Récupérez votre première récompense quotidienne !",emeraldActivityDaily:"Récompense quotidienne",emeraldActivityCreator:"Récompense créateur",
+ emeraldActivityPurchase:"Achat de projet",emeraldActivityRefund:"Remboursement",emeraldActivityAdjustment:"Ajustement du solde",emeraldNoSession:"Connectez-vous pour utiliser votre portefeuille."
+});
+Object.assign(tabTranslations.es,{
+ creatorWalletSignIn:"Inicia sesión para ver tus esmeraldas y reclamar la recompensa diaria.",creatorWalletReady:"Tu cartera de esmeraldas está lista.",
+ creatorWalletKicker:"CARTERA DEL JUGADOR",creatorWalletTitle:"Cartera de esmeraldas",creatorWalletIntro:"Consigue esmeraldas con recompensas diarias y aportaciones a la comunidad.",
+ creatorWalletDisclaimer:"Las esmeraldas son puntos del sitio, no dinero. Las compras y descargas de pago no están activadas.",creatorWalletUnit:"Esmeraldas",creatorDailyReward:"Abrir cartera",
+ emeraldTopCurrency:"Esmeraldas",emeraldDialogKicker:"TESORO DEL JUGADOR",emeraldDialogTitle:"Cartera de esmeraldas",emeraldDialogIntro:"Tus recompensas, saldo y actividad reciente en un solo lugar.",
+ emeraldBalanceLabel:"TU SALDO",emeraldWalletLevel:"Consigue esmeraldas al volver cada día y contribuir a la comunidad.",emeraldDailyKicker:"RECOMPENSA DIARIA",
+ emeraldDailyTitle:"Unas esmeraldas cada día",emeraldDailyBody:"Reclama 10 esmeraldas una vez por día UTC. La recompensa se renueva a las 00:00 UTC.",
+ emeraldClaimDaily:"Reclamar +10 esmeraldas",emeraldActivityKicker:"TU HISTORIAL",emeraldActivityTitle:"Actividad reciente",emeraldHistoryTag:"ÚLTIMAS 6",
+ emeraldDailyReady:"Tu recompensa diaria de +10 esmeraldas está lista.",emeraldAlreadyClaimed:"Ya reclamaste la recompensa de hoy. Vuelve después de las 00:00 UTC.",
+ emeraldRewardSuccess:"¡Has ganado 10 esmeraldas!",emeraldRewardError:"No se pudo reclamar la recompensa diaria.",emeraldWalletLoading:"Cargando cartera…",
+ emeraldWalletSignInTitle:"Tu tesoro te espera",emeraldSignInBody:"Inicia sesión para ver tu saldo, actividad y reclamar recompensas diarias.",
+ emeraldSignInButton:"Iniciar sesión",emeraldFootnote:"Las esmeraldas son puntos virtuales de este sitio. No tienen valor monetario ni se pueden retirar.",
+ emeraldHistoryEmpty:"Aún no hay actividad. ¡Reclama tu primera recompensa diaria!",emeraldActivityDaily:"Recompensa diaria",emeraldActivityCreator:"Recompensa de creador",
+ emeraldActivityPurchase:"Compra de proyecto",emeraldActivityRefund:"Reembolso",emeraldActivityAdjustment:"Ajuste de saldo",emeraldNoSession:"Inicia sesión para usar tu cartera."
+});
+Object.assign(tabTranslations.ru,{
+ creatorWalletSignIn:"Войдите, чтобы увидеть изумруды и получить ежедневную награду.",creatorWalletReady:"Ваш кошелёк изумрудов готов.",
+ creatorWalletKicker:"КОШЕЛЁК ИГРОКА",creatorWalletTitle:"Кошелёк изумрудов",creatorWalletIntro:"Получайте изумруды за ежедневные награды и вклад в сообщество.",
+ creatorWalletDisclaimer:"Изумруды — это баллы сайта, а не деньги. Покупки и платные загрузки пока недоступны.",creatorWalletUnit:"Изумруды",creatorDailyReward:"Открыть кошелёк",
+ emeraldTopCurrency:"Изумруды",emeraldDialogKicker:"СОКРОВИЩНИЦА ИГРОКА",emeraldDialogTitle:"Кошелёк изумрудов",emeraldDialogIntro:"Награды, баланс и последние действия в одном месте.",
+ emeraldBalanceLabel:"ВАШ БАЛАНС",emeraldWalletLevel:"Получайте изумруды за ежедневные посещения и вклад в сообщество.",emeraldDailyKicker:"ЕЖЕДНЕВНАЯ НАГРАДА",
+ emeraldDailyTitle:"Немного изумрудов каждый день",emeraldDailyBody:"Получайте 10 изумрудов один раз за день UTC. Награда обновляется в 00:00 UTC.",
+ emeraldClaimDaily:"Получить +10 изумрудов",emeraldActivityKicker:"ИСТОРИЯ СОКРОВИЩ",emeraldActivityTitle:"Недавние действия",emeraldHistoryTag:"ПОСЛЕДНИЕ 6",
+ emeraldDailyReady:"Ваша ежедневная награда +10 изумрудов ждёт вас.",emeraldAlreadyClaimed:"Сегодняшняя награда уже получена. Возвращайтесь после 00:00 UTC.",
+ emeraldRewardSuccess:"Вы получили 10 изумрудов!",emeraldRewardError:"Не удалось получить ежедневную награду.",emeraldWalletLoading:"Загрузка кошелька…",
+ emeraldWalletSignInTitle:"Ваши сокровища ждут",emeraldSignInBody:"Войдите, чтобы увидеть баланс, историю и получать ежедневные награды.",
+ emeraldSignInButton:"Войти",emeraldFootnote:"Изумруды — виртуальные баллы только для этого сайта. У них нет денежной стоимости, их нельзя вывести.",
+ emeraldHistoryEmpty:"Пока нет действий. Получите первую ежедневную награду!",emeraldActivityDaily:"Ежедневная награда",emeraldActivityCreator:"Награда автора",
+ emeraldActivityPurchase:"Покупка проекта",emeraldActivityRefund:"Возврат покупки",emeraldActivityAdjustment:"Корректировка баланса",emeraldNoSession:"Войдите, чтобы использовать кошелёк."
+});
+
+/* Live community hub and Emerald wallet */
 let creatorCommunityPromise=null;
 let creatorPublicProjects=[];
 let creatorMyCloudProjects=[];
@@ -2466,28 +2652,88 @@ function editCreatorCloudProject(project){
 function creatorStatusLabel(status){
  return status==="pending"?creatorUi("creatorReviewPending"):status==="rejected"?creatorUi("creatorStatusRejected"):creatorUi("creatorStatusDraft");
 }
+function emeraldActivityLabel(reason){
+ const keys={daily_reward:"emeraldActivityDaily",creator_reward:"emeraldActivityCreator",project_purchase:"emeraldActivityPurchase",purchase_refund:"emeraldActivityRefund",admin_adjustment:"emeraldActivityAdjustment"};
+ return creatorUi(keys[reason]||"emeraldActivityAdjustment");
+}
+function renderEmeraldActivity(rows){
+ const list=$("emeraldActivityList");list.replaceChildren();
+ if(!rows?.length){list.append(creatorTextNode("p","emerald-activity-empty",creatorUi("emeraldHistoryEmpty")));return;}
+ rows.forEach(row=>{
+  const item=creatorTextNode("div","emerald-activity-row","");
+  const main=creatorTextNode("div","emerald-activity-main","");
+  main.append(creatorTextNode("strong","",emeraldActivityLabel(row.reason)));
+  const date=new Date(row.created_at);
+  main.append(creatorTextNode("small","",Number.isNaN(date.getTime())?"":date.toLocaleString()));
+  const amount=Number(row.amount_delta)||0;
+  const amountNode=creatorTextNode("span","emerald-activity-amount"+(amount<0?" negative":""),(amount>0?"+":"")+String(amount)+" ✦");
+  item.append(main,amountNode);list.append(item);
+ });
+}
 async function loadCreatorWallet(){
  const balance=$("creatorWalletBalance"),xp=$("creatorWalletXp"),state=$("creatorWalletUserState");
- if(!user||!db){balance.textContent="0";xp.textContent="0";state.textContent=creatorUi("creatorWalletSignIn");$("creatorDailyReward").disabled=true;return;}
- state.textContent=creatorUi("creatorWalletLoading");$("creatorDailyReward").disabled=true;
- const [wallet,xpRows]=await Promise.all([
+ const topBalance=$("emeraldTopBalance"),modalBalance=$("emeraldWalletBalance");
+ const claim=$("emeraldClaimDaily"),signInPanel=$("emeraldWalletSignIn");
+ if(!user||!db){
+  [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent="0";});
+  if(xp)xp.textContent="0";
+  if(state)state.textContent=creatorUi("creatorWalletSignIn");
+  if(claim)claim.disabled=true;
+  if(signInPanel)signInPanel.hidden=false;
+  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
+  if($("emeraldTopCurrency"))$("emeraldTopCurrency").textContent=creatorUi("emeraldTopCurrency");
+  if($("emeraldWalletUnit"))$("emeraldWalletUnit").textContent=creatorUi("creatorWalletUnit");
+  if($("creatorWalletUnit"))$("creatorWalletUnit").textContent=creatorUi("creatorWalletUnit");
+  renderEmeraldActivity([]);
+  return;
+ }
+ if(state)state.textContent=creatorUi("emeraldWalletLoading");
+ if(claim)claim.disabled=true;
+ const now=new Date();
+ const utcStart=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())).toISOString();
+ const [wallet,xpRows,history,claimed]=await Promise.all([
   db.rpc("get_wallet_balance"),
-  db.from("creator_xp_ledger").select("xp_delta").eq("user_id",user.id)
+  db.from("creator_xp_ledger").select("xp_delta").eq("user_id",user.id),
+  db.from("wallet_ledger").select("amount_delta,reason,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(6),
+  db.from("wallet_ledger").select("id").eq("user_id",user.id).eq("reason","daily_reward").gte("created_at",utcStart).limit(1).maybeSingle()
  ]);
- if(wallet.error)throw wallet.error;if(xpRows.error)throw xpRows.error;
- balance.textContent=String(Number(wallet.data)||0);
- xp.textContent=String((xpRows.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0));
- state.textContent=creatorUi("creatorWalletReady");$("creatorDailyReward").disabled=false;
+ if(wallet.error)throw wallet.error;if(xpRows.error)throw xpRows.error;if(history.error)throw history.error;if(claimed.error)throw claimed.error;
+ const amount=String(Number(wallet.data)||0);
+ [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent=amount;});
+ if(xp)xp.textContent=String((xpRows.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0));
+ if(state)state.textContent=creatorUi("creatorWalletReady");
+ if($("emeraldTopCurrency"))$("emeraldTopCurrency").textContent=creatorUi("emeraldTopCurrency");
+ if($("emeraldWalletUnit"))$("emeraldWalletUnit").textContent=creatorUi("creatorWalletUnit");
+ if($("creatorWalletUnit"))$("creatorWalletUnit").textContent=creatorUi("creatorWalletUnit");
+ if(signInPanel)signInPanel.hidden=true;
+ const alreadyClaimed=!!claimed.data;
+ if(claim)claim.disabled=alreadyClaimed;
+ if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi(alreadyClaimed?"emeraldAlreadyClaimed":"emeraldDailyReady");
+ renderEmeraldActivity(history.data||[]);
 }
-async function claimCreatorDailyReward(){
- if(!user||!db){$("creatorWalletStatus").textContent=creatorUi("creatorWalletSignIn");return;}
- const button=$("creatorDailyReward");button.disabled=true;$("creatorWalletStatus").textContent=creatorUi("creatorWalletLoading");
+async function claimEmeraldDailyReward(){
+ if(!user||!db){$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");return;}
+ const button=$("emeraldClaimDaily");button.disabled=true;$("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
  try{
   const {data,error}=await db.rpc("claim_daily_reward");if(error)throw error;
-  $("creatorWalletStatus").textContent=Number(data)>0?creatorUi("creatorRewardClaimed"):creatorUi("creatorRewardAlready");
+  $("emeraldDailyStatus").textContent=Number(data)>0?creatorUi("emeraldRewardSuccess"):creatorUi("emeraldAlreadyClaimed");
   await loadCreatorWallet();
- }catch(error){$("creatorWalletStatus").textContent=creatorUi("creatorRewardError");}
- finally{button.disabled=!user;}
+ }catch(error){$("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError");button.disabled=false;}
+}
+async function openEmeraldWallet(){
+ const dialog=$("emeraldWalletDialog");
+ if(!dialog.open)dialog.showModal();
+ $("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
+ try{
+  await ensureSupabaseClient();
+  const session=await db.auth.getSession();if(session.error)throw session.error;
+  if(session.data?.session?.user&&user?.id!==session.data.session.user.id)await refresh(session.data.session.user);
+  else if(!session.data?.session?.user&&user)await refresh(null);
+  await loadCreatorWallet();
+ }catch(error){
+  $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError");
+  $("emeraldWalletSignIn").hidden=false;
+ }
 }
 function renderCreatorPublicProjects(){
  const feed=$("creatorProjectFeed");feed.replaceChildren();
@@ -2637,7 +2883,12 @@ $("creatorSubmitCloudProject").addEventListener("click",async()=>{
  }catch(error){setCreatorStatus("",creatorUi("creatorSubmitError"));}
  finally{button.disabled=false;}
 });
-$("creatorDailyReward").addEventListener("click",()=>void claimCreatorDailyReward());
+$("creatorDailyReward").addEventListener("click",()=>void openEmeraldWallet());
+$("emeraldWalletOpen").addEventListener("click",()=>void openEmeraldWallet());
+$("emeraldWalletClose").addEventListener("click",()=>$("emeraldWalletDialog").close());
+$("emeraldClaimDaily").addEventListener("click",()=>void claimEmeraldDailyReward());
+$("emeraldSignInButton").addEventListener("click",()=>{$("emeraldWalletDialog").close();if(!$("accountDialog").open)$("accountDialog").showModal();});
+$("emeraldWalletDialog").addEventListener("click",event=>{if(event.target===$("emeraldWalletDialog"))$("emeraldWalletDialog").close();});
 $("creatorRefreshProjects").addEventListener("click",()=>void openCreatorHub());
 $("creatorProjectSearch").addEventListener("input",event=>{creatorProjectSearchQuery=event.target.value.trim().toLowerCase();renderCreatorPublicProjects();});
 window.addEventListener("load",()=>{if(location.hash==="#page-creators")void openCreatorHub();});
