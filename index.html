@@ -3327,6 +3327,7 @@ async function loadCreatorWallet(){
   if(signInPanel)signInPanel.hidden=false;
   if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
   if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=creatorUi("emeraldNoSession");
+  if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi("emeraldNoSession");
   renderEmeraldActivity([],true);
   return;
  }
@@ -3397,6 +3398,8 @@ async function claimEmeraldDailyReward(){
    $("homeDailyRewardStatus").textContent=creatorUi("emeraldNoSession");
    $("dashboardClaimButton").textContent=creatorUi("dashboardSignInClaim");
    $("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
+   if(homeBannerButton)homeBannerButton.disabled=false;
+   if(button)button.disabled=true;
    const accountDialog=$("accountDialog");
    $("accountAuthView").hidden=false;$("accountProfileView").hidden=true;
    if(!accountDialog.open)accountDialog.showModal();
