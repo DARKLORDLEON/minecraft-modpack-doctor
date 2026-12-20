@@ -6,7 +6,8 @@ An independent Minecraft troubleshooting and creator-tools project by **DARKLORD
 
 ## Current preview features
 
-- Original voxel-art player dashboard with a live profile panel, Emerald wallet, announcements, and quick-access cards.
+- Responsive player dashboard with a live profile panel, Emerald wallet, announcements, quick-access cards, and real Modrinth project listings.
+- Homepage landscape sourced from Pixabay; Minecraft Emerald item sprite sourced from Block Render.
 - Minecraft crash-log analysis and troubleshooting interface.
 - AI troubleshooting interface (the external Worker/provider setup still needs a provider-terms and operational review before public promotion).
 - Mod discovery through the Modrinth API.
