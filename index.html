@@ -1892,6 +1892,90 @@ html[data-theme="ender"] .home-xp-card{background:radial-gradient(ellipse at 88%
 .settings-theme-status{margin:4px 0 10px;color:#8e9bb5;font-size:8px;line-height:1.5}
 .side-menu-link[hidden],.side-new-tag[hidden],.topbar-notifications b[hidden],.side-notification-count[hidden]{display:none!important}
 
+
+/* Final shell layout: one navigation system on the left, tools in the search bar. */
+.site-header{
+ position:fixed;z-index:80;top:0;left:0;right:auto;width:248px;height:84px;
+ padding:10px 14px;display:flex;align-items:center;justify-content:flex-start;gap:0;
+ background:linear-gradient(180deg,#101626,#0c1220);
+ border-right:1px solid rgba(143,159,202,.14);border-bottom:1px solid rgba(143,159,202,.14);
+ box-shadow:0 8px 25px rgba(0,0,0,.14);backdrop-filter:blur(15px)
+}
+.site-header .brand{display:flex;align-items:center;gap:11px;flex:1 1 100%;min-width:0;padding:0;text-decoration:none}
+.site-header .brand-mark-image{width:52px;height:52px;flex:none}
+.site-header .brand-copy strong,.site-header .brand-copy b{font-size:15px;line-height:1.02}
+.site-header .brand-copy small{font-size:8px;line-height:1.4}
+.site-header .site-top-nav{display:none!important}
+.app-sidebar{
+ position:fixed;z-index:60;top:84px;left:0;bottom:0;width:248px;height:calc(100vh - 84px);
+ display:flex;flex-direction:column;padding:18px 13px 12px;overflow-x:hidden;overflow-y:auto;
+ background:linear-gradient(180deg,#0d1322,#0a0f1b);border-right:1px solid rgba(143,159,202,.14)
+}
+.sidebar-label,.sidebar-group-label{padding:0 11px 8px;color:#68738e;font:850 7px ui-monospace,monospace;letter-spacing:1.8px}
+.sidebar-group-label{padding-top:11px;padding-bottom:6px}
+.side-account-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.side-menu-link{min-height:36px;padding:7px 10px;font:700 10px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;gap:10px}
+.side-menu-icon{width:20px;font-size:15px}
+.side-menu-icon svg{width:17px;height:17px;display:block;flex:none}
+.side-menu-link[aria-current=page]{box-shadow:inset 0 0 0 1px rgba(85,222,127,.08)}
+.side-menu-link .side-new-tag{margin-left:auto;padding:3px 6px;border-radius:999px;background:#7d50dc;color:#fff;font-size:7px;font-style:normal;font-weight:950}
+.sidebar-spacer{min-height:12px}
+.sidebar-premium-card{padding:11px 12px 10px}
+.sidebar-premium-card strong{font-size:10px}
+.sidebar-premium-card p{font-size:8px}
+.sidebar-premium-card button{min-height:31px;font-size:8px}
+.sidebar-social{padding:10px 5px 8px}
+.sidebar-player-card{padding:8px 5px}
+.sidebar-credit{padding:7px 5px 0;font-size:7px}
+.app-main{margin-left:248px;min-height:100vh;padding-top:84px;min-width:0}
+.topbar{position:sticky;top:84px;z-index:40;min-height:57px;padding:8px 20px}
+.topbar-notifications{display:flex;align-items:center;justify-content:center;flex:none;position:relative;width:36px;height:36px;min-width:36px;padding:0;line-height:1}
+.topbar-notifications svg{display:block;flex:none;width:19px;height:19px;overflow:visible;transform:none;vertical-align:middle}
+.topbar-notifications b{display:grid;place-items:center;right:-4px;top:-5px;width:17px;height:17px;line-height:17px;font-size:8px}
+.side-notification-count{line-height:20px}
+.settings-theme-status{padding:0 2px}
+.home-announcements,.home-projects-panel,.home-community-panel,.home-community-note,.home-wallet-card,.home-xp-card{transition:background .2s,border-color .2s}
+html[data-theme="light"] .home-wallet-card,html[data-theme="light"] .home-xp-card,html[data-theme="light"] .home-announcements,html[data-theme="light"] .home-projects-panel,html[data-theme="light"] .home-community-note{background:#fff!important;border-color:#d7deeb;color:#172033}
+html[data-theme="light"] .home-wallet-main strong,html[data-theme="light"] .home-xp-main strong,html[data-theme="light"] .home-announcements h2,html[data-theme="light"] .home-announcements b,html[data-theme="light"] .home-projects-panel h2,html[data-theme="light"] .home-project-copy b,html[data-theme="light"] .home-community-note b{color:#172033}
+html[data-theme="light"] .home-wallet-main span,html[data-theme="light"] .home-xp-caption,html[data-theme="light"] .home-announcements p,html[data-theme="light"] .home-project-copy p,html[data-theme="light"] .home-community-note p{color:#65728a}
+html[data-theme="light"] .home-xp-track{background:#e7eaf2}
+html[data-theme="light"] .home-xp-caption b{color:#8052cb}
+html[data-theme="light"] .home-secondary-action{background:#f0f3f9;border-color:#dbe1ed;color:#43506a}
+html[data-theme="light"] .home-news-item{border-color:#e4e8f0}
+html[data-theme="light"] .sidebar-group-label{color:#7b879d}
+html[data-theme="light"] .side-menu-link[aria-current=page]{background:#e1f5e8;color:#1f7443}
+html[data-theme="light"] .home-project-placeholder{background:#e6ebf3}
+html[data-theme="light"] .site-setting-row select,html[data-theme="light"] .settings-theme-status{color:#526078}
+html[data-theme="emerald"] .app-sidebar,html[data-theme="emerald"] .site-header{background:linear-gradient(180deg,#0a211b,#071711)}
+html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{background:linear-gradient(180deg,#17102d,#0e0a1b)}
+@media(max-width:1300px){
+ .site-header{width:224px;padding-left:11px;padding-right:10px}
+ .app-sidebar{width:224px}
+ .app-main{margin-left:224px}
+}
+@media(max-width:900px){
+ .site-header{position:relative;top:auto;left:auto;right:auto;width:100%;height:70px;min-height:70px;padding:8px 14px;border-right:0}
+ .site-header .brand{flex:1 1 auto;max-width:340px}
+ .site-header .brand-mark-image{width:46px;height:46px}
+ .app-sidebar{position:relative;top:auto;left:auto;right:auto;bottom:auto;width:100%;height:auto;max-height:none;min-height:0;padding:8px 10px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid rgba(143,159,202,.14)}
+ .sidebar-label,.sidebar-group-label,.sidebar-spacer,.sidebar-premium-card,.sidebar-social,.sidebar-player-card,.sidebar-credit{display:none}
+ .side-account-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;width:max-content;min-width:100%}
+ .side-menu-link{display:flex;flex:none;width:auto;min-width:max-content;min-height:35px;padding:7px 9px;font-size:9px;gap:6px}
+ .side-menu-link i{display:none}
+ .side-menu-link .side-new-tag{display:inline-flex}
+ .app-main{margin-left:0;padding-top:0}
+ .topbar{position:sticky;top:0;min-height:56px;padding:7px 11px}
+ main{padding:14px 12px 34px}
+}
+@media(max-width:520px){
+ .topbar{flex-wrap:wrap;gap:7px}
+ .topbar-search{order:2;flex:1 0 100%;max-width:none}
+ .topbar-actions{margin-left:auto}
+ .topbar-notifications{width:32px;height:32px;min-width:32px}
+ .app-sidebar{padding-left:7px;padding-right:7px}
+ .side-menu-link{min-height:33px;padding:6px 8px}
+}
+
 </style>
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
