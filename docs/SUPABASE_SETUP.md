@@ -32,6 +32,18 @@ This guide connects the existing GitHub Pages site to Supabase. The first milest
 
 Do not paste the SQL into the AI Assistant, project settings, or a terminal. Run it only in the SQL Editor.
 
+### Private profile photos and account-deletion requests
+
+A third migration is now included:
+
+`supabase/migrations/202612200003_private_avatars_and_deletion_requests.sql`
+
+This migration must run only after the first two migrations. It changes the `profile-avatars` bucket to private, removes the permanent public-read policy, restricts signed-link creation to the signed-in owner, adds an owner-only delete policy, and creates a private account-deletion request queue.
+
+**Migration 003 has not yet been confirmed as applied.** The frontend currently keeps custom photo uploads and the deletion-request button disabled. Do not enable either feature until the migration has succeeded and the storage policies have been checked. After verification, the frontend feature flags can be enabled in `index.html`.
+
+An account-deletion request is not an instant deletion. The authorised project operator must review the request, remove the user's stored avatar object if one exists, and then delete the Auth user in Supabase. Associated profile and deletion-request rows are removed through their database foreign-key rules. Do not expose a service-role key in the browser.
+
 ### Profile photo storage migration
 
 After the community foundation migration succeeds, run this second migration once:
@@ -106,27 +118,34 @@ The Project URL and Publishable key are configured in the public frontend. The p
 
 ## 7. Current implementation status
 
-**Configuration completed by the project owner**
-- Supabase Site URL and the GitHub Pages redirect URL have been configured.
-- Google OAuth client credentials have been entered in the Supabase provider settings. The full Google sign-in redirect/callback still needs an end-to-end test.
-- Both database migrations in this repository have been applied successfully.
-- Email verification has been tested by the project owner.
-- Custom profile-photo selection was fixed and reported working after the latest deployment.
+**Completed and reported by the project owner**
+- Supabase Site URL and GitHub Pages redirect URL have been configured.
+- Google OAuth client credentials have been entered into Supabase; the complete sign-in redirect/callback still needs an end-to-end test.
+- Migrations 001 and 002 were reported successful.
+- Email verification was tested.
+- The photo-selection URL shadowing bug and account-dialog performance issues were fixed in the frontend.
 
-**Frontend wired**
-- Email/password sign-up and sign-in, session persistence, Google OAuth button, profile editing, username validation, display name, bio, eight original voxel avatar presets, and custom profile-photo upload.
+**Current frontend features**
+- Email/password sign-up and sign-in, Google OAuth button, session persistence, profile editing, username validation, display name, bio, and eight original voxel avatar presets.
+- Custom photo upload code now uses temporary signed URLs, but the upload control remains disabled until migration 003 is applied and verified.
+- The account-deletion request button remains hidden until migration 003 is applied and verified.
 
-**Still needs end-to-end testing**
-- Sign-in, sign-out, session restoration after refresh, profile edits, avatar replacement, and Google OAuth callback in a fresh browser session.
-- Mobile layout, accessibility, and account error states.
+**Backend migration state**
+- Migration 003 is committed in the repository but is not confirmed as applied to the connected Supabase project.
+- Once applied, avatar storage is private and owner-restricted. Signed photo links expire after one hour.
+- Deletion requests are stored for manual review; they do not automatically delete the account. The operator must remove the user's stored avatar object and delete the Auth user through the authorised dashboard.
 
-**Important profile-photo privacy note**
-- The current `profile-avatars` Storage bucket is public. A direct photo URL can be viewed by anyone who has the link, even when `profile_visibility = 'private'`. The profile visibility setting currently protects profile-row reads; it does not make the image file private. Change the bucket and read policy before promising private photo storage.
+**Provider review gate**
+- The current Supabase Terms describe the service as primarily for trade, business, craft, or professional use, not personal/family/household use. Review the current terms and ensure the actual project use is permitted before continuing.
+- Cloudflare's current privacy/terms materials state that its services are not intended for people under 16. Do not bypass age or account requirements. The project must not promote the Worker publicly unless the operator and provider determine that the arrangement is permitted, or the Worker is moved to an allowed alternative.
+- The AI Worker source is not stored in this repository. Its secrets, rate limits, abuse controls, and downstream provider retention are not verified here.
 
 **Not live yet**
-- Public creator publishing, project-file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
+- Public creator publishing, project-file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases.
+- Public profile pages, automated account deletion, and complete moderation/takedown tooling.
 
-Do not describe this setup as a production-ready community platform until the remaining tests, privacy controls, moderation/reporting, account deletion, and public-facing policy pages are complete.
+Do not describe the project as production-ready until the provider review, migration 003, account/OAuth tests, private deletion workflow, moderation/reporting, and adult-reviewed policy documents are complete.
+
 Useful official documentation:
 - [Supabase platform overview](https://supabase.com/docs/guides/platform)
 - [Sign in with Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
