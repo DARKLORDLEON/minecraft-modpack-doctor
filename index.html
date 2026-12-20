@@ -1445,6 +1445,13 @@ issues:[
 let currentReport="";
 const $=id=>document.getElementById(id);
 const language=$("language");
+// Shared account state from the account dialog module; both scripts use the same session.
+let db=null,user=null,profile=null;
+window.MMDAccountBridge={
+ sync(state){db=state.db;user=state.user;profile=state.profile;},
+ ensure(){return window.MMDAccount.ensureSupabaseClient();},
+ refresh(nextUser){return window.MMDAccount.refresh(nextUser);}
+};
 
 const landingCopy={
  en:{
@@ -2997,7 +3004,7 @@ async function claimEmeraldDailyReward(){
  if(button)button.disabled=true;
  $("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
  try{
-  if(!db)await ensureSupabaseClient();
+  if(!db)await window.MMDAccountBridge.ensure();
   const session=await db.auth.getSession();
   if(session.error)throw session.error;
   const sessionUser=session.data?.session?.user||null;
@@ -3012,7 +3019,7 @@ async function claimEmeraldDailyReward(){
    if(!accountDialog.open)accountDialog.showModal();
    return;
   }
-  if(user?.id!==sessionUser.id)await refresh(sessionUser);
+  if(user?.id!==sessionUser.id)await window.MMDAccountBridge.refresh(sessionUser);
 
   const {data,error}=await db.rpc("claim_daily_reward");
   if(error)throw error;
@@ -3040,12 +3047,12 @@ async function openEmeraldWallet(){
  if(!dialog.open)dialog.showModal();
  $("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
  try{
-  await ensureSupabaseClient();
+  await window.MMDAccountBridge.ensure();
   const session=await db.auth.getSession();
   if(session.error)throw session.error;
   const sessionUser=session.data?.session?.user||null;
-  if(sessionUser&&user?.id!==sessionUser.id)await refresh(sessionUser);
-  else if(!sessionUser&&user)await refresh(null);
+  if(sessionUser&&user?.id!==sessionUser.id)await window.MMDAccountBridge.refresh(sessionUser);
+  else if(!sessionUser&&user)await window.MMDAccountBridge.refresh(null);
   await loadCreatorWallet();
  }catch(error){
   console.error("Emerald wallet could not open:",error);
@@ -3181,7 +3188,7 @@ async function openCreatorHub(){
  if(creatorCommunityPromise)return creatorCommunityPromise;
  creatorCommunityPromise=(async()=>{
   $("creatorProjectFeed").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedLoading")));
-  try{await ensureSupabaseClient();const session=await db.auth.getSession();if(session.error)throw session.error;if(session.data?.session?.user&&user?.id!==session.data.session.user.id)await refresh(session.data.session.user);await loadCreatorCommunity();}
+  try{await window.MMDAccountBridge.ensure();const session=await db.auth.getSession();if(session.error)throw session.error;if(session.data?.session?.user&&user?.id!==session.data.session.user.id)await window.MMDAccountBridge.refresh(session.data.session.user);await loadCreatorCommunity();}
   catch(error){$("creatorProjectFeed").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedError")));$("creatorMyProjects").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedError")));}
   finally{creatorCommunityPromise=null;}
  })();
@@ -3189,14 +3196,14 @@ async function openCreatorHub(){
 }
 $("creatorSaveCloudDraft").addEventListener("click",async()=>{
  const button=$("creatorSaveCloudDraft");button.disabled=true;
- try{await ensureSupabaseClient();await saveCreatorCloudDraft();}
+ try{await window.MMDAccountBridge.ensure();await saveCreatorCloudDraft();}
  catch(error){setCreatorStatus("",creatorUi("creatorCloudSaveError"));}
  finally{button.disabled=false;}
 });
 $("creatorSubmitCloudProject").addEventListener("click",async()=>{
  const button=$("creatorSubmitCloudProject");button.disabled=true;
  try{
-  await ensureSupabaseClient();const saved=await saveCreatorCloudDraft();if(!saved)return;
+  await window.MMDAccountBridge.ensure();const saved=await saveCreatorCloudDraft();if(!saved)return;
   const {error}=await db.rpc("submit_project_for_review",{p_project_id:saved.id});if(error)throw error;
   editingServerProjectId=null;setCreatorStatus("",creatorUi("creatorSentForReview"));await loadCreatorCommunity();
  }catch(error){setCreatorStatus("",creatorUi("creatorSubmitError"));}
@@ -3213,7 +3220,6 @@ $("emeraldWalletDialog").addEventListener("click",event=>{if(event.target===$("e
 $("creatorRefreshProjects").addEventListener("click",()=>void openCreatorHub());
 $("creatorProjectSearch").addEventListener("input",event=>{creatorProjectSearchQuery=event.target.value.trim().toLowerCase();renderCreatorPublicProjects();});
 window.addEventListener("load",()=>{if(location.hash==="#page-creators")void openCreatorHub();});
-document.querySelectorAll('[data-tab="creators"]').forEach(node=>node.addEventListener("click",()=>{void openCreatorHub();}));
 
 /* 64x64 Minecraft skin texture editor */
 const skinCanvas=$("skinCanvas");
@@ -3724,11 +3730,14 @@ function activateSiteTab(name,updateHistory=true){
  }
  window.scrollTo({top:0,behavior:"auto"});
 }
-document.querySelectorAll("[data-tab]").forEach(link=>{
- link.addEventListener("click",event=>{
-  event.preventDefault();
-  activateSiteTab(link.dataset.tab,true);
- });
+document.addEventListener("click",event=>{
+ const link=event.target instanceof Element?event.target.closest("[data-tab]"):null;
+ if(!link)return;
+ const tab=link.dataset.tab;
+ if(!VALID_SITE_TABS.has(tab))return;
+ event.preventDefault();
+ activateSiteTab(tab,true);
+ if(tab==="creators")void openCreatorHub();
 });
 window.addEventListener("popstate",()=>{
  const name=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
@@ -4113,6 +4122,7 @@ const PRIVATE_AVATAR_STORAGE_READY=false;
 const ACCOUNT_DELETION_REQUESTS_READY=false;
 const dialog=$("accountDialog"),open=$("accountOpen");
 let db=null,user=null,profile=null,mode="in",busy=false,supabaseLoadPromise=null;
+const syncMainAppAccount=()=>window.MMDAccountBridge?.sync({db,user,profile});
 let signupAvatar="avatar_01",profileAvatar="avatar_01",profileAvatarPath=null,profileAvatarUrl=null;
 let pendingAvatarFile=null,pendingAvatarPreviewUrl=null,refreshVersion=0;
 const status=(id,msg,err=false)=>{$(id).textContent=msg||"";$(id).classList.toggle("error",err);};
@@ -4127,6 +4137,7 @@ function ensureSupabaseClient(){
    try{
     if(!window.supabase?.createClient)throw new Error("Supabase client library did not load.");
     db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    syncMainAppAccount();
     db.auth.onAuthStateChange((event,session)=>{if(event==="INITIAL_SESSION"||event==="SIGNED_OUT"||event==="USER_UPDATED")void refresh(session?.user||null);});
     resolve(db);
    }catch(error){supabaseLoadPromise=null;reject(error);}
@@ -4193,12 +4204,12 @@ async function loadProfile(u){
  if(error)throw error;return data;
 }
 async function refresh(u){
- const request=++refreshVersion;user=u||null;
+ const request=++refreshVersion;user=u||null;syncMainAppAccount();
  if(!user){
   profile=null;profileAvatar="avatar_01";profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();
-  buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();if(db)void loadCreatorCommunity().catch(()=>{});return;
+  buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();syncMainAppAccount();if(db)void loadCreatorCommunity().catch(()=>{});return;
  }
- profile=null;profileAvatarUrl=null;buttonLabel();
+ profile=null;profileAvatarUrl=null;buttonLabel();syncMainAppAccount();
  try{
   profile=await loadProfile(user);if(request!==refreshVersion)return;
   if(profile){
@@ -4213,6 +4224,7 @@ async function refresh(u){
   if(request!==refreshVersion)return;
   profileAvatar=profile?.avatar_key||"avatar_01";profileAvatarPath=profile?.avatar_path||null;profileAvatarUrl=await storedAvatarUrl(profileAvatarPath);
   if(request!==refreshVersion)return;
+  syncMainAppAccount();
   renderProfileAvatarGrid();translate();
   if(!profile){$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;status("authStatus",t().loadError,true);return;}
   $("profileUsername").value=profile.username||"";$("profileDisplayName").value=profile.display_name||"";
@@ -4223,10 +4235,11 @@ async function refresh(u){
   $("accountAuthView").hidden=true;$("accountProfileView").hidden=false;void loadCreatorCommunity().catch(()=>{});
  }catch(err){
   if(request!==refreshVersion)return;
-  profile=null;profileAvatarUrl=null;buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;
+  profile=null;profileAvatarUrl=null;buttonLabel();syncMainAppAccount();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;
   status("authStatus",friendlyError(err),true);
  }
 }
+window.MMDAccount=Object.freeze({ensureSupabaseClient,refresh});
 open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();$("accountAuthView").hidden=!!(user&&profile);$("accountProfileView").hidden=!(user&&profile);if(!db)ensureSupabaseClient().catch(err=>status("authStatus",err?.message||t().generic,true));});
 $("accountClose").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
