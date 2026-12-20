@@ -143,7 +143,7 @@ The Project URL and Publishable key are configured in the public frontend. The p
 - The AI Worker source is not stored in this repository. Its secrets, rate limits, abuse controls, and downstream provider retention are not verified here.
 
 **Not live yet**
-- Public creator publishing, project-file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases.
+- Public creator publishing, project-file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Emeralds rewards, and storefront purchases.
 - Public profile pages, automated account deletion, and complete moderation/takedown tooling.
 
 Do not describe the project as production-ready until the provider review, migration 003, account/OAuth tests, private deletion workflow, moderation/reporting, and adult-reviewed policy documents are complete.
