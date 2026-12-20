@@ -2580,6 +2580,14 @@ Object.assign(tabTranslations.fr,{creatorWalletUnit:"Émeraudes",emeraldWalletUn
 Object.assign(tabTranslations.es,{creatorWalletUnit:"Esmeraldas",emeraldWalletUnit:"Esmeraldas",creatorWalletUserState:"Inicia sesión para usar tu cartera.",creatorDailyReward:"Abrir cartera",emeraldHistoryEmpty:"Aún no hay actividad. ¡Reclama tu primera recompensa diaria!",emeraldNoSession:"Inicia sesión para usar tu cartera.",emeraldWalletLoading:"Cargando cartera…"});
 Object.assign(tabTranslations.ru,{creatorWalletUnit:"Изумруды",emeraldWalletUnit:"Изумруды",creatorWalletUserState:"Войдите, чтобы использовать кошелёк.",creatorDailyReward:"Открыть кошелёк",emeraldHistoryEmpty:"Пока нет действий. Получите первую ежедневную награду!",emeraldNoSession:"Войдите, чтобы использовать кошелёк.",emeraldWalletLoading:"Загрузка кошелька…"});
 
+
+Object.assign(tabTranslations.en,{emeraldHistorySignIn:"Sign in to view your Emerald activity."});
+Object.assign(tabTranslations.tr,{emeraldHistorySignIn:"Zümrüt geçmişini görmek için giriş yap."});
+Object.assign(tabTranslations.de,{emeraldHistorySignIn:"Melde dich an, um deine Smaragd-Aktivitäten zu sehen."});
+Object.assign(tabTranslations.fr,{emeraldHistorySignIn:"Connectez-vous pour voir votre historique d’émeraudes."});
+Object.assign(tabTranslations.es,{emeraldHistorySignIn:"Inicia sesión para ver tu historial de esmeraldas."});
+Object.assign(tabTranslations.ru,{emeraldHistorySignIn:"Войдите, чтобы увидеть историю изумрудов."});
+
 /* Live community hub and Emerald wallet */
 let creatorCommunityPromise=null;
 let creatorPublicProjects=[];
@@ -2666,9 +2674,9 @@ function emeraldActivityLabel(reason){
  const keys={daily_reward:"emeraldActivityDaily",creator_reward:"emeraldActivityCreator",project_purchase:"emeraldActivityPurchase",purchase_refund:"emeraldActivityRefund",admin_adjustment:"emeraldActivityAdjustment"};
  return creatorUi(keys[reason]||"emeraldActivityAdjustment");
 }
-function renderEmeraldActivity(rows){
+function renderEmeraldActivity(rows,signedOut=false){
  const list=$("emeraldActivityList");list.replaceChildren();
- if(!rows?.length){list.append(creatorTextNode("p","emerald-activity-empty",creatorUi("emeraldHistoryEmpty")));return;}
+ if(!rows?.length){list.append(creatorTextNode("p","emerald-activity-empty",creatorUi(signedOut?"emeraldHistorySignIn":"emeraldHistoryEmpty")));return;}
  rows.forEach(row=>{
   const item=creatorTextNode("div","emerald-activity-row","");
   const main=creatorTextNode("div","emerald-activity-main","");
@@ -2694,7 +2702,7 @@ async function loadCreatorWallet(){
   if($("emeraldTopCurrency"))$("emeraldTopCurrency").textContent=creatorUi("emeraldTopCurrency");
   if($("emeraldWalletUnit"))$("emeraldWalletUnit").textContent=creatorUi("creatorWalletUnit");
   if($("creatorWalletUnit"))$("creatorWalletUnit").textContent=creatorUi("creatorWalletUnit");
-  renderEmeraldActivity([]);
+  renderEmeraldActivity([],true);
   return;
  }
  if(state)state.textContent=creatorUi("emeraldWalletLoading");
@@ -2742,7 +2750,7 @@ async function openEmeraldWallet(){
   await loadCreatorWallet();
  }catch(error){
   $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError");
-  $("emeraldWalletSignIn").hidden=false;
+  $("emeraldWalletSignIn").hidden=true;
  }
 }
 function renderCreatorPublicProjects(){
