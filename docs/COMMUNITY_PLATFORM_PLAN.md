@@ -8,7 +8,7 @@ Turn the site into a Minecraft creator community: discover projects, publish wor
 
 ## 1. Accounts and identity
 
-- Google sign-in through a server-verified OAuth/OIDC flow.
+- Google sign-in through a server-verified OAuth/OIEmeralds flow.
 - Email sign-in through a verified email flow.
 - Unique public username; editable display name and biography.
 - Avatar selected from safe built-in artwork or an uploaded image after moderation checks.
@@ -25,9 +25,9 @@ Turn the site into a Minecraft creator community: discover projects, publish wor
 - Rate limits, spam detection, block/mute controls and moderator review.
 - Comments and uploaded assets are untrusted content; render text safely and validate file type/size server-side.
 
-## 3. Dark Coins (DC)
+## 3. Emeralds (Emeralds)
 
-Dark Coins are platform-only virtual credits. They are not cash, cannot be withdrawn, transferred for cash, or represented as cryptocurrency.
+Emeralds are platform-only virtual credits. They are not cash, cannot be withdrawn, transferred for cash, or represented as cryptocurrency.
 
 Potential earn sources:
 - Daily participation reward with a server-enforced cooldown.
@@ -93,7 +93,7 @@ Rewarded advertising is deliberately excluded from the first release. It require
 3. Add profile pages, project draft UI and trusted moderation/publishing tools.
 4. **Partially implemented:** likes, comments (pending by default), and private favorites are connected. Dislikes, replies, comment reporting, and a moderator dashboard remain. Project reports are now connected to the reports table for manual review.
 5. **Partially implemented:** creator XP balance reads from the protected ledger; server-controlled award rules, levels, and badges remain.
-6. **Partially implemented:** Dark Coins balance and a database-enforced daily +10 DC reward are connected. Purchase UI, paid project delivery, and refunds remain disabled.
+6. **Partially implemented:** Emeralds balance and a database-enforced daily +10 Emeralds reward are connected. Purchase UI, paid project delivery, and refunds remain disabled.
 7. Configure safe media storage only after file validation, malware controls, human moderation, and removal workflows are tested. JAR/ZIP hosting remains disabled in the current preview.
 
 ## 7. Launch gates
