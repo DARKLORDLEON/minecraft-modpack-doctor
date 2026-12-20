@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Emerald</title><desc id="desc">A faceted, bright green voxel emerald crystal.</desc>
+<defs>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8ffe4"/><stop offset=".25" stop-color="#087c45"/><stop offset=".7" stop-color="#034d31"/><stop offset="1" stop-color="#b6ffd7"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ffea"/><stop offset=".28" stop-color="#39ef91"/><stop offset=".68" stop-color="#0ab45f"/><stop offset="1" stop-color="#006b3a"/></linearGradient>
+ <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1fff7"/><stop offset="1" stop-color="#56ffac"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 .12 0 0 0 0 .95 0 0 0 0 .48 0 0 0 .8 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="64" cy="112" rx="33" ry="7" fill="#0bf080" opacity=".18"/>
+<g filter="url(#glow)" stroke="#063e2c" stroke-width="3.2" stroke-linejoin="round">
+ <path d="M64 8 91 21 111 48 101 94 64 120 27 94 17 48 37 21Z" fill="url(#edge)"/>
+ <path d="M64 14 85 27 101 49 91 87 64 108 37 87 27 49 43 27Z" fill="url(#face)"/>
+ <path d="M64 14 64 48 43 27Z" fill="#caffdf" stroke="none"/>
+ <path d="M64 14 85 27 64 48Z" fill="#48f39a" stroke="none"/>
+ <path d="M85 27 101 49 64 48Z" fill="#12d875" stroke="none"/>
+ <path d="M27 49 64 48 37 87Z" fill="#7dffbd" stroke="none"/>
+ <path d="M27 49 43 27 64 48Z" fill="#e0ffed" stroke="none"/>
+ <path d="M64 48 101 49 91 87Z" fill="#00a955" stroke="none"/>
+ <path d="M37 87 64 48 64 108Z" fill="#11dc78" stroke="none"/>
+ <path d="M64 48 91 87 64 108Z" fill="#04934e" stroke="none"/>
+ <path d="M91 87 101 49 91 87 64 108Z" fill="#00683c" stroke="none"/>
+ <path d="M43 27 56 20 64 14" fill="none" stroke="#effff5" stroke-width="4" opacity=".9"/>
+ <path d="M34 51 43 37" fill="none" stroke="#effff5" stroke-width="3" opacity=".75"/>
+</g>
+<path d="m18 38 4-9 4 9 9 4-9 4-4 9-4-9-9-4Z" fill="#caffdf" opacity=".9"/>
+<path d="m104 18 3-6 3 6 6 3-6 3-3 6-3-6-6-3Z" fill="#7dffc0" opacity=".9"/>
+</svg>
