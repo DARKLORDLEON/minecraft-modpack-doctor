@@ -6,8 +6,11 @@ An independent Minecraft troubleshooting and creator-tools project by **DARKLORD
 
 ## Current preview features
 
-- Responsive player dashboard with a live profile panel, Emerald wallet, announcements, quick-access cards, and real Modrinth project listings.
-- Homepage landscape sourced from Pixabay; Minecraft Emerald item sprite sourced from Block Render.
+- Responsive player dashboard with a single left navigation, searchable workspace, player profile, Emerald wallet, XP level, announcements, quick-access cards, and live Modrinth project listings.
+- Four persistent appearance presets: Midnight Dark, Bright Light, Emerald Forest, and Ender Purple.
+- Creator Hub and Community shortcuts; the Creator Hub “NEW” indicator disappears after the first visit.
+- Secondary-page Minecraft artwork for Modrinth discovery, Wiki, Bedrock Mobile, Skin Studio, Creator Hub, Mod Scanner, and Modpack Doctor.
+- Homepage and section backgrounds sourced from Pixabay; Minecraft block/item renders sourced from Block Render.
 - Minecraft crash-log analysis and troubleshooting interface.
 - AI troubleshooting interface (the external Worker/provider setup still needs a provider-terms and operational review before public promotion).
 - Mod discovery through the Modrinth API.
@@ -34,9 +37,11 @@ The site is an evolving community preview, not a finished public marketplace. Co
 
 
 
-## Homepage design
+## Interface design
 
-The homepage combines the first visual reference's horizontal navigation, player sidebar, cinematic banner and three-card reward row with the second reference's search bar, compact quick-access cards, readable panels and live Modrinth project catalogue. The banner and feature-card backgrounds use real Minecraft scene images; the reward visual uses original in-game Emerald renders rather than generated chest or character art.
+The interface uses a single left-side navigation instead of duplicate top and side menus. The workspace header keeps search, language, notifications, Emerald balance, and the player account together. The homepage combines the first visual reference's cinematic Minecraft banner and Daily Reward / Emerald Wallet / XP cards with the second reference's readable quick-access cards and live Modrinth project catalogue.
+
+Appearance preferences are saved locally in the current browser. Choosing a theme does not change account data or send a preference to Supabase.
 
 ## Visual asset credits
 
