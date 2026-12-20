@@ -1717,6 +1717,64 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
 .emerald-chest-art .emerald-dialog-gem{position:absolute;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(55,255,117,.5))}
 .emerald-chest-art .gem-one{left:13%;top:20%}.emerald-chest-art .gem-two{right:13%;bottom:15%;width:21px;height:21px}
 
+
+/* Screenshot-inspired world imagery inside the three feature cards.
+   All three backgrounds are real Minecraft renders hosted under Pixabay's Content License. */
+.home-showcase-card{
+ position:relative;
+ isolation:isolate;
+ min-height:166px;
+ background-size:cover;
+ background-position:center;
+ border-color:rgba(170,175,214,.22);
+ box-shadow:inset 0 1px rgba(255,255,255,.05),0 9px 24px rgba(0,0,0,.12);
+}
+.home-showcase-card:before{
+ content:"";
+ position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ background:linear-gradient(90deg,rgba(8,12,25,.94) 0%,rgba(9,13,27,.72) 54%,rgba(10,14,26,.2) 100%),linear-gradient(0deg,rgba(7,9,19,.45),transparent 78%);
+}
+.showcase-creator{
+ background-image:url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg");
+}
+.showcase-community{
+ background-image:url("https://cdn.pixabay.com/photo/2016/08/08/10/42/minecraft-1578068_1280.png");
+}
+.showcase-skin{
+ background-image:url("https://cdn.pixabay.com/photo/2014/11/13/15/20/minecraft-529455_1280.jpg");
+}
+.home-showcase-card .home-showcase-icon{
+ width:37px;height:37px;
+ border-color:rgba(255,255,255,.13);
+ background:rgba(9,14,27,.54);
+ box-shadow:0 5px 13px rgba(0,0,0,.17);
+ backdrop-filter:blur(6px);
+}
+.home-showcase-card strong{
+ max-width:95%;
+ font-size:12px;
+ text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+.home-showcase-card p{
+ max-width:95%;
+ color:#e0e2ec;
+ font-size:8px;
+ text-shadow:0 2px 7px rgba(0,0,0,.7);
+}
+.home-showcase-action{
+ background:rgba(37,45,80,.68);
+ border-color:rgba(209,198,255,.3);
+ box-shadow:0 4px 13px rgba(0,0,0,.15);
+}
+.home-feature-news-row{gap:13px}
+.home-announcements{background:linear-gradient(145deg,rgba(18,25,43,.98),rgba(13,19,33,.98))}
+.home-news-item{padding:10px 0}
+.home-news-item b{font-size:9px}
+.home-news-item p{font-size:8px}
+@media(max-width:740px){
+ .home-showcase-card{min-height:145px}
+}
+
 </style>
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
