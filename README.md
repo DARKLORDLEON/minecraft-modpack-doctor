@@ -32,6 +32,16 @@ The site is an evolving community preview, not a finished public marketplace. Co
 - Creator drafts can remain local or be saved to the signed-in user's Supabase account.
 - The external AI Worker implementation is not in this repository, so its secrets, rate limits, logging, and data-retention behaviour have not been independently reviewed.
 
+
+## Visual asset credits
+
+The homepage uses external, attributed game-themed imagery and item renders:
+
+- **World background:** [Reblady — Minecraft Video Game Sunset](https://pixabay.com/photos/minecraft-video-game-sunset-pixel-6923660/), shared under the Pixabay Content License.
+- **Grass-block logo and Minecraft item renders:** [Block Render](https://blockrender.dev/), which renders Minecraft Java Edition assets as PNGs. This is an unofficial fan project and is not affiliated with Mojang or Microsoft.
+- **Default player avatar:** [MCHeads](https://mc-heads.net/), using its documented MHF Steve avatar endpoint.
+- **Chest artwork:** [Coller — Minecraft Chest](https://sketchfab.com/3d-models/minecraft-chest-a3f5bfa3960a4f1a9abd4bcb27fb89ff), licensed under [Creative Commons Attribution](https://creativecommons.org/licenses/by/4.0/). The page links back to the creator's model.
+
 ## Site policies
 
 - [Privacy notice](privacy.html) — current preview data flows and third-party services.
