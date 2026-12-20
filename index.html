@@ -5253,6 +5253,7 @@ let communityShortcutActive=false;
 let modSearchHasLoaded=false;
 function activateSiteTab(name,updateHistory=true){
  if(!VALID_SITE_TABS.has(name))name="home";
+ if(name!=="creators")communityShortcutActive=false;
  document.querySelectorAll(".tab-page").forEach(page=>{
   const active=page.dataset.page===name;
   page.classList.toggle("is-active",active);
@@ -5374,6 +5375,7 @@ document.querySelectorAll("[data-hero-scene]").forEach((button,index)=>{
  });
 });
 window.addEventListener("popstate",()=>{
+ communityShortcutActive=false;
  const name=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
  activateSiteTab(name,false);
 });
