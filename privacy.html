@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="DARKLORDLEON">
+<meta name="description" content="Preview privacy notice for Minecraft Modpack Doctor, including account data, local drafts, AI requests, and third-party services.">
+<link rel="canonical" href="https://darklordleon.github.io/minecraft-modpack-doctor/privacy.html">
+<meta property="og:site_name" content="Minecraft Modpack Doctor">
+<meta property="og:title" content="Privacy notice — Minecraft Modpack Doctor">
+<meta property="og:description" content="Preview privacy notice for Minecraft Modpack Doctor, including account data, local drafts, AI requests, and third-party services.">
+<meta name="theme-color" content="#080f16">
+<title>Privacy notice — Minecraft Modpack Doctor</title>
+<style>:root{color-scheme:dark;--bg:#080f16;--panel:#122432;--line:#294554;--mint:#63f0ad;--text:#eff8fb;--muted:#9bb1bc}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(35,130,105,.18),transparent 38%),var(--bg);color:var(--text);font:15px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(880px,calc(100% - 32px));margin:40px auto 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{color:var(--mint);font-weight:850;text-decoration:none;letter-spacing:.2px}.back{color:#bfe8d5;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:10px}.hero,.section{background:linear-gradient(145deg,rgba(18,36,50,.96),rgba(12,25,35,.97));border:1px solid rgba(112,159,177,.2);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:14px}.kicker{font:800 10px ui-monospace,monospace;letter-spacing:1.4px;color:var(--mint);text-transform:uppercase}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-1px;margin:8px 0 10px}.hero p,.section p{color:#bed0d7}.section h2{font-size:19px;margin:0 0 9px}.section ul{padding-left:22px;color:#bed0d7}.section li{margin:7px 0}.notice{border:1px solid rgba(255,190,90,.34);background:rgba(120,75,20,.16);color:#ffe0aa;padding:14px;border-radius:12px;margin-top:16px}.pill{display:inline-block;border:1px solid rgba(99,240,173,.35);color:#bdf5d8;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}a{color:#8be9c0}footer{text-align:center;color:#8199a5;padding:20px}footer a{margin:0 8px}code{color:#bef5d9;overflow-wrap:anywhere}small{color:var(--muted)}@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}main{margin-top:22px}}</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="brand" href="./">⚒ Minecraft Modpack Doctor · DARKLORDLEON</a><a class="back" href="./">← Back to site</a></div>
+<section class="hero">
+<span class="kicker">PROJECT PREVIEW · LAST UPDATED 20 DECEMBER 2026</span>
+<h1>Privacy notice</h1>
+<p>This page explains what the current Minecraft Modpack Doctor preview does with information. It is a project-level summary, not a completed legal compliance review.</p>
+<div class="notice"><strong>Before full public registration:</strong> the project owner and a parent or guardian must review the hosting and AI providers' terms, confirm their data-retention settings, and approve the responsible contact and deletion process. Do not submit private logs, passwords, tokens, or personal information.</div>
+</section>
+<section class="section">
+<h2>1. Services involved</h2>
+<p>The preview is hosted on GitHub Pages. Account and profile features use Supabase Auth, Postgres, and Storage. AI requests are sent to a Cloudflare Worker endpoint and forwarded to the selected provider shown in the site (Gemini or NVIDIA). Mod discovery searches use the Modrinth public API. These services have their own terms and privacy policies.</p>
+</section>
+<section class="section">
+<h2>2. Account and profile information</h2>
+<p>When account features are enabled, Supabase Auth processes the sign-in email and authentication credentials. The site does not read or store the user's password in the public profile table. The profile stores a user ID, username, display name, optional biography, selected avatar, profile visibility, and timestamps. Google sign-in, when enabled, is handled through Supabase's OAuth flow.</p>
+<p>A custom profile photo is resized to a small WebP image before upload. The private-avatar migration must be applied before uploaded photos can be described as private. Once applied, the bucket is private, object reads are restricted to the signed-in owner, and the app uses temporary signed links that expire after one hour.</p>
+<div class="notice"><strong>Migration status:</strong> if migration <code>202612200003_private_avatars_and_deletion_requests.sql</code> has not yet been applied to the connected Supabase project, previously uploaded profile photos may still be accessible through permanent public object URLs. Do not upload private images until the migration is applied and tested.</div>
+</section>
+<section class="section">
+<h2>3. Information stored on this device</h2>
+<p>Creator Hub drafts and Skin Studio designs are stored in the browser's local storage on the device. They are not published to the community or uploaded to a shared project library by the current preview. Clearing browser storage may remove these local drafts and designs. Supabase also keeps the browser's authentication session so the user can remain signed in.</p>
+</section>
+<section class="section">
+<h2>4. AI troubleshooting and crash logs</h2>
+<p>The quick local scan runs in the browser. When a user chooses the AI assistant or asks AI to analyse a log, the submitted message and the chat context/log excerpt included by the interface are sent to the project's Cloudflare Worker endpoint together with the selected provider. The Worker then communicates with that AI provider.</p>
+<p>The repository does not contain the Worker implementation or prove the downstream provider's retention, logging, or deletion behaviour. Those details must be verified with the service operators before full public launch. AI output may be inaccurate; users should review it and should not paste secrets, passwords, access tokens, private paths, or another person's personal information.</p>
+</section>
+<section class="section">
+<h2>5. Mod discovery</h2>
+<p>When a user searches for mods, the search terms and selected filters are sent to Modrinth's public API. Project names, descriptions, and icons displayed in results are supplied by Modrinth.</p>
+</section>
+<section class="section">
+<h2>6. Cookies, analytics, and technical data</h2>
+<p>The current frontend does not include a first-party advertising or analytics tracker. GitHub Pages, Supabase, Cloudflare, Modrinth, and the selected AI provider may process technical request information under their own policies. Referral query parameters such as <code>utm_source</code> are not needed for the site to work and are not a site name.</p>
+</section>
+<section class="section">
+<h2>7. Account deletion</h2>
+<p>The planned deletion-request button records a request for the site owner to review. It does not instantly delete the account. Once the deletion-request migration is applied, requests are stored in Supabase and must be manually processed by the authorised project operator through Supabase Auth. Associated profile records are configured to be removed when the Auth user is deleted. This process must be tested before public registration is opened.</p>
+</section>
+<section class="section">
+<h2>8. Questions and updates</h2>
+<p>For a general project question, use the <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor/issues">GitHub repository issue tracker</a>. It is public: do not post email addresses, passwords, private logs, or other personal data there. A private contact route must be confirmed before a full public launch. This notice will be updated when data flows or providers change.</p>
+</section>
+</main>
+<footer>Created by DARKLORDLEON · <a href="privacy.html">Privacy</a><a href="community-guidelines.html">Community rules</a><a href="terms.html">Terms</a></footer>
+</body>
+</html>
