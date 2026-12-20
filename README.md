@@ -11,17 +11,23 @@ An independent Minecraft troubleshooting and creator-tools project by **DARKLORD
 - Mod discovery through the Modrinth API.
 - Minecraft information sections and Bedrock/mobile topics.
 - Local Skin Studio.
-- Creator Hub drafts saved locally in the browser.
-- Supabase account/profile milestone with email sign-in, profile editing, and original voxel avatar presets.
+- Creator Hub local drafts plus Supabase cloud drafts and project review submissions.
+- Approved community project catalogue with creator links, likes, comments, and private favorites.
+- Dark Coins wallet with a database-enforced daily reward of 10 DC, plus a separate creator XP balance.
+- Supabase account/profile with email sign-in, profile editing, and original voxel avatar presets.
 
-The site is an evolving preview, not a finished public community or marketplace.
+The site is an evolving community preview, not a finished public marketplace. Community submissions require manual review before appearing in the public catalogue.
 
 ## What's not ready for public use yet
 
 - Custom profile-photo uploads are paused in the frontend until the private-storage migration is applied and verified.
 - The account-deletion request control is hidden until its database migration is applied and manually tested. Requests will be reviewed and processed by the authorised project operator; they do not delete accounts automatically.
-- Public project publishing, project-file uploads, community comments/reactions, public favorites, moderation dashboard, creator XP, Dark Coins, and purchases are not complete end-to-end features.
-- Creator Hub drafts remain on the user's device and are not shared with other users.
+- Project submissions enter a pending-review queue; they become public only after manual approval. There is no in-site moderator dashboard or report workflow yet.
+- Project files (JAR/ZIP and other assets) are not uploaded or hosted by this preview. The catalogue opens the creator's official project page.
+- Comments are held for review before they appear publicly. Likes and private favorites are connected to account records.
+- Dark Coins currently support a 10 DC daily reward and balance display. Coin purchases, paid downloads, real-money payments, and cash-out are not enabled.
+- Creator XP is displayed from the separate ledger; automated creator rewards and public levels/badges are not enabled.
+- Creator drafts can remain local or be saved to the signed-in user's Supabase account.
 - The external AI Worker implementation is not in this repository, so its secrets, rate limits, logging, and data-retention behaviour have not been independently reviewed.
 
 ## Site policies
