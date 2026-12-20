@@ -1250,6 +1250,123 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
   linear-gradient(145deg,#10232a,#111626);
 }
 
+
+/* Reward artwork: true transparent in-game chest render, never crop its edges. */
+.home-chest-stage{
+ min-height:170px;
+ padding:5px 10px;
+ overflow:visible;
+}
+.home-chest-model{
+ width:min(100%,260px);
+ height:165px;
+ display:grid;
+ place-items:center;
+ overflow:visible;
+ border-radius:0;
+ background:transparent;
+}
+.home-chest-model img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ mix-blend-mode:normal;
+ image-rendering:auto;
+ filter:drop-shadow(0 15px 13px rgba(0,0,0,.32)) drop-shadow(0 0 13px rgba(64,255,125,.13));
+ transform:none;
+ transition:filter .2s ease,transform .2s ease;
+}
+.home-chest-model:hover img{
+ transform:translateY(-3px) scale(1.025);
+ filter:drop-shadow(0 18px 15px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(64,255,125,.22));
+}
+.home-floating-gems img:nth-child(1){left:4%;top:20%;width:30px;height:30px}
+.home-floating-gems img:nth-child(2){right:5%;bottom:15%;width:25px;height:25px}
+.home-floating-gems img:nth-child(3){right:17%;top:7%;width:36px;height:36px}
+
+/* The second reference contributes its portal-fantasy atmosphere through a small scene carousel. */
+.home-hero{
+ background-image:url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg");
+ transition:background-image .25s ease;
+}
+.home-hero[data-scene="fortress"]{
+ background-image:url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg");
+}
+.home-hero[data-scene="portal"]{
+ background-image:url("https://cdn.pixabay.com/photo/2016/08/08/10/42/minecraft-1578068_1280.png");
+ background-position:center 52%;
+}
+.home-hero[data-scene="night"]{
+ background-image:url("https://cdn.pixabay.com/photo/2014/11/13/15/20/minecraft-529455_1280.jpg");
+ background-position:center 48%;
+}
+.home-hero-scene-picker{
+ position:relative;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ width:max-content;
+ max-width:100%;
+ margin-top:15px;
+ padding:7px 10px;
+ border:1px solid rgba(219,225,255,.2);
+ border-radius:999px;
+ background:rgba(8,12,23,.58);
+ backdrop-filter:blur(10px);
+ box-shadow:0 5px 18px rgba(0,0,0,.13);
+}
+.home-hero-scene-picker>span:first-child{
+ color:#d4d9ec;
+ font:850 7px ui-monospace,monospace;
+ letter-spacing:1.05px;
+}
+.home-hero-scene-dots{display:flex;align-items:center;gap:6px}
+.home-hero-scene-dot{
+ display:grid;
+ place-items:center;
+ width:18px;height:18px;min-height:18px;min-width:18px;
+ padding:0;
+ border:1px solid rgba(219,225,255,.22);
+ border-radius:50%;
+ background:rgba(255,255,255,.08);
+ cursor:pointer;
+ transition:transform .18s,border-color .18s,background .18s;
+}
+.home-hero-scene-dot span{
+ display:block;width:5px;height:5px;border-radius:50%;
+ background:#aab3ca;
+}
+.home-hero-scene-dot:hover{transform:scale(1.12);border-color:rgba(255,255,255,.55)}
+.home-hero-scene-dot.is-active{
+ border-color:#a78aff;
+ background:rgba(137,91,224,.3);
+ box-shadow:0 0 12px rgba(145,95,244,.28);
+}
+.home-hero-scene-dot.is-active span{
+ width:7px;height:7px;background:#b99aff;box-shadow:0 0 9px rgba(180,139,255,.8);
+}
+.home-hero-scene-count{
+ color:#8793ad;
+ font:800 7px ui-monospace,monospace;
+ font-variant-numeric:tabular-nums;
+}
+.home-hero[data-scene="portal"] .home-hero-overlay{
+ background:linear-gradient(90deg,rgba(8,8,25,.82),rgba(11,10,30,.48) 45%,rgba(16,8,31,.1)),linear-gradient(0deg,rgba(6,7,20,.5),transparent 68%);
+}
+.home-hero[data-scene="night"] .home-hero-overlay{
+ background:linear-gradient(90deg,rgba(6,10,25,.84),rgba(8,13,30,.54) 45%,rgba(8,12,28,.15)),linear-gradient(0deg,rgba(5,8,20,.53),transparent 68%);
+}
+@media(max-width:680px){
+ .home-chest-stage{min-height:135px}
+ .home-chest-model{height:135px}
+ .home-hero-scene-picker{margin-top:12px;gap:7px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-chest-model img,.home-hero-scene-dot{transition:none}
+}
+
 </style>
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
@@ -1305,7 +1422,7 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
 <section class="tab-page is-active" id="page-home" data-page="home">
  <div class="home-dashboard">
   <div class="home-hero-row">
-   <section class="home-hero" aria-labelledby="dashboardHeroTitle">
+   <section class="home-hero" data-scene="fortress" aria-labelledby="dashboardHeroTitle">
     <div class="home-hero-overlay"></div>
     <div class="home-hero-content">
      <span class="home-hero-kicker" id="dashboardHeroKicker">MINECRAFT MODPACK DOCTOR</span>
@@ -1316,6 +1433,15 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
       <a href="#page-doctor" data-tab="doctor" class="home-hero-secondary" id="dashboardDoctorLink">Fix a problem</a>
      </div>
      <div class="home-hero-foot"><span>✦ <span id="homeHeroFeatureOne">Discover</span></span><span>✦ <span id="homeHeroFeatureTwo">Create</span></span><span>✦ <span id="homeHeroFeatureThree">Troubleshoot</span></span></div>
+     <div class="home-hero-scene-picker">
+      <span id="homeHeroScenesLabel">CHOOSE YOUR WORLD</span>
+      <div class="home-hero-scene-dots" role="group" aria-label="Choose a Minecraft world scene">
+       <button type="button" class="home-hero-scene-dot is-active" data-hero-scene="fortress" aria-label="Castle courtyard" aria-pressed="true"><span></span></button>
+       <button type="button" class="home-hero-scene-dot" data-hero-scene="portal" aria-label="Nether portal" aria-pressed="false"><span></span></button>
+       <button type="button" class="home-hero-scene-dot" data-hero-scene="night" aria-label="Moonlit fortress" aria-pressed="false"><span></span></button>
+      </div>
+      <span class="home-hero-scene-count" id="homeHeroSceneCount">01 / 03</span>
+     </div>
     </div>
    </section>
 
@@ -1347,8 +1473,8 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
    <section class="home-daily-card" aria-labelledby="dashboardDailyTitle">
     <div class="home-chest-stage">
      <div class="home-chest-glow" aria-hidden="true"></div>
-     <a class="home-chest-model" href="https://sketchfab.com/3d-models/minecraft-chest-a3f5bfa3960a4f1a9abd4bcb27fb89ff" target="_blank" rel="noopener noreferrer" aria-label="View the Minecraft chest 3D model by Coller">
-      <img src="https://media.sketchfab.com/models/a3f5bfa3960a4f1a9abd4bcb27fb89ff/thumbnails/b21ce55dab9441e38e83b03df994fe21/47d36fd1889746fa8dd2ac1f61cf8010.jpeg" alt="Minecraft chest 3D model by Coller" loading="lazy">
+     <a class="home-chest-model" href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer" aria-label="Minecraft chest block render by Block Render">
+      <img src="https://blockrender.dev/render/block/chest.png?size=512&amp;crop=true" alt="Isometric Minecraft chest block render" loading="lazy" decoding="async">
      </a>
      <div class="home-floating-gems" aria-hidden="true"><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""><img src="https://blockrender.dev/render/item/emerald_block.png?size=128" alt=""></div>
     </div>
@@ -1649,7 +1775,7 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
 </div></section>
 </main>
 
-<footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor · Created by DARKLORDLEON</span> <span class="footer-sep">·</span> <a href="privacy.html">Privacy</a> <span class="footer-sep">·</span> <a href="community-guidelines.html">Community guidelines</a> <span class="footer-sep">·</span> <a href="terms.html">Terms</a> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Open-source code ↗</a> <span class="home-image-credit">World image: <a href="https://pixabay.com/illustrations/minecraft-castle-render-video-game-529461/" target="_blank" rel="noopener noreferrer">AdultsOnlyMinecraft / Pixabay</a> · Game item renders: <a href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer">Block Render</a> · Default avatar: <a href="https://mc-heads.net/" target="_blank" rel="noopener noreferrer">MCHeads</a> · Chest model: <a href="https://sketchfab.com/3d-models/minecraft-chest-a3f5bfa3960a4f1a9abd4bcb27fb89ff" target="_blank" rel="noopener noreferrer">Coller / Sketchfab (CC BY)</a></span></footer>
+<footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor · Created by DARKLORDLEON</span> <span class="footer-sep">·</span> <a href="privacy.html">Privacy</a> <span class="footer-sep">·</span> <a href="community-guidelines.html">Community guidelines</a> <span class="footer-sep">·</span> <a href="terms.html">Terms</a> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Open-source code ↗</a> <span class="home-image-credit">World scenes: <a href="https://pixabay.com/illustrations/minecraft-castle-render-video-game-529461/" target="_blank" rel="noopener noreferrer">AdultsOnlyMinecraft / Pixabay</a>, <a href="https://pixabay.com/illustrations/minecraft-portal-gaming-play-1578068/" target="_blank" rel="noopener noreferrer">SkyeWeste / Pixabay</a> and <a href="https://pixabay.com/illustrations/minecraft-castle-night-illuminated-529455/" target="_blank" rel="noopener noreferrer">AdultsOnlyMinecraft / Pixabay</a> · Game item renders: <a href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer">Block Render</a> · Default avatar: <a href="https://mc-heads.net/" target="_blank" rel="noopener noreferrer">MCHeads</a></span></footer>
 </div>
 
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
@@ -2245,6 +2371,14 @@ Object.assign(tabTranslations.es,{homePlayerFootLabel:"TU PRÓXIMA AVENTURA EMPI
 Object.assign(tabTranslations.ru,{homePlayerFootLabel:"ТВОЁ СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ"});
 
 
+
+Object.assign(tabTranslations.en,{homeHeroScenesLabel:"CHOOSE YOUR WORLD"});
+Object.assign(tabTranslations.tr,{homeHeroScenesLabel:"DÜNYANI SEÇ"});
+Object.assign(tabTranslations.de,{homeHeroScenesLabel:"WÄHLE DEINE WELT"});
+Object.assign(tabTranslations.fr,{homeHeroScenesLabel:"CHOISISSEZ VOTRE MONDE"});
+Object.assign(tabTranslations.es,{homeHeroScenesLabel:"ELIGE TU MUNDO"});
+Object.assign(tabTranslations.ru,{homeHeroScenesLabel:"ВЫБЕРИ СВОЙ МИР"});
+
 function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
@@ -2304,7 +2438,7 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel"];
+ const dashboardTextIds=["navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
  const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
@@ -4362,6 +4496,21 @@ $("homeOpenAccount").addEventListener("click",()=>{
  }
 });
 $("homeDailyClaimButton").addEventListener("click",()=>void claimEmeraldDailyReward());
+const heroSceneRoot=$("page-home")?.querySelector(".home-hero");
+document.querySelectorAll("[data-hero-scene]").forEach((button,index)=>{
+ button.addEventListener("click",()=>{
+  const scene=button.dataset.heroScene;
+  if(!heroSceneRoot||!["fortress","portal","night"].includes(scene))return;
+  heroSceneRoot.dataset.scene=scene;
+  document.querySelectorAll("[data-hero-scene]").forEach((dot,dotIndex)=>{
+   const active=dot===button;
+   dot.classList.toggle("is-active",active);
+   dot.setAttribute("aria-pressed",String(active));
+  });
+  const count=$("homeHeroSceneCount");
+  if(count)count.textContent=String(index+1).padStart(2,"0")+" / 03";
+ });
+});
 window.addEventListener("popstate",()=>{
  const name=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
  activateSiteTab(name,false);
