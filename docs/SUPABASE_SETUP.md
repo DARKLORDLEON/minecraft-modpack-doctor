@@ -32,6 +32,16 @@ This guide connects the existing GitHub Pages site to Supabase. The first milest
 
 Do not paste the SQL into the AI Assistant, project settings, or a terminal. Run it only in the SQL Editor.
 
+### Profile photo storage migration
+
+After the community foundation migration succeeds, run this second migration once:
+
+`supabase/migrations/202612200002_profile_avatars.sql`
+
+Use the same SQL Editor → New query steps above. Copy the entire second file from GitHub Raw, paste it into a new query, and click **Run**. It adds the profile avatar storage path, creates the `profile-avatars` storage bucket, allows public display of profile photos, and restricts uploads/replacements to the signed-in owner. Do not rerun the first migration and do not create a service-role key for the browser.
+
+The website accepts JPG, PNG, or WebP images up to 6 MB, crops and resizes them to 256 × 256 WebP in the browser, and uploads only the optimized image. Choosing one of the built-in voxel avatars again removes the custom photo from the profile.
+
 The migration creates profiles, project listings, comments, reactions, private favorites, reports, wallet and XP ledgers, and purchases. It also enables Row Level Security and limits client permissions. Daily reward and project purchase operations are enforced by database functions, not by browser-supplied balances or prices.
 
 ## 3. Set the site redirect URL (required before testing)
@@ -92,11 +102,11 @@ The Project URL and Publishable key are configured in the public frontend. The p
 - Browser clients cannot insert wallet credits, edit XP, alter purchase prices, or mark projects approved.
 - Daily reward claims are limited to one per UTC day in the database.
 - Project purchases run in one database transaction and derive both buyer identity and price from trusted records.
-- File uploads and public creator publishing will remain disabled until storage validation and moderation are implemented.
+- Project file uploads and public creator publishing remain disabled until their separate validation and moderation workflows are implemented. Profile photos use a dedicated, owner-write-only storage path.
 
 ## 7. Current implementation status
 
-- **Frontend wired:** email/password sign-up and sign-in, Google OAuth button, session persistence, redesigned account dialog, live username normalization and validation, display name, bio, eight original voxel avatar presets, and public/private profile visibility.
+- **Frontend wired:** email/password sign-up and sign-in, Google OAuth button, session persistence, redesigned account dialog, live username normalization and validation, display name, bio, eight original voxel avatar presets, custom profile-photo upload from the device, and public/private profile visibility.
 - **Needs dashboard configuration:** Site URL and Redirect URL must be added as described above. Google OAuth needs a Google Web OAuth client and must be enabled in Supabase; the button will return a clear provider-not-enabled message until then.
 - **Username rules:** the public username is 3–20 characters and uses lowercase English letters (`a-z`), digits (`0-9`) and underscores (`_`). Spaces become underscores and common Turkish letters are converted to their Latin equivalents. The separate display name allows spaces and Turkish characters (1–32 characters). A username must also be unique.
 - **Not live yet:** public creator publishing, file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
