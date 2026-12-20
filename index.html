@@ -940,7 +940,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
 #page-home{max-width:1500px;margin:0 auto}
 .home-dashboard{display:grid;gap:15px}
 .home-hero-row{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(250px,.86fr);gap:14px;align-items:stretch}
-.home-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:270px;overflow:hidden;padding:clamp(19px,3vw,31px);border:1px solid rgba(143,157,199,.18);border-radius:16px;background:#17192a url("https://cdn.pixabay.com/photo/2022/01/08/10/28/minecraft-6923660_1280.jpg") center 52%/cover no-repeat;box-shadow:0 18px 46px rgba(0,0,0,.23)}
+.home-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:270px;overflow:hidden;padding:clamp(19px,3vw,31px);border:1px solid rgba(143,157,199,.18);border-radius:16px;background:#17192a url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg") center 50%/cover no-repeat;box-shadow:0 18px 46px rgba(0,0,0,.23)}
 .home-hero-overlay{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(7,10,20,.93) 0%,rgba(9,12,23,.76) 40%,rgba(9,12,22,.18) 100%),linear-gradient(0deg,rgba(7,10,19,.6),transparent 60%)}
 .home-hero-content{max-width:610px;position:relative;z-index:1}
 .home-hero-kicker{color:#89efa0;font:900 8px ui-monospace,monospace;letter-spacing:1.7px}
@@ -1202,6 +1202,52 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
  .home-chest-stage{min-height:125px}
  .home-chest-model{height:132px}
  .home-daily-card{padding:13px}
+}
+
+
+/* Final visual tuning: Minecraft fortress hero and a tighter chest crop */
+.home-hero{
+ background-position:center 49%;
+ border-color:rgba(173,143,255,.24);
+ box-shadow:0 18px 50px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.08);
+}
+.home-hero-overlay{
+ background:
+  linear-gradient(90deg,rgba(7,10,20,.79) 0%,rgba(9,12,23,.55) 42%,rgba(9,12,22,.08) 100%),
+  linear-gradient(0deg,rgba(7,10,19,.46),transparent 62%),
+  linear-gradient(125deg,rgba(100,56,153,.12),transparent 58%);
+}
+.home-chest-stage{min-height:165px}
+.home-chest-model{
+ width:min(100%,278px);
+ height:165px;
+ border-radius:0;
+ overflow:hidden;
+}
+.home-chest-model img{
+ width:150%;
+ height:150%;
+ max-width:none;
+ object-fit:cover;
+ transform:translate(-16.5%,-16.5%);
+ clip-path:polygon(20% 11%,78% 10%,80% 89%,18% 90%);
+ mix-blend-mode:multiply;
+ filter:brightness(1.12) contrast(1.17) saturate(1.1) drop-shadow(0 12px 12px rgba(0,0,0,.32));
+}
+.home-chest-model:hover img{transform:translate(-16.5%,-17.8%)}
+.home-floating-gems img:nth-child(1){left:3%;top:18%}
+.home-floating-gems img:nth-child(2){right:4%;bottom:12%}
+.home-floating-gems img:nth-child(3){right:11%;top:5%}
+.home-daily-card{
+ background:
+  radial-gradient(ellipse at 13% 50%,rgba(53,255,132,.23),transparent 45%),
+  linear-gradient(110deg,#093b29,#0c302c 56%,#11272b);
+}
+.home-player-panel{
+ background:
+  radial-gradient(ellipse at 92% 5%,rgba(41,224,121,.19),transparent 44%),
+  radial-gradient(ellipse at 2% 95%,rgba(112,75,216,.15),transparent 48%),
+  linear-gradient(145deg,#10232a,#111626);
 }
 
 </style>
@@ -1603,7 +1649,7 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
 </div></section>
 </main>
 
-<footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor · Created by DARKLORDLEON</span> <span class="footer-sep">·</span> <a href="privacy.html">Privacy</a> <span class="footer-sep">·</span> <a href="community-guidelines.html">Community guidelines</a> <span class="footer-sep">·</span> <a href="terms.html">Terms</a> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Open-source code ↗</a> <span class="home-image-credit">World image: <a href="https://pixabay.com/photos/minecraft-video-game-sunset-pixel-6923660/" target="_blank" rel="noopener noreferrer">Reblady / Pixabay</a> · Game item renders: <a href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer">Block Render</a> · Default avatar: <a href="https://mc-heads.net/" target="_blank" rel="noopener noreferrer">MCHeads</a> · Chest model: <a href="https://sketchfab.com/3d-models/minecraft-chest-a3f5bfa3960a4f1a9abd4bcb27fb89ff" target="_blank" rel="noopener noreferrer">Coller / Sketchfab (CC BY)</a></span></footer>
+<footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor · Created by DARKLORDLEON</span> <span class="footer-sep">·</span> <a href="privacy.html">Privacy</a> <span class="footer-sep">·</span> <a href="community-guidelines.html">Community guidelines</a> <span class="footer-sep">·</span> <a href="terms.html">Terms</a> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Open-source code ↗</a> <span class="home-image-credit">World image: <a href="https://pixabay.com/illustrations/minecraft-castle-render-video-game-529461/" target="_blank" rel="noopener noreferrer">AdultsOnlyMinecraft / Pixabay</a> · Game item renders: <a href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer">Block Render</a> · Default avatar: <a href="https://mc-heads.net/" target="_blank" rel="noopener noreferrer">MCHeads</a> · Chest model: <a href="https://sketchfab.com/3d-models/minecraft-chest-a3f5bfa3960a4f1a9abd4bcb27fb89ff" target="_blank" rel="noopener noreferrer">Coller / Sketchfab (CC BY)</a></span></footer>
 </div>
 
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
