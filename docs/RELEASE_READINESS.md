@@ -1,39 +1,43 @@
 # Release readiness — Minecraft Modpack Doctor
 
 **Audit date:** 20 December 2026  
-**Current recommendation:** Public preview / evaluation build only. Not yet ready for a full public community launch.
+**Current recommendation:** Evaluation preview only. Not ready for a full public community launch.
 
 ## Confirmed
 
-- [x] The GitHub Pages deployment for the current account/avatar fix completed successfully.
-- [x] The Supabase community foundation migration was applied successfully by the project owner.
-- [x] The profile-avatar storage migration was applied successfully by the project owner.
-- [x] The project owner confirmed email verification and, after the latest fix, the profile-photo selection flow works.
-- [x] Inline JavaScript passed a syntax check after the latest change.
-- [x] The current frontend contains the Supabase publishable key only; no service-role key or Google client secret was found in the checked HTML. Publishable keys still rely on correctly configured RLS.
+- [x] The GitHub Pages deployment for the account/avatar bug fix completed successfully.
+- [x] Supabase migrations 001 and 002 were reported successful by the project owner.
+- [x] The project owner confirmed email verification and successful photo selection before the privacy migration was introduced.
+- [x] The frontend's inline JavaScript passed syntax checks after the latest code changes.
+- [x] The checked frontend contains the Supabase publishable key only; no service-role key or Google client secret was found in the checked HTML.
+- [x] Creator attribution, canonical URL, preview privacy notice, community guidelines, and draft terms are now included in the repository.
 
-## Required before a full public launch
+## Required before full public launch
 
-### Privacy and user safety
-- [ ] **Make profile photo storage private or explicitly redesign the privacy model.** The `profile-avatars` bucket is currently public. A photo URL can be opened by anyone who has it, even when `profile_visibility = 'private'`. The UI must never imply that a private profile makes the uploaded photo private unless the storage policy is changed.
-- [ ] Publish a privacy notice explaining what account/profile data is stored, what the AI endpoint receives, and how users can request deletion.
-- [ ] Publish terms and community rules appropriate for the intended audience.
-- [ ] Add a working account deletion/data removal process.
-- [ ] Add a visible reporting/contact route and a moderation/takedown process before accepting public user content.
-- [ ] Have an adult review the third-party service terms, privacy obligations, and any billing/account ownership before the project is operated publicly.
+### Provider terms and account ownership
+- [ ] Review current provider age, intended-use, and privacy terms with a parent or guardian. Do not bypass age requirements or misrepresent the project's purpose.
+- [ ] Supabase's current Terms describe the service as primarily for trade, business, craft, or professional use, not personal/family/household use. Confirm the project's actual use is permitted before operating the account backend.
+- [ ] Cloudflare's current privacy/terms materials state its services are not intended for people under 16. Do not promote or operate the current Worker in a way that bypasses this requirement. Choose a permitted setup before public AI launch.
+- [ ] Review the Worker implementation separately. It is not present in this repository, so its secrets, provider forwarding, rate limits, abuse controls, and retention behaviour have not been verified.
+
+### Privacy and safety
+- [ ] Apply and verify migration 003: private profile photo bucket, owner-only read policy, owner-only deletion policy, and deletion-request table/function.
+- [ ] Until migration 003 is confirmed, custom profile photo uploads and the deletion request button remain deliberately disabled.
+- [ ] Test signed avatar URLs, expiry, replacement, preset selection, and deletion of the old avatar object.
+- [ ] Finalise the privacy notice, terms, and community guidelines with adult review and a private contact route.
+- [ ] Test the account-deletion process end-to-end. Requests are manually reviewed; the operator must remove stored avatar files and delete the Auth user through the authorised dashboard.
+- [ ] Add a working user-report route, human moderation workflow, and content takedown process before accepting any public user-generated content.
 
 ### Product functionality
-- [ ] Test email sign-in, sign-out, session restoration after refresh, profile edits, and avatar replacement in a fresh browser session.
-- [ ] Test Google sign-in end-to-end; dashboard configuration alone is not proof that the callback flow works.
-- [ ] Test the AI assistant against the deployed Cloudflare Worker, including clear handling of provider/network errors. The Worker source is not in this repository, so this audit does not verify its server-side secrets, rate limits, or abuse controls.
-- [ ] Clarify that Creator Hub drafts are browser-local. They are not a public upload or cloud publishing workflow.
-- [ ] Do not advertise project publishing, project-file uploads, public comments/reactions, favorites, moderation tools, XP, Dark Coins, or purchases as active yet. Their complete end-to-end workflows are not implemented.
-- [ ] Test the main flows on a phone and desktop, and check keyboard navigation, focus visibility, labels, and empty/error states.
+- [ ] Test email sign-up/sign-in, sign-out, session restore after refresh, profile edits, and Google OAuth redirect/callback in a clean browser session.
+- [ ] Test the main flows on desktop and mobile, including keyboard navigation, labels, focus visibility, loading states, and error states.
+- [ ] Clearly label Creator Hub drafts as browser-local; they are not cloud uploads.
+- [ ] Do not advertise public publishing, file uploads, comments, reactions, favorites, moderation, XP, Dark Coins, or purchases as live until their end-to-end workflows are implemented and tested.
 
-## Scope that can be evaluated now
+## Current safe evaluation scope
 
-The current public site can be shown as an evolving Minecraft utility/creator-site preview: its interface, informational sections, local tools, Skin Studio, AI troubleshooting entry point, and the account/profile milestone. Explain that community publishing and marketplace features are future phases, not finished services.
+The current static site can be shown as an independent Minecraft utility/creator-tools preview by DARKLORDLEON. Explain that some sections are informational, some tools are local, and community publishing/marketplace features are future phases.
 
 ## Test record
 
-This is a repository/configuration review plus owner-reported manual checks. It is **not** a full independent browser, mobile-device, penetration, or backend security test. Do not describe it as one.
+This is a repository/configuration review plus owner-reported manual checks. It is **not** a full independent browser, mobile-device, penetration, privacy, legal, or backend security audit.
