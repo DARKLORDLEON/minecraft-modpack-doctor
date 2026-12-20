@@ -22,7 +22,7 @@ The site is an evolving community preview, not a finished public marketplace. Co
 
 - Custom profile-photo uploads are paused in the frontend until the private-storage migration is applied and verified.
 - The account-deletion request control is hidden until its database migration is applied and manually tested. Requests will be reviewed and processed by the authorised project operator; they do not delete accounts automatically.
-- Project submissions enter a pending-review queue; they become public only after manual approval. There is no in-site moderator dashboard or report workflow yet.
+- Project submissions enter a pending-review queue; they become public only after manual approval. Project reports are connected to a manual review queue; there is no in-site moderator dashboard or comment-reporting workflow yet.
 - Project files (JAR/ZIP and other assets) are not uploaded or hosted by this preview. The catalogue opens the creator's official project page.
 - Comments are held for review before they appear publicly. Likes and private favorites are connected to account records.
 - Dark Coins currently support a 10 DC daily reward and balance display. Coin purchases, paid downloads, real-money payments, and cash-out are not enabled.
