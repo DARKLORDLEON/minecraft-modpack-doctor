@@ -3160,7 +3160,7 @@ $("authModeSignIn").addEventListener("click",()=>setMode("in"));$("authModeSignU
 bindUsername("authUsername","authUsernameHint");bindUsername("profileUsername","profileUsernameHint");
 $("authPasswordToggle").addEventListener("click",()=>{const input=$("authPassword"),show=input.type==="password";input.type=show?"text":"password";$("authPasswordToggle").textContent=show?t().hide:t().show;});
 $("accountAuthForm").addEventListener("submit",async e=>{
- e.preventDefault();if(busy||!db)return;
+ e.preventDefault();if(busy)return;if(!db){status("authStatus",t().generic,true);return;}
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!$("authEmail").checkValidity()){status("authStatus",t().badEmail||"Enter a valid email address.",true);return;}
  if(mode==="up"&&password.length<8){status("authStatus",t().badPassword||"Use at least 8 characters.",true);return;}
@@ -3183,7 +3183,7 @@ $("accountAuthForm").addEventListener("submit",async e=>{
  }catch(err){status("authStatus",friendlyError(err),true);}finally{setBusy(false);}
 });
 $("googleSignIn").addEventListener("click",async()=>{
- if(busy||!db)return;setBusy(true);status("authStatus","");
+ if(busy)return;if(!db){status("authStatus",t().generic,true);return;}setBusy(true);status("authStatus","");
  try{const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
  catch(err){status("authStatus",/provider.*(not enabled|disabled)|Unsupported provider/i.test(err?.message||"")?t().googleError:(err?.message||t().generic),true);setBusy(false);}
 });
@@ -3210,7 +3210,7 @@ try{
  db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  db.auth.onAuthStateChange((event,session)=>window.setTimeout(()=>refresh(session?.user||null),0));
  db.auth.getSession().then(({data,error})=>{if(error)throw error;refresh(data.session?.user||null);}).catch(err=>status("authStatus",err?.message||t().generic,true));
-}catch(err){status("authStatus",err?.message||t().generic,true);open.disabled=true;}
+}catch(err){status("authStatus",err?.message||t().generic,true);open.disabled=false;}
 })();
 
 </script>
