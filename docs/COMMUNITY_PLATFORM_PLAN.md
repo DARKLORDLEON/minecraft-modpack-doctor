@@ -91,19 +91,19 @@ Rewarded advertising is deliberately excluded from the first release. It require
 1. Database schema, API contract, auth provider and account/profile UI.
 2. Connect the frontend to Supabase Auth; implement sign-in, sign-out, session restore and profile editing.
 3. Add profile pages, project draft UI and trusted moderation/publishing tools.
-4. Add likes, dislikes, comments, favorites, reporting and moderation controls.
-5. Add server-enforced XP, levels and badges.
-6. Add Dark Coins display, daily reward UI and project unlock/purchase flow.
-7. Configure storage, then complete security review, abuse testing, accessibility and launch checklist.
+4. **Partially implemented:** likes, comments (pending by default), and private favorites are connected. Dislikes, replies, reporting UI, and a moderator dashboard remain.
+5. **Partially implemented:** creator XP balance reads from the protected ledger; server-controlled award rules, levels, and badges remain.
+6. **Partially implemented:** Dark Coins balance and a database-enforced daily +10 DC reward are connected. Purchase UI, paid project delivery, and refunds remain disabled.
+7. Configure safe media storage only after file validation, malware controls, human moderation, and removal workflows are tested. JAR/ZIP hosting remains disabled in the current preview.
 
 ## 7. Launch gates
 
-Do not present account creation, Google sign-in, publishing, reactions, balances, purchases or public uploads as live until the backend is configured and tested end-to-end.
+Do not imply that a submission is immediately published: project submissions require manual approval. Do not advertise JAR/ZIP uploads, paid downloads, coin purchases, or real-money payments as live. The connected community and wallet flows still require real-account browser testing before broad promotion.
 
 Before public launch:
 - Review the current age, intended-use, acceptable-use, and privacy terms for every external provider. Do not bypass age or account requirements or misrepresent the project's purpose.
 - Confirm that the selected backend and worker providers permit this project's actual operating model. The current Supabase Terms describe a primarily business/professional service, and Cloudflare's current privacy materials state its services are not intended for people under 16. If the current arrangement is not permitted, select a compliant alternative before public account or AI launch.
 - Publish an adult-reviewed privacy notice, terms, and community rules; provide a private contact route, moderation/reporting, account deletion, and content takedown process.
-- Keep user-generated uploads disabled until file validation, malware controls, human moderation, and removal workflows have been tested.
+- Keep user-generated file uploads disabled until file validation, malware controls, human moderation, and removal workflows have been tested.
 - Provide transparent virtual-currency terms only if a real economy is built; no purchases or cash-out should be advertised in the preview.
 - Collect only the minimum personal data needed and disclose each external provider that receives it.
