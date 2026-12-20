@@ -1779,6 +1779,119 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
 .side-menu-icon svg{display:block;width:18px;height:18px}
 .topbar-notifications svg{display:block;width:18px;height:18px}
 
+
+/* Every major area gets its own Minecraft atmosphere, not just the homepage. */
+#page-wiki .wiki-hub{overflow:hidden}
+#page-wiki .hub-heading{
+ position:relative;isolation:isolate;min-height:165px;padding:24px 26px;margin:-2px -2px 16px;
+ display:flex;align-items:center;border:1px solid rgba(156,140,223,.22);border-radius:15px;
+ background:linear-gradient(90deg,rgba(9,13,28,.94),rgba(12,17,32,.76) 55%,rgba(12,16,30,.34)),url("https://cdn.pixabay.com/photo/2014/11/13/15/20/minecraft-529455_1280.jpg") center 48%/cover no-repeat;
+ box-shadow:0 14px 35px rgba(0,0,0,.16)
+}
+#page-wiki .hub-heading h2,#page-wiki .hub-heading p{color:#f4f3ff}
+#page-java .discover-heading{
+ position:relative;isolation:isolate;min-height:172px;padding:24px 26px;margin-bottom:16px;border:1px solid rgba(151,134,218,.22);border-radius:15px;
+ background:linear-gradient(90deg,rgba(8,13,27,.92),rgba(9,14,29,.68) 58%,rgba(10,15,28,.3)),url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg") center 52%/cover no-repeat;
+ box-shadow:0 14px 35px rgba(0,0,0,.16)
+}
+#page-java .discover-heading h2,#page-java .discover-heading p{color:#f4f4ff}
+#page-java .discover-heading .section-kicker{color:#a9f0b6}
+#page-bedrock .mobile-hub-hero{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(78,211,171,.25);border-radius:15px;
+ background:linear-gradient(90deg,rgba(7,20,31,.92),rgba(9,24,39,.68) 55%,rgba(9,21,35,.34)),url("https://cdn.pixabay.com/photo/2016/08/08/10/42/minecraft-1578068_1280.png") center/cover no-repeat;
+ box-shadow:0 14px 36px rgba(0,0,0,.18)
+}
+#page-bedrock .mobile-hub-copy h2,#page-bedrock .mobile-hub-copy p{color:#f4f5ff}
+#page-bedrock .mobile-hub-art{filter:drop-shadow(0 9px 18px rgba(0,0,0,.3))}
+#page-skins .coming-hero.skin-hero-art{
+ position:relative;isolation:isolate;overflow:hidden;min-height:205px;border:1px solid rgba(156,125,231,.26);border-radius:15px;
+ background:linear-gradient(90deg,rgba(11,11,30,.91),rgba(19,16,43,.72) 57%,rgba(12,14,26,.34)),url("https://cdn.pixabay.com/photo/2014/11/13/15/20/minecraft-529455_1280.jpg") center 52%/cover no-repeat;
+ box-shadow:0 14px 36px rgba(0,0,0,.18)
+}
+#page-creators .coming-hero.creator-hero-art{
+ position:relative;isolation:isolate;overflow:hidden;min-height:205px;border:1px solid rgba(70,221,145,.27);border-radius:15px;
+ background:linear-gradient(90deg,rgba(7,29,29,.92),rgba(7,35,39,.72) 57%,rgba(9,17,35,.35)),url("https://cdn.pixabay.com/photo/2016/08/08/10/42/minecraft-1578068_1280.png") center 54%/cover no-repeat;
+ box-shadow:0 14px 36px rgba(0,0,0,.18)
+}
+#page-skins .coming-hero h2,#page-skins .coming-hero p,#page-creators .coming-hero h2,#page-creators .coming-hero p{color:#f6f4ff}
+#page-scanner .scanner-hero{
+ position:relative;isolation:isolate;overflow:hidden;min-height:175px;padding:24px 27px;border:1px solid rgba(79,219,149,.24);border-radius:15px;
+ background:linear-gradient(90deg,rgba(7,17,28,.94),rgba(8,21,32,.72) 58%,rgba(8,18,27,.3)),url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg") center 46%/cover no-repeat;
+ box-shadow:0 14px 36px rgba(0,0,0,.18)
+}
+#page-scanner .scanner-hero h2,#page-scanner .scanner-hero p{color:#f2f5ff}
+#page-doctor .doctor-grid{align-items:stretch}
+#page-doctor .doctor-grid:before{
+ content:"";display:block;grid-column:1/-1;min-height:142px;border:1px solid rgba(145,119,222,.25);border-radius:15px;
+ background:linear-gradient(90deg,rgba(9,12,27,.92),rgba(12,15,31,.68) 56%,rgba(12,14,25,.26)),url("https://cdn.pixabay.com/photo/2014/11/13/15/20/minecraft-529455_1280.jpg") center 51%/cover no-repeat;
+ box-shadow:0 14px 36px rgba(0,0,0,.18)
+}
+@media(max-width:740px){
+ #page-wiki .hub-heading,#page-java .discover-heading,#page-scanner .scanner-hero{min-height:145px;padding:17px}
+ #page-doctor .doctor-grid:before{min-height:100px}
+}
+
+
+/* Persistent theme presets: Midnight, Light, Emerald Forest and Ender. */
+html[data-theme="light"],html[data-theme="light"] body{
+ color-scheme:light;background:#edf1f8;color:#172033
+}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 80% 0%,rgba(149,171,236,.2),transparent 45%),#edf1f8}
+html[data-theme="light"] .site-header,html[data-theme="light"] .topbar,html[data-theme="light"] .app-sidebar{
+ background:rgba(249,251,255,.97);border-color:#d7deeb;box-shadow:0 5px 22px rgba(25,39,65,.07)
+}
+html[data-theme="light"] .brand-copy strong{color:#172033}
+html[data-theme="light"] .brand-copy b{color:#20894e}
+html[data-theme="light"] .brand-copy small,html[data-theme="light"] .sidebar-label,html[data-theme="light"] .sidebar-group-label{color:#66738e}
+html[data-theme="light"] .side-menu-link{color:#526079}
+html[data-theme="light"] .side-menu-link[aria-current=page]{color:#176c3e;background:#e0f5e8;border-color:#c0e8ce}
+html[data-theme="light"] .sidebar-premium-card{background:linear-gradient(145deg,#fff8e4,#fff);border-color:#eed9a2}
+html[data-theme="light"] .sidebar-premium-card p{color:#6f6855}
+html[data-theme="light"] .sidebar-social,html[data-theme="light"] .sidebar-credit{color:#73809a}
+html[data-theme="light"] .topbar-search,html[data-theme="light"] .topbar-actions select,html[data-theme="light"] .account-open{background:#fff;border-color:#d7deeb;color:#25324a}
+html[data-theme="light"] .topbar-search input{color:#172033}
+html[data-theme="light"] .topbar-search input::placeholder{color:#8792a8}
+html[data-theme="light"] .topbar-notifications{background:#fff;border-color:#d7deeb;color:#526079}
+html[data-theme="light"] .tab-page .panel,html[data-theme="light"] .hub-section,html[data-theme="light"] .coming-page,html[data-theme="light"] .skin-editor-shell,html[data-theme="light"] .creator-intake-card,html[data-theme="light"] .creator-live-panel,html[data-theme="light"] .home-projects-panel,html[data-theme="light"] .home-announcements,html[data-theme="light"] .home-wallet-card,html[data-theme="light"] .home-xp-card,html[data-theme="light"] .home-quick-card,html[data-theme="light"] .home-showcase-card{
+ background-color:#fff;color:#172033;border-color:#d7deeb;box-shadow:0 9px 26px rgba(25,39,65,.06)
+}
+html[data-theme="light"] .tab-page h2,html[data-theme="light"] .tab-page h3,html[data-theme="light"] .home-section-heading h2,html[data-theme="light"] .home-project-copy b,html[data-theme="light"] .home-showcase-card strong{color:#172033}
+html[data-theme="light"] .tab-page p,html[data-theme="light"] .home-showcase-card p,html[data-theme="light"] .home-project-copy p,html[data-theme="light"] .home-project-status,html[data-theme="light"] .home-quick-card small{color:#596780}
+html[data-theme="light"] .home-news-item b,html[data-theme="light"] .home-quick-card b{color:#26344c}
+html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] select{
+ background:#fff!important;color:#172033!important;border-color:#cbd5e4!important
+}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#8b97aa!important}
+html[data-theme="light"] .site-utility-dialog,html[data-theme="light"] .account-dialog,html[data-theme="light"] .emerald-wallet-dialog{
+ background:#f8faff;color:#172033;border-color:#d5ddec
+}
+html[data-theme="light"] .site-utility-dialog h2,html[data-theme="light"] .site-utility-dialog b,html[data-theme="light"] .account-dialog h2,html[data-theme="light"] .emerald-wallet-dialog h2{color:#172033}
+html[data-theme="light"] .site-notice p,html[data-theme="light"] .site-setting-row small{color:#5f6c82}
+html[data-theme="light"] #footer{background:#e5eaf3;color:#66738b;border-color:#d5ddec}
+html[data-theme="light"] #footer a{color:#207949}
+html[data-theme="light"] .sidebar-player-card{border-color:#d5ddec}
+html[data-theme="light"] .sidebar-player-card .home-player-identity strong{color:#172033}
+html[data-theme="light"] .sidebar-player-card .home-player-identity span{color:#64728b}
+html[data-theme="light"] .home-project-card{background:#f7f9fd;border-color:#d8e0ed}
+html[data-theme="light"] .home-project-card:hover{background:#edf8f0}
+html[data-theme="light"] .discover-controls,html[data-theme="light"] .wiki-toolbar,html[data-theme="light"] .creator-project-form,html[data-theme="light"] .scanner-controls{background:#fff;border-color:#d7deeb}
+html[data-theme="light"] .wiki-filter,html[data-theme="light"] .secondary{background:#eef2f8;color:#33415a;border-color:#d3dceb}
+html[data-theme="light"] .home-community-note{background:#edf8f2;border-color:#c8e7d2}
+html[data-theme="light"] .home-community-note b{color:#1b5735}
+html[data-theme="emerald"]{--mmd-green:#8cf5a3;--mmd-green2:#2ee58a;--mmd-purple:#63d8bf}
+html[data-theme="emerald"] body{background:radial-gradient(ellipse at 9% 0%,rgba(13,145,90,.23),transparent 43%),radial-gradient(ellipse at 90% 20%,rgba(17,105,83,.2),transparent 38%),#071510}
+html[data-theme="emerald"] .site-header,html[data-theme="emerald"] .app-sidebar,html[data-theme="emerald"] .topbar{background:rgba(7,20,19,.97);border-color:rgba(73,199,143,.2)}
+html[data-theme="emerald"] .home-xp-card{background:linear-gradient(145deg,#12362e,#101d26);border-color:rgba(73,212,151,.24)}
+html[data-theme="ender"]{--mmd-green:#ba9aff;--mmd-green2:#8859ef;--mmd-purple:#c59cff}
+html[data-theme="ender"] body{background:radial-gradient(ellipse at 12% 0%,rgba(104,63,179,.22),transparent 43%),radial-gradient(ellipse at 91% 20%,rgba(73,45,132,.21),transparent 40%),#0c0917}
+html[data-theme="ender"] .site-header,html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .topbar{background:rgba(15,10,29,.97);border-color:rgba(152,113,227,.22)}
+html[data-theme="ender"] .side-menu-link[aria-current=page]{background:rgba(122,78,195,.22);border-color:rgba(175,139,255,.28);color:#dbcaff}
+html[data-theme="ender"] .side-menu-link[aria-current=page]:before{background:#aa82ff}
+html[data-theme="ender"] .home-daily-card{border-color:rgba(122,218,153,.35)}
+html[data-theme="ender"] .home-xp-card{background:radial-gradient(ellipse at 88% 10%,rgba(154,84,242,.28),transparent 56%),linear-gradient(145deg,#251b43,#151326)}
+.settings-theme-status{margin:4px 0 10px;color:#8e9bb5;font-size:8px;line-height:1.5}
+.side-menu-link[hidden],.side-new-tag[hidden],.topbar-notifications b[hidden],.side-notification-count[hidden]{display:none!important}
+
 </style>
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
@@ -1789,32 +1902,24 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
   <img class="brand-mark-image" src="https://blockrender.dev/render/block/grass_block.png?size=256" alt="" width="58" height="58">
   <span class="brand-copy"><strong>Minecraft</strong><b>Modpack Doctor</b><small id="subtitle">Fix · Create · Play</small></span>
  </a>
- <nav class="site-top-nav" aria-label="Primary navigation">
-  <a class="top-nav-link nav-link" href="#page-home" data-tab="home" aria-current="page"><span class="top-nav-icon">⌂</span><span id="navHome">Home</span></a>
-  <a class="top-nav-link nav-link" href="#page-creators" data-tab="creators"><span class="top-nav-icon">♧</span><span id="navCreators">Creator Hub</span><em class="top-new-tag">NEW</em></a>
-  <a class="top-nav-link nav-link" href="#page-creators" data-tab="creators"><span class="top-nav-icon">♧</span><span id="topNavCommunity">Community</span></a>
-  <a class="top-nav-link nav-link" href="#page-java" data-tab="java"><span class="top-nav-icon">▣</span><span id="navMods">Mods</span></a>
-  <button class="top-nav-link top-nav-soon" type="button" id="topNavStoreButton" aria-haspopup="dialog" aria-controls="premiumInfoDialog"><span class="top-nav-icon">🛒</span><span id="topNavStore">Store</span><em id="topNavStoreTag">Soon</em></button>
-  <a class="top-nav-link nav-link" href="#page-skins" data-tab="skins"><span class="top-nav-icon">◈</span><span id="navSkins">Skin Studio</span></a>
-  <details class="top-nav-more">
-   <summary><span class="top-nav-icon">⋯</span><span id="topNavMore">More</span><span class="top-nav-chevron">⌄</span></summary>
-   <div class="top-nav-dropdown">
-    <a href="#page-bedrock" data-tab="bedrock"><span id="navBedrock">Bedrock Mobile</span></a>
-    <a href="#page-wiki" data-tab="wiki"><span id="navWiki">Wiki</span></a>
-    <a href="#page-scanner" data-tab="scanner"><span id="navScanner">Mod Scanner</span></a>
-    <a href="#page-doctor" data-tab="doctor"><span id="navDoctor">Modpack Doctor</span></a>
-   </div>
-  </details>
- </nav>
 </header>
 <aside class="app-sidebar">
  <div class="sidebar-label" id="sidebarWorkspaceLabel">WORKSPACE</div>
- <nav class="side-account-nav" aria-label="Player menu">
+ <nav class="side-account-nav" aria-label="Main navigation">
   <a class="side-menu-link nav-link" href="#page-home" data-tab="home"><span class="side-menu-icon">⌂</span><span id="navHomeSide">Home</span><i>›</i></a>
-  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators"><span class="side-menu-icon">♧</span><span id="navCreatorsSide">Creator Hub</span><em class="side-new-tag">NEW</em></a>
+  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators"><span class="side-menu-icon">♧</span><span id="navCreatorsSide">Creator Hub</span><em class="side-new-tag" id="creatorNewTag">NEW</em></a>
+  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators" data-community-shortcut><span class="side-menu-icon">♧</span><span id="navCommunitySide">Community</span><i>›</i></a>
+  <div class="sidebar-group-label" id="sidebarExploreLabel">EXPLORE</div>
+  <a class="side-menu-link nav-link" href="#page-skins" data-tab="skins"><span class="side-menu-icon">◈</span><span id="navSkins">Skin Studio</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-java" data-tab="java"><span class="side-menu-icon">▣</span><span id="navMods">Java Mods</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-bedrock" data-tab="bedrock"><span class="side-menu-icon">▧</span><span id="navBedrock">Bedrock Mobile</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-wiki" data-tab="wiki"><span class="side-menu-icon">▤</span><span id="navWiki">Wiki</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-scanner" data-tab="scanner"><span class="side-menu-icon">▦</span><span id="navScanner">Scanner</span><i>›</i></a>
+  <a class="side-menu-link nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="side-menu-icon">⚒</span><span id="navDoctor">Doctor</span><i>›</i></a>
+  <div class="sidebar-group-label" id="sidebarAccountLabel">ACCOUNT</div>
   <button class="side-menu-link" type="button" id="sideProfileOpen"><span class="side-menu-icon">♙</span><span id="sideProfile">Profile</span><i>›</i></button>
   <button class="side-menu-link" type="button" id="sideWalletOpen"><span class="side-menu-icon">◈</span><span id="sideWallet">Wallet</span><i>›</i></button>
-  <button class="side-menu-link" type="button" id="sideNotificationsOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span id="sideNotifications">Notifications</span><em class="side-notification-count">3</em></button>
+  <button class="side-menu-link" type="button" id="sideNotificationsOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span id="sideNotifications">Notifications</span><em class="side-notification-count" id="sideNotificationCount">3</em></button>
   <button class="side-menu-link" type="button" id="sideSettingsOpen"><span class="side-menu-icon">⚙</span><span id="sideSettings">Settings</span><i>›</i></button>
   <button class="side-menu-link side-logout" type="button" id="sideLogout"><span class="side-menu-icon">↪</span><span id="sideLogoutLabel">Log out</span><i>›</i></button>
  </nav>
@@ -1847,7 +1952,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
   </form>
   <div class="topbar-actions">
    <select id="language" aria-label="Language"><option value="en">EN</option><option value="tr">TR</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option><option value="ru">RU</option></select>
-   <button type="button" class="topbar-notifications" id="headerNotificationsOpen" aria-label="Open notifications" aria-controls="notificationsDialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><b>3</b></button>
+   <button type="button" class="topbar-notifications" id="headerNotificationsOpen" aria-label="Open notifications" aria-controls="notificationsDialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><b id="headerNotificationCount">3</b></button>
    <button type="button" class="emerald-wallet-open" id="emeraldWalletOpen" aria-haspopup="dialog" aria-controls="emeraldWalletDialog">
     <img src="https://blockrender.dev/render/item/emerald.png?size=512" alt="" width="25" height="25"><span id="emeraldTopBalance">—</span><span id="emeraldTopCurrency">Emeralds</span>
    </button>
@@ -2243,6 +2348,13 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
  <div class="site-utility-shell">
   <div class="site-utility-heading"><div><span class="site-utility-kicker" id="settingsDialogKicker">PREFERENCES</span><h2 id="settingsDialogTitle">Settings</h2></div><button type="button" class="site-utility-close" data-close-dialog="settingsDialog" aria-label="Close">×</button></div>
   <label class="site-setting-row"><span><b id="settingsLanguageTitle">Interface language</b><small id="settingsLanguageDescription">Choose the language used across the website.</small></span><select id="settingsLanguage"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select></label>
+  <label class="site-setting-row"><span><b id="settingsThemeTitle">Website theme</b><small id="settingsThemeDescription">Choose the look of your Minecraft workspace. Saved on this device.</small></span><select id="settingsTheme">
+   <option value="dark" id="settingsThemeDark">Midnight dark</option>
+   <option value="light" id="settingsThemeLight">Bright light</option>
+   <option value="emerald" id="settingsThemeEmerald">Emerald forest</option>
+   <option value="ender" id="settingsThemeEnder">Ender purple</option>
+  </select></label>
+  <p class="settings-theme-status" id="settingsThemeStatus" role="status" aria-live="polite">Your theme is saved automatically.</p>
   <button type="button" class="site-utility-primary" id="settingsProfileButton">Open profile settings ↗</button>
  </div>
 </dialog>
@@ -2945,6 +3057,49 @@ Object.assign(tabTranslations.fr,{premiumInfoKicker:"SOUTENIR LE PROJET"});
 Object.assign(tabTranslations.es,{premiumInfoKicker:"APOYA EL PROYECTO"});
 Object.assign(tabTranslations.ru,{premiumInfoKicker:"ПОДДЕРЖАТЬ ПРОЕКТ"});
 
+
+Object.assign(tabTranslations.en,{navCommunitySide:"Community",sidebarExploreLabel:"EXPLORE",sidebarAccountLabel:"ACCOUNT",settingsThemeTitle:"Website theme",settingsThemeDescription:"Choose the look of your Minecraft workspace. Saved on this device.",settingsThemeDark:"Midnight dark",settingsThemeLight:"Bright light",settingsThemeEmerald:"Emerald forest",settingsThemeEnder:"Ender purple",settingsThemeStatus:"Your theme is saved automatically."});
+Object.assign(tabTranslations.tr,{navCommunitySide:"Topluluk",sidebarExploreLabel:"KEŞFET",sidebarAccountLabel:"HESAP",settingsThemeTitle:"Site teması",settingsThemeDescription:"Minecraft çalışma alanının görünümünü seç. Bu cihazda saklanır.",settingsThemeDark:"Gece karanlığı",settingsThemeLight:"Aydınlık",settingsThemeEmerald:"Zümrüt ormanı",settingsThemeEnder:"Ender moru",settingsThemeStatus:"Tema tercihin otomatik kaydedilir."});
+Object.assign(tabTranslations.de,{navCommunitySide:"Community",sidebarExploreLabel:"ENTDECKEN",sidebarAccountLabel:"KONTO",settingsThemeTitle:"Website-Design",settingsThemeDescription:"Wähle das Aussehen deines Minecraft-Arbeitsbereichs. Wird auf diesem Gerät gespeichert.",settingsThemeDark:"Mitternacht",settingsThemeLight:"Hell",settingsThemeEmerald:"Smaragdwald",settingsThemeEnder:"Ender-Lila",settingsThemeStatus:"Dein Design wird automatisch gespeichert."});
+Object.assign(tabTranslations.fr,{navCommunitySide:"Communauté",sidebarExploreLabel:"DÉCOUVRIR",sidebarAccountLabel:"COMPTE",settingsThemeTitle:"Thème du site",settingsThemeDescription:"Choisissez l’apparence de votre espace Minecraft. Enregistré sur cet appareil.",settingsThemeDark:"Nuit profonde",settingsThemeLight:"Clair",settingsThemeEmerald:"Forêt d’émeraude",settingsThemeEnder:"Violet de l’End",settingsThemeStatus:"Votre thème est enregistré automatiquement."});
+Object.assign(tabTranslations.es,{navCommunitySide:"Comunidad",sidebarExploreLabel:"EXPLORAR",sidebarAccountLabel:"CUENTA",settingsThemeTitle:"Tema del sitio",settingsThemeDescription:"Elige el aspecto de tu espacio de Minecraft. Se guarda en este dispositivo.",settingsThemeDark:"Oscuro medianoche",settingsThemeLight:"Claro",settingsThemeEmerald:"Bosque esmeralda",settingsThemeEnder:"Púrpura del End",settingsThemeStatus:"El tema se guarda automáticamente."});
+Object.assign(tabTranslations.ru,{navCommunitySide:"Сообщество",sidebarExploreLabel:"ОБЗОР",sidebarAccountLabel:"АККАУНТ",settingsThemeTitle:"Тема сайта",settingsThemeDescription:"Выберите оформление Minecraft-пространства. Сохраняется на этом устройстве.",settingsThemeDark:"Полуночная тьма",settingsThemeLight:"Светлая",settingsThemeEmerald:"Изумрудный лес",settingsThemeEnder:"Фиолетовый Края",settingsThemeStatus:"Тема сохраняется автоматически."});
+
+
+const MMD_THEMES=new Set(["dark","light","emerald","ender"]);
+function applyMmdTheme(value,save=false){
+ const theme=MMD_THEMES.has(value)?value:"dark";
+ document.documentElement.dataset.theme=theme;
+ document.documentElement.style.colorScheme=theme==="light"?"light":"dark";
+ const select=$("settingsTheme");if(select)select.value=theme;
+ if(save){
+  try{localStorage.setItem("mmd_site_theme",theme);}catch(error){console.warn("Theme preference could not be saved:",error);}
+  const status=$("settingsThemeStatus");
+  if(status)status.textContent=(tabTranslations[language.value]||tabTranslations.en).settingsThemeStatus||"Saved";
+ }
+}
+function restoreMmdTheme(){
+ let theme="dark";
+ try{theme=localStorage.getItem("mmd_site_theme")||"dark";}catch(error){console.warn("Theme preference could not be read:",error);}
+ applyMmdTheme(theme,false);
+}
+function dismissCreatorNewBadge(){
+ const badge=$("creatorNewTag");
+ if(!badge)return;
+ badge.hidden=true;
+ try{localStorage.setItem("mmd_creator_hub_seen","1");}catch(error){console.warn("Creator badge preference could not be saved:",error);}
+}
+function restoreCreatorNewBadge(){
+ try{if(localStorage.getItem("mmd_creator_hub_seen")==="1"&&$("creatorNewTag"))$("creatorNewTag").hidden=true;}catch(error){console.warn("Creator badge preference could not be read:",error);}
+}
+function markSiteNotificationsRead(){
+ try{localStorage.setItem("mmd_notifications_seen","1");}catch(error){console.warn("Notification preference could not be saved:",error);}
+ ["headerNotificationCount","sideNotificationCount"].forEach(id=>{const badge=$(id);if(badge)badge.hidden=true;});
+}
+function restoreSiteNotificationState(){
+ try{if(localStorage.getItem("mmd_notifications_seen")==="1")["headerNotificationCount","sideNotificationCount"].forEach(id=>{const badge=$(id);if(badge)badge.hidden=true;});}catch(error){console.warn("Notification state could not be read:",error);}
+}
+
 function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
@@ -3004,7 +3159,7 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeHeroCalloutSecondaryText","homeHeroCalloutSecondaryLabel","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","notificationsDialogTitle","notificationsDialogKicker","noticeCreatorTitle","noticeCreatorBody","noticeEmeraldTitle","noticeEmeraldBody","noticeSkinTitle","noticeSkinBody","settingsDialogTitle","settingsDialogKicker","settingsProfileButton","premiumInfoTitle","premiumInfoText","premiumInfoKicker","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroDescription","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
+ const dashboardTextIds=["navCommunitySide","sidebarExploreLabel","sidebarAccountLabel","settingsThemeTitle","settingsThemeDescription","settingsThemeDark","settingsThemeLight","settingsThemeEmerald","settingsThemeEnder","settingsThemeStatus","topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeHeroCalloutSecondaryText","homeHeroCalloutSecondaryLabel","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","notificationsDialogTitle","notificationsDialogKicker","noticeCreatorTitle","noticeCreatorBody","noticeEmeraldTitle","noticeEmeraldBody","noticeSkinTitle","noticeSkinBody","settingsDialogTitle","settingsDialogKicker","settingsProfileButton","premiumInfoTitle","premiumInfoText","premiumInfoKicker","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroDescription","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
  const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
@@ -5010,6 +5165,7 @@ document.addEventListener("visibilitychange",()=>{
  if(active?.dataset.page==="skins")startSkinIdle();
 });
 const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","scanner","doctor"]);
+let communityShortcutActive=false;
 let modSearchHasLoaded=false;
 function activateSiteTab(name,updateHistory=true){
  if(!VALID_SITE_TABS.has(name))name="home";
@@ -5020,9 +5176,11 @@ function activateSiteTab(name,updateHistory=true){
   if("inert" in page)page.inert=!active;
  });
  document.querySelectorAll(".nav-link[data-tab]").forEach(link=>{
-  if(link.dataset.tab===""+name)link.setAttribute("aria-current","page");
+  const selected=link.dataset.tab===""+name&&(!link.hasAttribute("data-community-shortcut")||communityShortcutActive);
+  if(selected)link.setAttribute("aria-current","page");
   else link.removeAttribute("aria-current");
  });
+ if(name==="creators")dismissCreatorNewBadge();
  if(updateHistory&&location.hash!=="#page-"+name){
   history.pushState({siteTab:name},"","#page-"+name);
  }
@@ -5041,8 +5199,10 @@ document.querySelectorAll('a[data-tab]').forEach(link=>{
   const tab=link.dataset.tab;
   if(!VALID_SITE_TABS.has(tab))return;
   event.preventDefault();
+  communityShortcutActive=link.hasAttribute("data-community-shortcut");
   activateSiteTab(tab,true);
   if(tab==="creators")void openCreatorHub();
+  if(communityShortcutActive)requestAnimationFrame(()=>document.getElementById("creatorCommunityTitle")?.scrollIntoView({behavior:"smooth",block:"start"}));
  },{capture:true});
 });
 
@@ -5076,14 +5236,18 @@ $("sideWalletOpen").addEventListener("click",()=>void openEmeraldWallet());
 $("homeOpenEmerald").addEventListener("click",()=>void openEmeraldWallet());
 $("homeWalletHistory").addEventListener("click",()=>void openEmeraldWallet());
 $("homeWalletDetails").addEventListener("click",()=>void openEmeraldWallet());
-$("sideNotificationsOpen").addEventListener("click",()=>{if(!$("notificationsDialog").open)$("notificationsDialog").showModal();});
-$("headerNotificationsOpen").addEventListener("click",()=>{if(!$("notificationsDialog").open)$("notificationsDialog").showModal();});
+function openSiteNotifications(){
+ markSiteNotificationsRead();
+ if(!$("notificationsDialog").open)$("notificationsDialog").showModal();
+}
+$("sideNotificationsOpen").addEventListener("click",openSiteNotifications);
+$("headerNotificationsOpen").addEventListener("click",openSiteNotifications);
 $("sideSettingsOpen").addEventListener("click",()=>{
  $("settingsLanguage").value=language.value;
+ $("settingsTheme").value=document.documentElement.dataset.theme||"dark";
  if(!$("settingsDialog").open)$("settingsDialog").showModal();
 });
 $("sidePremiumOpen").addEventListener("click",()=>{if(!$("premiumInfoDialog").open)$("premiumInfoDialog").showModal();});
-$("topNavStoreButton").addEventListener("click",()=>{if(!$("premiumInfoDialog").open)$("premiumInfoDialog").showModal();});
 $("settingsProfileButton").addEventListener("click",()=>{
  $("settingsDialog").close();
  openAccountDialog();
@@ -5093,6 +5257,7 @@ $("settingsLanguage").addEventListener("change",()=>{
  setLanguage(language.value);
  renderScannerCopy();
 });
+$("settingsTheme").addEventListener("change",()=>applyMmdTheme($("settingsTheme").value,true));
 document.querySelectorAll("[data-close-dialog]").forEach(button=>{
  button.addEventListener("click",()=>$(button.dataset.closeDialog)?.close());
 });
@@ -5132,6 +5297,9 @@ window.addEventListener("hashchange",()=>{
  if(location.hash.startsWith("#page-"))activateSiteTab(location.hash.slice(6),false);
 });
 
+restoreMmdTheme();
+restoreCreatorNewBadge();
+restoreSiteNotificationState();
 const initialTab=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
 activateSiteTab(initialTab,false);
 
