@@ -784,6 +784,100 @@ header{gap:22px}
 @media(max-width:520px){.site-nav{align-items:stretch;flex-direction:column}.emerald-wallet-open,.account-open{justify-content:center;width:100%}.emerald-daily-card{grid-template-columns:1fr}.emerald-chest-art{max-height:125px}.emerald-daily-copy h3{font-size:15px}.emerald-wallet-top h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.emerald-balance-gem{animation:none}}
 
+
+/* Voxel dashboard homepage — original artwork and responsive player panels */
+.dashboard-home{display:grid;gap:17px;max-width:1480px;margin:0 auto;padding:4px 0 28px}
+.dashboard-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:center;gap:22px;min-height:300px;padding:clamp(20px,3vw,34px);overflow:hidden;border:1px solid rgba(99,240,173,.25);border-radius:22px;background:#111e2a url("assets/home-hero.webp") center 46%/cover no-repeat;box-shadow:0 22px 60px rgba(0,0,0,.26)}
+.dashboard-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,13,22,.92) 0%,rgba(6,15,25,.78) 42%,rgba(8,14,24,.28) 75%,rgba(7,13,22,.66) 100%),linear-gradient(0deg,rgba(4,12,19,.58),transparent 55%)}
+.dashboard-hero-copy{position:relative;z-index:1;max-width:690px}
+.dashboard-kicker{display:inline-block;color:#8df2b5;font-size:9px;font-weight:950;letter-spacing:1.65px}
+.dashboard-hero-copy h2{margin:10px 0;color:#f4fff8;font-size:clamp(27px,4.4vw,48px);line-height:1.05;letter-spacing:-1.3px;text-shadow:0 3px 24px #061016}
+.dashboard-hero-copy p{max-width:570px;margin:0;color:#d0e0e7;font-size:13px;line-height:1.7;text-shadow:0 2px 12px #061016}
+.dashboard-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.dashboard-primary-link,.dashboard-ghost-link{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:39px;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:900;transition:transform .18s,filter .18s}
+.dashboard-primary-link{border:1px solid rgba(183,255,213,.5);background:linear-gradient(100deg,#47de88,#94f6a9);color:#082618;box-shadow:0 8px 28px rgba(35,226,120,.18)}
+.dashboard-ghost-link{border:1px solid rgba(218,241,231,.35);background:rgba(5,16,22,.55);color:#edfff4;backdrop-filter:blur(7px)}
+.dashboard-primary-link:hover,.dashboard-ghost-link:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.dashboard-player-card{position:relative;z-index:1;padding:16px;border:1px solid rgba(142,218,174,.25);border-radius:17px;background:linear-gradient(150deg,rgba(9,26,28,.92),rgba(8,18,29,.93));box-shadow:0 15px 38px rgba(0,0,0,.28);backdrop-filter:blur(12px)}
+.dashboard-player-top{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid rgba(166,221,187,.14)}
+.dashboard-player-avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(142,240,185,.35);border-radius:14px;background:linear-gradient(145deg,#234d43,#18283c);color:#b9f7d0;font-size:26px}
+.dashboard-player-avatar svg,.dashboard-player-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.dashboard-player-identity{display:grid;gap:3px;min-width:0}
+.dashboard-player-identity small,.dashboard-player-emerald small{color:#82cba2;font-size:8px;font-weight:900;letter-spacing:1px}
+.dashboard-player-identity strong{overflow:hidden;color:#f1fff6;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-player-identity span{color:#9cb7aa;font-size:9px;line-height:1.4}
+.dashboard-player-xp{padding:12px 0 11px}
+.dashboard-player-xp>div:first-child{display:flex;justify-content:space-between;gap:12px;color:#a4bfb0;font-size:9px}
+.dashboard-player-xp b{color:#dcefe2;font-size:10px}
+.dashboard-xp-track{height:6px;margin-top:8px;overflow:hidden;border-radius:99px;background:#25303f}
+.dashboard-xp-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b51f4,#c27bff);box-shadow:0 0 13px rgba(168,95,255,.45);transition:width .3s}
+.dashboard-player-emerald{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid rgba(62,221,129,.2);border-radius:12px;background:rgba(22,108,61,.16)}
+.dashboard-player-emerald>img{flex:none;filter:drop-shadow(0 0 8px rgba(42,255,127,.35))}
+.dashboard-player-emerald>div{display:grid;gap:2px;min-width:0;flex:1}
+.dashboard-player-emerald strong{color:#9af5b9;font-size:18px;font-variant-numeric:tabular-nums}
+.dashboard-player-emerald button{width:29px;height:29px;min-width:29px;padding:0;border:1px solid rgba(178,255,206,.42);border-radius:9px;background:#53e58a;color:#082819;font-size:20px;line-height:1;cursor:pointer}
+.dashboard-main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:15px;align-items:stretch}
+.dashboard-daily-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(150px,.83fr) minmax(0,1.17fr);gap:14px;align-items:center;min-height:218px;padding:18px;overflow:hidden;border:1px solid rgba(70,242,142,.55);border-radius:17px;background:radial-gradient(ellipse at 20% 48%,rgba(36,232,111,.23),transparent 46%),linear-gradient(110deg,#0b3d28,#0d2c25 52%,#0e2524);box-shadow:0 12px 34px rgba(18,170,89,.1),inset 0 1px rgba(225,255,236,.09)}
+.dashboard-daily-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 25%,rgba(160,255,184,.055) 50%,transparent 76%);pointer-events:none}
+.dashboard-daily-art{display:grid;place-items:center;min-width:0}
+.dashboard-daily-art img{display:block;width:100%;max-width:255px;height:auto;max-height:165px;object-fit:contain;filter:drop-shadow(0 7px 16px rgba(0,0,0,.23))}
+.dashboard-daily-copy{min-width:0}
+.dashboard-daily-copy h2{margin:7px 0 5px;color:#f1fff5;font-size:clamp(19px,2.3vw,27px);line-height:1.14;letter-spacing:-.5px}
+.dashboard-daily-copy>p:not(.dashboard-daily-status){margin:0;color:#b8d8c2;font-size:10px;line-height:1.6}
+.dashboard-daily-amount{display:flex;align-items:center;gap:8px;margin:10px 0 11px}
+.dashboard-daily-amount img{filter:drop-shadow(0 0 9px rgba(39,255,126,.35))}
+.dashboard-daily-amount strong{color:#5df28f;font-size:clamp(18px,2.2vw,25px);font-weight:950;text-shadow:0 0 16px rgba(44,255,128,.18)}
+.dashboard-daily-amount strong span{font-size:12px}
+.dashboard-claim-button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,230px);min-height:40px;padding:8px 12px;border:1px solid rgba(198,255,213,.45);border-radius:10px;background:linear-gradient(100deg,#4bdf83,#9bf6a6);color:#062619;font-size:11px;font-weight:950;box-shadow:0 7px 23px rgba(50,224,115,.17);cursor:pointer;transition:transform .18s,filter .18s}
+.dashboard-claim-button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}
+.dashboard-claim-button:disabled{opacity:.55;filter:saturate(.55);cursor:not-allowed;box-shadow:none}
+.dashboard-claim-button>span:first-child{font-size:15px}.dashboard-claim-button b{font-size:18px}
+.dashboard-daily-status{min-height:15px;margin:7px 0 0;color:#a5e4b8;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+.dashboard-announcements,.dashboard-quick-section,.dashboard-spotlight,.dashboard-community-card{padding:17px;border:1px solid rgba(121,170,184,.17);border-radius:16px;background:linear-gradient(150deg,rgba(19,34,48,.97),rgba(10,22,34,.97));box-shadow:0 12px 32px rgba(0,0,0,.13)}
+.dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dashboard-section-heading h3{margin:5px 0 0;color:#edf9f3;font-size:16px;letter-spacing:-.35px}
+.dashboard-news-spark,.dashboard-section-mark{color:#a3f7be;font-size:22px;text-shadow:0 0 15px rgba(94,255,163,.3)}
+.dashboard-news-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(130,166,177,.12)}
+.dashboard-news-item:last-child{padding-bottom:0;border-bottom:0}
+.dashboard-news-icon{width:31px;height:31px;flex:none;display:grid;place-items:center;border:1px solid rgba(130,190,161,.15);border-radius:9px;font-size:16px}
+.dashboard-news-icon.mint{background:rgba(51,211,137,.12);color:#8bf0b6}
+.dashboard-news-icon.green{background:rgba(68,235,119,.12);color:#a4f28f}
+.dashboard-news-icon.violet{background:rgba(160,119,255,.14);color:#c9a8ff}
+.dashboard-news-item>div{min-width:0;display:grid;gap:4px}
+.dashboard-news-item b{color:#e4f4e9;font-size:10px}
+.dashboard-news-item p{margin:0;color:#92a9a4;font-size:9px;line-height:1.5}
+.dashboard-news-item small{color:#67877d;font-size:8px}
+.dashboard-quick-section{padding:17px}
+.dashboard-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.dashboard-quick-card{position:relative;display:flex;align-items:center;gap:10px;min-width:0;min-height:78px;padding:12px;border:1px solid rgba(130,170,188,.2);border-radius:13px;text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s,filter .2s}
+.dashboard-quick-card:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.dashboard-quick-card.purple{background:linear-gradient(125deg,rgba(83,42,140,.45),rgba(33,24,60,.8));border-color:rgba(172,103,255,.28)}
+.dashboard-quick-card.blue{background:linear-gradient(125deg,rgba(26,71,133,.48),rgba(19,34,65,.82));border-color:rgba(87,163,255,.28)}
+.dashboard-quick-card.violet{background:linear-gradient(125deg,rgba(87,54,128,.45),rgba(37,26,61,.82));border-color:rgba(169,130,255,.28)}
+.dashboard-quick-card.emerald{background:linear-gradient(125deg,rgba(24,100,68,.45),rgba(16,48,47,.82));border-color:rgba(83,224,145,.28)}
+.dashboard-quick-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.09);color:#d8c0ff;font-size:22px}
+.dashboard-quick-card.blue .dashboard-quick-icon{color:#95d9ff}.dashboard-quick-card.violet .dashboard-quick-icon{color:#d0b4ff}.dashboard-quick-card.emerald .dashboard-quick-icon{color:#a4f7bf}
+.dashboard-quick-card>div{display:grid;gap:4px;min-width:0}
+.dashboard-quick-card b{color:#f0f8f4;font-size:10px;line-height:1.3}
+.dashboard-quick-card small{color:#9fb3b5;font-size:8px;line-height:1.45}
+.dashboard-arrow{margin-left:auto;color:#c8dcde;font-size:17px}
+.dashboard-bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.dashboard-spotlight{position:relative;isolation:isolate;display:flex;align-items:center;min-height:150px;overflow:hidden;background:radial-gradient(ellipse at 95% 55%,rgba(48,140,129,.25),transparent 47%),linear-gradient(130deg,#173d39,#18283d)}
+.dashboard-spotlight-copy{max-width:460px;position:relative;z-index:1}
+.dashboard-spotlight h3{margin:7px 0;color:#f1fff6;font-size:18px;letter-spacing:-.4px}
+.dashboard-spotlight p,.dashboard-community-card>p{margin:0 0 12px;color:#a7bdc2;font-size:10px;line-height:1.65}
+.dashboard-spotlight a,.dashboard-community-card>a{display:inline-flex;align-items:center;color:#8af0b4;font-size:10px;font-weight:900;text-decoration:none}
+.dashboard-spotlight-art{position:absolute;right:22px;bottom:-6px;width:145px;height:145px;border:1px solid rgba(124,243,180,.13);border-radius:30px;background:linear-gradient(145deg,rgba(94,200,143,.14),rgba(13,27,40,.26));transform:rotate(12deg)}
+.dashboard-spotlight-art span{position:absolute;inset:10px;display:grid;place-items:center;color:#9cf2bc;font-size:80px;text-shadow:0 0 30px rgba(94,255,163,.35)}
+.dashboard-spotlight-art i{position:absolute;right:16px;top:9px;color:#e6c46a;font-size:18px}
+.dashboard-spotlight-art b{position:absolute;left:13px;bottom:13px;color:#64e5a5;font-size:23px}
+.dashboard-community-card{background:linear-gradient(145deg,rgba(40,35,78,.82),rgba(16,27,45,.98));border-color:rgba(164,137,245,.2)}
+.dashboard-community-icon{color:#c5a8ff;font-size:23px}
+.dashboard-community-card>p{max-width:440px}
+@media(max-width:980px){.dashboard-hero{grid-template-columns:minmax(0,1fr) 245px;min-height:275px}.dashboard-main-grid{grid-template-columns:1fr}.dashboard-announcements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:13px}.dashboard-announcements .dashboard-section-heading{grid-column:1/-1;margin-bottom:2px}.dashboard-news-item{border-bottom:0;padding:8px 0}.dashboard-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.dashboard-home{gap:12px}.dashboard-hero{grid-template-columns:1fr;gap:15px;min-height:0;padding:18px;background-position:56% center}.dashboard-hero-shade{background:linear-gradient(90deg,rgba(5,13,22,.91),rgba(5,13,22,.56)),linear-gradient(0deg,rgba(4,12,19,.65),transparent)}.dashboard-hero-copy h2{font-size:30px}.dashboard-player-card{max-width:360px}.dashboard-main-grid{gap:12px}.dashboard-daily-card{grid-template-columns:1fr;gap:4px;padding:14px}.dashboard-daily-art img{max-height:132px}.dashboard-daily-copy h2{font-size:21px}.dashboard-announcements{display:block}.dashboard-news-item{border-bottom:1px solid rgba(130,166,177,.12)}.dashboard-news-item:last-child{border-bottom:0}.dashboard-quick-grid{grid-template-columns:1fr 1fr;gap:8px}.dashboard-quick-card{min-height:88px;padding:10px;align-items:flex-start;flex-direction:column}.dashboard-quick-icon{width:30px;height:30px;font-size:18px}.dashboard-quick-card>div{gap:3px}.dashboard-arrow{position:absolute;right:10px;top:10px}.dashboard-bottom-grid{grid-template-columns:1fr}.dashboard-spotlight-art{opacity:.62;right:2px;width:116px;height:116px}.dashboard-spotlight-copy{max-width:75%}}
+@media(prefers-reduced-motion:reduce){.dashboard-primary-link,.dashboard-ghost-link,.dashboard-quick-card{transition:none}.dashboard-primary-link:hover,.dashboard-ghost-link:hover,.dashboard-quick-card:hover{transform:none}.dashboard-balance-gem{animation:none}}
+
 </style>
 </head>
 <body>
@@ -810,46 +904,74 @@ header{gap:22px}
 </header>
 
 <main>
-<section class="tab-page is-active" id="page-home" data-page="home"><div class="page-grid home-grid"><section class="hero">
-<canvas id="heroMotionCanvas" class="hero-motion-canvas" aria-hidden="true"></canvas>
-<div class="hero-layout">
- <div class="hero-content">
-  <span class="eyebrow" id="heroEyebrow">YOUR MODPACK, UNDER CONTROL</span>
-  <h2 id="heroTitle">Your Minecraft mods.<br><span>Without the headaches.</span></h2>
-  <p id="heroDescription">Find what broke your modpack. Paste a crash log for instant clues, or ask the AI assistant to investigate compatibility and launch problems.</p>
-  <div class="hero-chips"><span class="hero-chip" id="heroChip1">✦ Crash log analysis</span><span class="hero-chip" id="heroChip2">✦ AI troubleshooting</span><span class="hero-chip" id="heroChip3">✦ Fabric · Forge · NeoForge</span></div>
-  <div class="hero-actions"><a class="hero-button" href="#page-doctor" data-tab="doctor" id="heroCtaAnalyzer">Analyze a log <span aria-hidden="true">↓</span></a><a class="hero-button secondary" href="#page-doctor" data-tab="doctor" id="heroCtaAI">Ask the AI <span aria-hidden="true">↗</span></a></div>
+<section class="tab-page is-active" id="page-home" data-page="home">
+ <div class="dashboard-home">
+  <section class="dashboard-hero" aria-labelledby="dashboardHeroTitle">
+   <div class="dashboard-hero-shade"></div>
+   <div class="dashboard-hero-copy">
+    <span class="dashboard-kicker" id="dashboardHeroKicker">MINECRAFT MODPACK DOCTOR</span>
+    <h2 id="dashboardHeroTitle">Modlarını çöz. Maceranı başlat!</h2>
+    <p id="dashboardHeroDescription">Mod paketini geliştir, yeni içerikler keşfet ve Minecraft dünyanı kendi tarzında kur.</p>
+    <div class="dashboard-hero-actions">
+     <a href="#page-java" data-tab="java" class="dashboard-primary-link" id="dashboardExploreLink">Modları keşfet <span>↗</span></a>
+     <a href="#page-doctor" data-tab="doctor" class="dashboard-ghost-link" id="dashboardDoctorLink">Sorunları çöz</a>
+    </div>
+   </div>
+   <aside class="dashboard-player-card">
+    <div class="dashboard-player-top">
+     <div class="dashboard-player-avatar" id="homeProfileAvatar" aria-hidden="true">🧑‍🚀</div>
+     <div class="dashboard-player-identity"><small id="dashboardPlayerLabel">OYUNCU PROFİLİ</small><strong id="homeProfileName">Gezgin</strong><span id="homeProfileState">Hesabını aç ve ilerlemeni takip et.</span></div>
+    </div>
+    <div class="dashboard-player-xp"><div><span id="dashboardXpLabel">Üretici XP</span><b><span id="homeXpBalance">0</span> XP</b></div><div class="dashboard-xp-track"><i id="homeXpProgress"></i></div></div>
+    <div class="dashboard-player-emerald"><img src="assets/emerald.svg" alt="" width="34" height="34"><div><small id="dashboardEmeraldLabel">ZÜMRÜTLERİN</small><strong id="homeEmeraldBalance">—</strong></div><button type="button" id="homeOpenEmerald" aria-label="Zümrüt cüzdanını aç">+</button></div>
+   </aside>
+  </section>
+
+  <section class="dashboard-main-grid">
+   <article class="dashboard-daily-card" aria-labelledby="dashboardDailyTitle">
+    <div class="dashboard-daily-art"><img src="assets/emerald-reward-chest.svg" alt="" loading="eager"></div>
+    <div class="dashboard-daily-copy">
+     <span class="dashboard-kicker" id="dashboardDailyKicker">HER GÜN HAZİNE</span>
+     <h2 id="dashboardDailyTitle">Günlük ödülünü al!</h2>
+     <p id="dashboardDailyDescription">Her UTC gününde bir kez giriş yap ve 10 Zümrüt kazan.</p>
+     <div class="dashboard-daily-amount"><img src="assets/emerald.svg" alt="" width="33" height="33"><strong>+10 <span id="dashboardDailyCurrency">Zümrüt</span></strong></div>
+     <button type="button" id="homeEmeraldClaim" class="dashboard-claim-button"><span aria-hidden="true">🎁</span><span id="dashboardClaimButton">Ödülü al</span><b aria-hidden="true">›</b></button>
+     <p class="dashboard-daily-status" id="homeEmeraldStatus" role="status" aria-live="polite">Zümrüt ödülün seni bekliyor.</p>
+    </div>
+   </article>
+
+   <aside class="dashboard-announcements" aria-labelledby="dashboardNewsTitle">
+    <div class="dashboard-section-heading"><div><span class="dashboard-kicker" id="dashboardNewsKicker">HABERLER</span><h3 id="dashboardNewsTitle">Duyurular</h3></div><span class="dashboard-news-spark">✦</span></div>
+    <article class="dashboard-news-item"><span class="dashboard-news-icon mint">♧</span><div><b id="dashboardNewsOneTitle">Creator Hub yayında!</b><p id="dashboardNewsOneBody">Projelerini gönder, toplulukla paylaş.</p><small id="dashboardNewsOneDate">20 Aralık 2026</small></div></article>
+    <article class="dashboard-news-item"><span class="dashboard-news-icon green">✧</span><div><b id="dashboardNewsTwoTitle">Zümrüt cüzdanı geldi</b><p id="dashboardNewsTwoBody">Her gün +10 Zümrüt ödülünü al.</p><small id="dashboardNewsTwoDate">20 Aralık 2026</small></div></article>
+    <article class="dashboard-news-item"><span class="dashboard-news-icon violet">◈</span><div><b id="dashboardNewsThreeTitle">Skin Studio</b><p id="dashboardNewsThreeBody">Minecraft skinini 3D önizlemeyle tasarla.</p><small id="dashboardNewsThreeDate">Yeni özellik</small></div></article>
+   </aside>
+  </section>
+
+  <section class="dashboard-quick-section" aria-labelledby="dashboardQuickTitle">
+   <div class="dashboard-section-heading"><div><span class="dashboard-kicker" id="dashboardQuickKicker">MACERAYA HIZLI BAŞLA</span><h3 id="dashboardQuickTitle">Hızlı erişim</h3></div><span class="dashboard-section-mark">⚡</span></div>
+   <div class="dashboard-quick-grid">
+    <a class="dashboard-quick-card purple" href="#page-creators" data-tab="creators"><span class="dashboard-quick-icon">♧</span><div><b id="dashboardCreatorTitle">Creator Hub</b><small id="dashboardCreatorDescription">Projeni paylaş ve yeni içerikler keşfet.</small></div><span class="dashboard-arrow">↗</span></a>
+    <a class="dashboard-quick-card blue" href="#page-java" data-tab="java"><span class="dashboard-quick-icon">▣</span><div><b id="dashboardModsTitle">Mod kütüphanesi</b><small id="dashboardModsDescription">Modları ve mod paketlerini keşfet.</small></div><span class="dashboard-arrow">↗</span></a>
+    <a class="dashboard-quick-card violet" href="#page-skins" data-tab="skins"><span class="dashboard-quick-icon">◈</span><div><b id="dashboardSkinTitle">Skin Studio</b><small id="dashboardSkinDescription">Kendi Minecraft skinini oluştur.</small></div><span class="dashboard-arrow">↗</span></a>
+    <a class="dashboard-quick-card emerald" href="#page-doctor" data-tab="doctor"><span class="dashboard-quick-icon">⚒</span><div><b id="dashboardDoctorTitle">Modpack Doctor</b><small id="dashboardDoctorDescription">Hata kayıtlarını analiz et ve sorunları çöz.</small></div><span class="dashboard-arrow">↗</span></a>
+   </div>
+  </section>
+
+  <section class="dashboard-bottom-grid">
+   <article class="dashboard-spotlight">
+    <div class="dashboard-spotlight-copy"><span class="dashboard-kicker" id="dashboardSpotlightKicker">OYUNUNU GELİŞTİR</span><h3 id="dashboardSpotlightTitle">Bir sonraki maceranı bul.</h3><p id="dashboardSpotlightDescription">Yeni modlar, rehberler ve topluluk projeleri seni bekliyor.</p><a href="#page-wiki" data-tab="wiki" id="dashboardSpotlightLink">Rehberleri keşfet ↗</a></div>
+    <div class="dashboard-spotlight-art" aria-hidden="true"><span>⛏</span><i>✦</i><b>◆</b></div>
+   </article>
+   <article class="dashboard-community-card">
+    <div class="dashboard-section-heading"><div><span class="dashboard-kicker" id="dashboardCommunityKicker">TOPLULUĞA KATIL</span><h3 id="dashboardCommunityTitle">Birlikte daha güçlüyüz.</h3></div><span class="dashboard-community-icon">♧</span></div>
+    <p id="dashboardCommunityDescription">Projelerini paylaş, diğer üreticilerin çalışmalarını keşfet ve topluluğun bir parçası ol.</p>
+    <a href="#page-creators" data-tab="creators" id="dashboardCommunityLink">Topluluğa katıl ↗</a>
+   </article>
+  </section>
  </div>
- <div class="hero-preview" aria-label="Diagnostic engine preview">
-  <div class="preview-top"><span class="preview-dot"></span><span id="previewTitle">DIAGNOSTIC ENGINE</span><span class="preview-status" id="previewStatus">READY</span></div>
-  <div class="preview-main"><div class="preview-ring"><span>✓</span></div><div><strong id="previewReady">Ready for your log</strong><small id="previewSub">Fast local checks · AI when needed</small></div></div>
-  <div class="preview-list">
-   <div><span class="preview-check">✓</span><span id="previewLine1">Mod dependency clues</span><b id="previewTag1">SCAN</b></div>
-   <div><span class="preview-check">✓</span><span id="previewLine2">Loader & version hints</span><b id="previewTag2">CHECK</b></div>
-   <div><span class="preview-check">✦</span><span id="previewLine3">AI troubleshooting</span><b id="previewTag3">OPTIONAL</b></div>
-  </div>
-  <div class="preview-foot"><span id="previewFoot">YOUR LOG STAYS LOCAL DURING QUICK SCAN</span><span class="preview-pulse"></span></div>
- </div>
-</div>
 </section>
 
-<section class="feature-section" aria-labelledby="featureHeading">
- <div class="section-heading"><span class="section-kicker" id="featureKicker">MADE FOR MODDERS</span><h2 id="featureHeading">Everything you need to troubleshoot</h2><p id="featureIntro">Start with a quick scan, then go deeper when the problem needs it.</p></div>
- <div class="feature-grid">
-  <article class="feature-card"><div class="feature-icon mint">⌕</div><h3 id="feature1Title">Fast log analysis</h3><p id="feature1Body">Spot common crash clues in your browser without sending a request to an AI service.</p><span class="feature-label" id="feature1Tag">LOCAL FIRST</span></article>
-  <article class="feature-card"><div class="feature-icon blue">✧</div><h3 id="feature2Title">AI troubleshooting</h3><p id="feature2Body">Ask Gemini or NVIDIA to help interpret a log and work through launch problems.</p><span class="feature-label" id="feature2Tag">TWO AI PROVIDERS</span></article>
-  <article class="feature-card"><div class="feature-icon violet">⚙</div><h3 id="feature3Title">Multiple mod loaders</h3><p id="feature3Body">Get loader-aware clues for Fabric, Forge, NeoForge and Quilt modpacks.</p><span class="feature-label" id="feature3Tag">4 LOADER FAMILIES</span></article>
- </div>
-</section>
-<section class="hub-future" id="futureSection">
- <div class="hub-future-copy"><span class="section-kicker" id="futureKicker">THE COMMUNITY IS NEXT</span><h2 id="futureHeading">A whole Minecraft hub is taking shape.</h2><p id="futureIntro">Mod discovery, a browser-based skin workshop and creator publishing are on the roadmap. We're building each part carefully.</p></div>
- <div class="future-tiles">
-  <a class="future-tile" href="#page-java" data-tab="java"><span>⌕</span><b id="futureMods">Mod discovery</b><small id="futureModsState">EXPLORE JAVA MODS</small></a>
-  <a class="future-tile" href="#page-skins" data-tab="skins"><span>◈</span><b id="futureSkins">Skin Studio</b><small id="futureSkinsState">OPEN STUDIO</small></a>
-  <a class="future-tile" href="#page-creators" data-tab="creators"><span>♧</span><b id="futureCreators">Creator Hub</b><small id="futureCreatorsState">OPEN HUB</small></a>
- </div>
-</section>
-</div></section>
 <section class="tab-page" id="page-wiki" data-page="wiki">
  <div class="page-grid single-page">
   <section class="hub-section wiki-hub" id="wikiSection" aria-labelledby="wikiHeading">
@@ -2588,6 +2710,124 @@ Object.assign(tabTranslations.fr,{emeraldHistorySignIn:"Connectez-vous pour voir
 Object.assign(tabTranslations.es,{emeraldHistorySignIn:"Inicia sesión para ver tu historial de esmeraldas."});
 Object.assign(tabTranslations.ru,{emeraldHistorySignIn:"Войдите, чтобы увидеть историю изумрудов."});
 
+
+/* Homepage dashboard translations */
+Object.assign(tabTranslations.en,{
+ dashboardHeroKicker:"MINECRAFT MODPACK DOCTOR",dashboardHeroTitle:"Fix your mods. Start your next adventure.",
+ dashboardHeroDescription:"Improve your modpack, discover new content and build your own Minecraft experience.",
+ dashboardExploreLink:"Explore mods",dashboardDoctorLink:"Fix a problem",dashboardPlayerLabel:"PLAYER PROFILE",dashboardPlayerGuest:"Sign in to track your progress.",
+ dashboardPlayerState:"Your player profile",dashboardXpLabel:"Creator XP",dashboardEmeraldLabel:"YOUR EMERALDS",
+ dashboardDailyKicker:"DAILY TREASURE",dashboardDailyTitle:"Claim your daily reward!",dashboardDailyDescription:"Sign in once per UTC day and collect 10 Emeralds.",
+ dashboardDailyCurrency:"Emeralds",dashboardClaimButton:"Claim reward",dashboardNewsKicker:"UPDATES",dashboardNewsTitle:"Announcements",
+ dashboardNewsOneTitle:"Creator Hub is open!",dashboardNewsOneBody:"Submit your projects and share them with the community.",
+ dashboardNewsOneDate:"December 20, 2026",dashboardNewsTwoTitle:"Emerald Wallet is here",
+ dashboardNewsTwoBody:"Collect your daily +10 Emerald reward.",dashboardNewsTwoDate:"December 20, 2026",
+ dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Create your Minecraft skin with a 3D preview.",dashboardNewsThreeDate:"New feature",
+ dashboardQuickKicker:"JUMP INTO YOUR NEXT ADVENTURE",dashboardQuickTitle:"Quick access",dashboardCreatorTitle:"Creator Hub",
+ dashboardCreatorDescription:"Share your work and discover new creations.",dashboardModsTitle:"Mod library",dashboardModsDescription:"Explore mods and modpacks.",
+ dashboardSkinTitle:"Skin Studio",dashboardSkinDescription:"Create your own Minecraft skin.",dashboardDoctorTitle:"Modpack Doctor",
+ dashboardDoctorDescription:"Analyze crash logs and troubleshoot problems.",dashboardSpotlightKicker:"LEVEL UP YOUR GAME",
+ dashboardSpotlightTitle:"Find your next adventure.",dashboardSpotlightDescription:"New mods, guides and community creations are waiting.",
+ dashboardSpotlightLink:"Explore guides ↗",dashboardCommunityKicker:"JOIN THE COMMUNITY",dashboardCommunityTitle:"Better together.",
+ dashboardCommunityDescription:"Share your projects, discover other creators and become part of the community.",
+ dashboardCommunityLink:"Join the community ↗"
+});
+Object.assign(tabTranslations.tr,{
+ dashboardHeroKicker:"MINECRAFT MODPACK DOCTOR",dashboardHeroTitle:"Modlarını çöz. Maceranı başlat!",
+ dashboardHeroDescription:"Mod paketini geliştir, yeni içerikler keşfet ve Minecraft dünyanı kendi tarzında kur.",
+ dashboardExploreLink:"Modları keşfet",dashboardDoctorLink:"Sorunları çöz",dashboardPlayerLabel:"OYUNCU PROFİLİ",dashboardPlayerGuest:"İlerlemeni takip etmek için giriş yap.",
+ dashboardPlayerState:"Oyuncu profilin",dashboardXpLabel:"Üretici XP",dashboardEmeraldLabel:"ZÜMRÜTLERİN",
+ dashboardDailyKicker:"HER GÜN HAZİNE",dashboardDailyTitle:"Günlük ödülünü al!",dashboardDailyDescription:"Her UTC gününde bir kez giriş yap ve 10 Zümrüt kazan.",
+ dashboardDailyCurrency:"Zümrüt",dashboardClaimButton:"Ödülü al",dashboardNewsKicker:"GÜNCELLEMELER",dashboardNewsTitle:"Duyurular",
+ dashboardNewsOneTitle:"Creator Hub yayında!",dashboardNewsOneBody:"Projelerini gönder, toplulukla paylaş.",dashboardNewsOneDate:"20 Aralık 2026",
+ dashboardNewsTwoTitle:"Zümrüt cüzdanı geldi",dashboardNewsTwoBody:"Her gün +10 Zümrüt ödülünü al.",dashboardNewsTwoDate:"20 Aralık 2026",
+ dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Minecraft skinini 3D önizlemeyle tasarla.",dashboardNewsThreeDate:"Yeni özellik",
+ dashboardQuickKicker:"MACERAYA HIZLI BAŞLA",dashboardQuickTitle:"Hızlı erişim",dashboardCreatorTitle:"Creator Hub",
+ dashboardCreatorDescription:"Projeni paylaş ve yeni içerikler keşfet.",dashboardModsTitle:"Mod kütüphanesi",dashboardModsDescription:"Modları ve mod paketlerini keşfet.",
+ dashboardSkinTitle:"Skin Studio",dashboardSkinDescription:"Kendi Minecraft skinini oluştur.",dashboardDoctorTitle:"Modpack Doctor",
+ dashboardDoctorDescription:"Hata kayıtlarını analiz et ve sorunları çöz.",dashboardSpotlightKicker:"OYUNUNU GELİŞTİR",
+ dashboardSpotlightTitle:"Bir sonraki maceranı bul.",dashboardSpotlightDescription:"Yeni modlar, rehberler ve topluluk projeleri seni bekliyor.",
+ dashboardSpotlightLink:"Rehberleri keşfet ↗",dashboardCommunityKicker:"TOPLULUĞA KATIL",dashboardCommunityTitle:"Birlikte daha güçlüyüz.",
+ dashboardCommunityDescription:"Projelerini paylaş, diğer üreticilerin çalışmalarını keşfet ve topluluğun bir parçası ol.",
+ dashboardCommunityLink:"Topluluğa katıl ↗"
+});
+Object.assign(tabTranslations.de,{
+ dashboardHeroKicker:"MINECRAFT MODPACK DOCTOR",dashboardHeroTitle:"Behebe deine Mods. Starte dein Abenteuer!",
+ dashboardHeroDescription:"Verbessere dein Modpack, entdecke neue Inhalte und gestalte dein Minecraft-Erlebnis.",
+ dashboardExploreLink:"Mods entdecken",dashboardDoctorLink:"Problem beheben",dashboardPlayerLabel:"SPIELERPROFIL",dashboardPlayerGuest:"Melde dich an, um deinen Fortschritt zu verfolgen.",
+ dashboardPlayerState:"Dein Spielerprofil",dashboardXpLabel:"Creator-XP",dashboardEmeraldLabel:"DEINE SMARAGDE",
+ dashboardDailyKicker:"TÄGLICHER SCHATZ",dashboardDailyTitle:"Hole dir deine tägliche Belohnung!",dashboardDailyDescription:"Hole dir einmal pro UTC-Tag 10 Smaragde.",
+ dashboardDailyCurrency:"Smaragde",dashboardClaimButton:"Belohnung abholen",dashboardNewsKicker:"UPDATES",dashboardNewsTitle:"Ankündigungen",
+ dashboardNewsOneTitle:"Creator Hub ist offen!",dashboardNewsOneBody:"Reiche deine Projekte ein und teile sie mit der Community.",dashboardNewsOneDate:"20. Dezember 2026",
+ dashboardNewsTwoTitle:"Smaragd-Wallet ist da",dashboardNewsTwoBody:"Hole dir täglich deine +10 Smaragd-Belohnung.",dashboardNewsTwoDate:"20. Dezember 2026",
+ dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Erstelle deinen Minecraft-Skin mit 3D-Vorschau.",dashboardNewsThreeDate:"Neue Funktion",
+ dashboardQuickKicker:"STARTE DEIN NÄCHSTES ABENTEUER",dashboardQuickTitle:"Schnellzugriff",dashboardCreatorTitle:"Creator Hub",
+ dashboardCreatorDescription:"Teile deine Werke und entdecke neue Kreationen.",dashboardModsTitle:"Mod-Bibliothek",dashboardModsDescription:"Entdecke Mods und Modpacks.",
+ dashboardSkinTitle:"Skin Studio",dashboardSkinDescription:"Erstelle deinen eigenen Minecraft-Skin.",dashboardDoctorTitle:"Modpack Doctor",
+ dashboardDoctorDescription:"Analysiere Crash-Logs und behebe Probleme.",dashboardSpotlightKicker:"VERBESSERE DEIN SPIEL",
+ dashboardSpotlightTitle:"Finde dein nächstes Abenteuer.",dashboardSpotlightDescription:"Neue Mods, Guides und Community-Projekte warten.",
+ dashboardSpotlightLink:"Guides entdecken ↗",dashboardCommunityKicker:"TRITT DER COMMUNITY BEI",dashboardCommunityTitle:"Gemeinsam besser.",
+ dashboardCommunityDescription:"Teile deine Projekte, entdecke andere Creator und werde Teil der Community.",
+ dashboardCommunityLink:"Community beitreten ↗"
+});
+Object.assign(tabTranslations.fr,{
+ dashboardHeroKicker:"MINECRAFT MODPACK DOCTOR",dashboardHeroTitle:"Réparez vos mods. Lancez votre aventure !",
+ dashboardHeroDescription:"Améliorez votre modpack, découvrez du contenu et créez votre expérience Minecraft.",
+ dashboardExploreLink:"Découvrir les mods",dashboardDoctorLink:"Résoudre un problème",dashboardPlayerLabel:"PROFIL JOUEUR",dashboardPlayerGuest:"Connectez-vous pour suivre votre progression.",
+ dashboardPlayerState:"Votre profil joueur",dashboardXpLabel:"XP créateur",dashboardEmeraldLabel:"VOS ÉMERAUDES",
+ dashboardDailyKicker:"TRÉSOR QUOTIDIEN",dashboardDailyTitle:"Récupérez votre récompense quotidienne !",dashboardDailyDescription:"Récupérez 10 émeraudes une fois par jour UTC.",
+ dashboardDailyCurrency:"Émeraudes",dashboardClaimButton:"Récupérer",dashboardNewsKicker:"ACTUALITÉS",dashboardNewsTitle:"Annonces",
+ dashboardNewsOneTitle:"Creator Hub est ouvert !",dashboardNewsOneBody:"Proposez vos projets et partagez-les avec la communauté.",dashboardNewsOneDate:"20 décembre 2026",
+ dashboardNewsTwoTitle:"Le portefeuille d’émeraudes est là",dashboardNewsTwoBody:"Récupérez votre récompense quotidienne de +10 émeraudes.",dashboardNewsTwoDate:"20 décembre 2026",
+ dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Créez votre skin Minecraft avec un aperçu 3D.",dashboardNewsThreeDate:"Nouvelle fonctionnalité",
+ dashboardQuickKicker:"LANCEZ VOTRE PROCHAINE AVENTURE",dashboardQuickTitle:"Accès rapide",dashboardCreatorTitle:"Creator Hub",
+ dashboardCreatorDescription:"Partagez vos créations et découvrez-en de nouvelles.",dashboardModsTitle:"Bibliothèque de mods",dashboardModsDescription:"Explorez les mods et les modpacks.",
+ dashboardSkinTitle:"Skin Studio",dashboardSkinDescription:"Créez votre propre skin Minecraft.",dashboardDoctorTitle:"Modpack Doctor",
+ dashboardDoctorDescription:"Analysez les journaux et résolvez les problèmes.",dashboardSpotlightKicker:"AMÉLIOREZ VOTRE JEU",
+ dashboardSpotlightTitle:"Trouvez votre prochaine aventure.",dashboardSpotlightDescription:"De nouveaux mods, guides et projets communautaires vous attendent.",
+ dashboardSpotlightLink:"Découvrir les guides ↗",dashboardCommunityKicker:"REJOIGNEZ LA COMMUNAUTÉ",dashboardCommunityTitle:"Ensemble, c’est mieux.",
+ dashboardCommunityDescription:"Partagez vos projets, découvrez d’autres créateurs et rejoignez la communauté.",
+ dashboardCommunityLink:"Rejoindre ↗"
+});
+Object.assign(tabTranslations.es,{
+ dashboardHeroKicker:"MINECRAFT MODPACK DOCTOR",dashboardHeroTitle:"Arregla tus mods. ¡Empieza tu aventura!",
+ dashboardHeroDescription:"Mejora tu modpack, descubre contenido y crea tu propia experiencia de Minecraft.",
+ dashboardExploreLink:"Explorar mods",dashboardDoctorLink:"Solucionar problemas",dashboardPlayerLabel:"PERFIL DEL JUGADOR",dashboardPlayerGuest:"Inicia sesión para seguir tu progreso.",
+ dashboardPlayerState:"Tu perfil de jugador",dashboardXpLabel:"XP de creador",dashboardEmeraldLabel:"TUS ESMERALDAS",
+ dashboardDailyKicker:"TESORO DIARIO",dashboardDailyTitle:"¡Reclama tu recompensa diaria!",dashboardDailyDescription:"Reclama 10 esmeraldas una vez por día UTC.",
+ dashboardDailyCurrency:"Esmeraldas",dashboardClaimButton:"Reclamar recompensa",dashboardNewsKicker:"NOVEDADES",dashboardNewsTitle:"Anuncios",
+ dashboardNewsOneTitle:"¡Creator Hub ya está abierto!",dashboardNewsOneBody:"Envía tus proyectos y compártelos con la comunidad.",dashboardNewsOneDate:"20 de diciembre de 2026",
+ dashboardNewsTwoTitle:"Llega la cartera de esmeraldas",dashboardNewsTwoBody:"Reclama tu recompensa diaria de +10 esmeraldas.",dashboardNewsTwoDate:"20 de diciembre de 2026",
+ dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Crea tu skin de Minecraft con vista previa 3D.",dashboardNewsThreeDate:"Nueva función",
+ dashboardQuickKicker:"EMPIEZA TU PRÓXIMA AVENTURA",dashboardQuickTitle:"Acceso rápido",dashboardCreatorTitle:"Creator Hub",
+ dashboardCreatorDescription:"Comparte tu trabajo y descubre nuevas creaciones.",dashboardModsTitle:"Biblioteca de mods",dashboardModsDescription:"Explora mods y modpacks.",
+ dashboardSkinTitle:"Skin Studio",dashboardSkinDescription:"Crea tu propio skin de Minecraft.",dashboardDoctorTitle:"Modpack Doctor",
+ dashboardDoctorDescription:"Analiza registros de errores y soluciona problemas.",dashboardSpotlightKicker:"MEJORA TU JUEGO",
+ dashboardSpotlightTitle:"Encuentra tu próxima aventura.",dashboardSpotlightDescription:"Te esperan nuevos mods, guías y proyectos comunitarios.",
+ dashboardSpotlightLink:"Explorar guías ↗",dashboardCommunityKicker:"ÚNETE A LA COMUNIDAD",dashboardCommunityTitle:"Mejor juntos.",
+ dashboardCommunityDescription:"Comparte tus proyectos, descubre otros creadores y forma parte de la comunidad.",
+ dashboardCommunityLink:"Unirse ↗"
+});
+Object.assign(tabTranslations.ru,{
+ dashboardHeroKicker:"MINECRAFT MODPACK DOCTOR",dashboardHeroTitle:"Исправь моды. Начни приключение!",
+ dashboardHeroDescription:"Улучшай сборку, открывай новый контент и создавай свой мир Minecraft.",
+ dashboardExploreLink:"Найти моды",dashboardDoctorLink:"Решить проблему",dashboardPlayerLabel:"ПРОФИЛЬ ИГРОКА",dashboardPlayerGuest:"Войдите, чтобы отслеживать прогресс.",
+ dashboardPlayerState:"Ваш профиль игрока",dashboardXpLabel:"Опыт автора",dashboardEmeraldLabel:"ВАШИ ИЗУМРУДЫ",
+ dashboardDailyKicker:"ЕЖЕДНЕВНОЕ СОКРОВИЩЕ",dashboardDailyTitle:"Получите ежедневную награду!",dashboardDailyDescription:"Получайте 10 изумрудов один раз за день UTC.",
+ dashboardDailyCurrency:"Изумруды",dashboardClaimButton:"Получить награду",dashboardNewsKicker:"ОБНОВЛЕНИЯ",dashboardNewsTitle:"Объявления",
+ dashboardNewsOneTitle:"Creator Hub открыт!",dashboardNewsOneBody:"Отправляйте проекты и делитесь ими с сообществом.",dashboardNewsOneDate:"20 декабря 2026",
+ dashboardNewsTwoTitle:"Кошелёк изумрудов уже здесь",dashboardNewsTwoBody:"Получайте ежедневную награду +10 изумрудов.",dashboardNewsTwoDate:"20 декабря 2026",
+ dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Создавайте скины Minecraft с 3D-предпросмотром.",dashboardNewsThreeDate:"Новая функция",
+ dashboardQuickKicker:"НАЧНИТЕ СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ",dashboardQuickTitle:"Быстрый доступ",dashboardCreatorTitle:"Creator Hub",
+ dashboardCreatorDescription:"Делитесь работами и открывайте новые проекты.",dashboardModsTitle:"Библиотека модов",dashboardModsDescription:"Открывайте моды и сборки.",
+ dashboardSkinTitle:"Skin Studio",dashboardSkinDescription:"Создайте свой скин Minecraft.",dashboardDoctorTitle:"Modpack Doctor",
+ dashboardDoctorDescription:"Анализируйте логи и находите решения.",dashboardSpotlightKicker:"УЛУЧШИТЕ ИГРУ",
+ dashboardSpotlightTitle:"Найдите следующее приключение.",dashboardSpotlightDescription:"Новые моды, руководства и проекты сообщества уже ждут вас.",
+ dashboardSpotlightLink:"Открыть руководства ↗",dashboardCommunityKicker:"ПРИСОЕДИНЯЙТЕСЬ",dashboardCommunityTitle:"Вместе лучше.",
+ dashboardCommunityDescription:"Делитесь проектами, знакомьтесь с авторами и станьте частью сообщества.",
+ dashboardCommunityLink:"Вступить в сообщество ↗"
+});
+
 /* Live community hub and Emerald wallet */
 let creatorCommunityPromise=null;
 let creatorPublicProjects=[];
@@ -2690,31 +2930,31 @@ function renderEmeraldActivity(rows,signedOut=false){
 }
 async function loadCreatorWallet(){
  const balance=$("creatorWalletBalance"),xp=$("creatorWalletXp"),state=$("creatorWalletUserState");
- const topBalance=$("emeraldTopBalance"),modalBalance=$("emeraldWalletBalance");
- const claim=$("emeraldClaimDaily"),signInPanel=$("emeraldWalletSignIn");
+ const topBalance=$("emeraldTopBalance"),modalBalance=$("emeraldWalletBalance"),homeBalance=$("homeEmeraldBalance");
+ const claim=$("emeraldClaimDaily"),homeClaim=$("homeEmeraldClaim"),signInPanel=$("emeraldWalletSignIn");
  const topCurrency=$("emeraldTopCurrency"),modalUnit=$("emeraldWalletUnit"),cardUnit=$("creatorWalletUnit");
  if(topCurrency)topCurrency.textContent=creatorUi("emeraldTopCurrency");
  if(modalUnit)modalUnit.textContent=creatorUi("creatorWalletUnit");
  if(cardUnit)cardUnit.textContent=creatorUi("creatorWalletUnit");
  if(!user||!db){
-  [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent="—";});
+  [balance,topBalance,modalBalance,homeBalance].forEach(el=>{if(el)el.textContent="—";});
   if(xp)xp.textContent="0";
   if(state)state.textContent=creatorUi("creatorWalletSignIn");
-  if(claim)claim.disabled=true;
+  if(claim)claim.disabled=true;if(homeClaim)homeClaim.disabled=true;
   if(signInPanel)signInPanel.hidden=false;
-  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
+  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=creatorUi("emeraldNoSession");
   renderEmeraldActivity([],true);
   return;
  }
  if(state)state.textContent=creatorUi("emeraldWalletLoading");
- if(claim)claim.disabled=true;
+ if(claim)claim.disabled=true;if(homeClaim)homeClaim.disabled=true;
 
  // The balance RPC is the wallet's source of truth. Other panels load separately
  // so an XP/history query cannot make a valid reward claim look like a failure.
  const wallet=await db.rpc("get_wallet_balance");
  if(wallet.error)throw wallet.error;
  const amount=String(Number(wallet.data)||0);
- [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent=amount;});
+ [balance,topBalance,modalBalance,homeBalance].forEach(el=>{if(el)el.textContent=amount;});
  if(state)state.textContent=creatorUi("creatorWalletReady");
  if(signInPanel)signInPanel.hidden=true;
 
@@ -2726,8 +2966,8 @@ async function loadCreatorWallet(){
   db.from("wallet_ledger").select("id").eq("user_id",user.id).eq("reason","daily_reward").gte("created_at",utcStart).limit(1).maybeSingle()
  ]);
  if(xpResult.status==="fulfilled"&&!xpResult.value.error){
-  if(xp)xp.textContent=String((xpResult.value.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0));
- }else if(xp){xp.textContent="—";console.warn("Emerald wallet XP could not load:",xpResult.reason||xpResult.value?.error);}
+  const xpTotal=(xpResult.value.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0);if(xp)xp.textContent=String(xpTotal);if($("homeXpBalance"))$("homeXpBalance").textContent=String(xpTotal);if($("homeXpProgress"))$("homeXpProgress").style.width=(xpTotal%1000/10)+"%";
+ }else{if(xp)xp.textContent="—";if($("homeXpBalance"))$("homeXpBalance").textContent="—";if($("homeXpProgress"))$("homeXpProgress").style.width="0%";console.warn("Emerald wallet XP could not load:",xpResult.reason||xpResult.value?.error);}
  if(historyResult.status==="fulfilled"&&!historyResult.value.error){
   renderEmeraldActivity(historyResult.value.data||[]);
  }else{
@@ -2736,12 +2976,12 @@ async function loadCreatorWallet(){
  }
  if(claimedResult.status==="fulfilled"&&!claimedResult.value.error){
   const alreadyClaimed=!!claimedResult.value.data;
-  if(claim)claim.disabled=alreadyClaimed;
-  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi(alreadyClaimed?"emeraldAlreadyClaimed":"emeraldDailyReady");
+  if(claim)claim.disabled=alreadyClaimed;if(homeClaim)homeClaim.disabled=alreadyClaimed;
+  const statusText=creatorUi(alreadyClaimed?"emeraldAlreadyClaimed":"emeraldDailyReady");if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=statusText;if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=statusText;
  }else{
   // Do not block a server-checked reward just because the optional history read failed.
-  if(claim)claim.disabled=false;
-  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldDailyReady");
+  if(claim)claim.disabled=false;if(homeClaim)homeClaim.disabled=false;
+  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldDailyReady");if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=creatorUi("emeraldDailyReady");
   console.warn("Emerald daily status could not be read; the database will enforce the cooldown:",claimedResult.reason||claimedResult.value?.error);
  }
 }
@@ -2771,12 +3011,13 @@ async function claimEmeraldDailyReward(){
   try{await loadCreatorWallet();}
   catch(refreshError){console.warn("Emerald balance refresh failed after reward claim:",refreshError);}
   $("emeraldDailyStatus").textContent=creatorUi(awarded?"emeraldRewardSuccess":"emeraldAlreadyClaimed");
-  if(button)button.disabled=true;
+  if(button)button.disabled=true;if($("homeEmeraldClaim"))$("homeEmeraldClaim").disabled=true;
  }catch(error){
   console.error("Emerald daily reward claim failed:",error);
   const detail=String(error?.message||"").trim().slice(0,180);
   $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
-  if(button)button.disabled=false;
+  if(button)button.disabled=false;if($("homeEmeraldClaim"))$("homeEmeraldClaim").disabled=false;
+  $("homeEmeraldStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
  }
 }
 async function openEmeraldWallet(){
@@ -2947,6 +3188,8 @@ $("creatorSubmitCloudProject").addEventListener("click",async()=>{
  finally{button.disabled=false;}
 });
 $("creatorDailyReward").addEventListener("click",()=>void openEmeraldWallet());
+$("homeEmeraldClaim").addEventListener("click",()=>void claimEmeraldDailyReward());
+$("homeOpenEmerald").addEventListener("click",()=>void openEmeraldWallet());
 $("emeraldWalletOpen").addEventListener("click",()=>void openEmeraldWallet());
 $("emeraldWalletClose").addEventListener("click",()=>$("emeraldWalletDialog").close());
 $("emeraldClaimDaily").addEventListener("click",()=>void claimEmeraldDailyReward());
@@ -3891,6 +4134,20 @@ function chooseProfileAvatar(key){
 function renderProfileAvatarGrid(){
  renderAvatarGrid("profileAvatarGrid",profileAvatarUrl?null:profileAvatar,chooseProfileAvatar);
 }
+function renderHomePlayerCard(){
+ const name=$("homeProfileName"),avatar=$("homeProfileAvatar"),state=$("homeProfileState");
+ if(!name||!avatar)return;
+ if(user&&profile){
+  name.textContent=profile.display_name||profile.username||"Player";
+  if(state)state.textContent=creatorUi("dashboardPlayerState");
+  if(profileAvatarUrl){const img=document.createElement("img");img.src=profileAvatarUrl;img.alt="";img.decoding="async";avatar.replaceChildren(img);}
+  else avatar.innerHTML=avatarSvg(profileAvatar||profile?.avatar_key||"avatar_01");
+ }else{
+  name.textContent=creatorUi("emeraldWalletSignInTitle");
+  if(state)state.textContent=creatorUi("dashboardPlayerGuest");
+  avatar.textContent="🧑‍🚀";
+ }
+}
 function buttonLabel(){
  const icon=document.createElement("span");icon.className="account-open-avatar";
  if(profileAvatarUrl){const img=document.createElement("img");img.src=profileAvatarUrl;img.alt="";img.decoding="async";icon.append(img);}
@@ -3898,6 +4155,7 @@ function buttonLabel(){
  const label=document.createElement("span");label.id="accountOpenLabel";
  label.textContent=user?(profile?.username||user.user_metadata?.username||"Player"):t().open;
  open.replaceChildren(icon,label);open.setAttribute("aria-label",label.textContent);
+ renderHomePlayerCard();
 }
 function translate(){
  const x=t();
