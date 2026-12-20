@@ -1,43 +1,53 @@
 # Release readiness — Minecraft Modpack Doctor
 
 **Audit date:** 20 December 2026  
-**Current recommendation:** Evaluation preview only. Not ready for a full public community launch.
+**Current recommendation:** Functional community preview with manual review; not yet ready for an unrestricted public marketplace launch.
 
 ## Confirmed
 
-- [x] The GitHub Pages deployment for the account/avatar bug fix completed successfully.
+- [x] GitHub Pages deployments for the Creator Hub and wallet interface changes were created; the latest deployment must finish successfully before the live site reflects the newest commit.
 - [x] Supabase migrations 001 and 002 were reported successful by the project owner.
-- [x] The project owner confirmed email verification and successful photo selection before the privacy migration was introduced.
-- [x] The frontend's inline JavaScript passed syntax checks after the latest code changes.
-- [x] The checked frontend contains the Supabase publishable key only; no service-role key or Google client secret was found in the checked HTML.
-- [x] Creator attribution, canonical URL, preview privacy notice, community guidelines, and draft terms are now included in the repository.
+- [x] Creator Hub supports local drafts, cloud drafts, and submission to the database review queue.
+- [x] Public catalogue queries only return projects with `review_status = 'approved'`; project owners can see their own drafts and pending submissions.
+- [x] Community comments are inserted as pending; likes/reactions and private favorites are connected to Supabase.
+- [x] Dark Coins balance and daily +10 DC reward are connected to database functions; the database enforces one claim per UTC day. Creator XP is read from a separate ledger.
+- [x] Inline JavaScript passed syntax checks after the latest Creator Hub changes.
+- [x] Creator attribution, canonical URL, privacy notice, community guidelines, and preview terms are included in the repository.
 
-## Required before full public launch
+## Still required before a full public launch
 
-### Provider terms and account ownership
-- [ ] Review current provider age, intended-use, and privacy terms with a parent or guardian. Do not bypass age requirements or misrepresent the project's purpose.
-- [ ] Supabase's current Terms describe the service as primarily for trade, business, craft, or professional use, not personal/family/household use. Confirm the project's actual use is permitted before operating the account backend.
-- [ ] Cloudflare's current privacy/terms materials state its services are not intended for people under 16. Do not promote or operate the current Worker in a way that bypasses this requirement. Choose a permitted setup before public AI launch.
-- [ ] Review the Worker implementation separately. It is not present in this repository, so its secrets, provider forwarding, rate limits, abuse controls, and retention behaviour have not been verified.
+### Community moderation and user protection
+- [ ] Add an in-site moderator dashboard or documented, reliable moderation process with project/comment review, reporting, removal, and appeal handling.
+- [ ] Add a user-facing report route and test content takedown from the public catalogue.
+- [ ] Test project and comment review end-to-end with separate creator and viewer accounts. Confirm pending content is never visible publicly.
+- [ ] Add abuse limits for project submissions, comments, reactions, and account creation.
+- [ ] Keep executable project-file uploads disabled until file validation, malware scanning, storage permissions, and removal workflows are implemented and tested.
 
-### Privacy and safety
-- [ ] Apply and verify migration 003: private profile photo bucket, owner-only read policy, owner-only deletion policy, and deletion-request table/function.
-- [ ] Until migration 003 is confirmed, custom profile photo uploads and the deletion request button remain deliberately disabled.
+### Accounts, privacy, and operations
+- [ ] Apply and verify migration 003: private profile-photo bucket, owner-only read/delete policies, and account-deletion request workflow.
+- [ ] Until migration 003 is confirmed, custom profile photo uploads and the account-deletion request control remain disabled.
 - [ ] Test signed avatar URLs, expiry, replacement, preset selection, and deletion of the old avatar object.
-- [ ] Finalise the privacy notice, terms, and community guidelines with adult review and a private contact route.
+- [ ] Test email sign-up/sign-in, sign-out, session restore after refresh, profile edits, and Google OAuth callback in a clean browser session.
 - [ ] Test the account-deletion process end-to-end. Requests are manually reviewed; the operator must remove stored avatar files and delete the Auth user through the authorised dashboard.
-- [ ] Add a working user-report route, human moderation workflow, and content takedown process before accepting any public user-generated content.
+- [ ] Confirm a private project contact route and review the privacy notice, terms, and community guidelines before broad promotion.
+- [ ] Review the separate AI Worker implementation. It is not in this repository, so its secrets, provider forwarding, rate limits, abuse controls, logging, and retention behaviour have not been verified.
 
-### Product functionality
-- [ ] Test email sign-up/sign-in, sign-out, session restore after refresh, profile edits, and Google OAuth redirect/callback in a clean browser session.
-- [ ] Test the main flows on desktop and mobile, including keyboard navigation, labels, focus visibility, loading states, and error states.
-- [ ] Clearly label Creator Hub drafts as browser-local; they are not cloud uploads.
-- [ ] Do not advertise public publishing, file uploads, comments, reactions, favorites, moderation, XP, Dark Coins, or purchases as live until their end-to-end workflows are implemented and tested.
+### Dark Coins and creator progression
+- [ ] Test wallet balance, daily reward, duplicate-claim handling, and ledger consistency with real signed-in test accounts.
+- [ ] Keep Dark Coins as non-cash platform points. No cash-out, real-money payments, or coin purchases are enabled.
+- [ ] Do not enable paid project downloads until the project-asset delivery and purchase-entitlement workflow is implemented and tested.
+- [ ] Define and test server-controlled creator XP awards, anti-farming rules, levels, and badges before presenting them as active rewards.
 
-## Current safe evaluation scope
+### Product and accessibility
+- [ ] Test all Creator Hub flows on desktop and mobile, including empty/loading/error states, keyboard navigation, and screen-reader labels.
+- [ ] Confirm that official project links open the intended creator-owned page and that creator attribution is accurate.
+- [ ] Clearly distinguish browser-local drafts from cloud drafts and public approved listings.
+- [ ] Keep the site text clear that project files are not hosted here and submissions require manual approval.
 
-The current static site can be shown as an independent Minecraft utility/creator-tools preview by DARKLORDLEON. Explain that some sections are informational, some tools are local, and community publishing/marketplace features are future phases.
+## Current preview scope
+
+The site supports project metadata submissions, manual review status, an approved-project catalogue, comments held for review, likes, private favorites, a Dark Coins balance, and the daily +10 DC reward. Project downloads currently link to the creator's official page. It does not host user JAR/ZIP files, operate a paid marketplace, or accept real-money payments.
 
 ## Test record
 
-This is a repository/configuration review plus owner-reported manual checks. It is **not** a full independent browser, mobile-device, penetration, privacy, legal, or backend security audit.
+This is a repository/configuration review plus syntax checks. The live browser flows, separate-account permissions, moderation operations, mobile layout, payment/asset delivery, penetration security, and privacy/legal compliance have **not** been independently tested. Do not describe this as a full security or launch audit.
