@@ -33,6 +33,11 @@ The site is an evolving community preview, not a finished public marketplace. Co
 - The external AI Worker implementation is not in this repository, so its secrets, rate limits, logging, and data-retention behaviour have not been independently reviewed.
 
 
+
+## Homepage design
+
+The homepage combines the first visual reference's horizontal navigation, player sidebar, cinematic banner and three-card reward row with the second reference's search bar, compact quick-access cards, readable panels and live Modrinth project catalogue. The banner and feature-card backgrounds use real Minecraft scene images; the reward visual uses original in-game Emerald renders rather than generated chest or character art.
+
 ## Visual asset credits
 
 The homepage combines a clean creator dashboard with a Minecraft adventure-world atmosphere. External visuals are attributed here:
@@ -40,7 +45,7 @@ The homepage combines a clean creator dashboard with a Minecraft adventure-world
 - **Fortress courtyard:** [AdultsOnlyMinecraft — Minecraft Castle Render](https://pixabay.com/illustrations/minecraft-castle-render-video-game-529461/), Pixabay Content License.
 - **Nether portal scene:** [SkyeWeste — Minecraft Portal](https://pixabay.com/illustrations/minecraft-portal-gaming-play-1578068/), Pixabay Content License.
 - **Moonlit castle scene:** [AdultsOnlyMinecraft — Minecraft Castle Night](https://pixabay.com/illustrations/minecraft-castle-night-illuminated-529455/), Pixabay Content License.
-- **Grass-block logo, chest, Emeralds and item icons:** [Block Render](https://blockrender.dev/). It creates transparent isometric block renders and crisp item sprites from Minecraft Java Edition assets. This is an unofficial fan tool and is not affiliated with Mojang or Microsoft.
+- **Grass-block logo, Emerald block, Emerald items and interface item icons:** [Block Render](https://blockrender.dev/). It creates transparent isometric block renders and crisp item sprites from Minecraft Java Edition assets. This is an unofficial fan tool and is not affiliated with Mojang or Microsoft.
 - **Default player avatar:** [MCHeads](https://mc-heads.net/), using its documented MHF Steve avatar endpoint.
 
 The Minecraft assets remain subject to Mojang/Microsoft's rules for fan-made projects. Minecraft Modpack Doctor is an independent project and is not an official Minecraft product.
