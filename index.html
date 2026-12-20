@@ -356,6 +356,7 @@ header{gap:22px}
 .creator-wallet-actions span{min-height:14px;color:#9bb4bd;font-size:10px;line-height:1.5}
 .creator-wallet-disclaimer{margin:7px 0 0;color:#8da5ae;font-size:9px;line-height:1.5}
 .creator-projects-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.creator-community-tools{display:flex;gap:8px;align-items:center}.creator-community-tools input{width:min(240px,42vw);min-width:120px;padding:9px 10px;border:1px solid #304b59;border-radius:9px;background:#091721;color:#eaf7fb;font:11px ui-sans-serif,system-ui,sans-serif}.creator-project-details{margin:10px 0;color:#9bb2bd;font-size:10px;line-height:1.6}.creator-project-details summary{color:#8feeb9;cursor:pointer;font-weight:800}.creator-project-details p{margin:7px 0 0;white-space:pre-wrap}
 .creator-project-feed,.creator-my-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .creator-project-card,.creator-my-project-card{min-width:0;padding:15px;border:1px solid rgba(112,159,177,.17);border-radius:13px;background:rgba(5,17,26,.62)}
 .creator-project-card h4,.creator-my-project-card h4{margin:0 0 7px;color:#e9f7fb;font-size:14px;overflow-wrap:anywhere}
@@ -373,7 +374,7 @@ header{gap:22px}
 .creator-comment-form input{flex:1;min-width:0;padding:8px 9px;border:1px solid #304b59;border-radius:8px;background:#091721;color:#eaf7fb;font:11px ui-sans-serif,system-ui,sans-serif}
 .creator-my-project-card{display:grid;gap:8px}
 .creator-my-project-card .creator-project-actions{margin-top:2px}
-@media(max-width:700px){.creator-wallet-panel{grid-template-columns:1fr}.creator-project-feed,.creator-my-projects{grid-template-columns:1fr}.creator-live-panel{padding:16px}.creator-projects-heading{align-items:flex-start}.creator-projects-heading button{flex:none}}
+@media(max-width:700px){.creator-wallet-panel{grid-template-columns:1fr}.creator-project-feed,.creator-my-projects{grid-template-columns:1fr}.creator-live-panel{padding:16px}.creator-projects-heading{align-items:flex-start;flex-direction:column}.creator-projects-heading button{flex:none}.creator-community-tools{width:100%;flex-wrap:wrap}.creator-community-tools input{flex:1;width:auto}}
 
 /* Functional browser-based skin editor */
 .creator-workspace{display:block}
@@ -919,7 +920,7 @@ header{gap:22px}
   </div>
  </section>
  <section class="creator-live-panel creator-projects-panel" aria-labelledby="creatorCommunityTitle">
-  <div class="creator-live-heading creator-projects-heading"><div><span class="section-kicker" id="creatorCommunityKicker">COMMUNITY LIBRARY</span><h3 id="creatorCommunityTitle">Community projects</h3><p id="creatorCommunityIntro">Discover approved projects shared by creators. Downloads open the creator's official project page.</p></div><button type="button" class="secondary" id="creatorRefreshProjects">Refresh</button></div>
+  <div class="creator-live-heading creator-projects-heading"><div><span class="section-kicker" id="creatorCommunityKicker">COMMUNITY LIBRARY</span><h3 id="creatorCommunityTitle">Community projects</h3><p id="creatorCommunityIntro">Discover approved projects shared by creators. Downloads open the creator's official project page.</p></div><div class="creator-community-tools"><input type="search" id="creatorProjectSearch" maxlength="80" placeholder="Search community projects…" aria-label="Search community projects"><button type="button" class="secondary" id="creatorRefreshProjects">Refresh</button></div></div>
   <div id="creatorProjectFeed" class="creator-project-feed" aria-live="polite"><p class="creator-feed-empty" id="creatorProjectFeedStatus">Open Creator Hub to load community projects.</p></div>
  </section>
  <section class="creator-live-panel creator-myprojects-panel" aria-labelledby="creatorMyProjectsTitle">
@@ -1532,7 +1533,7 @@ Object.assign(tabTranslations.en,{
  creatorCommentError:"Could not send comment.",creatorNoComments:"No approved comments yet.",
  creatorMyProjectsSignIn:"Sign in to view your submissions.",creatorMyProjectsEmpty:"You have no cloud submissions yet.",
  creatorReviewPending:"Pending review",creatorStatusDraft:"Draft",creatorStatusRejected:"Needs changes",
- creatorEditCloud:"Edit draft",creatorSubmitAgain:"Resubmit",creatorOfficialPage:"Official page",
+ creatorEditCloud:"Edit draft",creatorSubmitAgain:"Resubmit",creatorOfficialPage:"Official page",creatorMoreDetails:"More details",creatorReport:"Report",creatorReportPrompt:"Reason? Type one: spam, harassment, copyright, unsafe, other",creatorReportDetails:"Add optional context (do not include personal information):",creatorReportSent:"Report sent for manual review.",creatorReportError:"Could not send the report.",creatorSearchEmpty:"No projects match your search.",
  creatorFavorite:"Save",creatorFavorited:"Saved",creatorLike:"Like",creatorLiked:"Liked",
  creatorPriceFree:"Free",creatorCreator:"Creator",creatorWalletLoading:"Loading wallet…"
 });
@@ -1554,7 +1555,7 @@ Object.assign(tabTranslations.tr,{
  creatorMyProjectsSignIn:"Gönderilerini görmek için giriş yap.",
  creatorMyProjectsEmpty:"Henüz buluta kaydettiğin bir gönderi yok.",
  creatorReviewPending:"İncelemede",creatorStatusDraft:"Taslak",creatorStatusRejected:"Düzenleme gerekli",
- creatorEditCloud:"Taslağı düzenle",creatorSubmitAgain:"Tekrar gönder",creatorOfficialPage:"Resmî sayfa",
+ creatorEditCloud:"Taslağı düzenle",creatorSubmitAgain:"Tekrar gönder",creatorOfficialPage:"Resmî sayfa",creatorMoreDetails:"Daha fazla bilgi",creatorReport:"Bildir",creatorReportPrompt:"Neden? Şunlardan birini yaz: spam, harassment, copyright, unsafe, other",creatorReportDetails:"İsteğe bağlı açıklama ekle (kişisel bilgi yazma):",creatorReportSent:"Bildirimin manuel incelemeye gönderildi.",creatorReportError:"Bildirim gönderilemedi.",creatorSearchEmpty:"Aramana uygun proje bulunamadı.",
  creatorFavorite:"Kaydet",creatorFavorited:"Kaydedildi",creatorLike:"Beğen",creatorLiked:"Beğenildi",
  creatorPriceFree:"Ücretsiz",creatorCreator:"Üretici",creatorWalletLoading:"Cüzdan yükleniyor…"
 });
@@ -2389,6 +2390,7 @@ let creatorPublicProjects=[];
 let creatorMyCloudProjects=[];
 let creatorFavorites=new Set();
 let creatorReactions=new Map();
+let creatorProjectSearchQuery="";
 let editingServerProjectId=null;
 function creatorUi(key){return creatorMessage(key)||tabTranslations.en[key]||key;}
 function creatorTextNode(tag,className,value){
@@ -2488,14 +2490,17 @@ async function claimCreatorDailyReward(){
 }
 function renderCreatorPublicProjects(){
  const feed=$("creatorProjectFeed");feed.replaceChildren();
- if(!creatorPublicProjects.length){feed.append(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedEmpty")));return;}
- creatorPublicProjects.forEach(project=>{
+ const query=creatorProjectSearchQuery;
+ const visible=creatorPublicProjects.filter(project=>!query||[project.title,project.summary,project.project_type,project.loader,project.game_version,project._creator].join(" ").toLowerCase().includes(query));
+ if(!visible.length){feed.append(creatorTextNode("p","creator-feed-empty",creatorUi(query?"creatorSearchEmpty":"creatorFeedEmpty")));return;}
+ visible.forEach(project=>{
   const card=creatorTextNode("article","creator-project-card","");
   const title=creatorTextNode("h4","",project.title);card.append(title);
   const desc=creatorTextNode("p","",project.summary);card.append(desc);
   const meta=creatorTextNode("div","creator-project-meta","");
   [project._creator||creatorUi("creatorCreator"),project.project_type,project.loader||"Minecraft",project.game_version||"Version n/a",Number(project.price_dc)>0?project.price_dc+" DC":creatorUi("creatorPriceFree")].forEach(value=>meta.append(creatorTextNode("span","",value)));
   card.append(meta);
+  const details=document.createElement("details");details.className="creator-project-details";const more=document.createElement("summary");more.textContent=creatorUi("creatorMoreDetails");const fullDescription=creatorTextNode("p","",project.description||project.summary);details.append(more,fullDescription);card.append(details);
   const actions=creatorTextNode("div","creator-project-actions","");
   const open=document.createElement("a");open.href=project.source_url;open.target="_blank";open.rel="noopener noreferrer";open.textContent=creatorUi("creatorOfficialPage");actions.append(open);
   const fav=document.createElement("button");const isFav=creatorFavorites.has(project.id);fav.textContent=isFav?creatorUi("creatorFavorited"):creatorUi("creatorFavorite");fav.disabled=!user;fav.addEventListener("click",async()=>{
@@ -2519,6 +2524,16 @@ function renderCreatorPublicProjects(){
     await loadCreatorCommunity();
    }catch(error){$("creatorWalletStatus").textContent="Could not update reaction.";}finally{like.disabled=!user;}
   });actions.append(like);
+  const report=document.createElement("button");report.type="button";report.textContent=creatorUi("creatorReport");report.disabled=!user;report.addEventListener("click",async()=>{
+   if(!user)return;
+   const reason=window.prompt(creatorUi("creatorReportPrompt"));
+   if(!["spam","harassment","copyright","unsafe","other"].includes(String(reason||"").trim().toLowerCase()))return;
+   const details=window.prompt(creatorUi("creatorReportDetails"))||"";
+   report.disabled=true;
+   try{const {error}=await db.from("reports").insert({reporter_id:user.id,target_type:"project",target_id:project.id,reason:String(reason).trim().toLowerCase(),details:details.slice(0,1000)});if(error)throw error;$("creatorWalletStatus").textContent=creatorUi("creatorReportSent");}
+   catch(error){$("creatorWalletStatus").textContent=creatorUi("creatorReportError");}
+   finally{report.disabled=!user;}
+  });actions.append(report);
   card.append(actions);
   const commentWrap=creatorTextNode("div","creator-comment-list","");
   const comments=project._comments||[];
@@ -2565,7 +2580,7 @@ function renderCreatorMine(){
 async function loadCreatorCommunity(){
  if(!db)throw new Error("Community service is not ready.");
  const fields="id,owner_id,slug,title,summary,description,project_type,loader,game_version,source_url,price_dc,review_status,created_at,updated_at";
- const pub=await db.from("projects").select(fields).eq("review_status","approved").order("created_at",{ascending:false}).limit(24);
+ const pub=await db.from("projects").select(fields).eq("review_status","approved").eq("price_dc",0).order("created_at",{ascending:false}).limit(24);
  if(pub.error)throw pub.error;
  creatorPublicProjects=pub.data||[];
  creatorMyCloudProjects=[];
@@ -2623,6 +2638,7 @@ $("creatorSubmitCloudProject").addEventListener("click",async()=>{
 });
 $("creatorDailyReward").addEventListener("click",()=>void claimCreatorDailyReward());
 $("creatorRefreshProjects").addEventListener("click",()=>void openCreatorHub());
+$("creatorProjectSearch").addEventListener("input",event=>{creatorProjectSearchQuery=event.target.value.trim().toLowerCase();renderCreatorPublicProjects();});
 window.addEventListener("load",()=>{if(location.hash==="#page-creators")void openCreatorHub();});
 document.querySelectorAll('[data-tab="creators"]').forEach(node=>node.addEventListener("click",()=>{void openCreatorHub();}));
 
