@@ -2692,51 +2692,92 @@ async function loadCreatorWallet(){
  const balance=$("creatorWalletBalance"),xp=$("creatorWalletXp"),state=$("creatorWalletUserState");
  const topBalance=$("emeraldTopBalance"),modalBalance=$("emeraldWalletBalance");
  const claim=$("emeraldClaimDaily"),signInPanel=$("emeraldWalletSignIn");
+ const topCurrency=$("emeraldTopCurrency"),modalUnit=$("emeraldWalletUnit"),cardUnit=$("creatorWalletUnit");
+ if(topCurrency)topCurrency.textContent=creatorUi("emeraldTopCurrency");
+ if(modalUnit)modalUnit.textContent=creatorUi("creatorWalletUnit");
+ if(cardUnit)cardUnit.textContent=creatorUi("creatorWalletUnit");
  if(!user||!db){
-  [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent="0";});
+  [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent="—";});
   if(xp)xp.textContent="0";
   if(state)state.textContent=creatorUi("creatorWalletSignIn");
   if(claim)claim.disabled=true;
   if(signInPanel)signInPanel.hidden=false;
   if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
-  if($("emeraldTopCurrency"))$("emeraldTopCurrency").textContent=creatorUi("emeraldTopCurrency");
-  if($("emeraldWalletUnit"))$("emeraldWalletUnit").textContent=creatorUi("creatorWalletUnit");
-  if($("creatorWalletUnit"))$("creatorWalletUnit").textContent=creatorUi("creatorWalletUnit");
   renderEmeraldActivity([],true);
   return;
  }
  if(state)state.textContent=creatorUi("emeraldWalletLoading");
  if(claim)claim.disabled=true;
+
+ // The balance RPC is the wallet's source of truth. Other panels load separately
+ // so an XP/history query cannot make a valid reward claim look like a failure.
+ const wallet=await db.rpc("get_wallet_balance");
+ if(wallet.error)throw wallet.error;
+ const amount=String(Number(wallet.data)||0);
+ [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent=amount;});
+ if(state)state.textContent=creatorUi("creatorWalletReady");
+ if(signInPanel)signInPanel.hidden=true;
+
  const now=new Date();
  const utcStart=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())).toISOString();
- const [wallet,xpRows,history,claimed]=await Promise.all([
-  db.rpc("get_wallet_balance"),
+ const [xpResult,historyResult,claimedResult]=await Promise.allSettled([
   db.from("creator_xp_ledger").select("xp_delta").eq("user_id",user.id),
   db.from("wallet_ledger").select("amount_delta,reason,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(6),
   db.from("wallet_ledger").select("id").eq("user_id",user.id).eq("reason","daily_reward").gte("created_at",utcStart).limit(1).maybeSingle()
  ]);
- if(wallet.error)throw wallet.error;if(xpRows.error)throw xpRows.error;if(history.error)throw history.error;if(claimed.error)throw claimed.error;
- const amount=String(Number(wallet.data)||0);
- [balance,topBalance,modalBalance].forEach(el=>{if(el)el.textContent=amount;});
- if(xp)xp.textContent=String((xpRows.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0));
- if(state)state.textContent=creatorUi("creatorWalletReady");
- if($("emeraldTopCurrency"))$("emeraldTopCurrency").textContent=creatorUi("emeraldTopCurrency");
- if($("emeraldWalletUnit"))$("emeraldWalletUnit").textContent=creatorUi("creatorWalletUnit");
- if($("creatorWalletUnit"))$("creatorWalletUnit").textContent=creatorUi("creatorWalletUnit");
- if(signInPanel)signInPanel.hidden=true;
- const alreadyClaimed=!!claimed.data;
- if(claim)claim.disabled=alreadyClaimed;
- if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi(alreadyClaimed?"emeraldAlreadyClaimed":"emeraldDailyReady");
- renderEmeraldActivity(history.data||[]);
+ if(xpResult.status==="fulfilled"&&!xpResult.value.error){
+  if(xp)xp.textContent=String((xpResult.value.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0));
+ }else if(xp){xp.textContent="—";console.warn("Emerald wallet XP could not load:",xpResult.reason||xpResult.value?.error);}
+ if(historyResult.status==="fulfilled"&&!historyResult.value.error){
+  renderEmeraldActivity(historyResult.value.data||[]);
+ }else{
+  renderEmeraldActivity([]);
+  console.warn("Emerald wallet history could not load:",historyResult.reason||historyResult.value?.error);
+ }
+ if(claimedResult.status==="fulfilled"&&!claimedResult.value.error){
+  const alreadyClaimed=!!claimedResult.value.data;
+  if(claim)claim.disabled=alreadyClaimed;
+  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi(alreadyClaimed?"emeraldAlreadyClaimed":"emeraldDailyReady");
+ }else{
+  // Do not block a server-checked reward just because the optional history read failed.
+  if(claim)claim.disabled=false;
+  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldDailyReady");
+  console.warn("Emerald daily status could not be read; the database will enforce the cooldown:",claimedResult.reason||claimedResult.value?.error);
+ }
 }
 async function claimEmeraldDailyReward(){
- if(!user||!db){$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");return;}
- const button=$("emeraldClaimDaily");button.disabled=true;$("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
+ const button=$("emeraldClaimDaily");
+ if(button)button.disabled=true;
+ $("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
  try{
-  const {data,error}=await db.rpc("claim_daily_reward");if(error)throw error;
-  await loadCreatorWallet();
-  $("emeraldDailyStatus").textContent=Number(data)>0?creatorUi("emeraldRewardSuccess"):creatorUi("emeraldAlreadyClaimed");
- }catch(error){$("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError");button.disabled=false;}
+  if(!db)await ensureSupabaseClient();
+  const session=await db.auth.getSession();
+  if(session.error)throw session.error;
+  const sessionUser=session.data?.session?.user||null;
+  if(!sessionUser){
+   user=null;
+   $("emeraldWalletSignIn").hidden=false;
+   $("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
+   return;
+  }
+  if(user?.id!==sessionUser.id)await refresh(sessionUser);
+
+  const {data,error}=await db.rpc("claim_daily_reward");
+  if(error)throw error;
+  const awarded=Number(data)>0;
+
+  // Refresh the displayed balance, but never turn a successful claim into an
+  // error message if a secondary history/XP query happens to fail.
+  try{await loadCreatorWallet();}
+  catch(refreshError){console.warn("Emerald balance refresh failed after reward claim:",refreshError);}
+  $("emeraldDailyStatus").textContent=creatorUi(awarded?"emeraldRewardSuccess":"emeraldAlreadyClaimed");
+  if(button)button.disabled=true;
+ }catch(error){
+  console.error("Emerald daily reward claim failed:",error);
+  const detail=String(error?.message||"").trim().slice(0,180);
+  $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
+  if(button)button.disabled=false;
+ }
 }
 async function openEmeraldWallet(){
  const dialog=$("emeraldWalletDialog");
@@ -2744,12 +2785,16 @@ async function openEmeraldWallet(){
  $("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
  try{
   await ensureSupabaseClient();
-  const session=await db.auth.getSession();if(session.error)throw session.error;
-  if(session.data?.session?.user&&user?.id!==session.data.session.user.id)await refresh(session.data.session.user);
-  else if(!session.data?.session?.user&&user)await refresh(null);
+  const session=await db.auth.getSession();
+  if(session.error)throw session.error;
+  const sessionUser=session.data?.session?.user||null;
+  if(sessionUser&&user?.id!==sessionUser.id)await refresh(sessionUser);
+  else if(!sessionUser&&user)await refresh(null);
   await loadCreatorWallet();
  }catch(error){
-  $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError");
+  console.error("Emerald wallet could not open:",error);
+  const detail=String(error?.message||"").trim().slice(0,180);
+  $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
   $("emeraldWalletSignIn").hidden=true;
  }
 }
