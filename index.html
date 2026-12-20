@@ -1367,6 +1367,28 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
  .home-chest-model img,.home-hero-scene-dot{transition:none}
 }
 
+
+/* Match the wallet dialog to the corrected dashboard chest render. */
+.emerald-chest-art{
+ display:grid;
+ place-items:center;
+ width:100%;
+ min-height:150px;
+ max-height:180px;
+ overflow:visible;
+ border-radius:12px;
+ background:radial-gradient(ellipse,rgba(54,226,110,.13),transparent 70%);
+}
+.emerald-chest-art img{
+ display:block;
+ width:100%;
+ height:100%;
+ max-height:175px;
+ object-fit:contain;
+ mix-blend-mode:normal;
+ filter:drop-shadow(0 12px 12px rgba(0,0,0,.3)) drop-shadow(0 0 10px rgba(64,255,125,.12));
+}
+
 </style>
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
@@ -1828,7 +1850,7 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
    <span class="emerald-balance-glow" aria-hidden="true"></span>
   </section>
   <section class="emerald-daily-card" aria-labelledby="emeraldDailyTitle">
-   <a class="emerald-chest-art" href="https://sketchfab.com/3d-models/minecraft-chest-a3f5bfa3960a4f1a9abd4bcb27fb89ff" target="_blank" rel="noopener noreferrer" aria-label="View chest model by Coller"><img src="https://media.sketchfab.com/models/a3f5bfa3960a4f1a9abd4bcb27fb89ff/thumbnails/b21ce55dab9441e38e83b03df994fe21/47d36fd1889746fa8dd2ac1f61cf8010.jpeg" alt="Minecraft chest model by Coller"></a>
+   <a class="emerald-chest-art" href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer" aria-label="Minecraft chest block render by Block Render"><img src="https://blockrender.dev/render/block/chest.png?size=512&amp;crop=true" alt="Isometric Minecraft chest block render" loading="lazy" decoding="async"></a>
    <div class="emerald-daily-copy">
     <span class="emerald-kicker" id="emeraldDailyKicker">DAILY REWARD</span>
     <h3 id="emeraldDailyTitle">A little Emerald every day</h3>
