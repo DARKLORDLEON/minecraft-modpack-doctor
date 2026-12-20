@@ -787,7 +787,7 @@ header{gap:22px}
 
 /* Voxel dashboard homepage — original artwork and responsive player panels */
 .dashboard-home{display:grid;gap:17px;max-width:1480px;margin:0 auto;padding:4px 0 28px}
-.dashboard-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:center;gap:22px;min-height:300px;padding:clamp(20px,3vw,34px);overflow:hidden;border:1px solid rgba(99,240,173,.25);border-radius:22px;background:#111e2a url("assets/home-hero.webp") center 46%/cover no-repeat;box-shadow:0 22px 60px rgba(0,0,0,.26)}
+.dashboard-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:center;gap:22px;min-height:300px;padding:clamp(20px,3vw,34px);overflow:hidden;border:1px solid rgba(99,240,173,.25);border-radius:22px;background:#111e2a url("https://cdn.pixabay.com/photo/2014/11/13/15/23/minecraft-529459_1280.jpg") center 46%/cover no-repeat;box-shadow:0 22px 60px rgba(0,0,0,.26)}
 .dashboard-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,13,22,.92) 0%,rgba(6,15,25,.78) 42%,rgba(8,14,24,.28) 75%,rgba(7,13,22,.66) 100%),linear-gradient(0deg,rgba(4,12,19,.58),transparent 55%)}
 .dashboard-hero-copy{position:relative;z-index:1;max-width:690px}
 .dashboard-kicker{display:inline-block;color:#8df2b5;font-size:9px;font-weight:950;letter-spacing:1.65px}
@@ -3608,9 +3608,23 @@ $("emeraldSignInButton").addEventListener("click",()=>{$("emeraldWalletDialog").
 $("emeraldWalletDialog").addEventListener("click",event=>{if(event.target===$("emeraldWalletDialog"))$("emeraldWalletDialog").close();});
 $("creatorRefreshProjects").addEventListener("click",()=>void openCreatorHub());
 $("creatorProjectSearch").addEventListener("input",event=>{creatorProjectSearchQuery=event.target.value.trim().toLowerCase();renderCreatorPublicProjects();});
+async function initializeHomeAccount(){
+ try{
+  await window.MMDAccountBridge.ensure();
+  const session=await db.auth.getSession();
+  if(session.error)throw session.error;
+  const sessionUser=session.data?.session?.user||null;
+  if(sessionUser&&user?.id!==sessionUser.id)await window.MMDAccountBridge.refresh(sessionUser);
+  else if(!sessionUser&&user)await window.MMDAccountBridge.refresh(null);
+  await loadCreatorWallet();
+ }catch(error){
+  console.warn("Could not initialise the homepage account panel:",error);
+ }
+}
 window.addEventListener("load",()=>{
  if(location.hash==="#page-creators")void openCreatorHub();
  void loadHomeFeaturedProjects();
+ void initializeHomeAccount();
 });
 
 /* 64x64 Minecraft skin texture editor */
