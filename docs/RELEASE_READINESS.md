@@ -11,7 +11,7 @@
 - [x] Public catalogue queries only return projects with `review_status = 'approved'`; project owners can see their own drafts and pending submissions.
 - [x] Community comments are inserted as pending; likes/reactions and private favorites are connected to Supabase.
 - [x] Project reporting is connected to the private reports table; operator review is still manual.
-- [x] Emeralds balance and daily +10 Emeralds reward are connected to database functions; the database enforces one claim per UTC day. Creator XP is read from a separate ledger.
+- [x] Emeralds balance and daily +10 Emerald reward are connected to database functions; the database enforces one claim per UTC day. Creator XP is read from a separate ledger.
 - [x] Inline JavaScript passed syntax checks after the latest Creator Hub changes.
 - [x] Creator attribution, canonical URL, privacy notice, community guidelines, and preview terms are included in the repository.
 
@@ -48,7 +48,7 @@
 
 ## Current preview scope
 
-The site supports project metadata submissions, manual review status, an approved-project catalogue, comments held for review, likes, private favorites, a Emeralds balance, and the daily +10 Emeralds reward. Project downloads currently link to the creator's official page. It does not host user JAR/ZIP files, operate a paid marketplace, or accept real-money payments.
+The site supports project metadata submissions, manual review status, an approved-project catalogue, comments held for review, likes, private favorites, an Emerald balance, and the daily +10 Emeralds reward. Project downloads currently link to the creator's official page. It does not host user JAR/ZIP files, operate a paid marketplace, or accept real-money payments.
 
 ## Test record
 
