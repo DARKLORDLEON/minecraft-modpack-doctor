@@ -38,6 +38,8 @@ body.mmd-drawer-open { overflow: hidden; }
   text-decoration: none; box-shadow: none; transition: color var(--mmd-motion-fast) ease, background var(--mmd-motion-fast) ease, border-color var(--mmd-motion-fast) ease;
 }
 .side-menu-link:hover { color: var(--mmd-text); background: var(--mmd-nav-hover); border-color: var(--mmd-border); transform: none; box-shadow: none; }
+.side-menu-link:hover span { transform: none; text-shadow: none; }
+.side-menu-link::after { content: none; }
 .side-menu-link[aria-current="page"] {
   color: var(--mmd-nav-active-text); background: var(--mmd-nav-active-bg);
   border-color: color-mix(in srgb, var(--mmd-accent) 24%, transparent); box-shadow: none;
@@ -99,7 +101,7 @@ html[data-theme="light"] .sidebar-premium-card strong, html[data-theme="light"] 
 html[data-theme="emerald"] .site-header, html[data-theme="emerald"] .app-sidebar, html[data-theme="emerald"] .topbar,
 html[data-theme="ender"] .site-header, html[data-theme="ender"] .app-sidebar, html[data-theme="ender"] .topbar { color: var(--mmd-text); }
 @media (max-width: 1200px) and (min-width: 901px) {
-  :root { --mmd-sidebar-width: 236px; }
+  :root { --mmd-sidebar-width: 248px; }
   .site-header { padding-inline: 13px; }
   .site-header .brand-mark-image { width: 42px; height: 42px; flex-basis: 42px; }
   .site-header .brand-copy strong, .site-header .brand-copy b { font-size: 14px; }

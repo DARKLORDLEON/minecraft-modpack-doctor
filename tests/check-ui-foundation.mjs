@@ -36,6 +36,8 @@ for (const icon of ['home', 'create', 'community', 'skin', 'mods', 'mobile', 'wi
   assert.ok(html.includes(`id="mmd-icon-${icon}"`), `icon symbol ${icon} exists`);
 }
 assert.match(shell, /\.topbar\s*\{[^}]*top:\s*0/s, 'desktop toolbar is sticky at viewport top');
+assert.match(shell, /\.side-menu-link::after\s*\{\s*content:\s*none/s, 'legacy active underline is suppressed in the new selected-state system');
+assert.match(shell, /\.side-menu-link:hover span\s*\{[^}]*transform:\s*none/s, 'navigation text and icons do not rotate on hover');
 assert.match(shell, /\.app-sidebar\s*\{[^}]*inset:\s*var\(--mmd-topbar-height\)\s+auto\s+0\s+0/s, 'desktop sidebar starts below the aligned brand row');
 assert.match(shell, /body\.mmd-drawer-open \.app-sidebar\s*\{\s*transform:\s*translateX\(0\)/, 'mobile drawer has open state');
 assert.match(shell, /\.app-main\s*\{[^}]*padding-top:\s*0/s, 'desktop main has no redundant top offset');
