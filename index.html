@@ -1389,40 +1389,372 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
  filter:drop-shadow(0 12px 12px rgba(0,0,0,.3)) drop-shadow(0 0 10px rgba(64,255,125,.12));
 }
 
+
+/* === MMD cinematic community dashboard === */
+:root{
+ --mmd-bg:#090b16;--mmd-panel:#121726;--mmd-panel2:#181d30;--mmd-line:rgba(160,171,211,.16);
+ --mmd-muted:#929bb4;--mmd-text:#f4f4ff;--mmd-green:#65ec83;--mmd-green2:#35d66e;--mmd-purple:#8c5af0;
+}
+html,body{min-height:100%;background:radial-gradient(ellipse at 70% 0%,rgba(74,44,143,.13),transparent 42%),#090b16;color:var(--mmd-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{opacity:.055;background-size:40px 40px}
+.site-header{
+ position:fixed;z-index:80;top:0;left:0;right:0;height:84px;padding:0 27px;
+ display:flex;align-items:center;gap:26px;
+ background:linear-gradient(180deg,rgba(12,16,29,.98),rgba(11,14,25,.96));
+ border-bottom:1px solid rgba(148,161,204,.15);box-shadow:0 8px 30px rgba(0,0,0,.22);backdrop-filter:blur(18px)
+}
+.site-header .brand{display:flex;align-items:center;gap:13px;flex:0 0 315px;min-width:0;padding:0;color:inherit;text-decoration:none}
+.brand-mark-image{display:block;width:58px;height:58px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.site-header .brand-copy{display:grid;gap:0;min-width:0}
+.site-header .brand-copy strong,.site-header .brand-copy b{display:block;text-transform:uppercase;font-size:17px;font-weight:1000;letter-spacing:-.65px;line-height:1.02}
+.site-header .brand-copy strong{color:#f5f5ff}.site-header .brand-copy b{color:#66ed84}
+.site-header .brand-copy small{margin-top:5px;color:#b0b5c7;font-size:9px;letter-spacing:.6px}
+.site-top-nav{display:flex;align-items:center;gap:5px;min-width:0;flex:1}
+.top-nav-link,.top-nav-more>summary{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:0 14px;
+ border:0;border-radius:0;background:transparent;color:#a8aec2;font-size:12px;font-weight:720;white-space:nowrap;text-decoration:none;cursor:pointer;transition:color .18s,background .18s
+}
+.top-nav-link:after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:3px;border-radius:5px;background:linear-gradient(90deg,#53e778,#8bf58c);transform:scaleX(0);transition:transform .18s}
+.top-nav-link:hover,.top-nav-more>summary:hover{color:#fff;background:rgba(255,255,255,.025)}
+.top-nav-link[aria-current=page]{color:#8af49c}
+.top-nav-link[aria-current=page]:after{transform:scaleX(1)}
+.top-nav-icon{color:#9ea6c3;font-size:17px;line-height:1}
+.top-nav-link[aria-current=page] .top-nav-icon{color:#62ee83;text-shadow:0 0 13px rgba(77,255,124,.5)}
+.top-new-tag{margin-left:3px;padding:3px 6px;border-radius:999px;background:#7748d8;color:white;font-size:8px;font-style:normal;font-weight:900}
+.top-nav-soon{opacity:.75}
+.top-nav-soon em{padding:3px 6px;border-radius:999px;background:#1c8c50;color:#dfffea;font-size:8px;font-style:normal}
+.top-nav-more{position:relative}
+.top-nav-more>summary{list-style:none}
+.top-nav-more>summary::-webkit-details-marker{display:none}
+.top-nav-chevron{font-size:13px}
+.top-nav-dropdown{position:absolute;top:67px;right:0;z-index:100;display:grid;min-width:190px;padding:7px;border:1px solid var(--mmd-line);border-radius:12px;background:#121829;box-shadow:0 18px 42px rgba(0,0,0,.42)}
+.top-nav-dropdown a{padding:10px 12px;border-radius:8px;color:#c4c8d8;font-size:11px;text-decoration:none}
+.top-nav-dropdown a:hover{background:rgba(111,81,193,.2);color:white}
+.app-sidebar{
+ position:fixed;z-index:60;top:84px;left:0;bottom:0;width:248px;height:calc(100vh - 84px);
+ display:flex;flex-direction:column;padding:24px 15px 14px;overflow-y:auto;
+ background:linear-gradient(180deg,#0d1220,#0a0e19);border-right:1px solid rgba(143,159,202,.14)
+}
+.sidebar-label{padding:0 12px 12px;color:#68728e;font:850 8px ui-monospace,monospace;letter-spacing:2px}
+.side-account-nav{display:grid;gap:5px}
+.side-menu-link{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:43px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#a7aec2;font:700 11px/1.2 inherit;text-align:left;text-decoration:none;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.side-menu-link:hover{background:rgba(118,131,180,.1);color:#fff}
+.side-menu-link[aria-current=page]{border-color:rgba(94,226,131,.16);background:linear-gradient(100deg,rgba(52,173,92,.21),rgba(38,76,66,.14));color:#8cf4a2}
+.side-menu-link[aria-current=page]:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 4px 4px 0;background:#70ed8b}
+.side-menu-icon{display:grid;place-items:center;width:21px;flex:none;color:#a4abc4;font-size:17px}
+.side-menu-link[aria-current=page] .side-menu-icon{color:#72ef8d}
+.side-menu-link i{margin-left:auto;color:#68738f;font-size:14px;font-style:normal}
+.side-menu-link .side-new-tag{margin-left:auto}
+.side-notification-count{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e33e58;color:#fff;font-size:9px;font-style:normal;font-weight:900}
+.side-logout{margin-top:6px}
+.sidebar-spacer{flex:1;min-height:25px}
+.sidebar-premium-card{position:relative;padding:14px 13px 13px;border:1px solid rgba(218,172,66,.29);border-radius:12px;background:linear-gradient(145deg,rgba(95,70,25,.32),rgba(30,28,33,.75))}
+.sidebar-premium-crown{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:rgba(241,190,68,.13);color:#f5c64c;font-size:23px;text-shadow:0 0 14px rgba(255,195,48,.35)}
+.sidebar-premium-card strong{display:block;margin-top:9px;color:#ffd45d;font-size:11px;font-weight:900}
+.sidebar-premium-card p{margin:5px 0 10px;color:#b4b0a1;font-size:9px;line-height:1.55}
+.sidebar-premium-card button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:34px;padding:8px 10px;border:1px solid rgba(255,220,119,.3);border-radius:8px;background:linear-gradient(100deg,#d7a93b,#f3d16e);color:#30230b;font-size:9px;font-weight:950;cursor:pointer}
+.sidebar-premium-card button b{font-size:13px}
+.sidebar-premium-card>small{display:block;margin-top:8px;color:#c2a65d;font:850 7px ui-monospace,monospace;letter-spacing:1.5px}
+.sidebar-social{display:flex;align-items:center;gap:10px;padding:15px 5px 11px;color:#8891a8;font-size:8px}
+.sidebar-social>span{flex:1;font:850 7px ui-monospace,monospace;letter-spacing:1.1px}
+.sidebar-social a{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(143,159,202,.17);border-radius:7px;color:#c4c8da;font-size:14px;text-decoration:none}
+.sidebar-social a:hover{border-color:#8d72df;color:white}
+.sidebar-player-card{display:flex;align-items:center;gap:9px;padding:10px 7px;border-top:1px solid rgba(143,159,202,.13);border-bottom:1px solid rgba(143,159,202,.13)}
+.sidebar-player-card .dashboard-player-avatar{width:35px;height:35px;border-radius:9px}
+.sidebar-player-card .home-player-identity{display:grid;gap:3px;min-width:0;flex:1}
+.sidebar-player-card .home-player-identity strong{color:#f0f1fb;font-size:10px}
+.sidebar-player-card .home-player-identity span{color:#8994ae;font-size:8px}
+.sidebar-player-card>button{width:24px;height:24px;min-height:24px;padding:0;border:1px solid var(--mmd-line);border-radius:7px;background:#171d2d;color:#c8cce0}
+.sidebar-credit{padding:10px 5px 0;color:#707992;font-size:8px;line-height:1.6}
+.sidebar-credit b{color:#98a2bd}
+.app-main{min-height:100vh;margin-left:248px;padding-top:84px;min-width:0;background:transparent}
+.topbar{position:sticky;z-index:40;top:84px;display:flex;align-items:center;gap:14px;min-height:58px;padding:8px clamp(16px,2vw,28px);border-bottom:1px solid rgba(151,164,199,.12);background:rgba(10,14,25,.91);backdrop-filter:blur(17px)}
+.topbar-context{display:none}
+.topbar-search{display:flex;align-items:center;gap:9px;flex:1;max-width:540px;min-width:120px;height:38px;padding:0 12px;border:1px solid rgba(140,156,196,.16);border-radius:10px;background:#0d1322}
+.topbar-search:focus-within{border-color:rgba(132,102,238,.62);box-shadow:0 0 0 3px rgba(122,84,218,.12)}
+.topbar-search-icon{color:#929bb8;font-size:21px}
+.topbar-search input{width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#f3f2ff;font:10px ui-sans-serif,system-ui,sans-serif}
+.topbar-search input::placeholder{color:#6f7892}
+.topbar-search kbd{padding:3px 6px;border:1px solid rgba(149,163,200,.15);border-radius:5px;color:#7883a0;font-size:8px}
+.topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.topbar-actions select{height:36px;min-width:48px;padding:0 8px;border:1px solid rgba(149,163,200,.15);border-radius:9px;background:#101627;color:#d8ddf3;font-size:9px;font-weight:850}
+.emerald-wallet-open{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 9px;border:1px solid rgba(66,221,119,.25);border-radius:9px;background:linear-gradient(135deg,rgba(17,63,41,.66),rgba(11,32,29,.9));color:#aaf6bd;font-size:9px;font-weight:900;white-space:nowrap}
+.emerald-wallet-open img{width:24px;height:24px;object-fit:contain}
+.account-open{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 9px 4px 5px;border:1px solid rgba(149,163,200,.17);border-radius:9px;background:#111728;color:#ecedfa;font-size:9px;font-weight:850}
+.account-open-avatar{display:grid;place-items:center;width:27px;height:27px;overflow:hidden;border:1px solid rgba(148,124,229,.5);border-radius:8px;background:#242039}
+.account-open-avatar svg,.account-open-avatar img{width:100%;height:100%;object-fit:cover}
+.topbar-notifications{position:relative;display:grid;place-items:center;width:35px;height:35px;border:1px solid rgba(143,159,202,.15);border-radius:9px;background:#131a2a;color:#c9cde2;cursor:pointer}
+.topbar-notifications b{position:absolute;right:-5px;top:-6px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#dc3d58;color:white;font-size:8px}
+main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:0;padding:20px clamp(15px,2vw,30px) 46px}
+#page-home{width:100%;max-width:1700px;margin:0 auto}
+.home-dashboard{display:grid;gap:15px}
+.home-hero-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:235px;overflow:hidden;padding:25px;border:1px solid rgba(152,133,225,.27);border-radius:15px;background:#181529}
+.home-hero-banner-image{position:absolute;inset:0;z-index:-3;background:url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg") center 46%/cover no-repeat;transform:scale(1.015)}
+.home-hero-banner-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,8,23,.35),rgba(9,10,23,.28) 45%,rgba(8,10,24,.46)),linear-gradient(0deg,rgba(7,9,22,.48),rgba(12,11,27,.1) 58%,rgba(9,8,20,.2)),linear-gradient(120deg,rgba(118,55,164,.42),rgba(36,40,87,.08) 52%,rgba(32,104,62,.16))}
+.home-hero-banner-copy{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;max-width:820px;margin:auto;padding:8px 235px 5px 20px}
+.home-hero-kicker{color:#b9f2be;font:900 8px ui-monospace,monospace;letter-spacing:2.2px;text-shadow:0 2px 8px #171020}
+.home-brand-title{display:grid;justify-items:center;gap:0;margin:7px 0 9px;text-transform:uppercase;line-height:.93;filter:drop-shadow(0 5px 1px rgba(0,0,0,.5))}
+.home-brand-title span{color:#fff;font-size:clamp(27px,3vw,43px);font-weight:1000;letter-spacing:1.4px;-webkit-text-stroke:1px rgba(0,0,0,.38);text-shadow:2px 3px 0 #302a3e,4px 5px 0 rgba(0,0,0,.66),0 0 20px rgba(255,255,255,.12)}
+.home-brand-title strong{color:#8eeb65;font-size:clamp(27px,3.45vw,49px);font-weight:1000;letter-spacing:-1.25px;-webkit-text-stroke:1.5px rgba(10,23,18,.65);text-shadow:2px 3px 0 #1e4c2b,4px 6px 0 rgba(0,0,0,.72),0 0 22px rgba(107,255,119,.18)}
+.home-hero-banner-copy>p{max-width:630px;margin:3px 0 0;color:#f3f3ff;font-size:12px;font-weight:780;text-shadow:0 2px 8px #080915}
+.home-hero-feature-words{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:14px;color:#ffdc7b;font-size:9px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.75)}
+.home-hero-feature-words>span>span{color:#fff}
+.home-hero-callout{position:absolute;z-index:3;right:14px;top:14px;bottom:14px;width:213px;display:flex;flex-direction:column;justify-content:center;padding:16px;border:1px solid rgba(172,180,219,.19);border-radius:11px;background:rgba(12,16,31,.76);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.home-hero-callout-kicker{color:#9ceea9;font:850 7px ui-monospace,monospace;letter-spacing:1.1px}
+.home-hero-callout p{margin:9px 0 13px;color:#e7e8f3;font-size:10px;line-height:1.65}
+.home-hero-primary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:37px;padding:9px 12px;border:1px solid rgba(205,255,218,.35);border-radius:8px;background:linear-gradient(100deg,#4cdd78,#8fed91);color:#072616;font-size:9px;font-weight:950;text-decoration:none;box-shadow:0 7px 20px rgba(57,220,109,.14)}
+.home-hero-primary b{font-size:16px}
+.home-hero-callout-secondary{margin-top:10px;color:#bfc6dd;font-size:8px;line-height:1.6;text-decoration:none}
+.home-hero-callout-secondary span{display:block;color:#9f91ea;font-weight:900}
+.home-hero-scene-picker{position:absolute;z-index:4;bottom:12px;left:50%;display:flex;gap:6px;transform:translateX(-50%)}
+.home-hero-scene-dot{width:8px;height:8px;min-width:8px;min-height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.home-hero-scene-dot.is-active{background:#b18aff;box-shadow:0 0 11px rgba(169,120,255,.8)}
+.home-hero-banner[data-scene="fortress"] .home-hero-banner-image{background-image:url("https://cdn.pixabay.com/photo/2014/11/13/15/24/minecraft-529461_1280.jpg")}
+.home-hero-banner[data-scene="portal"] .home-hero-banner-image{background-image:url("https://cdn.pixabay.com/photo/2016/08/08/10/42/minecraft-1578068_1280.png")}
+.home-hero-banner[data-scene="night"] .home-hero-banner-image{background-image:url("https://cdn.pixabay.com/photo/2014/11/13/15/20/minecraft-529455_1280.jpg")}
+.home-primary-cards{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.92fr) minmax(220px,.92fr);gap:12px;align-items:stretch}
+.home-daily-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1.15fr);align-items:center;gap:10px;min-height:194px;padding:14px 16px;overflow:hidden;border:1px solid rgba(80,247,139,.58);border-radius:13px;background:radial-gradient(ellipse at 10% 48%,rgba(49,252,120,.22),transparent 46%),linear-gradient(110deg,#083f29,#0e352b 57%,#102c31);box-shadow:0 13px 38px rgba(24,173,83,.1),inset 0 1px rgba(255,255,255,.08)}
+.home-daily-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(182,255,195,.045) 50%,transparent 70%)}
+.home-daily-art{position:relative;display:grid;place-items:center;min-height:145px;isolation:isolate}
+.home-daily-art-glow{position:absolute;z-index:-1;width:145px;height:130px;border-radius:50%;background:rgba(52,255,114,.19);filter:blur(30px)}
+.home-daily-emerald-block{width:min(100%,112px);height:auto;object-fit:contain;filter:drop-shadow(0 13px 13px rgba(0,0,0,.28)) drop-shadow(0 0 13px rgba(49,255,104,.28));transform:rotate(-7deg)}
+.home-daily-emerald-small{position:absolute;width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 9px rgba(51,255,110,.55))}
+.home-daily-emerald-small.one{left:8%;top:17%}
+.home-daily-emerald-small.two{right:5%;bottom:12%;width:24px;height:24px}
+.home-daily-copy{position:relative;z-index:1;min-width:0}
+.home-daily-title-row{display:flex;align-items:center;gap:9px}
+.home-daily-gift{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:rgba(255,201,72,.12);font-size:17px}
+.home-daily-copy .home-section-kicker{color:#8ce6a2;font-size:8px}
+.home-daily-copy h2{margin:4px 0 5px;color:#f7fff7;font-size:clamp(16px,1.5vw,21px);line-height:1.15;letter-spacing:-.3px}
+.home-daily-copy>p{margin:0;color:#c4e0ce;font-size:9px;line-height:1.5}
+.home-daily-reward-value{display:flex;align-items:baseline;gap:7px;margin:8px 0 9px}
+.home-daily-reward-value strong{color:#59f18c;font-size:29px;font-weight:1000;line-height:1;text-shadow:0 0 17px rgba(55,255,112,.2)}
+.home-daily-reward-value span{color:#9df0ab;font-size:10px;font-weight:850}
+.home-daily-main-button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,215px);min-height:36px;margin-top:1px;padding:8px 11px;border:1px solid rgba(198,255,213,.42);border-radius:8px;background:linear-gradient(100deg,#54e77a,#9bf2a4);color:#072818;font-size:9px;font-weight:950;cursor:pointer;box-shadow:0 7px 18px rgba(50,224,115,.14)}
+.home-daily-main-button:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.6)}
+.home-daily-main-button b{font-size:16px}
+.home-daily-inline-status{min-height:11px;margin-top:5px!important;color:#a8d9b7!important;font-size:7px!important;overflow-wrap:anywhere}
+.home-wallet-card,.home-xp-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:194px;padding:15px;border:1px solid rgba(119,153,173,.24);border-radius:13px;background:linear-gradient(145deg,#121e27,#111827);box-shadow:0 11px 28px rgba(0,0,0,.14)}
+.home-wallet-card{background:radial-gradient(ellipse at 85% 2%,rgba(46,219,112,.11),transparent 48%),linear-gradient(145deg,#10202a,#111827);border-color:rgba(75,213,125,.24)}
+.home-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-card-heading .home-section-kicker{color:#9caac0;font-size:8px;letter-spacing:1.3px}
+.home-card-help{display:grid;place-items:center;width:23px;height:23px;padding:0;border:1px solid rgba(143,159,202,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#b3bed4;font-size:11px;cursor:pointer}
+.home-wallet-main{display:flex;align-items:center;gap:12px;margin:5px 0 10px}
+.home-wallet-main img{width:69px;height:69px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(53,255,120,.28))}
+.home-wallet-main>div{display:grid;gap:2px}
+.home-wallet-main strong{color:#f5fff6;font-size:clamp(30px,3vw,42px);font-weight:1000;line-height:1;font-variant-numeric:tabular-nums}
+.home-wallet-main span{color:#64e98c;font-size:10px;font-weight:900}
+.home-wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.home-secondary-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:7px;border:1px solid rgba(153,166,201,.14);border-radius:8px;background:#1b2234;color:#c3c9dd;font-size:8px;font-weight:780;cursor:pointer}
+.home-secondary-action:hover{border-color:rgba(105,228,145,.3);background:#202b3b}
+.home-xp-card{background:radial-gradient(ellipse at 88% 10%,rgba(135,75,224,.2),transparent 56%),linear-gradient(145deg,#1b1931,#151727);border-color:rgba(145,101,230,.25)}
+.home-xp-star{color:#b58bff;font-size:19px;text-shadow:0 0 13px rgba(173,111,255,.65)}
+.home-xp-main{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0}
+.home-xp-main>div:first-child{display:grid;gap:6px;min-width:0}
+.home-xp-main>div:first-child>span{color:#bdabd9;font-size:9px;font-weight:800}
+.home-xp-main strong{color:#f6f1ff;font-size:24px;font-weight:950;line-height:1}
+.home-xp-main strong small{color:#c2bad7;font-size:9px;font-weight:650}
+.home-xp-emblem{position:relative;display:grid;place-items:center;width:70px;height:78px;flex:none;clip-path:polygon(50% 0,94% 19%,87% 70%,50% 100%,13% 70%,6% 19%);background:linear-gradient(145deg,#a66bff,#43258c 52%,#1a1743);filter:drop-shadow(0 0 13px rgba(148,78,245,.45))}
+.home-xp-emblem:before{content:"";position:absolute;inset:5px;clip-path:inherit;background:linear-gradient(145deg,#40226e,#15162d)}
+.home-xp-emblem span{position:relative;color:#f5eaff;font-size:23px;font-weight:1000;text-shadow:0 2px 4px #160c2a}
+.home-xp-track{height:8px;margin-top:7px;overflow:hidden;border-radius:99px;background:#29233e}
+.home-xp-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b4df0,#c184ff);box-shadow:0 0 12px rgba(183,117,255,.45);transition:width .35s}
+.home-xp-caption{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#9f94ba;font-size:8px}
+.home-feature-news-row{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(285px,1fr);gap:12px;align-items:stretch}
+.home-feature-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-showcase-card{position:relative;display:flex;flex-direction:column;min-height:154px;overflow:hidden;padding:13px;border:1px solid rgba(134,156,200,.18);border-radius:11px;text-decoration:none;transition:transform .18s,border-color .18s,filter .18s}
+.home-showcase-card:hover{transform:translateY(-3px);border-color:rgba(156,129,243,.45);filter:brightness(1.07)}
+.showcase-creator{background:radial-gradient(ellipse at 90% 5%,rgba(29,190,203,.18),transparent 53%),linear-gradient(145deg,#10283a,#16182d)}
+.showcase-community{background:radial-gradient(ellipse at 90% 5%,rgba(247,180,55,.16),transparent 53%),linear-gradient(145deg,#29233a,#17182b)}
+.showcase-skin{background:radial-gradient(ellipse at 90% 5%,rgba(165,78,217,.2),transparent 53%),linear-gradient(145deg,#26203d,#17182b)}
+.home-showcase-icon{display:grid;place-items:center;width:35px;height:35px;margin-bottom:9px;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(255,255,255,.055)}
+.home-showcase-icon img{width:29px;height:29px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
+.home-showcase-card strong{color:#f1effc;font-size:11px;font-weight:900}
+.home-showcase-card p{margin:6px 0 10px;color:#c0bfd0;font-size:8px;line-height:1.5}
+.home-showcase-action{display:flex;align-items:center;justify-content:space-between;gap:7px;width:max-content;max-width:100%;margin-top:auto;padding:7px 9px;border:1px solid rgba(171,160,235,.2);border-radius:7px;background:rgba(108,82,191,.35);color:#e0d4ff;font-size:8px;font-weight:850}
+.home-showcase-action b{font-size:13px}
+.home-announcements{min-width:0;padding:14px;border:1px solid rgba(144,158,197,.16);border-radius:12px;background:linear-gradient(145deg,#141a2a,#111624)}
+.home-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.home-section-heading h2{margin:4px 0 0;color:#f3f3ff;font-size:16px;letter-spacing:-.35px}
+.home-section-heading p{margin:4px 0 0;color:#929db6;font-size:8px;line-height:1.5}
+.home-view-all{color:#b8a2ff;font-size:8px;font-weight:900;text-decoration:none}
+.home-news-item{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(151,164,199,.11)}
+.home-news-item:last-child{border:0;padding-bottom:0}
+.home-news-icon{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:8px;background:rgba(255,255,255,.05)}
+.home-news-icon img{width:25px;height:25px;object-fit:contain}
+.home-news-icon.green{background:rgba(58,216,138,.12)}.home-news-icon.emerald{background:rgba(45,221,110,.12)}.home-news-icon.purple{background:rgba(154,100,237,.14)}
+.home-news-item div{display:grid;gap:3px;min-width:0}
+.home-news-item b{color:#f0effb;font-size:8px}
+.home-news-item p{margin:0;color:#a0a9bf;font-size:7px;line-height:1.45}
+.home-news-item small{color:#6fdb92;font-size:6px;font-weight:900;letter-spacing:.75px}
+.home-quick-section{padding-top:1px}
+.home-quick-section .home-section-heading{margin-bottom:9px}
+.home-quick-section .home-section-kicker{color:#76e99a}
+.home-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.home-quick-card{display:flex;align-items:center;gap:9px;min-width:0;min-height:69px;padding:9px 11px;border:1px solid rgba(145,157,199,.15);border-radius:10px;background:#12192a;text-decoration:none;transition:transform .18s,border-color .18s}
+.home-quick-card:hover{transform:translateY(-2px);border-color:rgba(140,122,225,.42)}
+.home-quick-card.purple{background:linear-gradient(115deg,rgba(82,49,141,.3),#15182a)}
+.home-quick-card.blue{background:linear-gradient(115deg,rgba(39,91,152,.28),#141b2d)}
+.home-quick-card.violet{background:linear-gradient(115deg,rgba(101,64,157,.27),#17182d)}
+.home-quick-card.emerald{background:linear-gradient(115deg,rgba(31,111,70,.25),#142028)}
+.home-quick-icon{display:grid;place-items:center;width:33px;height:33px;flex:none;border-radius:8px;background:rgba(255,255,255,.055)}
+.home-quick-icon img{width:27px;height:27px;object-fit:contain}
+.home-quick-card>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.home-quick-card b{color:#edeffc;font-size:8px}
+.home-quick-card small{color:#969fb6;font-size:7px;line-height:1.45}
+.home-quick-card i{margin-left:auto;color:#939bb3;font-size:12px;font-style:normal}
+.home-lower-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr);gap:12px;align-items:start}
+.home-projects-panel{min-width:0;padding:14px;border:1px solid rgba(143,157,199,.17);border-radius:12px;background:linear-gradient(145deg,#131a2a,#0f1523)}
+.home-project-status{min-height:12px;margin:0 0 8px;color:#8994af;font-size:8px}
+.home-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-project-card{display:flex;gap:9px;min-width:0;padding:8px;border:1px solid rgba(145,157,199,.13);border-radius:9px;background:rgba(8,13,23,.45);text-decoration:none}
+.home-project-card:hover{border-color:rgba(117,214,151,.35);background:rgba(19,42,38,.48)}
+.home-project-card img,.home-project-placeholder{width:48px;height:48px;flex:none;object-fit:cover;border-radius:7px;background:#18243a}
+.home-project-copy{display:grid;align-content:center;gap:3px;min-width:0}
+.home-project-copy b{overflow:hidden;color:#f0f2ff;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.home-project-copy p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#a0a8bd;font-size:7px;line-height:1.4}
+.home-project-copy small{color:#69df94;font-size:7px;font-weight:850}
+.home-community-stack{display:grid;gap:9px}
+.home-community-panel{position:relative;overflow:hidden;padding:15px;border:1px solid rgba(145,108,222,.26);border-radius:12px;background:radial-gradient(ellipse at 90% 0%,rgba(135,80,219,.2),transparent 52%),linear-gradient(145deg,#211b3a,#14182a)}
+.home-community-symbol{display:grid;place-items:center;width:31px;height:31px;margin-bottom:8px;border-radius:8px;background:rgba(139,99,222,.14)}
+.home-community-symbol img{width:25px;height:25px;object-fit:contain}
+.home-community-panel h2{margin:6px 0;color:#f6f1ff;font-size:14px}
+.home-community-panel p{margin:0 0 10px;color:#aaa6bf;font-size:8px;line-height:1.55}
+.home-community-panel a,.home-community-note a{color:#c4a9ff;font-size:8px;font-weight:900;text-decoration:none}
+.home-community-note{display:flex;gap:9px;padding:12px;border:1px solid rgba(74,205,127,.18);border-radius:10px;background:linear-gradient(135deg,#102b29,#15182a)}
+.home-community-note-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:8px;background:rgba(79,219,134,.12);color:#87efa5}
+.home-community-note b{color:#e9fff0;font-size:8px}
+.home-community-note p{margin:4px 0;color:#9cb2a6;font-size:7px;line-height:1.45}
+.site-utility-dialog{width:min(92vw,440px);padding:0;border:1px solid rgba(141,159,204,.22);border-radius:17px;background:#111827;color:#f1f1fb;box-shadow:0 25px 80px rgba(0,0,0,.58)}
+.site-utility-dialog::backdrop{background:rgba(3,5,12,.73);backdrop-filter:blur(6px)}
+.site-utility-shell{padding:22px}
+.site-utility-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.site-utility-kicker{color:#7ee79c;font:850 8px ui-monospace,monospace;letter-spacing:1.5px}
+.site-utility-heading h2{margin:5px 0 0;font-size:21px}
+.site-utility-close{width:30px;height:30px;padding:0;border:1px solid var(--mmd-line);border-radius:8px;background:#1a2031;color:#d2d6e5;font-size:19px;cursor:pointer}
+.site-notice{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--mmd-line)}
+.site-notice-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;background:rgba(255,255,255,.06);font-size:15px}
+.site-notice-icon.green{color:#7ce8a0}.site-notice-icon.emerald{color:#6be78d}.site-notice-icon.purple{color:#c19cff}
+.site-notice b{font-size:11px}.site-notice p{margin:4px 0;color:#a2abc0;font-size:9px;line-height:1.55}.site-notice small{color:#8490aa;font-size:7px;font-weight:900;letter-spacing:1px}
+.site-setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-top:1px solid var(--mmd-line)}
+.site-setting-row span{display:grid;gap:4px}.site-setting-row b{font-size:11px}.site-setting-row small{color:#9aa4bb;font-size:8px;line-height:1.4}
+.site-setting-row select{max-width:130px;padding:8px;border:1px solid var(--mmd-line);border-radius:8px;background:#171e30;color:#f1f1fb;font-size:9px}
+.site-utility-primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:37px;margin-top:12px;padding:9px 12px;border:1px solid rgba(196,170,255,.28);border-radius:8px;background:linear-gradient(100deg,#7548d4,#9465e9);color:#fff;font-size:9px;font-weight:900;text-decoration:none;cursor:pointer}
+.site-premium-shell{text-align:center}.site-premium-crown{font-size:48px;color:#f3c85a;text-shadow:0 0 20px rgba(255,199,70,.24)}.site-premium-shell p{color:#b1b8ca;font-size:10px;line-height:1.6}
+#footer{margin:0;padding:17px 22px 24px;border-top:1px solid rgba(140,155,195,.13);background:rgba(8,12,22,.54);color:#78839e;font-size:8px;line-height:1.8}
+#footer a{color:#94eaaa;text-decoration:none}
+@media(max-width:1300px){
+ .site-header{gap:14px;padding:0 17px}.site-header .brand{flex-basis:260px}.top-nav-link,.top-nav-more>summary{padding:0 9px;font-size:10px}
+ .app-sidebar{width:218px;padding:20px 12px 13px}.app-main{margin-left:218px}
+ .home-primary-cards{grid-template-columns:minmax(0,1.35fr) minmax(190px,.85fr) minmax(190px,.85fr);gap:9px}
+ .home-feature-news-row{grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr)}
+ .home-daily-card{grid-template-columns:minmax(105px,.72fr) minmax(0,1.28fr);padding:12px}
+ .home-daily-emerald-block{width:92px}
+}
+@media(max-width:1020px){
+ .site-header{height:76px}.site-header .brand{flex-basis:230px}.brand-mark-image{width:48px;height:48px}.site-header .brand-copy strong,.site-header .brand-copy b{font-size:14px}
+ .site-top-nav{gap:0}.top-nav-link,.top-nav-more>summary{min-height:76px;padding:0 7px;font-size:9px}.top-nav-icon{font-size:14px}
+ .app-sidebar{top:76px;height:calc(100vh - 76px)}.app-main{padding-top:76px}
+ .topbar{top:76px}
+ .app-sidebar{width:190px}.app-main{margin-left:190px}
+ .home-hero-banner{min-height:210px}.home-hero-callout{width:180px;padding:12px}.home-hero-banner-copy{padding-right:190px}
+ .home-primary-cards{grid-template-columns:1fr 1fr}.home-daily-card{grid-column:1/-1;min-height:165px;grid-template-columns:160px 1fr}
+ .home-feature-news-row{grid-template-columns:1fr}.home-announcements{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .home-announcements .home-section-heading{grid-column:1/-1}
+}
+@media(max-width:740px){
+ .site-header{height:auto;min-height:70px;flex-wrap:wrap;gap:4px;padding:8px 12px 0}
+ .site-header .brand{flex:1 0 210px;padding-bottom:5px}.brand-mark-image{width:40px;height:40px}
+ .site-top-nav{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none}.site-top-nav::-webkit-scrollbar{display:none}
+ .top-nav-link,.top-nav-more>summary{min-height:36px;padding:0 9px;font-size:9px}.top-nav-link:after{bottom:0;left:8px;right:8px;height:2px}
+ .app-sidebar{position:relative;top:auto;width:auto;height:auto;min-height:0;bottom:auto;display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 10px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--mmd-line)}
+ .sidebar-label,.sidebar-spacer,.sidebar-premium-card,.sidebar-social,.sidebar-player-card,.sidebar-credit{display:none}
+ .side-account-nav{display:flex;gap:4px;min-width:max-content}
+ .side-menu-link{width:auto;min-height:34px;padding:7px 9px;font-size:9px;gap:6px}
+ .side-menu-link i,.side-menu-link .side-new-tag{display:none}
+ .app-main{margin-left:0;padding-top:0}
+ .topbar{position:relative;top:auto;min-height:56px;padding:8px 10px}
+ main{padding:13px 10px 32px}
+ .home-hero-banner{min-height:230px;padding:15px}
+ .home-hero-banner-copy{padding:4px 0 78px;max-width:100%}
+ .home-hero-callout{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+ .home-hero-callout-kicker{grid-column:1/-1}.home-hero-callout p{margin:0;font-size:8px}.home-hero-primary{grid-column:2;grid-row:2}
+ .home-hero-callout-secondary{display:none}
+ .home-primary-cards{grid-template-columns:1fr 1fr}.home-daily-card{grid-column:1/-1}
+ .home-feature-cards{grid-template-columns:1fr 1fr 1fr}.home-showcase-card{min-height:138px;padding:9px}
+ .home-quick-grid{grid-template-columns:1fr 1fr}
+ .home-lower-grid{grid-template-columns:1fr}
+ .home-announcements{display:block}
+}
+@media(max-width:470px){
+ .topbar{flex-wrap:wrap}.topbar-search{order:2;flex:1 0 100%;max-width:none}
+ .topbar-actions{width:100%;justify-content:flex-end}
+ .home-primary-cards{grid-template-columns:1fr}.home-daily-card{grid-column:auto;grid-template-columns:90px 1fr}
+ .home-daily-emerald-block{width:75px}.home-daily-card{padding:11px}.home-daily-copy h2{font-size:16px}
+ .home-feature-cards{grid-template-columns:1fr}.home-showcase-card{min-height:105px}
+ .home-project-grid{grid-template-columns:1fr}
+ .home-hero-banner-copy{padding-bottom:92px}.home-brand-title span{font-size:24px}.home-brand-title strong{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.home-showcase-card,.home-quick-card,.home-hero-primary{transition:none!important}}
+
 </style>
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
 <body>
 
-<header class="app-sidebar">
+<header class="site-header">
  <a class="brand" href="#page-home" data-tab="home" aria-label="Minecraft Modpack Doctor home">
-  <img class="brand-mark-image" src="https://blockrender.dev/render/block/grass_block.png?size=256" alt="" width="56" height="56">
-  <span class="brand-copy"><strong>Minecraft</strong><b>Modpack Doctor</b><small id="subtitle">Find and fix your Minecraft modpack problems.</small></span>
+  <img class="brand-mark-image" src="https://blockrender.dev/render/block/grass_block.png?size=256" alt="" width="58" height="58">
+  <span class="brand-copy"><strong>Minecraft</strong><b>Modpack Doctor</b><small id="subtitle">Fix · Create · Play</small></span>
  </a>
- <div class="sidebar-label" id="sidebarWorkspaceLabel">WORKSPACE</div>
- <nav class="side-nav" aria-label="Main navigation">
-  <div class="nav-links" role="navigation" aria-label="Site sections">
-   <a class="nav-link" href="#page-home" data-tab="home" aria-current="page"><span class="nav-glyph" aria-hidden="true">⌂</span><span id="navHome">Home</span></a>
-   <a class="nav-link" href="#page-creators" data-tab="creators"><span class="nav-glyph" aria-hidden="true">♧</span><span id="navCreators">Creator Hub</span><em class="side-new-tag" id="creatorNewTag">NEW</em></a>
-   <a class="nav-link" href="#page-skins" data-tab="skins"><span class="nav-glyph" aria-hidden="true">◈</span><span id="navSkins">Skin Studio</span></a>
-   <a class="nav-link" href="#page-java" data-tab="java"><span class="nav-glyph" aria-hidden="true">⌕</span><span id="navMods">Java Mods</span></a>
-   <a class="nav-link" href="#page-bedrock" data-tab="bedrock"><span class="nav-glyph" aria-hidden="true">▣</span><span id="navBedrock">Bedrock Mobile</span></a>
-   <a class="nav-link" href="#page-wiki" data-tab="wiki"><span class="nav-glyph" aria-hidden="true">▤</span><span id="navWiki">Wiki</span></a>
-   <a class="nav-link" href="#page-scanner" data-tab="scanner"><span class="nav-glyph" aria-hidden="true">▦</span><span id="navScanner">Scanner</span></a>
-   <a class="nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="nav-glyph" aria-hidden="true">⚒</span><span id="navDoctor">Doctor</span></a>
-  </div>
+ <nav class="site-top-nav" aria-label="Primary navigation">
+  <a class="top-nav-link nav-link" href="#page-home" data-tab="home" aria-current="page"><span class="top-nav-icon">⌂</span><span id="navHome">Home</span></a>
+  <a class="top-nav-link nav-link" href="#page-creators" data-tab="creators"><span class="top-nav-icon">♧</span><span id="navCreators">Creator Hub</span><em class="top-new-tag">NEW</em></a>
+  <a class="top-nav-link nav-link" href="#page-creators"><span class="top-nav-icon">♧</span><span id="topNavCommunity">Community</span></a>
+  <a class="top-nav-link nav-link" href="#page-java" data-tab="java"><span class="top-nav-icon">▣</span><span id="navMods">Mods</span></a>
+  <button class="top-nav-link top-nav-soon" type="button" id="topNavStoreButton" aria-haspopup="dialog" aria-controls="premiumInfoDialog"><span class="top-nav-icon">🛒</span><span id="topNavStore">Store</span><em id="topNavStoreTag">Soon</em></button>
+  <a class="top-nav-link nav-link" href="#page-skins" data-tab="skins"><span class="top-nav-icon">◈</span><span id="navSkins">Skin Studio</span></a>
+  <details class="top-nav-more">
+   <summary><span class="top-nav-icon">⋯</span><span id="topNavMore">More</span><span class="top-nav-chevron">⌄</span></summary>
+   <div class="top-nav-dropdown">
+    <a href="#page-bedrock" data-tab="bedrock">Bedrock Mobile</a>
+    <a href="#page-wiki" data-tab="wiki">Wiki</a>
+    <a href="#page-scanner" data-tab="scanner">Mod Scanner</a>
+    <a href="#page-doctor" data-tab="doctor">Modpack Doctor</a>
+   </div>
+  </details>
  </nav>
- <div class="sidebar-bottom">
-  <div class="sidebar-community-card">
-   <span class="sidebar-community-icon" aria-hidden="true">✦</span>
-   <strong id="sidebarCommunityTitle">Create something worth sharing.</strong>
-   <p id="sidebarCommunityBody">Discover projects and share your Minecraft creations.</p>
-   <a href="#page-creators" data-tab="creators" id="sidebarCommunityLink">Open Creator Hub <span>↗</span></a>
-  </div>
-  <a class="sidebar-source-link" href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span><span id="sidebarSourceLabel">Open-source project</span><span>↗</span></a>
-  <div class="sidebar-credit">Created by <b>DARKLORDLEON</b></div>
- </div>
 </header>
+<aside class="app-sidebar">
+ <div class="sidebar-label" id="sidebarWorkspaceLabel">WORKSPACE</div>
+ <nav class="side-account-nav" aria-label="Player menu">
+  <a class="side-menu-link nav-link" href="#page-home" data-tab="home"><span class="side-menu-icon">⌂</span><span id="navHomeSide">Home</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators"><span class="side-menu-icon">♧</span><span id="navCreatorsSide">Creator Hub</span><em class="side-new-tag">NEW</em></a>
+  <button class="side-menu-link" type="button" id="sideProfileOpen"><span class="side-menu-icon">♙</span><span id="sideProfile">Profile</span><i>›</i></button>
+  <button class="side-menu-link" type="button" id="sideWalletOpen"><span class="side-menu-icon">◈</span><span id="sideWallet">Wallet</span><i>›</i></button>
+  <button class="side-menu-link" type="button" id="sideNotificationsOpen"><span class="side-menu-icon">♧</span><span id="sideNotifications">Notifications</span><em class="side-notification-count">3</em></button>
+  <button class="side-menu-link" type="button" id="sideSettingsOpen"><span class="side-menu-icon">⚙</span><span id="sideSettings">Settings</span><i>›</i></button>
+  <button class="side-menu-link side-logout" type="button" id="sideLogout"><span class="side-menu-icon">↪</span><span id="sideLogoutLabel">Log out</span><i>›</i></button>
+ </nav>
+ <div class="sidebar-spacer"></div>
+ <section class="sidebar-premium-card">
+  <div class="sidebar-premium-crown">♛</div>
+  <strong id="sidebarPremiumTitle">Become a Premium member!</strong>
+  <p id="sidebarPremiumBody">More creator tools and exclusive perks are on the way.</p>
+  <button type="button" id="sidePremiumOpen"><span id="sidebarPremiumButton">Explore Premium</span><b>✦</b></button>
+  <small id="sidebarPremiumSoon">COMING SOON</small>
+ </section>
+ <div class="sidebar-social">
+  <span id="sidebarFollowLabel">FOLLOW THE PROJECT</span>
+  <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">⌘</a>
+ </div>
+ <div class="sidebar-player-card">
+  <div class="dashboard-player-avatar" id="homeProfileAvatar" aria-hidden="true"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></div>
+  <div class="home-player-identity"><strong id="homeProfileName">Explorer</strong><span id="homeProfileState">Sign in to track your progress.</span></div>
+  <button type="button" id="homeOpenAccount" aria-label="Open profile">⌄</button>
+ </div>
+ <div class="sidebar-credit">© 2026 Minecraft Modpack Doctor<br><b>DARKLORDLEON</b></div>
+</aside>
 <div class="app-main">
  <div class="topbar">
   <div class="topbar-context"><span class="topbar-eyebrow" id="topbarEyebrow">YOUR MINECRAFT WORKSPACE</span><strong id="topbarTitle">Welcome to your world.</strong></div>
@@ -1443,101 +1775,118 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
 <main>
 <section class="tab-page is-active" id="page-home" data-page="home">
  <div class="home-dashboard">
-  <div class="home-hero-row">
-   <section class="home-hero" data-scene="fortress" aria-labelledby="dashboardHeroTitle">
-    <div class="home-hero-overlay"></div>
-    <div class="home-hero-content">
-     <span class="home-hero-kicker" id="dashboardHeroKicker">MINECRAFT MODPACK DOCTOR</span>
-     <h2 id="dashboardHeroTitle">Find, Fix and Share Your Perfect Modpack.</h2>
-     <p id="dashboardHeroDescription">Your Minecraft workspace for mods, creations and troubleshooting. Build your world your way.</p>
-     <div class="home-hero-actions">
-      <a href="#page-java" data-tab="java" class="home-hero-primary" id="dashboardExploreLink">Explore now <span>↗</span></a>
-      <a href="#page-doctor" data-tab="doctor" class="home-hero-secondary" id="dashboardDoctorLink">Fix a problem</a>
-     </div>
-     <div class="home-hero-foot"><span>✦ <span id="homeHeroFeatureOne">Discover</span></span><span>✦ <span id="homeHeroFeatureTwo">Create</span></span><span>✦ <span id="homeHeroFeatureThree">Troubleshoot</span></span></div>
-     <div class="home-hero-scene-picker">
-      <span id="homeHeroScenesLabel">CHOOSE YOUR WORLD</span>
-      <div class="home-hero-scene-dots" role="group" aria-label="Choose a Minecraft world scene">
-       <button type="button" class="home-hero-scene-dot is-active" data-hero-scene="fortress" aria-label="Castle courtyard" aria-pressed="true"><span></span></button>
-       <button type="button" class="home-hero-scene-dot" data-hero-scene="portal" aria-label="Nether portal" aria-pressed="false"><span></span></button>
-       <button type="button" class="home-hero-scene-dot" data-hero-scene="night" aria-label="Moonlit fortress" aria-pressed="false"><span></span></button>
-      </div>
-      <span class="home-hero-scene-count" id="homeHeroSceneCount">01 / 03</span>
-     </div>
-    </div>
-   </section>
-
-   <aside class="home-player-panel">
-    <div class="home-player-head">
-     <div class="dashboard-player-avatar" id="homeProfileAvatar" aria-hidden="true"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></div>
-     <div class="home-player-identity"><small id="dashboardPlayerLabel">PLAYER PROFILE</small><strong id="homeProfileName">Explorer</strong><span id="homeProfileState">Sign in to track your progress.</span></div>
-     <button type="button" class="home-player-settings" id="homeOpenAccount" aria-label="Open profile">⋯</button>
-    </div>
-    <div class="home-xp-row"><span id="homePlayerLevel">LEVEL 1</span><strong><span id="homeXpBalance">0</span> / 1,000 XP</strong></div>
-    <div class="home-xp-track"><i id="homeXpProgress"></i></div>
-    <div class="home-wallet-balance">
-     <img src="https://blockrender.dev/render/item/emerald.png?size=256" alt="" width="42" height="42">
-     <div><small id="dashboardEmeraldLabel">YOUR EMERALDS</small><strong id="homeEmeraldBalance">—</strong><span id="homeWalletUnit">Emeralds in your wallet</span></div>
-     <span class="home-wallet-spark" aria-hidden="true">✦</span>
-    </div>
-    <div class="home-player-foot"><span id="homePlayerFootLabel">YOUR NEXT ADVENTURE STARTS HERE</span><b>✦</b></div>
+  <section class="home-hero-banner" aria-labelledby="dashboardHeroTitle">
+   <div class="home-hero-banner-image"></div>
+   <div class="home-hero-banner-shade"></div>
+   <div class="home-hero-banner-copy">
+    <span class="home-hero-kicker" id="dashboardHeroKicker">YOUR MINECRAFT WORKSPACE</span>
+    <h1 class="home-brand-title"><span>MINECRAFT</span><strong id="dashboardHeroTitle">MODPACK DOCTOR</strong></h1>
+    <p id="dashboardHeroDescription">Your Minecraft mods, modpacks and creations — all in one place.</p>
+    <div class="home-hero-feature-words"><span>✦ <span id="homeHeroFeatureOne">Community</span></span><span>✦ <span id="homeHeroFeatureTwo">Mods</span></span><span>✦ <span id="homeHeroFeatureThree">Skins</span></span><span>✦ <span id="homeHeroScenesLabel">More to explore</span></span></div>
+   </div>
+   <aside class="home-hero-callout">
+    <span class="home-hero-callout-kicker" id="homeHeroCalloutKicker">FIX · CREATE · PLAY</span>
+    <p id="homeHeroCalloutText">Discover your next modpack, share your own creations and make Minecraft even better.</p>
+    <a href="#page-java" data-tab="java" class="home-hero-primary" id="dashboardExploreLink"><span id="homeHeroCalloutButton">Explore now</span><b>›</b></a>
+    <a href="#page-doctor" data-tab="doctor" class="home-hero-callout-secondary" id="dashboardDoctorLink">Need help with a crash? <span>Open Doctor ↗</span></a>
    </aside>
-  </div>
-
-  <section class="home-feature-strip" aria-label="Platform tools">
-   <a href="#page-doctor" data-tab="doctor" class="home-feature-chip"><span class="feature-chip-icon mint"><img src="https://blockrender.dev/render/item/iron_pickaxe.png?size=128" alt=""></span><span><b id="homeToolDoctorTitle">Modpack Doctor</b><small id="homeToolDoctorText">Find and fix mod issues</small></span><i>↗</i></a>
-   <a href="#page-java" data-tab="java" class="home-feature-chip"><span class="feature-chip-icon blue"><img src="https://blockrender.dev/render/item/enchanted_book.png?size=128" alt=""></span><span><b id="homeToolModsTitle">Modrinth discovery</b><small id="homeToolModsText">Browse mods and modpacks</small></span><i>↗</i></a>
-   <a href="#page-skins" data-tab="skins" class="home-feature-chip"><span class="feature-chip-icon purple"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><span><b id="homeToolSkinTitle">Skin Studio</b><small id="homeToolSkinText">Design a Minecraft skin</small></span><i>↗</i></a>
-   <a href="#page-creators" data-tab="creators" class="home-feature-chip"><span class="feature-chip-icon emerald"><img src="https://blockrender.dev/render/item/crafting_table.png?size=128" alt=""></span><span><b id="homeToolCreatorTitle">Creator Hub</b><small id="homeToolCreatorText">Share your creations</small></span><i>↗</i></a>
+   <div class="home-hero-scene-picker" aria-label="Choose world scene">
+    <button type="button" class="home-hero-scene-dot is-active" data-hero-scene="fortress" aria-label="Castle courtyard" aria-pressed="true"></button>
+    <button type="button" class="home-hero-scene-dot" data-hero-scene="portal" aria-label="Nether portal" aria-pressed="false"></button>
+    <button type="button" class="home-hero-scene-dot" data-hero-scene="night" aria-label="Moonlit fortress" aria-pressed="false"></button>
+   </div>
   </section>
 
-  <div class="home-daily-row">
+  <div class="home-primary-cards">
    <section class="home-daily-card" aria-labelledby="dashboardDailyTitle">
-    <div class="home-chest-stage">
-     <div class="home-chest-glow" aria-hidden="true"></div>
-     <a class="home-chest-model" href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer" aria-label="Minecraft chest block render by Block Render">
-      <img src="https://blockrender.dev/render/block/chest.png?size=512&amp;crop=true" alt="Isometric Minecraft chest block render" loading="lazy" decoding="async">
-     </a>
-     <div class="home-floating-gems" aria-hidden="true"><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""><img src="https://blockrender.dev/render/item/emerald_block.png?size=128" alt=""></div>
+    <div class="home-daily-art">
+     <div class="home-daily-art-glow"></div>
+     <img class="home-daily-emerald-block" src="https://blockrender.dev/render/block/emerald_block.png?size=512" alt="Minecraft emerald block" loading="eager" decoding="async">
+     <img class="home-daily-emerald-small one" src="https://blockrender.dev/render/item/emerald.png?size=128" alt="" aria-hidden="true">
+     <img class="home-daily-emerald-small two" src="https://blockrender.dev/render/item/emerald.png?size=128" alt="" aria-hidden="true">
     </div>
     <div class="home-daily-copy">
-     <span class="home-section-kicker" id="dashboardDailyKicker">DAILY TREASURE</span>
-     <h2 id="dashboardDailyTitle">Claim your daily reward!</h2>
-     <p id="dashboardDailyDescription">Sign in once per UTC day and collect 10 Emeralds.</p>
-     <div class="home-daily-amount"><img src="https://blockrender.dev/render/item/emerald.png?size=256" alt="" width="36" height="36"><strong>+10 <span id="dashboardDailyCurrency">Emeralds</span></strong></div>
-     <button type="button" class="home-daily-main-button" id="homeDailyClaimButton"><span aria-hidden="true">🎁</span><span id="homeDailyClaimLabel">Claim daily reward</span><b aria-hidden="true">›</b></button>
+     <div class="home-daily-title-row"><span class="home-daily-gift">🎁</span><div><span class="home-section-kicker" id="dashboardDailyKicker">DAILY TREASURE</span><h2 id="dashboardDailyTitle">Claim your daily reward!</h2></div></div>
+     <p id="dashboardDailyDescription">Log in every day and collect 10 Emeralds for free.</p>
+     <div class="home-daily-reward-value"><strong>+10</strong><span id="dashboardDailyCurrency">Emeralds</span></div>
+     <button type="button" class="home-daily-main-button" id="homeDailyClaimButton"><span aria-hidden="true">🎁</span><span id="homeDailyClaimLabel">Claim reward</span><b>›</b></button>
      <p class="home-daily-inline-status" id="homeDailyRewardStatus" role="status" aria-live="polite">Your daily Emerald reward is ready.</p>
     </div>
    </section>
+
+   <section class="home-wallet-card">
+    <div class="home-card-heading"><span class="home-section-kicker" id="dashboardEmeraldLabel">YOUR WALLET</span><button type="button" class="home-card-help" id="homeOpenEmerald" aria-label="Open wallet details">?</button></div>
+    <div class="home-wallet-main">
+     <img src="https://blockrender.dev/render/item/emerald.png?size=512" alt="" width="86" height="86">
+     <div><strong id="homeEmeraldBalance">—</strong><span id="homeWalletUnit">Emeralds</span></div>
+    </div>
+    <div class="home-wallet-actions">
+     <button type="button" id="homeWalletHistory" class="home-secondary-action"><span>◷</span><span id="homeWalletHistoryLabel">My activity</span></button>
+     <button type="button" id="homeWalletDetails" class="home-secondary-action"><span>▥</span><span id="homeWalletDetailsLabel">Details</span></button>
+    </div>
+   </section>
+
+   <section class="home-xp-card">
+    <div class="home-card-heading"><span class="home-section-kicker" id="dashboardXpLabel">XP LEVEL</span><span class="home-xp-star">✦</span></div>
+    <div class="home-xp-main">
+     <div><span id="homePlayerLevel">LEVEL 1</span><strong><span id="homeXpBalance">0</span><small> / 1,000 XP</small></strong></div>
+     <div class="home-xp-emblem"><span id="homeXpLevelNumber">1</span></div>
+    </div>
+    <div class="home-xp-track"><i id="homeXpProgress"></i></div>
+    <div class="home-xp-caption"><span id="homeXpCaption">Keep creating to earn XP</span><b>✦</b></div>
+   </section>
+  </div>
+
+  <div class="home-feature-news-row">
+   <div class="home-feature-cards">
+    <a href="#page-creators" data-tab="creators" class="home-showcase-card showcase-creator">
+     <span class="home-showcase-icon"><img src="https://blockrender.dev/render/item/writable_book.png?size=256" alt=""></span>
+     <strong id="homeToolCreatorTitle">Creator Hub</strong>
+     <p id="homeToolCreatorText">Share your projects and discover creations from other players.</p>
+     <span class="home-showcase-action" id="homeCreatorAction">Explore <b>›</b></span>
+    </a>
+    <a href="#page-creators" data-tab="creators" class="home-showcase-card showcase-community">
+     <span class="home-showcase-icon"><img src="https://blockrender.dev/render/item/lantern.png?size=256" alt=""></span>
+     <strong id="homeCommunityTitle">Community</strong>
+     <p id="homeCommunityText">Meet other creators, share ideas and build together.</p>
+     <span class="home-showcase-action" id="homeCommunityAction">Join the community <b>›</b></span>
+    </a>
+    <a href="#page-skins" data-tab="skins" class="home-showcase-card showcase-skin">
+     <span class="home-showcase-icon"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span>
+     <strong id="homeToolSkinTitle">Skin Studio</strong>
+     <p id="homeToolSkinText">Create, customize and download your Minecraft skin.</p>
+     <span class="home-showcase-action" id="homeSkinAction">Open Studio <b>›</b></span>
+    </a>
+   </div>
    <aside class="home-announcements">
-    <div class="home-section-heading"><div><span class="home-section-kicker" id="dashboardNewsKicker">WHAT'S NEW</span><h2 id="dashboardNewsTitle">Announcements</h2></div><span class="home-heading-mark">✦</span></div>
-    <article class="home-news-item"><span class="home-news-icon green"><img src="https://blockrender.dev/render/item/writable_book.png?size=128" alt=""></span><div><b id="dashboardNewsOneTitle">Creator Hub</b><p id="dashboardNewsOneBody">Submit projects for review and share them with the community.</p></div></article>
-    <article class="home-news-item"><span class="home-news-icon emerald"><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""></span><div><b id="dashboardNewsTwoTitle">Emerald wallet</b><p id="dashboardNewsTwoBody">Collect your daily +10 Emerald reward.</p></div></article>
-    <article class="home-news-item"><span class="home-news-icon purple"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><div><b id="dashboardNewsThreeTitle">Skin Studio</b><p id="dashboardNewsThreeBody">Design and preview your own skin in the browser.</p></div></article>
+    <div class="home-section-heading"><div><span class="home-section-kicker" id="dashboardNewsKicker">WHAT'S NEW</span><h2 id="dashboardNewsTitle">Announcements</h2></div><a href="#page-creators" data-tab="creators" class="home-view-all" id="homeNewsViewAll">View all ›</a></div>
+    <article class="home-news-item"><span class="home-news-icon green"><img src="https://blockrender.dev/render/item/writable_book.png?size=128" alt=""></span><div><b id="dashboardNewsOneTitle">Creator Hub is open!</b><p id="dashboardNewsOneBody">Share your projects and discover new creations.</p><small>NEW</small></div></article>
+    <article class="home-news-item"><span class="home-news-icon emerald"><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""></span><div><b id="dashboardNewsTwoTitle">Emerald wallet</b><p id="dashboardNewsTwoBody">Collect your daily +10 Emerald reward.</p><small>DAILY</small></div></article>
+    <article class="home-news-item"><span class="home-news-icon purple"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><div><b id="dashboardNewsThreeTitle">Skin Studio</b><p id="dashboardNewsThreeBody">Design and preview your own skin in the browser.</p><small>CREATE</small></div></article>
    </aside>
   </div>
 
-  <section class="home-section" aria-labelledby="dashboardQuickTitle">
-   <div class="home-section-heading"><div><span class="home-section-kicker" id="dashboardQuickKicker">YOUR WORKSPACE</span><h2 id="dashboardQuickTitle">Quick access</h2></div><span class="home-heading-mark">⚡</span></div>
+  <section class="home-quick-section">
+   <div class="home-section-heading"><div><span class="home-section-kicker" id="dashboardQuickKicker">JUMP INTO YOUR NEXT ADVENTURE</span><h2 id="dashboardQuickTitle">Quick access</h2></div><span class="home-heading-mark">✦</span></div>
    <div class="home-quick-grid">
-    <a class="home-quick-card purple" href="#page-creators" data-tab="creators"><span class="home-quick-icon"><img src="https://blockrender.dev/render/item/writable_book.png?size=128" alt=""></span><span><b id="dashboardCreatorTitle">Creator Hub</b><small id="dashboardCreatorDescription">Share projects and find new creations.</small></span><i>↗</i></a>
-    <a class="home-quick-card blue" href="#page-java" data-tab="java"><span class="home-quick-icon"><img src="https://blockrender.dev/render/item/grass_block.png?size=128" alt=""></span><span><b id="dashboardModsTitle">Mod library</b><small id="dashboardModsDescription">Explore mods and modpacks.</small></span><i>↗</i></a>
-    <a class="home-quick-card violet" href="#page-skins" data-tab="skins"><span class="home-quick-icon"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><span><b id="dashboardSkinTitle">Skin Studio</b><small id="dashboardSkinDescription">Create your own Minecraft skin.</small></span><i>↗</i></a>
-    <a class="home-quick-card emerald" href="#page-scanner" data-tab="scanner"><span class="home-quick-icon"><img src="https://blockrender.dev/render/item/spyglass.png?size=128" alt=""></span><span><b id="dashboardScannerTitle">Mod scanner</b><small id="dashboardScannerDescription">Inspect your local mod folder.</small></span><i>↗</i></a>
+    <a class="home-quick-card purple" href="#page-doctor" data-tab="doctor"><span class="home-quick-icon"><img src="https://blockrender.dev/render/item/iron_pickaxe.png?size=128" alt=""></span><span><b id="homeQuickDoctorTitle">Modpack Doctor</b><small id="homeQuickDoctorText">Find and fix mod issues.</small></span><i>↗</i></a>
+    <a class="home-quick-card blue" href="#page-java" data-tab="java"><span class="home-quick-icon"><img src="https://blockrender.dev/render/item/enchanted_book.png?size=128" alt=""></span><span><b id="dashboardModsTitle">Mod library</b><small id="dashboardModsDescription">Explore mods and modpacks.</small></span><i>↗</i></a>
+    <a class="home-quick-card violet" href="#page-scanner" data-tab="scanner"><span class="home-quick-icon"><img src="https://blockrender.dev/render/item/spyglass.png?size=128" alt=""></span><span><b id="dashboardScannerTitle">Mod scanner</b><small id="dashboardScannerDescription">Inspect your local mod folder.</small></span><i>↗</i></a>
+    <a class="home-quick-card emerald" href="#page-bedrock" data-tab="bedrock"><span class="home-quick-icon"><img src="https://blockrender.dev/render/item/grass_block.png?size=128" alt=""></span><span><b id="homeQuickBedrockTitle">Bedrock Mobile</b><small id="homeQuickBedrockText">Find content for mobile.</small></span><i>↗</i></a>
    </div>
   </section>
 
   <div class="home-lower-grid">
    <section class="home-projects-panel" aria-labelledby="homeFeaturedTitle">
-    <div class="home-section-heading"><div><span class="home-section-kicker" id="homeFeaturedKicker">FROM MODRINTH</span><h2 id="homeFeaturedTitle">Popular modpacks</h2><p id="homeFeaturedIntro">Real project listings from the Modrinth catalogue.</p></div><a class="home-view-all" href="#page-java" data-tab="java" id="homeFeaturedViewAll">View all ↗</a></div>
+    <div class="home-section-heading"><div><span class="home-section-kicker" id="homeFeaturedKicker">FROM MODRINTH</span><h2 id="homeFeaturedTitle">Popular modpacks</h2><p id="homeFeaturedIntro">Real project listings from the Modrinth catalogue.</p></div><a class="home-view-all" href="#page-java" data-tab="java" id="homeFeaturedViewAll">View all ›</a></div>
     <p class="home-project-status" id="homeFeaturedStatus" role="status" aria-live="polite">Loading popular modpacks…</p>
     <div class="home-project-grid" id="homeFeaturedProjects"></div>
    </section>
-   <aside class="home-side-stack">
+   <aside class="home-community-stack">
     <section class="home-community-panel">
-     <div class="home-community-symbol">♧</div>
-     <span class="home-section-kicker" id="dashboardCommunityKicker">JOIN THE COMMUNITY</span>
-     <h2 id="dashboardCommunityTitle">Create something worth sharing.</h2>
+     <div class="home-community-symbol"><img src="https://blockrender.dev/render/item/emerald_block.png?size=128" alt=""></div>
+     <span class="home-section-kicker" id="dashboardCommunityKicker">COMMUNITY</span>
+     <h2 id="dashboardCommunityTitle">Minecraft is better together.</h2>
      <p id="dashboardCommunityDescription">Discover community projects or submit your own creation for review.</p>
      <a href="#page-creators" data-tab="creators" id="dashboardCommunityLink">Open Creator Hub ↗</a>
     </section>
@@ -1549,7 +1898,6 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
   </div>
  </div>
 </section>
-
 <section class="tab-page" id="page-wiki" data-page="wiki">
  <div class="page-grid single-page">
   <section class="hub-section wiki-hub" id="wikiSection" aria-labelledby="wikiHeading">
@@ -1800,6 +2148,28 @@ header.app-sidebar .nav-link .nav-glyph{font-size:18px}
 <footer id="footer"><span id="footerLabel">Minecraft Modpack Doctor · Created by DARKLORDLEON</span> <span class="footer-sep">·</span> <a href="privacy.html">Privacy</a> <span class="footer-sep">·</span> <a href="community-guidelines.html">Community guidelines</a> <span class="footer-sep">·</span> <a href="terms.html">Terms</a> <span class="footer-sep">·</span> <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Open-source code ↗</a> <span class="home-image-credit">World scenes: <a href="https://pixabay.com/illustrations/minecraft-castle-render-video-game-529461/" target="_blank" rel="noopener noreferrer">AdultsOnlyMinecraft / Pixabay</a>, <a href="https://pixabay.com/illustrations/minecraft-portal-gaming-play-1578068/" target="_blank" rel="noopener noreferrer">SkyeWeste / Pixabay</a> and <a href="https://pixabay.com/illustrations/minecraft-castle-night-illuminated-529455/" target="_blank" rel="noopener noreferrer">AdultsOnlyMinecraft / Pixabay</a> · Game item renders: <a href="https://blockrender.dev/" target="_blank" rel="noopener noreferrer">Block Render</a> · Default avatar: <a href="https://mc-heads.net/" target="_blank" rel="noopener noreferrer">MCHeads</a></span></footer>
 </div>
 
+<dialog id="notificationsDialog" class="site-utility-dialog" aria-labelledby="notificationsDialogTitle">
+ <div class="site-utility-shell">
+  <div class="site-utility-heading"><div><span class="site-utility-kicker">PLAYER UPDATES</span><h2 id="notificationsDialogTitle">Notifications</h2></div><button type="button" class="site-utility-close" data-close-dialog="notificationsDialog" aria-label="Close">×</button></div>
+  <article class="site-notice"><span class="site-notice-icon green">♧</span><div><b>Creator Hub is open</b><p>Publish your Minecraft projects and discover community creations.</p><small>COMMUNITY</small></div></article>
+  <article class="site-notice"><span class="site-notice-icon emerald">◈</span><div><b>Daily Emerald reward</b><p>Collect 10 Emeralds once per UTC day.</p><small>REWARDS</small></div></article>
+  <article class="site-notice"><span class="site-notice-icon purple">◈</span><div><b>Skin Studio</b><p>Create and customize your own Minecraft skin.</p><small>CREATE</small></div></article>
+ </div>
+</dialog>
+<dialog id="settingsDialog" class="site-utility-dialog" aria-labelledby="settingsDialogTitle">
+ <div class="site-utility-shell">
+  <div class="site-utility-heading"><div><span class="site-utility-kicker">PREFERENCES</span><h2 id="settingsDialogTitle">Settings</h2></div><button type="button" class="site-utility-close" data-close-dialog="settingsDialog" aria-label="Close">×</button></div>
+  <label class="site-setting-row"><span><b id="settingsLanguageTitle">Interface language</b><small id="settingsLanguageDescription">Choose the language used across the website.</small></span><select id="settingsLanguage"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select></label>
+  <button type="button" class="site-utility-primary" id="settingsProfileButton">Open profile settings ↗</button>
+ </div>
+</dialog>
+<dialog id="premiumInfoDialog" class="site-utility-dialog" aria-labelledby="premiumInfoTitle">
+ <div class="site-utility-shell site-premium-shell">
+  <div class="site-utility-heading"><div><span class="site-utility-kicker">SUPPORT THE PROJECT</span><h2 id="premiumInfoTitle">Premium is coming soon</h2></div><button type="button" class="site-utility-close" data-close-dialog="premiumInfoDialog" aria-label="Close">×</button></div>
+  <div class="site-premium-crown">♛</div><p id="premiumInfoText">We are planning optional supporter perks. Nothing is for sale yet.</p>
+  <a class="site-utility-primary" href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Follow project updates ↗</a>
+ </div>
+</dialog>
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
  <div class="account-shell">
   <div class="account-top"><div class="account-brand-mark" aria-hidden="true"><span>⚒</span><i></i><i></i><i></i></div><button type="button" class="account-close" id="accountClose" aria-label="Close">×</button></div>
@@ -2401,6 +2771,68 @@ Object.assign(tabTranslations.fr,{homeHeroScenesLabel:"CHOISISSEZ VOTRE MONDE"})
 Object.assign(tabTranslations.es,{homeHeroScenesLabel:"ELIGE TU MUNDO"});
 Object.assign(tabTranslations.ru,{homeHeroScenesLabel:"ВЫБЕРИ СВОЙ МИР"});
 
+
+Object.assign(tabTranslations.en,{
+ topNavCommunity:"Community",topNavStore:"Store",topNavStoreTag:"Soon",topNavMore:"More",
+ navHomeSide:"Home",navCreatorsSide:"Creator Hub",sideProfile:"Profile",sideWallet:"Wallet",sideNotifications:"Notifications",sideSettings:"Settings",sideLogoutLabel:"Log out",
+ sidebarPremiumTitle:"Become a Premium member!",sidebarPremiumBody:"More creator tools and exclusive perks are on the way.",sidebarPremiumButton:"Explore Premium",sidebarPremiumSoon:"COMING SOON",sidebarFollowLabel:"FOLLOW THE PROJECT",
+ homeHeroCalloutKicker:"FIX · CREATE · PLAY",homeHeroCalloutText:"Discover your next modpack, share your creations and make Minecraft even better.",homeHeroCalloutButton:"Explore now",
+ homeWalletHistoryLabel:"My activity",homeWalletDetailsLabel:"Details",homeXpCaption:"Keep creating to earn XP",
+ homeCommunityTitle:"Community",homeCommunityText:"Meet other creators, share ideas and build together.",homeCommunityAction:"Join the community",
+ homeCreatorAction:"Explore",homeSkinAction:"Open Studio",homeNewsViewAll:"View all ›",homeQuickDoctorTitle:"Modpack Doctor",homeQuickDoctorText:"Find and fix mod issues.",homeQuickBedrockTitle:"Bedrock Mobile",homeQuickBedrockText:"Find content for mobile.",
+ settingsLanguageTitle:"Interface language",settingsLanguageDescription:"Choose the language used across the website."
+});
+Object.assign(tabTranslations.tr,{
+ topNavCommunity:"Topluluk",topNavStore:"Mağaza",topNavStoreTag:"Yakında",topNavMore:"Daha Fazla",
+ navHomeSide:"Ana Sayfa",navCreatorsSide:"Creator Hub",sideProfile:"Profilim",sideWallet:"Cüzdanım",sideNotifications:"Bildirimler",sideSettings:"Ayarlar",sideLogoutLabel:"Çıkış Yap",
+ sidebarPremiumTitle:"Premium Üye Ol!",sidebarPremiumBody:"Daha fazla içerik ve ayrıcalık çok yakında.",sidebarPremiumButton:"Premium'u keşfet",sidebarPremiumSoon:"YAKINDA",sidebarFollowLabel:"BİZİ TAKİP ET",
+ homeHeroCalloutKicker:"DÜZELT · ÜRET · OYNA",homeHeroCalloutText:"Hayalindeki mod paketi keşfet, üretimlerini paylaş ve Minecraft'ı birlikte geliştirelim.",homeHeroCalloutButton:"Hemen keşfet",
+ homeWalletHistoryLabel:"Harcamalarım",homeWalletDetailsLabel:"Detaylar",homeXpCaption:"Üreterek XP kazanmaya devam et",
+ homeCommunityTitle:"Topluluk",homeCommunityText:"Diğer oyuncularla tanış, fikirlerini paylaş ve birlikte üret.",homeCommunityAction:"Topluluğa katıl",
+ homeCreatorAction:"Keşfet",homeSkinAction:"Stüdyoyu aç",homeNewsViewAll:"Tümünü gör ›",homeQuickDoctorTitle:"Modpack Doctor",homeQuickDoctorText:"Mod hatalarını bul ve çöz.",homeQuickBedrockTitle:"Bedrock Mobil",homeQuickBedrockText:"Mobil içerikleri keşfet.",
+ settingsLanguageTitle:"Arayüz dili",settingsLanguageDescription:"Web sitesinin dilini seç."
+});
+Object.assign(tabTranslations.de,{
+ topNavCommunity:"Community",topNavStore:"Shop",topNavStoreTag:"Bald",topNavMore:"Mehr",
+ navHomeSide:"Startseite",navCreatorsSide:"Creator Hub",sideProfile:"Profil",sideWallet:"Wallet",sideNotifications:"Benachrichtigungen",sideSettings:"Einstellungen",sideLogoutLabel:"Abmelden",
+ sidebarPremiumTitle:"Premium-Mitglied werden!",sidebarPremiumBody:"Weitere Creator-Werkzeuge und Vorteile folgen bald.",sidebarPremiumButton:"Premium entdecken",sidebarPremiumSoon:"DEMNÄCHST",sidebarFollowLabel:"PROJEKT FOLGEN",
+ homeHeroCalloutKicker:"FIXEN · ERSTELLEN · SPIELEN",homeHeroCalloutText:"Entdecke dein nächstes Modpack, teile deine Kreationen und verbessere Minecraft.",homeHeroCalloutButton:"Jetzt entdecken",
+ homeWalletHistoryLabel:"Aktivitäten",homeWalletDetailsLabel:"Details",homeXpCaption:"Sammle XP durch neue Kreationen",
+ homeCommunityTitle:"Community",homeCommunityText:"Triff andere Creator, teile Ideen und erschaffe gemeinsam Neues.",homeCommunityAction:"Community beitreten",
+ homeCreatorAction:"Entdecken",homeSkinAction:"Studio öffnen",homeNewsViewAll:"Alle ansehen ›",homeQuickDoctorTitle:"Modpack Doctor",homeQuickDoctorText:"Mod-Probleme finden und beheben.",homeQuickBedrockTitle:"Bedrock mobil",homeQuickBedrockText:"Mobile Inhalte entdecken.",
+ settingsLanguageTitle:"Oberflächensprache",settingsLanguageDescription:"Wähle die Sprache für die gesamte Website."
+});
+Object.assign(tabTranslations.fr,{
+ topNavCommunity:"Communauté",topNavStore:"Boutique",topNavStoreTag:"Bientôt",topNavMore:"Plus",
+ navHomeSide:"Accueil",navCreatorsSide:"Creator Hub",sideProfile:"Profil",sideWallet:"Portefeuille",sideNotifications:"Notifications",sideSettings:"Paramètres",sideLogoutLabel:"Déconnexion",
+ sidebarPremiumTitle:"Devenir membre Premium !",sidebarPremiumBody:"De nouveaux outils et avantages arrivent bientôt.",sidebarPremiumButton:"Découvrir Premium",sidebarPremiumSoon:"BIENTÔT",sidebarFollowLabel:"SUIVRE LE PROJET",
+ homeHeroCalloutKicker:"RÉPARER · CRÉER · JOUER",homeHeroCalloutText:"Découvrez votre prochain modpack et partagez vos créations Minecraft.",homeHeroCalloutButton:"Découvrir",
+ homeWalletHistoryLabel:"Mon activité",homeWalletDetailsLabel:"Détails",homeXpCaption:"Créez pour gagner de l’XP",
+ homeCommunityTitle:"Communauté",homeCommunityText:"Rencontrez d’autres créateurs, partagez des idées et créez ensemble.",homeCommunityAction:"Rejoindre",
+ homeCreatorAction:"Découvrir",homeSkinAction:"Ouvrir le studio",homeNewsViewAll:"Tout voir ›",homeQuickDoctorTitle:"Modpack Doctor",homeQuickDoctorText:"Trouver et corriger les problèmes.",homeQuickBedrockTitle:"Bedrock mobile",homeQuickBedrockText:"Découvrir le contenu mobile.",
+ settingsLanguageTitle:"Langue de l’interface",settingsLanguageDescription:"Choisissez la langue du site."
+});
+Object.assign(tabTranslations.es,{
+ topNavCommunity:"Comunidad",topNavStore:"Tienda",topNavStoreTag:"Pronto",topNavMore:"Más",
+ navHomeSide:"Inicio",navCreatorsSide:"Creator Hub",sideProfile:"Perfil",sideWallet:"Cartera",sideNotifications:"Notificaciones",sideSettings:"Ajustes",sideLogoutLabel:"Cerrar sesión",
+ sidebarPremiumTitle:"¡Hazte miembro Premium!",sidebarPremiumBody:"Pronto llegarán más herramientas y ventajas para creadores.",sidebarPremiumButton:"Descubrir Premium",sidebarPremiumSoon:"PRÓXIMAMENTE",sidebarFollowLabel:"SIGUE EL PROYECTO",
+ homeHeroCalloutKicker:"REPARA · CREA · JUEGA",homeHeroCalloutText:"Descubre tu próximo modpack, comparte tus creaciones y mejora Minecraft.",homeHeroCalloutButton:"Explorar ahora",
+ homeWalletHistoryLabel:"Mi actividad",homeWalletDetailsLabel:"Detalles",homeXpCaption:"Sigue creando para ganar XP",
+ homeCommunityTitle:"Comunidad",homeCommunityText:"Conoce a otros creadores, comparte ideas y construye en equipo.",homeCommunityAction:"Unirse a la comunidad",
+ homeCreatorAction:"Explorar",homeSkinAction:"Abrir estudio",homeNewsViewAll:"Ver todo ›",homeQuickDoctorTitle:"Modpack Doctor",homeQuickDoctorText:"Encuentra y soluciona problemas.",homeQuickBedrockTitle:"Bedrock móvil",homeQuickBedrockText:"Descubre contenido móvil.",
+ settingsLanguageTitle:"Idioma de la interfaz",settingsLanguageDescription:"Elige el idioma del sitio web."
+});
+Object.assign(tabTranslations.ru,{
+ topNavCommunity:"Сообщество",topNavStore:"Магазин",topNavStoreTag:"Скоро",topNavMore:"Ещё",
+ navHomeSide:"Главная",navCreatorsSide:"Creator Hub",sideProfile:"Профиль",sideWallet:"Кошелёк",sideNotifications:"Уведомления",sideSettings:"Настройки",sideLogoutLabel:"Выйти",
+ sidebarPremiumTitle:"Станьте Premium-участником!",sidebarPremiumBody:"Новые инструменты и привилегии скоро появятся.",sidebarPremiumButton:"Узнать о Premium",sidebarPremiumSoon:"СКОРО",sidebarFollowLabel:"СЛЕДИТЕ ЗА ПРОЕКТОМ",
+ homeHeroCalloutKicker:"ИСПРАВЛЯЙ · СОЗДАВАЙ · ИГРАЙ",homeHeroCalloutText:"Откройте для себя новые сборки, делитесь работами и улучшайте Minecraft.",homeHeroCalloutButton:"Открыть",
+ homeWalletHistoryLabel:"Мои операции",homeWalletDetailsLabel:"Подробнее",homeXpCaption:"Создавайте и получайте XP",
+ homeCommunityTitle:"Сообщество",homeCommunityText:"Знакомьтесь с авторами, делитесь идеями и создавайте вместе.",homeCommunityAction:"Присоединиться",
+ homeCreatorAction:"Открыть",homeSkinAction:"Открыть студию",homeNewsViewAll:"Все новости ›",homeQuickDoctorTitle:"Modpack Doctor",homeQuickDoctorText:"Найдите и исправьте проблемы модов.",homeQuickBedrockTitle:"Bedrock Mobile",homeQuickBedrockText:"Контент для мобильной версии.",
+ settingsLanguageTitle:"Язык интерфейса",settingsLanguageDescription:"Выберите язык сайта."
+});
+
 function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
@@ -2460,7 +2892,7 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
+ const dashboardTextIds=["topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
  const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
@@ -4517,6 +4949,51 @@ $("homeOpenAccount").addEventListener("click",()=>{
   $("accountDialog").showModal();
  }
 });
+
+function openAccountDialog(){
+ const dialog=$("accountDialog");
+ if(dialog.open)return;
+ $("accountAuthView").hidden=!!(user&&profile);
+ $("accountProfileView").hidden=!(user&&profile);
+ dialog.showModal();
+}
+$("homeOpenAccount").addEventListener("click",openAccountDialog);
+$("sideProfileOpen").addEventListener("click",openAccountDialog);
+$("sideWalletOpen").addEventListener("click",()=>void openEmeraldWallet());
+$("homeOpenEmerald").addEventListener("click",()=>void openEmeraldWallet());
+$("homeWalletHistory").addEventListener("click",()=>void openEmeraldWallet());
+$("homeWalletDetails").addEventListener("click",()=>void openEmeraldWallet());
+$("sideNotificationsOpen").addEventListener("click",()=>{if(!$("notificationsDialog").open)$("notificationsDialog").showModal();});
+$("sideSettingsOpen").addEventListener("click",()=>{
+ $("settingsLanguage").value=language.value;
+ if(!$("settingsDialog").open)$("settingsDialog").showModal();
+});
+$("sidePremiumOpen").addEventListener("click",()=>{if(!$("premiumInfoDialog").open)$("premiumInfoDialog").showModal();});
+$("topNavStoreButton").addEventListener("click",()=>{if(!$("premiumInfoDialog").open)$("premiumInfoDialog").showModal();});
+$("settingsProfileButton").addEventListener("click",()=>{
+ $("settingsDialog").close();
+ openAccountDialog();
+});
+$("settingsLanguage").addEventListener("change",()=>{
+ language.value=$("settingsLanguage").value;
+ setLanguage(language.value);
+ renderScannerCopy();
+});
+document.querySelectorAll("[data-close-dialog]").forEach(button=>{
+ button.addEventListener("click",()=>$(button.dataset.closeDialog)?.close());
+});
+$("sideLogout").addEventListener("click",async()=>{
+ if(!db||!user){openAccountDialog();return;}
+ $("sideLogout").disabled=true;
+ try{
+  const result=await db.auth.signOut();
+  if(result.error)throw result.error;
+  await window.MMDAccountBridge.refresh(null);
+ }catch(error){
+  console.error("Could not sign out:",error);
+ }finally{$("sideLogout").disabled=false;}
+});
+
 $("homeDailyClaimButton").addEventListener("click",()=>void claimEmeraldDailyReward());
 const heroSceneRoot=$("page-home")?.querySelector(".home-hero");
 document.querySelectorAll("[data-hero-scene]").forEach((button,index)=>{
