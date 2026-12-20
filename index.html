@@ -1075,6 +1075,62 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
 @media(max-width:430px){.brand-copy small{max-width:245px}.topbar-actions{width:100%;justify-content:space-between}.account-open{margin-left:auto}.home-hero-content h2{font-size:26px}.home-hero-foot{gap:8px}.home-feature-chip small{font-size:6px}.home-daily-card{grid-template-columns:1fr}.home-chest-stage{min-height:90px}.home-pixel-chest{transform:scale(.9)}.home-quick-card{align-items:flex-start}.home-quick-icon{width:29px;height:29px}.home-quick-card>i{display:none}}
 @media(prefers-reduced-motion:reduce){.home-hero-primary,.home-hero-secondary,.home-feature-chip,.home-quick-card,.home-project-card{transition:none!important}.home-hero-primary:hover,.home-hero-secondary:hover,.home-feature-chip:hover,.home-quick-card:hover{transform:none!important}}
 
+
+/* Readability and interaction pass */
+#page-home{max-width:1600px}
+header.app-sidebar .nav-link{min-height:45px;font-size:12px;cursor:pointer}
+header.app-sidebar .nav-link .nav-glyph{font-size:18px}
+.topbar-eyebrow{font-size:9px}
+.topbar-context strong{font-size:14px}
+.topbar-search input{font-size:11px}
+.account-open,.emerald-wallet-open{font-size:10px}
+.home-hero{min-height:310px;background-position:center 52%}
+.home-hero-overlay{background:linear-gradient(90deg,rgba(7,10,20,.84) 0%,rgba(9,12,23,.56) 42%,rgba(9,12,22,.1) 100%),linear-gradient(0deg,rgba(7,10,19,.48),transparent 62%)}
+.home-hero-kicker,.home-section-kicker{font-size:9px}
+.home-hero-content h2{font-size:clamp(30px,3.6vw,46px)}
+.home-hero-content p{font-size:12px}
+.home-hero-primary,.home-hero-secondary{font-size:11px;min-height:42px;padding:10px 16px}
+.home-player-panel{padding:18px}
+.home-player-identity small{font-size:9px}
+.home-player-identity strong{font-size:13px}
+.home-player-identity span{font-size:9px}
+.home-xp-row{font-size:10px}
+.home-xp-row strong{font-size:11px}
+.home-feature-chip{padding:12px}
+.home-feature-chip b{font-size:10px}
+.home-feature-chip small{font-size:9px}
+.home-section-heading h2{font-size:18px}
+.home-daily-card{min-height:205px;padding:18px}
+.home-chest-stage{min-height:160px}
+.home-pixel-chest{transform:scale(1.22)}
+.home-floating-gems img:first-child{width:29px;height:29px}
+.home-daily-copy h2{font-size:clamp(20px,2.1vw,25px)}
+.home-daily-copy>p{font-size:10px}
+.home-daily-amount strong{font-size:23px}
+.home-daily-main-button{font-size:10px;min-height:41px;cursor:pointer}
+.home-daily-inline-status{font-size:9px}
+.home-news-item b{font-size:10px}
+.home-news-item p{font-size:9px}
+.home-quick-card{min-height:82px;padding:12px}
+.home-quick-card b{font-size:10px}
+.home-quick-card small{font-size:9px}
+.home-project-copy b{font-size:10px}
+.home-project-copy p{font-size:9px}
+.home-project-copy small{font-size:8px}
+.home-community-panel h2{font-size:16px}
+.home-community-panel p{font-size:9px}
+.home-community-panel a,.home-community-note a{font-size:9px}
+.home-community-note b{font-size:10px}
+.home-community-note p{font-size:8px}
+.home-hero-primary,.home-hero-secondary,.home-feature-chip,.home-quick-card{cursor:pointer}
+@media(max-width:680px){
+ .home-hero{min-height:250px}
+ .home-hero-content h2{font-size:29px}
+ .home-daily-card{min-height:180px}
+ .home-daily-copy h2{font-size:21px}
+ .home-project-copy b{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -1149,18 +1205,8 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
      <div class="home-player-identity"><small id="dashboardPlayerLabel">PLAYER PROFILE</small><strong id="homeProfileName">Explorer</strong><span id="homeProfileState">Sign in to track your progress.</span></div>
      <button type="button" class="home-player-settings" id="homeOpenAccount" aria-label="Open profile">⋯</button>
     </div>
-    <div class="home-xp-row"><span id="dashboardXpLabel">Creator XP</span><strong><span id="homeXpBalance">0</span> XP</strong></div>
+    <div class="home-xp-row"><span id="homePlayerLevel">LEVEL 1</span><strong><span id="homeXpBalance">0</span> / 1,000 XP</strong></div>
     <div class="home-xp-track"><i id="homeXpProgress"></i></div>
-    <div class="home-wallet-balance">
-     <img src="https://blockrender.dev/render/item/emerald.png?size=512" alt="" width="43" height="43">
-     <div><small id="dashboardEmeraldLabel">YOUR EMERALDS</small><strong id="homeEmeraldBalance">—</strong><span id="homeWalletUnit">Emeralds</span></div>
-     <button type="button" id="homeOpenEmerald" aria-label="Open Emerald wallet">↗</button>
-    </div>
-    <div class="home-daily-mini">
-     <div class="home-daily-mini-title"><span aria-hidden="true">🎁</span><div><b id="homeDailyMiniTitle">Daily reward available</b><small id="homeDailyMiniBody">Collect 10 Emeralds every day.</small></div></div>
-     <button type="button" id="homeEmeraldClaim" class="home-daily-claim"><span id="dashboardClaimButton">Claim daily reward</span><b aria-hidden="true">›</b></button>
-     <p class="home-daily-status" id="homeEmeraldStatus" role="status" aria-live="polite">Your daily Emerald reward is ready.</p>
-    </div>
    </aside>
   </div>
 
@@ -2050,6 +2096,15 @@ function updateLandingCopy(lang){
 }
 
 
+
+/* Sidebar navigation labels */
+Object.assign(tabTranslations.en,{navHome:"Home",navCreators:"Creator Hub",navSkins:"Skin Studio",navMods:"Java Mods",navBedrock:"Bedrock Mobile",navWiki:"Wiki",navScanner:"Scanner",navDoctor:"Doctor"});
+Object.assign(tabTranslations.tr,{navHome:"Ana Sayfa",navCreators:"Creator Hub",navSkins:"Skin Studio",navMods:"Java Modları",navBedrock:"Bedrock Mobil",navWiki:"Rehber",navScanner:"Mod Tarayıcı",navDoctor:"Modpack Doctor"});
+Object.assign(tabTranslations.de,{navHome:"Startseite",navCreators:"Creator Hub",navSkins:"Skin Studio",navMods:"Java-Mods",navBedrock:"Bedrock mobil",navWiki:"Wiki",navScanner:"Mod-Scanner",navDoctor:"Modpack Doctor"});
+Object.assign(tabTranslations.fr,{navHome:"Accueil",navCreators:"Creator Hub",navSkins:"Skin Studio",navMods:"Mods Java",navBedrock:"Bedrock mobile",navWiki:"Wiki",navScanner:"Scanner",navDoctor:"Modpack Doctor"});
+Object.assign(tabTranslations.es,{navHome:"Inicio",navCreators:"Creator Hub",navSkins:"Skin Studio",navMods:"Mods de Java",navBedrock:"Bedrock móvil",navWiki:"Wiki",navScanner:"Escáner",navDoctor:"Modpack Doctor"});
+Object.assign(tabTranslations.ru,{navHome:"Главная",navCreators:"Creator Hub",navSkins:"Skin Studio",navMods:"Моды Java",navBedrock:"Bedrock Mobile",navWiki:"Вики",navScanner:"Сканер",navDoctor:"Modpack Doctor"});
+
 function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
@@ -2062,7 +2117,10 @@ function setLanguage(lang){
  es:["TU MODPACK, BAJO CONTROL","Tus mods de Minecraft.<br><span>Sin complicaciones.</span>","Descubre qué está fallando en tu modpack. Pega un registro de error o pide al asistente de IA que revise problemas de compatibilidad e inicio.","✦ Análisis de registros","✦ Diagnóstico con IA","✦ Fabric · Forge · NeoForge"],
  ru:["ВАША СБОРКА ПОД КОНТРОЛЕМ","Моды Minecraft.<br><span>Без лишних проблем.</span>","Узнайте, что сломало сборку. Вставьте журнал ошибки или попросите ИИ-помощника проверить совместимость и проблемы запуска.","✦ Анализ журналов","✦ Диагностика ИИ","✦ Fabric · Forge · NeoForge"]
  }[lang]||null;
- if(heroCopy){$("heroEyebrow").textContent=heroCopy[0];$("heroTitle").innerHTML=heroCopy[1];$("heroDescription").textContent=heroCopy[2];$("heroChip1").textContent=heroCopy[3];$("heroChip2").textContent=heroCopy[4];$("heroChip3").textContent=heroCopy[5];}
+ if(heroCopy){
+ const legacyHeroLabels=[["heroEyebrow",heroCopy[0]],["heroTitle",heroCopy[1]],["heroDescription",heroCopy[2]],["heroChip1",heroCopy[3]],["heroChip2",heroCopy[4]],["heroChip3",heroCopy[5]]];
+ legacyHeroLabels.forEach(([id,value])=>{const node=$(id);if(node){if(id==="heroTitle")node.innerHTML=value;else node.textContent=value;}});
+}
  $("heading").textContent=t.heading;
  $("pasteLabel").textContent=t.paste;
  $("log").placeholder=t.placeholder;
@@ -2106,7 +2164,7 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink"];
+ const dashboardTextIds=["navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
  const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
@@ -3351,8 +3409,14 @@ async function loadCreatorWallet(){
   db.from("wallet_ledger").select("id").eq("user_id",user.id).eq("reason","daily_reward").gte("created_at",utcStart).limit(1).maybeSingle()
  ]);
  if(xpResult.status==="fulfilled"&&!xpResult.value.error){
-  const xpTotal=(xpResult.value.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0);if(xp)xp.textContent=String(xpTotal);if($("homeXpBalance"))$("homeXpBalance").textContent=String(xpTotal);if($("homeXpProgress"))$("homeXpProgress").style.width=(xpTotal%1000/10)+"%";
- }else{if(xp)xp.textContent="—";if($("homeXpBalance"))$("homeXpBalance").textContent="—";if($("homeXpProgress"))$("homeXpProgress").style.width="0%";console.warn("Emerald wallet XP could not load:",xpResult.reason||xpResult.value?.error);}
+  const xpTotal=(xpResult.value.data||[]).reduce((sum,row)=>sum+(Number(row.xp_delta)||0),0);
+  if(xp)xp.textContent=String(xpTotal);
+  const level=Math.floor(xpTotal/1000)+1,levelProgress=xpTotal%1000;
+  const levelWords={en:"LEVEL",tr:"SEVİYE",de:"LEVEL",fr:"NIVEAU",es:"NIVEL",ru:"УРОВЕНЬ"};
+  if($("homePlayerLevel"))$("homePlayerLevel").textContent=(levelWords[language.value]||"LEVEL")+" "+level;
+  if($("homeXpBalance"))$("homeXpBalance").textContent=String(levelProgress);
+  if($("homeXpProgress"))$("homeXpProgress").style.width=(levelProgress/10)+"%";
+ }else{if(xp)xp.textContent="—";if($("homeXpBalance"))$("homeXpBalance").textContent="—";if($("homeXpProgress"))$("homeXpProgress").style.width="0%";if($("homePlayerLevel"))$("homePlayerLevel").textContent="—";console.warn("Emerald wallet XP could not load:",xpResult.reason||xpResult.value?.error);}
  if(historyResult.status==="fulfilled"&&!historyResult.value.error){
   renderEmeraldActivity(historyResult.value.data||[]);
  }else{
@@ -3599,8 +3663,6 @@ $("creatorSubmitCloudProject").addEventListener("click",async()=>{
  finally{button.disabled=false;}
 });
 $("creatorDailyReward").addEventListener("click",()=>void openEmeraldWallet());
-$("homeEmeraldClaim").addEventListener("click",()=>void claimEmeraldDailyReward());
-$("homeOpenEmerald").addEventListener("click",()=>void openEmeraldWallet());
 $("emeraldWalletOpen").addEventListener("click",()=>void openEmeraldWallet());
 $("emeraldWalletClose").addEventListener("click",()=>$("emeraldWalletDialog").close());
 $("emeraldClaimDaily").addEventListener("click",()=>void claimEmeraldDailyReward());
@@ -4136,14 +4198,14 @@ function activateSiteTab(name,updateHistory=true){
  }
  window.scrollTo({top:0,behavior:"auto"});
 }
-document.addEventListener("click",event=>{
- const link=event.target instanceof Element?event.target.closest("[data-tab]"):null;
- if(!link)return;
- const tab=link.dataset.tab;
- if(!VALID_SITE_TABS.has(tab))return;
- event.preventDefault();
- activateSiteTab(tab,true);
- if(tab==="creators")void openCreatorHub();
+document.querySelectorAll('a[data-tab]').forEach(link=>{
+ link.addEventListener("click",event=>{
+  const tab=link.dataset.tab;
+  if(!VALID_SITE_TABS.has(tab))return;
+  event.preventDefault();
+  activateSiteTab(tab,true);
+  if(tab==="creators")void openCreatorHub();
+ },{capture:true});
 });
 
 $("dashboardGlobalSearchForm").addEventListener("submit",event=>{
