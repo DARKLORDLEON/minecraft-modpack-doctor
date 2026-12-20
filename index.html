@@ -1618,8 +1618,8 @@ Object.assign(tabTranslations.en,{
  creatorSubmitError:"Could not send this project for review.",creatorFeedLoading:"Loading community projects…",
  creatorFeedEmpty:"No approved community projects yet. Be the first to submit one!",
  creatorFeedError:"Could not load community projects. Try refreshing.",
- creatorRefreshProjects:"Refresh",creatorWalletSignIn:"Sign in to view your Dark Coins and claim the daily reward.",
- creatorWalletReady:"Your Dark Coins wallet is ready.",creatorWalletKicker:"PLAYER WALLET",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Earn free coins each day. Dark Coins are in-site points, not cash; coin purchases and paid downloads are not enabled yet.",creatorWalletDisclaimer:"Dark Coins are in-site points, not cash. Coin purchases and paid downloads are not enabled yet.",creatorWalletXp:"XP",creatorWalletUserState:"Sign in to use your wallet.",creatorDailyReward:"Claim daily +10 DC",creatorCommunityKicker:"COMMUNITY LIBRARY",creatorCommunityTitle:"Community projects",creatorCommunityIntro:"Discover approved projects shared by creators. Downloads open the creator official project page.",creatorMyProjectsKicker:"YOUR CREATOR SPACE",creatorMyProjectsTitle:"Your submissions",creatorMyProjectsIntro:"Your saved cloud drafts and review status appear here.",creatorRewardClaimed:"Daily reward claimed: +10 Dark Coins!",
+ creatorRefreshProjects:"Refresh",creatorWalletSignIn:"Sign in to view your Emeralds and claim the daily reward.",
+ creatorWalletReady:"Your Emeralds wallet is ready.",creatorWalletKicker:"PLAYER WALLET",creatorWalletTitle:"Emeralds",creatorWalletIntro:"Earn free coins each day. Emeralds are in-site points, not cash; coin purchases and paid downloads are not enabled yet.",creatorWalletDisclaimer:"Emeralds are in-site points, not cash. Coin purchases and paid downloads are not enabled yet.",creatorWalletXp:"XP",creatorWalletUserState:"Sign in to use your wallet.",creatorDailyReward:"Open Emerald wallet",creatorCommunityKicker:"COMMUNITY LIBRARY",creatorCommunityTitle:"Community projects",creatorCommunityIntro:"Discover approved projects shared by creators. Downloads open the creator official project page.",creatorMyProjectsKicker:"YOUR CREATOR SPACE",creatorMyProjectsTitle:"Your submissions",creatorMyProjectsIntro:"Your saved cloud drafts and review status appear here.",creatorRewardClaimed:"Daily reward claimed: +10 Emeralds!",
  creatorRewardAlready:"Today's daily reward has already been claimed.",
  creatorRewardError:"Could not claim the daily reward.",creatorCommentPlaceholder:"Write a comment…",
  creatorCommentSend:"Send",creatorCommentPending:"Comment sent for review.",creatorCommentSignIn:"Sign in to comment.",
@@ -1638,8 +1638,8 @@ Object.assign(tabTranslations.tr,{
  creatorSubmitError:"Proje incelemeye gönderilemedi.",creatorFeedLoading:"Topluluk projeleri yükleniyor…",
  creatorFeedEmpty:"Henüz onaylanmış proje yok. İlk projeyi sen gönder!",
  creatorFeedError:"Topluluk projeleri yüklenemedi. Yenilemeyi dene.",
- creatorRefreshProjects:"Yenile",creatorWalletSignIn:"Dark Coins bakiyeni görmek ve günlük ödülünü almak için giriş yap.",
- creatorWalletReady:"Dark Coins cüzdanın hazır.",creatorWalletKicker:"OYUNCU CÜZDANI",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Her gün ücretsiz coin kazan. Dark Coins site içi puanlardır, gerçek para değildir; coin satın alma ve ücretli indirme henüz açık değil.",creatorWalletDisclaimer:"Dark Coins site içi puanlardır, gerçek para değildir. Coin satın alma ve ücretli indirme henüz açık değil.",creatorWalletXp:"XP",creatorWalletUserState:"Cüzdanını kullanmak için giriş yap.",creatorDailyReward:"Günlük +10 DC al",creatorCommunityKicker:"TOPLULUK KÜTÜPHANESİ",creatorCommunityTitle:"Topluluk projeleri",creatorCommunityIntro:"Üreticilerin paylaştığı onaylı projeleri keşfet. İndirme bağlantıları üreticinin resmî sayfasını açar.",creatorMyProjectsKicker:"ÜRETİCİ ALANIN",creatorMyProjectsTitle:"Gönderilerin",creatorMyProjectsIntro:"Buluta kaydettiğin taslaklar ve inceleme durumları burada görünür.",creatorRewardClaimed:"Günlük ödül alındı: +10 Dark Coins!",
+ creatorRefreshProjects:"Yenile",creatorWalletSignIn:"Emeralds bakiyeni görmek ve günlük ödülünü almak için giriş yap.",
+ creatorWalletReady:"Emeralds cüzdanın hazır.",creatorWalletKicker:"OYUNCU CÜZDANI",creatorWalletTitle:"Emeralds",creatorWalletIntro:"Her gün ücretsiz coin kazan. Emeralds site içi puanlardır, gerçek para değildir; coin satın alma ve ücretli indirme henüz açık değil.",creatorWalletDisclaimer:"Emeralds site içi puanlardır, gerçek para değildir. Coin satın alma ve ücretli indirme henüz açık değil.",creatorWalletXp:"XP",creatorWalletUserState:"Cüzdanını kullanmak için giriş yap.",creatorDailyReward:"Zümrüt cüzdanını aç",creatorCommunityKicker:"TOPLULUK KÜTÜPHANESİ",creatorCommunityTitle:"Topluluk projeleri",creatorCommunityIntro:"Üreticilerin paylaştığı onaylı projeleri keşfet. İndirme bağlantıları üreticinin resmî sayfasını açar.",creatorMyProjectsKicker:"ÜRETİCİ ALANIN",creatorMyProjectsTitle:"Gönderilerin",creatorMyProjectsIntro:"Buluta kaydettiğin taslaklar ve inceleme durumları burada görünür.",creatorRewardClaimed:"Günlük ödül alındı: +10 Emeralds!",
  creatorRewardAlready:"Bugünün günlük ödülünü zaten aldın.",
  creatorRewardError:"Günlük ödül alınamadı.",creatorCommentPlaceholder:"Yorum yaz…",
  creatorCommentSend:"Gönder",creatorCommentPending:"Yorum incelemeye gönderildi.",
@@ -2716,8 +2716,8 @@ async function claimEmeraldDailyReward(){
  const button=$("emeraldClaimDaily");button.disabled=true;$("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
  try{
   const {data,error}=await db.rpc("claim_daily_reward");if(error)throw error;
-  $("emeraldDailyStatus").textContent=Number(data)>0?creatorUi("emeraldRewardSuccess"):creatorUi("emeraldAlreadyClaimed");
   await loadCreatorWallet();
+  $("emeraldDailyStatus").textContent=Number(data)>0?creatorUi("emeraldRewardSuccess"):creatorUi("emeraldAlreadyClaimed");
  }catch(error){$("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError");button.disabled=false;}
 }
 async function openEmeraldWallet(){
