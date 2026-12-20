@@ -2175,6 +2175,7 @@ function setLanguage(lang){
  if(typeof skinStatus==="function")skinStatus(currentSkinStatusKey);
  renderChat();
  if(!currentReport)$("result").textContent=t.initial;
+ if(user&&db)void loadCreatorWallet().catch(error=>console.warn("Could not refresh wallet labels after language change:",error));
 }
 
 language.addEventListener("change",()=>{setLanguage(language.value);renderScannerCopy();});
@@ -3459,9 +3460,7 @@ async function claimEmeraldDailyReward(){
    $("emeraldWalletSignIn").hidden=false;
    $("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
    if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi("emeraldNoSession");
-   $("homeDailyRewardStatus").textContent=creatorUi("emeraldNoSession");
-   $("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
-   $("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
+   if($("homeDailyClaimLabel"))$("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
    if(homeBannerButton)homeBannerButton.disabled=false;
    if(button)button.disabled=true;
    const accountDialog=$("accountDialog");
