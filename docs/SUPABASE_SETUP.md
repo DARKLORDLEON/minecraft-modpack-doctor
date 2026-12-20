@@ -106,13 +106,27 @@ The Project URL and Publishable key are configured in the public frontend. The p
 
 ## 7. Current implementation status
 
-- **Frontend wired:** email/password sign-up and sign-in, Google OAuth button, session persistence, redesigned account dialog, live username normalization and validation, display name, bio, eight original voxel avatar presets, custom profile-photo upload from the device, and public/private profile visibility.
-- **Needs dashboard configuration:** Site URL and Redirect URL must be added as described above. Google OAuth needs a Google Web OAuth client and must be enabled in Supabase; the button will return a clear provider-not-enabled message until then.
-- **Username rules:** the public username is 3–20 characters and uses lowercase English letters (`a-z`), digits (`0-9`) and underscores (`_`). Spaces become underscores and common Turkish letters are converted to their Latin equivalents. The separate display name allows spaces and Turkish characters (1–32 characters). A username must also be unique.
-- **Not live yet:** public creator publishing, project file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
+**Configuration completed by the project owner**
+- Supabase Site URL and the GitHub Pages redirect URL have been configured.
+- Google OAuth client credentials have been entered in the Supabase provider settings. The full Google sign-in redirect/callback still needs an end-to-end test.
+- Both database migrations in this repository have been applied successfully.
+- Email verification has been tested by the project owner.
+- Custom profile-photo selection was fixed and reported working after the latest deployment.
 
-Do not treat the account UI as production-ready until a real confirmation email, sign-in, sign-out, profile update, and Google OAuth flow have been tested.
+**Frontend wired**
+- Email/password sign-up and sign-in, session persistence, Google OAuth button, profile editing, username validation, display name, bio, eight original voxel avatar presets, and custom profile-photo upload.
 
+**Still needs end-to-end testing**
+- Sign-in, sign-out, session restoration after refresh, profile edits, avatar replacement, and Google OAuth callback in a fresh browser session.
+- Mobile layout, accessibility, and account error states.
+
+**Important profile-photo privacy note**
+- The current `profile-avatars` Storage bucket is public. A direct photo URL can be viewed by anyone who has the link, even when `profile_visibility = 'private'`. The profile visibility setting currently protects profile-row reads; it does not make the image file private. Change the bucket and read policy before promising private photo storage.
+
+**Not live yet**
+- Public creator publishing, project-file uploads, public comments, reactions, favorites UI, moderation dashboard, notifications, creator XP rewards, Dark Coins rewards, and storefront purchases. These require additional frontend/server workflows and end-to-end tests.
+
+Do not describe this setup as a production-ready community platform until the remaining tests, privacy controls, moderation/reporting, account deletion, and public-facing policy pages are complete.
 Useful official documentation:
 - [Supabase platform overview](https://supabase.com/docs/guides/platform)
 - [Sign in with Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
