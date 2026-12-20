@@ -2745,7 +2745,7 @@ function renderCreatorPublicProjects(){
   const title=creatorTextNode("h4","",project.title);card.append(title);
   const desc=creatorTextNode("p","",project.summary);card.append(desc);
   const meta=creatorTextNode("div","creator-project-meta","");
-  [project._creator||creatorUi("creatorCreator"),project.project_type,project.loader||"Minecraft",project.game_version||"Version n/a",Number(project.price_dc)>0?project.price_dc+" DC":creatorUi("creatorPriceFree")].forEach(value=>meta.append(creatorTextNode("span","",value)));
+  [project._creator||creatorUi("creatorCreator"),project.project_type,project.loader||"Minecraft",project.game_version||"Version n/a",Number(project.price_dc)>0?project.price_dc+" "+creatorUi("creatorWalletUnit"):creatorUi("creatorPriceFree")].forEach(value=>meta.append(creatorTextNode("span","",value)));
   card.append(meta);
   const details=document.createElement("details");details.className="creator-project-details";const more=document.createElement("summary");more.textContent=creatorUi("creatorMoreDetails");const fullDescription=creatorTextNode("p","",project.description||project.summary);details.append(more,fullDescription);card.append(details);
   const actions=creatorTextNode("div","creator-project-actions","");
