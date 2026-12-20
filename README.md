@@ -35,12 +35,15 @@ The site is an evolving community preview, not a finished public marketplace. Co
 
 ## Visual asset credits
 
-The homepage uses external, attributed game-themed imagery and item renders:
+The homepage combines a clean creator dashboard with a Minecraft adventure-world atmosphere. External visuals are attributed here:
 
-- **World background:** [AdultsOnlyMinecraft — Minecraft Castle Render](https://pixabay.com/illustrations/minecraft-castle-render-video-game-529461/), shared under the Pixabay Content License.
-- **Grass-block logo and Minecraft item renders:** [Block Render](https://blockrender.dev/), which renders Minecraft Java Edition assets as PNGs. This is an unofficial fan project and is not affiliated with Mojang or Microsoft.
+- **Fortress courtyard:** [AdultsOnlyMinecraft — Minecraft Castle Render](https://pixabay.com/illustrations/minecraft-castle-render-video-game-529461/), Pixabay Content License.
+- **Nether portal scene:** [SkyeWeste — Minecraft Portal](https://pixabay.com/illustrations/minecraft-portal-gaming-play-1578068/), Pixabay Content License.
+- **Moonlit castle scene:** [AdultsOnlyMinecraft — Minecraft Castle Night](https://pixabay.com/illustrations/minecraft-castle-night-illuminated-529455/), Pixabay Content License.
+- **Grass-block logo, chest, Emeralds and item icons:** [Block Render](https://blockrender.dev/). It creates transparent isometric block renders and crisp item sprites from Minecraft Java Edition assets. This is an unofficial fan tool and is not affiliated with Mojang or Microsoft.
 - **Default player avatar:** [MCHeads](https://mc-heads.net/), using its documented MHF Steve avatar endpoint.
-- **Chest artwork:** [Coller — Minecraft Chest](https://sketchfab.com/3d-models/minecraft-chest-a3f5bfa3960a4f1a9abd4bcb27fb89ff), licensed under [Creative Commons Attribution](https://creativecommons.org/licenses/by/4.0/). The page links back to the creator's model.
+
+The Minecraft assets remain subject to Mojang/Microsoft's rules for fan-made projects. Minecraft Modpack Doctor is an independent project and is not an official Minecraft product.
 
 ## Site policies
 
