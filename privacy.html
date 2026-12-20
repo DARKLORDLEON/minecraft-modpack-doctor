@@ -34,27 +34,28 @@
 </section>
 <section class="section">
 <h2>3. Information stored on this device</h2>
-<p>Creator Hub drafts and Skin Studio designs are stored in the browser's local storage on the device. They are not published to the community or uploaded to a shared project library by the current preview. Clearing browser storage may remove these local drafts and designs. Supabase also keeps the browser's authentication session so the user can remain signed in.</p>
+<p>Creator Hub drafts and Skin Studio designs may be stored in the browser's local storage. A signed-in user can also save a project draft to their Supabase account or send it to the review queue. Cloud project records contain the project title, creator credit, description, project type, Minecraft version/loader details, public HTTPS source-page URL, owner ID, and review status. The owner can see their drafts and pending submissions; only approved project listings are publicly readable. The current preview does not upload or host JAR/ZIP project files: the project link opens the creator's official page.</p>
+<p>Supabase stores community comments, reactions, and favorites. Comments begin in a pending state and appear publicly only after review; favorites are private to the signed-in account. The wallet ledger stores Dark Coins balance changes and their reason/timestamp. The current daily reward is 10 DC once per UTC day, enforced by the database. Creator XP is stored separately. Dark Coins are in-site points, not money; purchases, cash-out, and real-money payments are not enabled.</p>
 </section>
 <section class="section">
-<h2>4. AI troubleshooting and crash logs</h2>
+<h2>5. AI troubleshooting and crash logs</h2>
 <p>The quick local scan runs in the browser. When a user chooses the AI assistant or asks AI to analyse a log, the submitted message and the chat context/log excerpt included by the interface are sent to the project's Cloudflare Worker endpoint together with the selected provider. The Worker then communicates with that AI provider.</p>
 <p>The repository does not contain the Worker implementation or prove the downstream provider's retention, logging, or deletion behaviour. Those details must be verified with the service operators before full public launch. AI output may be inaccurate; users should review it and should not paste secrets, passwords, access tokens, private paths, or another person's personal information.</p>
 </section>
 <section class="section">
-<h2>5. Mod discovery</h2>
+<h2>6. Mod discovery</h2>
 <p>When a user searches for mods, the search terms and selected filters are sent to Modrinth's public API. Project names, descriptions, and icons displayed in results are supplied by Modrinth.</p>
 </section>
 <section class="section">
-<h2>6. Cookies, analytics, and technical data</h2>
+<h2>7. Cookies, analytics, and technical data</h2>
 <p>The current frontend does not include a first-party advertising or analytics tracker. GitHub Pages, Supabase, Cloudflare, Modrinth, and the selected AI provider may process technical request information under their own policies. Referral query parameters such as <code>utm_source</code> are not needed for the site to work and are not a site name.</p>
 </section>
 <section class="section">
-<h2>7. Account deletion</h2>
+<h2>8. Account deletion</h2>
 <p>The planned deletion-request button records a request for the site owner to review. It does not instantly delete the account. Once the deletion-request migration is applied, requests are stored in Supabase and must be manually processed by the authorised project operator through Supabase Auth. Associated profile records are configured to be removed when the Auth user is deleted. This process must be tested before public registration is opened.</p>
 </section>
 <section class="section">
-<h2>8. Questions and updates</h2>
+<h2>9. Questions and updates</h2>
 <p>For a general project question, use the <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor/issues">GitHub repository issue tracker</a>. It is public: do not post email addresses, passwords, private logs, or other personal data there. A private contact route must be confirmed before a full public launch. This notice will be updated when data flows or providers change.</p>
 </section>
 </main>
