@@ -10,6 +10,7 @@
 - [x] Creator Hub supports local drafts, cloud drafts, and submission to the database review queue.
 - [x] Public catalogue queries only return projects with `review_status = 'approved'`; project owners can see their own drafts and pending submissions.
 - [x] Community comments are inserted as pending; likes/reactions and private favorites are connected to Supabase.
+- [x] Project reporting is connected to the private reports table; operator review is still manual.
 - [x] Dark Coins balance and daily +10 DC reward are connected to database functions; the database enforces one claim per UTC day. Creator XP is read from a separate ledger.
 - [x] Inline JavaScript passed syntax checks after the latest Creator Hub changes.
 - [x] Creator attribution, canonical URL, privacy notice, community guidelines, and preview terms are included in the repository.
@@ -17,8 +18,9 @@
 ## Still required before a full public launch
 
 ### Community moderation and user protection
-- [ ] Add an in-site moderator dashboard or documented, reliable moderation process with project/comment review, reporting, removal, and appeal handling.
-- [ ] Add a user-facing report route and test content takedown from the public catalogue.
+- [ ] Add an in-site moderator dashboard or a documented, reliable operator workflow for project/comment review, report handling, removal, and appeals.
+- [x] A signed-in user can report a public project; reports are stored for manual review.
+- [ ] Test report handling and content takedown end-to-end; add comment reporting and a clear appeal route.
 - [ ] Test project and comment review end-to-end with separate creator and viewer accounts. Confirm pending content is never visible publicly.
 - [ ] Add abuse limits for project submissions, comments, reactions, and account creation.
 - [ ] Keep executable project-file uploads disabled until file validation, malware scanning, storage permissions, and removal workflows are implemented and tested.
