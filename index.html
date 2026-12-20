@@ -754,7 +754,7 @@ header{gap:22px}
 .emerald-balance-glow{position:absolute;width:170px;height:130px;right:0;top:8px;border-radius:50%;background:rgba(27,246,122,.14);filter:blur(34px)}
 @keyframes emeraldFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
 .emerald-daily-card{display:grid;grid-template-columns:minmax(130px,.85fr) minmax(0,1.15fr);align-items:center;gap:14px;margin-top:15px;padding:14px;border:1px solid rgba(91,225,143,.2);border-radius:17px;background:linear-gradient(135deg,rgba(18,53,39,.9),rgba(12,32,31,.96))}
-.emerald-chest-art{display:block;width:100%;height:auto;max-height:150px;object-fit:contain;border-radius:11px}
+.emerald-chest-art{display:grid;place-items:center;width:100%;min-height:118px;max-height:150px;border-radius:11px;background:radial-gradient(ellipse,rgba(66,232,114,.11),transparent 66%)}.emerald-chest-art .home-pixel-chest{transform:scale(1.06)}
 .emerald-daily-copy h3{margin:6px 0;color:#eafff1;font-size:17px;line-height:1.25}
 .emerald-daily-copy>p:not(.emerald-daily-status){margin:0 0 12px;color:#a5c5b1;font-size:10px;line-height:1.6}
 .emerald-daily-copy button,.emerald-signin button{min-height:40px;padding:10px 15px;border:1px solid rgba(196,255,213,.5);border-radius:10px;background:linear-gradient(100deg,#55e58c,#9cf6a9);color:#082718;font-size:11px;font-weight:950;box-shadow:0 6px 24px rgba(49,223,112,.19);cursor:pointer}
@@ -1524,7 +1524,7 @@ main{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:
    <span class="emerald-balance-glow" aria-hidden="true"></span>
   </section>
   <section class="emerald-daily-card" aria-labelledby="emeraldDailyTitle">
-   <img class="emerald-chest-art" src="assets/emerald-reward-chest.svg" alt="Treasure chest filled with Emeralds" width="250" height="120">
+   <div class="emerald-chest-art" aria-hidden="true"><div class="home-pixel-chest"><i></i><b></b><span></span></div></div>
    <div class="emerald-daily-copy">
     <span class="emerald-kicker" id="emeraldDailyKicker">DAILY REWARD</span>
     <h3 id="emeraldDailyTitle">A little Emerald every day</h3>
@@ -2106,7 +2106,7 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink"];
+ const dashboardTextIds=["sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroTitle","dashboardHeroDescription","dashboardExploreLink","dashboardDoctorLink","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
  const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
@@ -3026,7 +3026,7 @@ Object.assign(tabTranslations.en,{
  homeFeaturedKicker:"FROM MODRINTH",homeFeaturedTitle:"Popular modpacks",homeFeaturedIntro:"Real project listings from the Modrinth catalogue.",homeFeaturedLoading:"Loading popular modpacks…",homeFeaturedFailed:"The Modrinth catalogue could not be loaded. Open the full library.",homeFeaturedViewAll:"View all ↗",
  dashboardNewsKicker:"WHAT'S NEW",dashboardNewsTitle:"Announcements",dashboardNewsOneTitle:"Creator Hub",dashboardNewsOneBody:"Submit projects for review and share them with the community.",dashboardNewsTwoTitle:"Emerald wallet",dashboardNewsTwoBody:"Collect your daily +10 Emerald reward.",dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Design and preview your own skin in the browser.",
  dashboardCommunityKicker:"JOIN THE COMMUNITY",dashboardCommunityTitle:"Create something worth sharing.",dashboardCommunityDescription:"Discover community projects or submit your own creation for review.",dashboardCommunityLink:"Open Creator Hub ↗",
- dashboardDailyKicker:"DAILY TREASURE",dashboardDailyTitle:"Claim your daily reward!",dashboardDailyDescription:"Sign in once per UTC day and collect 10 Emeralds.",dashboardDailyCurrency:"Emeralds",dashboardClaimButton:"Claim daily reward",dashboardSignInClaim:"Sign in & claim",dashboardRewardClaimed:"Already claimed today.",
+ dashboardDailyKicker:"DAILY TREASURE",dashboardDailyTitle:"Claim your daily reward!",dashboardDailyDescription:"Sign in once per UTC day and collect 10 Emeralds.",dashboardDailyCurrency:"Emeralds",dashboardClaimButton:"Claim daily reward",homeDailyClaimLabel:"Claim daily reward",dashboardSignInClaim:"Sign in & claim",dashboardRewardClaimed:"Already claimed today.",
  homeDoctorNudgeTitle:"Need help with a modpack?",homeDoctorNudgeText:"Paste your crash log and start troubleshooting.",homeDoctorNudgeLink:"Open Modpack Doctor ↗"
 });
 Object.assign(tabTranslations.tr,{
@@ -3038,7 +3038,7 @@ Object.assign(tabTranslations.tr,{
  homeFeaturedKicker:"MODRINTH KATALOĞUNDAN",homeFeaturedTitle:"Popüler mod paketleri",homeFeaturedIntro:"Modrinth kataloğundan gerçek proje listeleri.",homeFeaturedLoading:"Popüler mod paketleri yükleniyor…",homeFeaturedFailed:"Modrinth kataloğu yüklenemedi. Tam kütüphaneyi açabilirsin.",homeFeaturedViewAll:"Tümünü gör ↗",
  dashboardNewsKicker:"YENİLİKLER",dashboardNewsTitle:"Duyurular",dashboardNewsOneTitle:"Creator Hub",dashboardNewsOneBody:"Projelerini incelemeye gönder ve toplulukla paylaş.",dashboardNewsTwoTitle:"Zümrüt cüzdanı",dashboardNewsTwoBody:"Günlük +10 Zümrüt ödülünü al.",dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Skinini tarayıcıda tasarla ve önizle.",
  dashboardCommunityKicker:"TOPLULUĞA KATIL",dashboardCommunityTitle:"Paylaşmaya değer bir şey üret.",dashboardCommunityDescription:"Topluluk projelerini keşfet veya kendi üretimini incelemeye gönder.",dashboardCommunityLink:"Creator Hub'ı aç ↗",
- dashboardDailyKicker:"GÜNLÜK HAZİNE",dashboardDailyTitle:"Günlük ödülünü al!",dashboardDailyDescription:"UTC gününde bir kez giriş yaparak 10 Zümrüt kazan.",dashboardDailyCurrency:"Zümrüt",dashboardClaimButton:"Günlük ödülü al",dashboardSignInClaim:"Giriş yap ve al",dashboardRewardClaimed:"Bugün zaten alındı.",
+ dashboardDailyKicker:"GÜNLÜK HAZİNE",dashboardDailyTitle:"Günlük ödülünü al!",dashboardDailyDescription:"UTC gününde bir kez giriş yaparak 10 Zümrüt kazan.",dashboardDailyCurrency:"Zümrüt",dashboardClaimButton:"Günlük ödülü al",homeDailyClaimLabel:"Günlük ödülü al",dashboardSignInClaim:"Giriş yap ve al",dashboardRewardClaimed:"Bugün zaten alındı.",
  homeDoctorNudgeTitle:"Mod paketinde sorun mu var?",homeDoctorNudgeText:"Hata kaydını yapıştır ve çözüm aramaya başla.",homeDoctorNudgeLink:"Modpack Doctor'ı aç ↗"
 });
 Object.assign(tabTranslations.de,{
@@ -3050,7 +3050,7 @@ Object.assign(tabTranslations.de,{
  homeFeaturedKicker:"VON MODRINTH",homeFeaturedTitle:"Beliebte Modpacks",homeFeaturedIntro:"Echte Projekte aus dem Modrinth-Katalog.",homeFeaturedLoading:"Beliebte Modpacks werden geladen…",homeFeaturedFailed:"Der Modrinth-Katalog konnte nicht geladen werden.",homeFeaturedViewAll:"Alle ansehen ↗",
  dashboardNewsKicker:"NEUES",dashboardNewsTitle:"Ankündigungen",dashboardNewsOneTitle:"Creator Hub",dashboardNewsOneBody:"Reiche Projekte zur Prüfung ein und teile sie mit der Community.",dashboardNewsTwoTitle:"Smaragd-Wallet",dashboardNewsTwoBody:"Hole dir täglich deine +10 Smaragd-Belohnung.",dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Gestalte und prüfe deinen Skin im Browser.",
  dashboardCommunityKicker:"COMMUNITY",dashboardCommunityTitle:"Erschaffe etwas zum Teilen.",dashboardCommunityDescription:"Entdecke Community-Projekte oder reiche eigene Kreationen zur Prüfung ein.",dashboardCommunityLink:"Creator Hub öffnen ↗",
- dashboardDailyKicker:"TÄGLICHER SCHATZ",dashboardDailyTitle:"Hole dir deine tägliche Belohnung!",dashboardDailyDescription:"Hole dir einmal pro UTC-Tag 10 Smaragde.",dashboardDailyCurrency:"Smaragde",dashboardClaimButton:"Tägliche Belohnung abholen",dashboardSignInClaim:"Anmelden und abholen",dashboardRewardClaimed:"Heute bereits abgeholt.",
+ dashboardDailyKicker:"TÄGLICHER SCHATZ",dashboardDailyTitle:"Hole dir deine tägliche Belohnung!",dashboardDailyDescription:"Hole dir einmal pro UTC-Tag 10 Smaragde.",dashboardDailyCurrency:"Smaragde",dashboardClaimButton:"Tägliche Belohnung abholen",homeDailyClaimLabel:"Tägliche Belohnung abholen",dashboardSignInClaim:"Anmelden und abholen",dashboardRewardClaimed:"Heute bereits abgeholt.",
  homeDoctorNudgeTitle:"Probleme mit deinem Modpack?",homeDoctorNudgeText:"Füge dein Crash-Log ein und starte die Fehlersuche.",homeDoctorNudgeLink:"Modpack Doctor öffnen ↗"
 });
 Object.assign(tabTranslations.fr,{
@@ -3062,7 +3062,7 @@ Object.assign(tabTranslations.fr,{
  homeFeaturedKicker:"DE MODRINTH",homeFeaturedTitle:"Modpacks populaires",homeFeaturedIntro:"Projets réels du catalogue Modrinth.",homeFeaturedLoading:"Chargement des modpacks populaires…",homeFeaturedFailed:"Le catalogue Modrinth n’a pas pu être chargé.",homeFeaturedViewAll:"Tout voir ↗",
  dashboardNewsKicker:"ACTUALITÉS",dashboardNewsTitle:"Annonces",dashboardNewsOneTitle:"Creator Hub",dashboardNewsOneBody:"Soumettez vos projets pour examen et partagez-les avec la communauté.",dashboardNewsTwoTitle:"Portefeuille d’émeraudes",dashboardNewsTwoBody:"Récupérez votre récompense quotidienne de +10 émeraudes.",dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Créez et prévisualisez votre skin dans le navigateur.",
  dashboardCommunityKicker:"COMMUNAUTÉ",dashboardCommunityTitle:"Créez quelque chose à partager.",dashboardCommunityDescription:"Découvrez des projets ou soumettez votre création pour examen.",dashboardCommunityLink:"Ouvrir Creator Hub ↗",
- dashboardDailyKicker:"TRÉSOR QUOTIDIEN",dashboardDailyTitle:"Récupérez votre récompense quotidienne !",dashboardDailyDescription:"Récupérez 10 émeraudes une fois par jour UTC.",dashboardDailyCurrency:"Émeraudes",dashboardClaimButton:"Récupérer la récompense",dashboardSignInClaim:"Se connecter et récupérer",dashboardRewardClaimed:"Déjà récupérée aujourd’hui.",
+ dashboardDailyKicker:"TRÉSOR QUOTIDIEN",dashboardDailyTitle:"Récupérez votre récompense quotidienne !",dashboardDailyDescription:"Récupérez 10 émeraudes une fois par jour UTC.",dashboardDailyCurrency:"Émeraudes",dashboardClaimButton:"Récupérer la récompense",homeDailyClaimLabel:"Récupérer la récompense",dashboardSignInClaim:"Se connecter et récupérer",dashboardRewardClaimed:"Déjà récupérée aujourd’hui.",
  homeDoctorNudgeTitle:"Un problème avec votre modpack ?",homeDoctorNudgeText:"Collez votre journal de crash pour commencer le diagnostic.",homeDoctorNudgeLink:"Ouvrir Modpack Doctor ↗"
 });
 Object.assign(tabTranslations.es,{
@@ -3074,7 +3074,7 @@ Object.assign(tabTranslations.es,{
  homeFeaturedKicker:"DE MODRINTH",homeFeaturedTitle:"Modpacks populares",homeFeaturedIntro:"Proyectos reales del catálogo de Modrinth.",homeFeaturedLoading:"Cargando modpacks populares…",homeFeaturedFailed:"No se pudo cargar el catálogo de Modrinth.",homeFeaturedViewAll:"Ver todo ↗",
  dashboardNewsKicker:"NOVEDADES",dashboardNewsTitle:"Anuncios",dashboardNewsOneTitle:"Creator Hub",dashboardNewsOneBody:"Envía proyectos para revisión y compártelos con la comunidad.",dashboardNewsTwoTitle:"Cartera de esmeraldas",dashboardNewsTwoBody:"Reclama tu recompensa diaria de +10 esmeraldas.",dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Diseña y previsualiza tu skin en el navegador.",
  dashboardCommunityKicker:"COMUNIDAD",dashboardCommunityTitle:"Crea algo que valga la pena compartir.",dashboardCommunityDescription:"Descubre proyectos de la comunidad o envía tu creación para revisión.",dashboardCommunityLink:"Abrir Creator Hub ↗",
- dashboardDailyKicker:"TESORO DIARIO",dashboardDailyTitle:"¡Reclama tu recompensa diaria!",dashboardDailyDescription:"Reclama 10 esmeraldas una vez por día UTC.",dashboardDailyCurrency:"Esmeraldas",dashboardClaimButton:"Reclamar recompensa diaria",dashboardSignInClaim:"Iniciar sesión y reclamar",dashboardRewardClaimed:"Ya reclamada hoy.",
+ dashboardDailyKicker:"TESORO DIARIO",dashboardDailyTitle:"¡Reclama tu recompensa diaria!",dashboardDailyDescription:"Reclama 10 esmeraldas una vez por día UTC.",dashboardDailyCurrency:"Esmeraldas",dashboardClaimButton:"Reclamar recompensa diaria",homeDailyClaimLabel:"Reclamar recompensa diaria",dashboardSignInClaim:"Iniciar sesión y reclamar",dashboardRewardClaimed:"Ya reclamada hoy.",
  homeDoctorNudgeTitle:"¿Problemas con tu modpack?",homeDoctorNudgeText:"Pega tu registro de error y empieza a solucionarlo.",homeDoctorNudgeLink:"Abrir Modpack Doctor ↗"
 });
 Object.assign(tabTranslations.ru,{
@@ -3086,7 +3086,7 @@ Object.assign(tabTranslations.ru,{
  homeFeaturedKicker:"ИЗ MODRINTH",homeFeaturedTitle:"Популярные сборки",homeFeaturedIntro:"Настоящие проекты из каталога Modrinth.",homeFeaturedLoading:"Загрузка популярных сборок…",homeFeaturedFailed:"Не удалось загрузить каталог Modrinth.",homeFeaturedViewAll:"Смотреть все ↗",
  dashboardNewsKicker:"НОВОСТИ",dashboardNewsTitle:"Объявления",dashboardNewsOneTitle:"Creator Hub",dashboardNewsOneBody:"Отправляйте проекты на проверку и делитесь ими с сообществом.",dashboardNewsTwoTitle:"Кошелёк изумрудов",dashboardNewsTwoBody:"Получайте ежедневную награду +10 изумрудов.",dashboardNewsThreeTitle:"Skin Studio",dashboardNewsThreeBody:"Создавайте и просматривайте скин в браузере.",
  dashboardCommunityKicker:"СООБЩЕСТВО",dashboardCommunityTitle:"Создайте то, чем хочется поделиться.",dashboardCommunityDescription:"Открывайте проекты сообщества или отправляйте свои работы на проверку.",dashboardCommunityLink:"Открыть Creator Hub ↗",
- dashboardDailyKicker:"ЕЖЕДНЕВНОЕ СОКРОВИЩЕ",dashboardDailyTitle:"Получите ежедневную награду!",dashboardDailyDescription:"Получайте 10 изумрудов один раз за день UTC.",dashboardDailyCurrency:"Изумруды",dashboardClaimButton:"Получить ежедневную награду",dashboardSignInClaim:"Войти и получить",dashboardRewardClaimed:"Сегодня уже получено.",
+ dashboardDailyKicker:"ЕЖЕДНЕВНОЕ СОКРОВИЩЕ",dashboardDailyTitle:"Получите ежедневную награду!",dashboardDailyDescription:"Получайте 10 изумрудов один раз за день UTC.",dashboardDailyCurrency:"Изумруды",dashboardClaimButton:"Получить ежедневную награду",homeDailyClaimLabel:"Получить ежедневную награду",dashboardSignInClaim:"Войти и получить",dashboardRewardClaimed:"Сегодня уже получено.",
  homeDoctorNudgeTitle:"Проблемы со сборкой?",homeDoctorNudgeText:"Вставьте журнал ошибки и начните диагностику.",homeDoctorNudgeLink:"Открыть Modpack Doctor ↗"
 });
 
@@ -3310,7 +3310,7 @@ function renderEmeraldActivity(rows,signedOut=false){
 async function loadCreatorWallet(){
  const balance=$("creatorWalletBalance"),xp=$("creatorWalletXp"),state=$("creatorWalletUserState");
  const topBalance=$("emeraldTopBalance"),modalBalance=$("emeraldWalletBalance"),homeBalance=$("homeEmeraldBalance");
- const claim=$("emeraldClaimDaily"),homeClaim=$("homeEmeraldClaim"),signInPanel=$("emeraldWalletSignIn");
+ const claim=$("emeraldClaimDaily"),homeClaim=$("homeEmeraldClaim"),homeBannerClaim=$("homeDailyClaimButton"),signInPanel=$("emeraldWalletSignIn");
  const topCurrency=$("emeraldTopCurrency"),modalUnit=$("emeraldWalletUnit"),cardUnit=$("creatorWalletUnit");
  if(topCurrency)topCurrency.textContent=creatorUi("emeraldTopCurrency");
  if(modalUnit)modalUnit.textContent=creatorUi("creatorWalletUnit");
@@ -3321,7 +3321,9 @@ async function loadCreatorWallet(){
   if(state)state.textContent=creatorUi("creatorWalletSignIn");
   if(claim)claim.disabled=true;
   if(homeClaim)homeClaim.disabled=false;
+  if(homeBannerClaim)homeBannerClaim.disabled=false;
   if($("dashboardClaimButton"))$("dashboardClaimButton").textContent=creatorUi("dashboardSignInClaim");
+  if($("homeDailyClaimLabel"))$("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
   if(signInPanel)signInPanel.hidden=false;
   if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
   if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=creatorUi("emeraldNoSession");
@@ -3329,7 +3331,7 @@ async function loadCreatorWallet(){
   return;
  }
  if(state)state.textContent=creatorUi("emeraldWalletLoading");
- if(claim)claim.disabled=true;if(homeClaim)homeClaim.disabled=true;
+ if(claim)claim.disabled=true;if(homeClaim)homeClaim.disabled=true;if(homeBannerClaim)homeBannerClaim.disabled=true;
 
  // The balance RPC is the wallet's source of truth. Other panels load separately
  // so an XP/history query cannot make a valid reward claim look like a failure.
@@ -3360,21 +3362,28 @@ async function loadCreatorWallet(){
   const alreadyClaimed=!!claimedResult.value.data;
   if(claim)claim.disabled=alreadyClaimed;
   if(homeClaim)homeClaim.disabled=alreadyClaimed;
-  if($("dashboardClaimButton"))$("dashboardClaimButton").textContent=creatorUi(alreadyClaimed?"dashboardRewardClaimed":"dashboardClaimButton");
+  if(homeBannerClaim)homeBannerClaim.disabled=alreadyClaimed;
+  const dailyButtonText=alreadyClaimed?"dashboardRewardClaimed":"dashboardClaimButton";
+  if($("dashboardClaimButton"))$("dashboardClaimButton").textContent=creatorUi(dailyButtonText);
+  if($("homeDailyClaimLabel"))$("homeDailyClaimLabel").textContent=creatorUi(dailyButtonText);
   const statusText=creatorUi(alreadyClaimed?"emeraldAlreadyClaimed":"emeraldDailyReady");
   if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=statusText;
   if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=statusText;
+  if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=statusText;
  }else{
   // Do not block a server-checked reward just because the optional history read failed.
-  if(claim)claim.disabled=false;if(homeClaim)homeClaim.disabled=false;
-  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldDailyReady");if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=creatorUi("emeraldDailyReady");
+  if(claim)claim.disabled=false;if(homeClaim)homeClaim.disabled=false;if(homeBannerClaim)homeBannerClaim.disabled=false;
+  if($("emeraldDailyStatus"))$("emeraldDailyStatus").textContent=creatorUi("emeraldDailyReady");
+  if($("homeEmeraldStatus"))$("homeEmeraldStatus").textContent=creatorUi("emeraldDailyReady");
+  if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi("emeraldDailyReady");
   console.warn("Emerald daily status could not be read; the database will enforce the cooldown:",claimedResult.reason||claimedResult.value?.error);
  }
 }
 async function claimEmeraldDailyReward(){
- const button=$("emeraldClaimDaily");
- if(button)button.disabled=true;
+ const button=$("emeraldClaimDaily"),homeBannerButton=$("homeDailyClaimButton");
+ if(button)button.disabled=true;if(homeBannerButton)homeBannerButton.disabled=true;
  $("emeraldDailyStatus").textContent=creatorUi("emeraldWalletLoading");
+ if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi("emeraldWalletLoading");
  try{
   if(!db)await window.MMDAccountBridge.ensure();
   const session=await db.auth.getSession();
@@ -3385,7 +3394,9 @@ async function claimEmeraldDailyReward(){
    $("emeraldWalletSignIn").hidden=false;
    $("emeraldDailyStatus").textContent=creatorUi("emeraldNoSession");
    $("homeEmeraldStatus").textContent=creatorUi("emeraldNoSession");
+   $("homeDailyRewardStatus").textContent=creatorUi("emeraldNoSession");
    $("dashboardClaimButton").textContent=creatorUi("dashboardSignInClaim");
+   $("homeDailyClaimLabel").textContent=creatorUi("dashboardSignInClaim");
    const accountDialog=$("accountDialog");
    $("accountAuthView").hidden=false;$("accountProfileView").hidden=true;
    if(!accountDialog.open)accountDialog.showModal();
@@ -3404,14 +3415,17 @@ async function claimEmeraldDailyReward(){
   const resultKey=awarded?"emeraldRewardSuccess":"emeraldAlreadyClaimed";
   $("emeraldDailyStatus").textContent=creatorUi(resultKey);
   $("homeEmeraldStatus").textContent=creatorUi(resultKey);
+  if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi(resultKey);
   if($("dashboardClaimButton"))$("dashboardClaimButton").textContent=creatorUi("dashboardRewardClaimed");
-  if(button)button.disabled=true;if($("homeEmeraldClaim"))$("homeEmeraldClaim").disabled=true;
+  if($("homeDailyClaimLabel"))$("homeDailyClaimLabel").textContent=creatorUi("dashboardRewardClaimed");
+  if(button)button.disabled=true;if($("homeEmeraldClaim"))$("homeEmeraldClaim").disabled=true;if(homeBannerButton)homeBannerButton.disabled=true;
  }catch(error){
   console.error("Emerald daily reward claim failed:",error);
   const detail=String(error?.message||"").trim().slice(0,180);
   $("emeraldDailyStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
   $("homeEmeraldStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
-  if(button)button.disabled=false;if($("homeEmeraldClaim"))$("homeEmeraldClaim").disabled=false;
+  if($("homeDailyRewardStatus"))$("homeDailyRewardStatus").textContent=creatorUi("emeraldRewardError")+(detail?" ("+detail+")":"");
+  if(button)button.disabled=false;if($("homeEmeraldClaim"))$("homeEmeraldClaim").disabled=false;if(homeBannerButton)homeBannerButton.disabled=false;
  }
 }
 async function openEmeraldWallet(){
