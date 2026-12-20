@@ -676,6 +676,15 @@ header{gap:22px}
 .account-open-avatar{width:26px;height:26px;overflow:hidden}.account-open-avatar svg{width:100%;height:100%;display:block}.account-close{border-radius:10px}.account-hidden-value{display:none!important}.account-dialog [hidden]{display:none!important}
 @media(max-width:520px){.account-dialog{width:calc(100% - 16px);max-height:94vh;border-radius:18px}.account-shell{padding:17px}.account-avatar-grid{gap:6px}.account-avatar-choice{padding:6px 3px;font-size:8px}.account-avatar-art{width:min(100%,64px)}.account-avatar-heading{align-items:flex-start;flex-direction:column;gap:3px}}
 
+
+.account-avatar-upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px dashed rgba(128,202,176,.25);border-radius:12px;background:rgba(8,22,30,.42)}
+.account-upload-button{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(99,240,173,.3);border-radius:9px;background:rgba(99,240,173,.1);color:#c9ffe5;font-size:11px;font-weight:800;cursor:pointer}
+.account-upload-button:hover{background:rgba(99,240,173,.17)}
+.account-avatar-upload p{flex:1;min-width:160px;margin:0;color:#8fa9b3;font-size:10px;line-height:1.5}
+.account-avatar-choice.is-selected{border-color:rgba(99,240,173,.75);background:rgba(99,240,173,.12)}
+.account-avatar-art img,.account-profile-avatar img,.account-open-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.account-avatar-art{overflow:hidden}
+.account-avatar-grid{content-visibility:auto;contain-intrinsic-size:1px 220px}
 </style>
 </head>
 <body>
@@ -1000,6 +1009,7 @@ header{gap:22px}
     <p class="account-field-help" id="profileDisplayNameHint">1–32 characters. Spaces and Turkish characters are allowed.</p>
     <label class="account-field"><span id="profileBioLabel">About you</span><textarea id="profileBio" maxlength="240"></textarea></label>
     <div class="account-avatar-section"><div class="account-avatar-heading"><span id="profileAvatarLabel">Your character</span><small id="profileAvatarNote">Pick a look that represents you.</small></div><input id="profileAvatar" class="account-hidden-value" type="hidden" value="avatar_01"><div class="account-avatar-grid" id="profileAvatarGrid" role="group" aria-label="Choose an avatar"></div></div>
+    <div class="account-avatar-upload"><label class="account-upload-button" for="profileAvatarUpload"><span aria-hidden="true">↑</span> <span id="profileAvatarUploadLabel">Upload a photo</span></label><input id="profileAvatarUpload" type="file" accept="image/png,image/jpeg,image/webp" hidden><p id="profileAvatarUploadHint">JPG, PNG or WebP · up to 6 MB. Your photo is resized to 256 × 256.</p></div>
     <label class="account-field"><span id="profileVisibilityLabel">Profile visibility</span><select id="profileVisibility"><option value="public">Public</option><option value="private">Private</option></select></label>
     <p id="profileStatus" class="account-status" role="status" aria-live="polite"></p><button type="submit" class="account-primary" id="profileSave">Save profile</button>
    </form>
@@ -2613,8 +2623,8 @@ $("skinModel").addEventListener("change",drawSkinPreview);
 $("skinTemplateButton").addEventListener("click",()=>{
  saveSkinUndo();initializeSkinTemplate();saveSkinToBrowser();skinStatus("skinTemplateReset");
 });
-initializeSkinTemplate();
-restoreSkinFromBrowser();
+let skinStudioInitialized=false;
+function initializeSkinStudioOnce(){if(skinStudioInitialized)return;skinStudioInitialized=true;initializeSkinTemplate();restoreSkinFromBrowser();}
 
 setLanguage("en");
 
@@ -2658,7 +2668,7 @@ function resizeHeroMotion(){
  if(!heroMotionCanvas||!heroMotionCtx||!heroElement)return;
  const rect=heroElement.getBoundingClientRect();
  heroMotionWidth=rect.width;heroMotionHeight=rect.height;
- heroMotionDpr=Math.min(window.devicePixelRatio||1,(window.matchMedia("(max-width:700px)").matches?1:1.25));
+ heroMotionDpr=Math.min(window.devicePixelRatio||1,(window.matchMedia("(max-width:700px)").matches?1:1.15));
  heroMotionCanvas.width=Math.max(1,Math.round(rect.width*heroMotionDpr));
  heroMotionCanvas.height=Math.max(1,Math.round(rect.height*heroMotionDpr));
  heroMotionCtx.setTransform(heroMotionDpr,0,0,heroMotionDpr,0,0);
@@ -2674,7 +2684,7 @@ let heroMotionLastDraw=0;
 function drawHeroMotion(timestamp){
  if(!heroMotionCtx||!heroMotionCanvas||!heroElement||!heroElement.isConnected){heroMotionFrame=0;return;}
  if(document.hidden){heroMotionFrame=0;heroMotionLastDraw=0;return;}
- if(timestamp-heroMotionLastDraw<33){heroMotionFrame=requestAnimationFrame(drawHeroMotion);return;}
+ if(timestamp-heroMotionLastDraw<40){heroMotionFrame=requestAnimationFrame(drawHeroMotion);return;}
  heroMotionLastDraw=timestamp;
  const ctx=heroMotionCtx,w=heroMotionWidth,h=heroMotionHeight;
  if(!w||!h){resizeHeroMotion();}
@@ -2687,8 +2697,8 @@ function drawHeroMotion(timestamp){
   ctx.moveTo(p0[0]*w,p0[1]*h);ctx.bezierCurveTo(p1[0]*w,p1[1]*h,p2[0]*w,p2[1]*h,p3[0]*w,p3[1]*h);
   ctx.strokeStyle=streamIndex%2?"rgba(91,210,194,.10)":"rgba(122,247,183,.11)";
   ctx.lineWidth=1;ctx.stroke();
-  for(let i=0;i<12;i++){
-   const progress=(i/12+time+streamIndex*.173)%1;
+  for(let i=0;i<10;i++){
+   const progress=(i/10+time+streamIndex*.173)%1;
    const point=voxelCurve(points,progress);
    const size=i%5===0?4.2:2.4;
    const fade=.12+.36*(.5+.5*Math.sin(progress*Math.PI*2+streamIndex));
@@ -2775,7 +2785,7 @@ function activateSiteTab(name,updateHistory=true){
  const activePage=document.querySelector('.tab-page[data-page="'+name+'"]');
  requestAnimationFrame(()=>prepareMotionPage(activePage));
  if(name==="home"){stopSkinIdle();startHeroMotion();}else{stopHeroMotion();}
- if(name==="skins"){startSkinIdle();}else{stopSkinIdle();}
+ if(name==="skins"){initializeSkinStudioOnce();startSkinIdle();}else{stopSkinIdle();}
  if(name==="java"&&!modSearchHasLoaded){
   modSearchHasLoaded=true;
   searchModrinthProjects(true);
@@ -3103,8 +3113,57 @@ const avatarMap={
 };
 function avatarSvg(key){const a=avatarMap[key]||avatarMap.avatar_01;return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+a.en+' avatar"><rect width="64" height="64" rx="10" fill="'+a.bg+'"/><circle cx="48" cy="13" r="17" fill="#fff" opacity=".06"/><path d="M5 64Q8 43 22 42H42Q57 44 60 64Z" fill="'+a.body+'"/><path d="M21 43L32 50L43 43L49 64H15Z" fill="'+a.trim+'" opacity=".34"/><rect x="26" y="36" width="12" height="11" rx="4" fill="'+a.face+'"/><rect x="17" y="15" width="30" height="29" rx="9" fill="'+a.face+'"/>'+a.top+'<path d="M21 31h5M38 31h5" stroke="#302b30" stroke-width="2.5" stroke-linecap="round"/><path d="M27 38Q32 41 37 38" fill="none" stroke="#9a5b54" stroke-width="1.8" stroke-linecap="round"/><path d="M12 56L18 49L23 56M52 56L46 49L41 56" fill="none" stroke="'+a.trim+'" stroke-width="2" opacity=".8"/><rect x="1" y="1" width="62" height="62" rx="9" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/></svg>';}
 function avatarName(key){return avatarMap[key]?.[language.value==="tr"?"tr":"en"]||"Explorer";}
-function renderAvatarGrid(id,selected,callback){const box=$(id);box.replaceChildren();Object.keys(avatarMap).forEach(key=>{const b=document.createElement("button");b.type="button";b.className="account-avatar-choice";b.setAttribute("aria-pressed",key===selected?"true":"false");b.setAttribute("aria-label",avatarName(key));b.title=avatarName(key);const art=document.createElement("span");art.className="account-avatar-art";art.innerHTML=avatarSvg(key);const name=document.createElement("span");name.textContent=avatarName(key);b.append(art,name);b.addEventListener("click",()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");callback(key);});box.append(b);});}
-function setAvatarPreview(id,key){$(id).innerHTML=avatarSvg(key);}
+function renderAvatarGrid(id,selected,callback){
+ const box=$(id);
+ if(!box.dataset.avatarGridReady){
+  const fragment=document.createDocumentFragment();
+  Object.keys(avatarMap).forEach(key=>{
+   const b=document.createElement("button");b.type="button";b.className="account-avatar-choice";b.dataset.avatarKey=key;
+   b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",avatarName(key));b.title=avatarName(key);
+   const art=document.createElement("span");art.className="account-avatar-art";art.innerHTML=avatarSvg(key);
+   const name=document.createElement("span");name.textContent=avatarName(key);name.dataset.avatarName="true";
+   b.append(art,name);b.addEventListener("click",()=>callback(key));fragment.append(b);
+  });
+  box.append(fragment);box.dataset.avatarGridReady="true";
+ }
+ box.querySelectorAll("[data-avatar-key]").forEach(button=>{
+  const key=button.dataset.avatarKey,active=Boolean(selected)&&key===selected;
+  button.setAttribute("aria-pressed",active?"true":"false");button.classList.toggle("is-selected",active);
+  button.title=avatarName(key);button.setAttribute("aria-label",avatarName(key));
+  const label=button.querySelector("[data-avatar-name]");if(label)label.textContent=avatarName(key);
+ });
+}
+function setAvatarPreview(id,key,url=null){
+ const box=$(id);
+ if(url){const img=document.createElement("img");img.src=url;img.alt="Profile photo";img.decoding="async";box.replaceChildren(img);}
+ else box.innerHTML=avatarSvg(key);
+}
+function releasePendingAvatarPreview(){if(pendingAvatarPreviewUrl){URL.revokeObjectURL(pendingAvatarPreviewUrl);pendingAvatarPreviewUrl=null;}}
+function storedAvatarUrl(path,cacheBust=false){
+ if(!path||!db)return null;
+ const url=db.storage.from("profile-avatars").getPublicUrl(path).data?.publicUrl||null;
+ return url&&cacheBust?url+(url.includes("?")?"&":"?")+"v="+Date.now():url;
+}
+async function makeAvatarWebp(file){
+ return new Promise((resolve,reject)=>{
+  const source=URL.createObjectURL(file),image=new Image(),cleanup=()=>URL.revokeObjectURL(source);
+  image.onload=()=>{
+   if(!image.naturalWidth||!image.naturalHeight||image.naturalWidth>8192||image.naturalHeight>8192){cleanup();reject(new Error(t().badAvatarImage));return;}
+   const side=256,canvas=document.createElement("canvas");canvas.width=side;canvas.height=side;
+   const ctx=canvas.getContext("2d");if(!ctx){cleanup();reject(new Error(t().generic));return;}
+   const crop=Math.min(image.naturalWidth,image.naturalHeight),sx=(image.naturalWidth-crop)/2,sy=(image.naturalHeight-crop)/2;
+   ctx.drawImage(image,sx,sy,crop,crop,0,0,side,side);
+   canvas.toBlob(blob=>{cleanup();if(blob)resolve(blob);else reject(new Error(t().badAvatarImage));},"image/webp",.84);
+  };
+  image.onerror=()=>{cleanup();reject(new Error(t().badAvatarImage));};image.src=source;
+ });
+}
+async function uploadProfileAvatar(file){
+ const blob=await makeAvatarWebp(file),path=user.id+"/avatar.webp";
+ const {error}=await db.storage.from("profile-avatars").upload(path,blob,{contentType:"image/webp",cacheControl:"60",upsert:true});
+ if(error)throw error;
+ return {path,url:storedAvatarUrl(path,true)};
+}
 function cleanUsername(value){let s=String(value||"").trim().toLowerCase();const m={ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"};s=s.replace(/[çğıöşü]/g,ch=>m[ch]).normalize("NFKD").replace(/[\u0300-\u036f]/g,"");return s.replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"").replace(/_+/g,"_").slice(0,20);}
 function bindUsername(inputId,hintId){const input=$(inputId),hint=$(hintId);input.addEventListener("input",()=>{const before=input.value,after=cleanUsername(before);if(before!==after)input.value=after;const valid=/^[a-z0-9_]{3,20}$/.test(after);hint.textContent=valid?(words[language.value]?.usernameReady||words.en.usernameReady):(!after?(words[language.value]?.usernameEmpty||words.en.usernameEmpty):(words[language.value]?.badUser||words.en.badUser));hint.classList.toggle("invalid",!valid);hint.classList.toggle("valid",valid);});}
 function friendlyError(err){if(err?.code==="23505")return words[language.value]?.taken||"That username is already taken.";if(err?.code==="23514")return words[language.value]?.badUser||words.en.badUser;return err?.message||words[language.value]?.generic||words.en.generic;}
@@ -3114,50 +3173,76 @@ const words={
 };
 Object.assign(words.en,{confirm:"Confirm password",avatarSignup:"Choose your starter avatar",avatarNote:"Pick a look that represents you. You can change it later.",userHint:"3–20 characters. Lowercase English letters, numbers and underscores. Spaces become underscores; Turkish letters are converted.",displayHint:"1–32 characters. Spaces and Turkish characters are allowed.",passwordHint:"At least 8 characters. Use a unique password.",badEmail:"Enter a valid email address.",badPassword:"Use at least 8 characters for your password.",passwordMismatch:"The passwords do not match.",badDisplay:"Display name must contain 1–32 characters.",taken:"That username is already taken. Try another one.",usernameReady:"Looks good. Save to check whether this username is available.",usernameEmpty:"Choose a username using letters, numbers and underscores.",or:"OR",show:"Show",hide:"Hide"});
 Object.assign(words.tr,{confirm:"Şifreyi doğrula",avatarSignup:"Başlangıç avatarını seç",avatarNote:"Seni temsil eden görünümü seç. Daha sonra değiştirebilirsin.",userHint:"3–20 karakter. Küçük İngilizce harf, rakam ve alt çizgi. Boşluklar alt çizgiye; Türkçe harfler İngilizce karşılıklarına çevrilir.",displayHint:"1–32 karakter. Boşluk ve Türkçe karakter kullanabilirsin.",passwordHint:"En az 8 karakter. Başka yerde kullanmadığın bir şifre seç.",badEmail:"Geçerli bir e-posta adresi gir.",badPassword:"Şifren en az 8 karakter olmalı.",passwordMismatch:"Şifreler birbiriyle aynı değil.",badDisplay:"Görünen ad 1–32 karakter arasında olmalı.",taken:"Bu kullanıcı adı kullanımda. Başka bir ad dene.",usernameReady:"Uygun görünüyor. Kaydedince kullanıcı adının boşta olup olmadığı kontrol edilecek.",usernameEmpty:"Harf, rakam ve alt çizgi kullanarak bir kullanıcı adı seç.",or:"VEYA",show:"Göster",hide:"Gizle"});
+
+Object.assign(words.en,{uploadAvatar:"Upload a photo",avatarUploadHint:"JPG, PNG or WebP · up to 6 MB. Your photo is resized to 256 × 256.",avatarReady:"Photo selected. Save your profile to upload it.",badAvatarType:"Choose a JPG, PNG or WebP image.",badAvatarSize:"The image is too large. Maximum file size is 6 MB.",badAvatarImage:"This image could not be opened. Try another photo.",avatarUploading:"Preparing and uploading your photo…"});
+Object.assign(words.tr,{uploadAvatar:"Bilgisayardan fotoğraf seç",avatarUploadHint:"JPG, PNG veya WebP · en fazla 6 MB. Fotoğrafın 256 × 256 boyutuna getirilir.",avatarReady:"Fotoğraf seçildi. Yüklemek için profilini kaydet.",badAvatarType:"JPG, PNG veya WebP formatında bir fotoğraf seç.",badAvatarSize:"Fotoğraf çok büyük. En fazla 6 MB olabilir.",badAvatarImage:"Bu fotoğraf açılamadı. Başka bir fotoğraf dene.",avatarUploading:"Fotoğraf hazırlanıyor ve yükleniyor…"});
 const t=()=>words[$("language")?.value]||words.en;
 const dialog=$("accountDialog"),open=$("accountOpen");
 let db=null,user=null,profile=null,mode="in",busy=false;
+let signupAvatar="avatar_01",profileAvatar="avatar_01",profileAvatarPath=null,profileAvatarUrl=null;
+let pendingAvatarFile=null,pendingAvatarPreviewUrl=null,refreshVersion=0;
 const status=(id,msg,err=false)=>{$(id).textContent=msg||"";$(id).classList.toggle("error",err);};
 function buttonLabel(){
- const icon=document.createElement("span");icon.className="account-open-avatar";icon.innerHTML=avatarSvg(profile?.avatar_key||"avatar_01");
- const label=document.createElement("span");label.id="accountOpenLabel";label.textContent=user?(profile?.username||"Player"):t().open;
+ const icon=document.createElement("span");icon.className="account-open-avatar";
+ if(profileAvatarUrl){const img=document.createElement("img");img.src=profileAvatarUrl;img.alt="";img.decoding="async";icon.append(img);}
+ else icon.innerHTML=avatarSvg(profileAvatar||profile?.avatar_key||"avatar_01");
+ const label=document.createElement("span");label.id="accountOpenLabel";
+ label.textContent=user?(profile?.username||user.user_metadata?.username||"Player"):t().open;
  open.replaceChildren(icon,label);open.setAttribute("aria-label",label.textContent);
 }
 function translate(){
  const x=t();
- const map={accountDialogTitle:"title",accountIntro:"intro",authModeSignIn:"in",authModeSignUp:"up",authUsernameLabel:"username",authEmailLabel:"email",authPasswordLabel:"password",authConfirmLabel:"confirm",googleSignInLabel:"google",profileUsernameLabel:"username",profileDisplayNameLabel:"display",profileBioLabel:"bio",profileAvatarLabel:"avatar",signupAvatarLabel:"avatarSignup",signupAvatarNote:"avatarNote",profileAvatarNote:"avatarNote",profileVisibilityLabel:"visibility",profileSave:"save",accountSignOut:"out",accountAuthNote:"authNote",accountProfileNote:"profileNote",authPasswordHint:"passwordHint",authUsernameHint:"userHint",profileUsernameHint:"userHint",profileDisplayNameHint:"displayHint"};
+ const map={accountDialogTitle:"title",accountIntro:"intro",authModeSignIn:"in",authModeSignUp:"up",authUsernameLabel:"username",authEmailLabel:"email",authPasswordLabel:"password",authConfirmLabel:"confirm",googleSignInLabel:"google",profileUsernameLabel:"username",profileDisplayNameLabel:"display",profileBioLabel:"bio",profileAvatarLabel:"avatar",signupAvatarLabel:"avatarSignup",signupAvatarNote:"avatarNote",profileAvatarNote:"avatarNote",profileVisibilityLabel:"visibility",profileAvatarUploadLabel:"uploadAvatar",profileAvatarUploadHint:"avatarUploadHint",profileSave:"save",accountSignOut:"out",accountAuthNote:"authNote",accountProfileNote:"profileNote",authPasswordHint:"passwordHint",authUsernameHint:"userHint",profileUsernameHint:"userHint",profileDisplayNameHint:"displayHint"};
  Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=x[k]||"";});
  $("authSubmit").textContent=mode==="in"?x.in:x.up;$("accountOr").textContent=x.or||"OR";$("authPasswordToggle").textContent=x.show||"Show";
  $("profileVisibility").options[0].text=x.public;$("profileVisibility").options[1].text=x.private;
  buttonLabel();
  renderAvatarGrid("signupAvatarGrid",signupAvatar,key=>{signupAvatar=key;$("signupAvatar").value=key;});
- renderAvatarGrid("profileAvatarGrid",profileAvatar,key=>{profileAvatar=key;$("profileAvatar").value=key;setAvatarPreview("accountAvatarPreview",key);});
+ renderAvatarGrid("profileAvatarGrid",profileAvatar,key=>{
+  profileAvatar=key;profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();
+  $("profileAvatar").value=key;$("profileAvatarUpload").value="";
+  setAvatarPreview("accountAvatarPreview",key,null);buttonLabel();status("profileStatus","");
+ });
 }
 function setMode(next){mode=next;$("authModeSignIn").classList.toggle("active",mode==="in");$("authModeSignUp").classList.toggle("active",mode==="up");$("authUsernameWrap").hidden=mode!=="up";$("authUsernameHint").hidden=mode!=="up";$("signupAvatarWrap").hidden=mode!=="up";$("authConfirmWrap").hidden=mode!=="up";$("authPassword").autocomplete=mode==="up"?"new-password":"current-password";$("authPasswordHint").hidden=mode!=="up";$("authSubmit").textContent=mode==="up"?t().up:t().in;status("authStatus","");}
-function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","authModeSignIn","authModeSignUp"].forEach(id=>$(id).disabled=v);}
+function setBusy(v){busy=v;["authSubmit","googleSignIn","profileSave","accountSignOut","authModeSignIn","authModeSignUp","profileAvatarUpload"].forEach(id=>$(id).disabled=v);}
 async function loadProfile(u){
- for(let i=0;i<3;i++){const {data,error}=await db.from("profiles").select("username,display_name,bio,avatar_key,profile_visibility").eq("id",u.id).maybeSingle();if(!error&&data)return data;if(i<2)await new Promise(r=>setTimeout(r,250));}
- return null;
+ const {data,error}=await db.from("profiles").select("username,display_name,bio,avatar_key,profile_visibility,avatar_path").eq("id",u.id).maybeSingle();
+ if(error)throw error;return data;
 }
 async function refresh(u){
- user=u||null;
- if(!user){profile=null;$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();return;}
- profile=await loadProfile(user);
- if(profile){
-  const meta=user.user_metadata||{},requested=cleanUsername(meta.username||""),updates={};
-  if(/^player_[a-f0-9]{8}$/i.test(profile.username)&&/^[a-z0-9_]{3,20}$/.test(requested))updates.username=requested;
-  if((!profile.avatar_key||profile.avatar_key==="avatar_01")&&avatarMap[meta.avatar_key])updates.avatar_key=meta.avatar_key;
-  if(Object.keys(updates).length){const saved=await db.from("profiles").update(updates).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility").single();if(!saved.error)profile=saved.data;}
+ const request=++refreshVersion;user=u||null;
+ if(!user){
+  profile=null;profileAvatar="avatar_01";profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();
+  buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();return;
  }
- profileAvatar=profile?.avatar_key||"avatar_01";translate();
- if(!profile){$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;status("authStatus",t().loadError,true);return;}
- $("profileUsername").value=profile.username||"";$("profileDisplayName").value=profile.display_name||"";
- $("profileBio").value=profile.bio||"";$("profileAvatar").value=profileAvatar;
- $("profileVisibility").value=profile.profile_visibility||"public";
- $("accountProfileName").textContent=profile.display_name||profile.username;$("accountProfileEmail").textContent=user.email||"";
- setAvatarPreview("accountAvatarPreview",profileAvatar);
- renderAvatarGrid("profileAvatarGrid",profileAvatar,key=>{profileAvatar=key;$("profileAvatar").value=key;setAvatarPreview("accountAvatarPreview",key);});
- $("accountAuthView").hidden=true;$("accountProfileView").hidden=false;
+ profile=null;profileAvatarUrl=null;buttonLabel();
+ try{
+  profile=await loadProfile(user);if(request!==refreshVersion)return;
+  if(profile){
+   const meta=user.user_metadata||{},requested=cleanUsername(meta.username||""),updates={};
+   if(/^player_[a-f0-9]{8}$/i.test(profile.username)&&/^[a-z0-9_]{3,20}$/.test(requested))updates.username=requested;
+   if((!profile.avatar_key||profile.avatar_key==="avatar_01")&&avatarMap[meta.avatar_key])updates.avatar_key=meta.avatar_key;
+   if(Object.keys(updates).length){
+    const saved=await db.from("profiles").update(updates).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility,avatar_path").single();
+    if(!saved.error)profile=saved.data;
+   }
+  }
+  if(request!==refreshVersion)return;
+  profileAvatar=profile?.avatar_key||"avatar_01";profileAvatarPath=profile?.avatar_path||null;profileAvatarUrl=storedAvatarUrl(profileAvatarPath);
+  translate();
+  if(!profile){$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;status("authStatus",t().loadError,true);return;}
+  $("profileUsername").value=profile.username||"";$("profileDisplayName").value=profile.display_name||"";
+  $("profileBio").value=profile.bio||"";$("profileAvatar").value=profileAvatar;$("profileVisibility").value=profile.profile_visibility||"public";
+  $("profileAvatarUpload").value="";pendingAvatarFile=null;releasePendingAvatarPreview();
+  $("accountProfileName").textContent=profile.display_name||profile.username;$("accountProfileEmail").textContent=user.email||"";
+  setAvatarPreview("accountAvatarPreview",profileAvatar,profileAvatarUrl);
+  $("accountAuthView").hidden=true;$("accountProfileView").hidden=false;
+ }catch(err){
+  if(request!==refreshVersion)return;
+  profile=null;profileAvatarUrl=null;buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;
+  status("authStatus",friendlyError(err),true);
+ }
 }
 open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();$("accountAuthView").hidden=!!(user&&profile);$("accountProfileView").hidden=!(user&&profile);});
 $("accountClose").addEventListener("click",()=>dialog.close());
@@ -3193,18 +3278,30 @@ $("googleSignIn").addEventListener("click",async()=>{
  try{const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
  catch(err){status("authStatus",/provider.*(not enabled|disabled)|Unsupported provider/i.test(err?.message||"")?t().googleError:(err?.message||t().generic),true);setBusy(false);}
 });
+$("profileAvatarUpload").addEventListener("change",event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)){event.target.value="";status("profileStatus",t().badAvatarType,true);return;}
+ if(file.size>6*1024*1024){event.target.value="";status("profileStatus",t().badAvatarSize,true);return;}
+ releasePendingAvatarPreview();pendingAvatarFile=file;pendingAvatarPreviewUrl=URL.createObjectURL(file);profileAvatarUrl=pendingAvatarPreviewUrl;
+ setAvatarPreview("accountAvatarPreview",profileAvatar,profileAvatarUrl);buttonLabel();status("profileStatus",t().avatarReady);
+});
 $("accountProfileForm").addEventListener("submit",async e=>{
  e.preventDefault();if(busy||!db||!user)return;
  const username=cleanUsername($("profileUsername").value);$("profileUsername").value=username;
  const displayName=$("profileDisplayName").value.trim();
  if(!/^[a-z0-9_]{3,20}$/.test(username)){status("profileStatus",t().badUser,true);return;}
  if(!displayName||Array.from(displayName).length>32){status("profileStatus",t().badDisplay||"Display name must contain 1–32 characters.",true);return;}
- const changes={username,display_name:displayName,bio:$("profileBio").value.trim(),avatar_key:$("profileAvatar").value,profile_visibility:$("profileVisibility").value};
  setBusy(true);status("profileStatus","");
  try{
-  const {data,error}=await db.from("profiles").update(changes).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility").single();
-  if(error)throw error;profile=data;profileAvatar=data.avatar_key||"avatar_01";translate();
-  $("accountProfileName").textContent=data.display_name||data.username;setAvatarPreview("accountAvatarPreview",profileAvatar);status("profileStatus",t().saved);
+  let avatarPath=profileAvatarPath,nextAvatarUrl=profileAvatarUrl;
+  if(pendingAvatarFile){status("profileStatus",t().avatarUploading);const uploaded=await uploadProfileAvatar(pendingAvatarFile);avatarPath=uploaded.path;nextAvatarUrl=uploaded.url;}
+  const changes={username,display_name:displayName,bio:$("profileBio").value.trim(),avatar_key:profileAvatar,avatar_path:avatarPath,profile_visibility:$("profileVisibility").value};
+  const {data,error}=await db.from("profiles").update(changes).eq("id",user.id).select("username,display_name,bio,avatar_key,profile_visibility,avatar_path").single();
+  if(error)throw error;
+  profile=data;profileAvatar=data.avatar_key||"avatar_01";profileAvatarPath=data.avatar_path||null;profileAvatarUrl=nextAvatarUrl||storedAvatarUrl(profileAvatarPath);
+  pendingAvatarFile=null;releasePendingAvatarPreview();$("profileAvatarUpload").value="";
+  translate();$("accountProfileName").textContent=data.display_name||data.username;
+  setAvatarPreview("accountAvatarPreview",profileAvatar,profileAvatarUrl);buttonLabel();status("profileStatus",t().saved);
  }catch(err){status("profileStatus",friendlyError(err),true);}finally{setBusy(false);}
 });
 $("accountSignOut").addEventListener("click",async()=>{
@@ -3214,8 +3311,7 @@ $("language").addEventListener("change",translate);setMode("in");translate();
 try{
  if(!window.supabase?.createClient)throw new Error("Supabase client library did not load.");
  db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- db.auth.onAuthStateChange((event,session)=>window.setTimeout(()=>refresh(session?.user||null),0));
- db.auth.getSession().then(({data,error})=>{if(error)throw error;refresh(data.session?.user||null);}).catch(err=>status("authStatus",err?.message||t().generic,true));
+ db.auth.onAuthStateChange((event,session)=>{if(event==="INITIAL_SESSION"||event==="SIGNED_OUT"||event==="USER_UPDATED")void refresh(session?.user||null);});
 }catch(err){status("authStatus",err?.message||t().generic,true);open.disabled=false;}
 })();
 
