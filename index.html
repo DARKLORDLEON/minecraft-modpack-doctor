@@ -1893,47 +1893,6 @@ html[data-theme="ender"] .home-xp-card{background:radial-gradient(ellipse at 88%
 .side-menu-link[hidden],.side-new-tag[hidden],.topbar-notifications b[hidden],.side-notification-count[hidden]{display:none!important}
 
 
-/* Final shell layout: one navigation system on the left, tools in the search bar. */
-.site-header{
- position:fixed;z-index:80;top:0;left:0;right:auto;width:248px;height:84px;
- padding:10px 14px;display:flex;align-items:center;justify-content:flex-start;gap:0;
- background:linear-gradient(180deg,#101626,#0c1220);
- border-right:1px solid rgba(143,159,202,.14);border-bottom:1px solid rgba(143,159,202,.14);
- box-shadow:0 8px 25px rgba(0,0,0,.14);backdrop-filter:blur(15px)
-}
-.site-header .brand{display:flex;align-items:center;gap:11px;flex:1 1 100%;min-width:0;padding:0;text-decoration:none}
-.site-header .brand-mark-image{width:52px;height:52px;flex:none}
-.site-header .brand-copy strong,.site-header .brand-copy b{font-size:15px;line-height:1.02}
-.site-header .brand-copy small{font-size:8px;line-height:1.4}
-.site-header .site-top-nav{display:none!important}
-.app-sidebar{
- position:fixed;z-index:60;top:84px;left:0;bottom:0;width:248px;height:calc(100vh - 84px);
- display:flex;flex-direction:column;padding:18px 13px 12px;overflow-x:hidden;overflow-y:auto;
- background:linear-gradient(180deg,#0d1322,#0a0f1b);border-right:1px solid rgba(143,159,202,.14)
-}
-.sidebar-label,.sidebar-group-label{padding:0 11px 8px;color:#68738e;font:850 7px ui-monospace,monospace;letter-spacing:1.8px}
-.sidebar-group-label{padding-top:11px;padding-bottom:6px}
-.side-account-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
-.side-menu-link{min-height:36px;padding:7px 10px;font:700 10px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;gap:10px}
-.side-menu-icon{width:20px;font-size:15px}
-.side-menu-icon svg{width:17px;height:17px;display:block;flex:none}
-.side-menu-link[aria-current=page]{box-shadow:inset 0 0 0 1px rgba(85,222,127,.08)}
-.side-menu-link .side-new-tag{margin-left:auto;padding:3px 6px;border-radius:999px;background:#7d50dc;color:#fff;font-size:7px;font-style:normal;font-weight:950}
-.sidebar-spacer{min-height:12px}
-.sidebar-premium-card{padding:11px 12px 10px}
-.sidebar-premium-card strong{font-size:10px}
-.sidebar-premium-card p{font-size:8px}
-.sidebar-premium-card button{min-height:31px;font-size:8px}
-.sidebar-social{padding:10px 5px 8px}
-.sidebar-player-card{padding:8px 5px}
-.sidebar-credit{padding:7px 5px 0;font-size:7px}
-.app-main{margin-left:248px;min-height:100vh;padding-top:84px;min-width:0}
-.topbar{position:sticky;top:84px;z-index:40;min-height:57px;padding:8px 20px}
-.topbar-notifications{display:flex;align-items:center;justify-content:center;flex:none;position:relative;width:36px;height:36px;min-width:36px;padding:0;line-height:1}
-.topbar-notifications svg{display:block;flex:none;width:19px;height:19px;overflow:visible;transform:none;vertical-align:middle}
-.topbar-notifications b{display:grid;place-items:center;right:-4px;top:-5px;width:17px;height:17px;line-height:17px;font-size:8px}
-.side-notification-count{line-height:20px}
-.settings-theme-status{padding:0 2px}
 .home-announcements,.home-projects-panel,.home-community-panel,.home-community-note,.home-wallet-card,.home-xp-card{transition:background .2s,border-color .2s}
 html[data-theme="light"] .home-wallet-card,html[data-theme="light"] .home-xp-card,html[data-theme="light"] .home-announcements,html[data-theme="light"] .home-projects-panel,html[data-theme="light"] .home-community-note{background:#fff!important;border-color:#d7deeb;color:#172033}
 html[data-theme="light"] .home-wallet-main strong,html[data-theme="light"] .home-xp-main strong,html[data-theme="light"] .home-announcements h2,html[data-theme="light"] .home-announcements b,html[data-theme="light"] .home-projects-panel h2,html[data-theme="light"] .home-project-copy b,html[data-theme="light"] .home-community-note b{color:#172033}
@@ -1948,64 +1907,61 @@ html[data-theme="light"] .home-project-placeholder{background:#e6ebf3}
 html[data-theme="light"] .site-setting-row select,html[data-theme="light"] .settings-theme-status{color:#526078}
 html[data-theme="emerald"] .app-sidebar,html[data-theme="emerald"] .site-header{background:linear-gradient(180deg,#0a211b,#071711)}
 html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{background:linear-gradient(180deg,#17102d,#0e0a1b)}
-@media(max-width:1300px){
- .site-header{width:224px;padding-left:11px;padding-right:10px}
- .app-sidebar{width:224px}
- .app-main{margin-left:224px}
-}
-@media(max-width:900px){
- .site-header{position:relative;top:auto;left:auto;right:auto;width:100%;height:70px;min-height:70px;padding:8px 14px;border-right:0}
- .site-header .brand{flex:1 1 auto;max-width:340px}
- .site-header .brand-mark-image{width:46px;height:46px}
- .app-sidebar{position:relative;top:auto;left:auto;right:auto;bottom:auto;width:100%;height:auto;max-height:none;min-height:0;padding:8px 10px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid rgba(143,159,202,.14)}
- .sidebar-label,.sidebar-group-label,.sidebar-spacer,.sidebar-premium-card,.sidebar-social,.sidebar-player-card,.sidebar-credit{display:none}
- .side-account-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;width:max-content;min-width:100%}
- .side-menu-link{display:flex;flex:none;width:auto;min-width:max-content;min-height:35px;padding:7px 9px;font-size:9px;gap:6px}
- .side-menu-link i{display:none}
- .side-menu-link .side-new-tag{display:inline-flex}
- .app-main{margin-left:0;padding-top:0}
- .topbar{position:sticky;top:0;min-height:56px;padding:7px 11px}
- main{padding:14px 12px 34px}
-}
-@media(max-width:520px){
- .topbar{flex-wrap:wrap;gap:7px}
- .topbar-search{order:2;flex:1 0 100%;max-width:none}
- .topbar-actions{margin-left:auto}
- .topbar-notifications{width:32px;height:32px;min-width:32px}
- .app-sidebar{padding-left:7px;padding-right:7px}
- .side-menu-link{min-height:33px;padding:6px 8px}
-}
+
 
 </style>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/shell.css">
 <link rel="icon" type="image/png" href="https://blockrender.dev/render/block/grass_block.png?size=64">
 </head>
 <body>
-
+<svg class="mmd-icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+ <symbol id="mmd-icon-home" viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/><path d="M8 7.5h.01M12 5h.01M16 7.5h.01"/></symbol>
+ <symbol id="mmd-icon-create" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4.2-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.2 16z"/><path d="m12 8-6 6M4 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></symbol>
+ <symbol id="mmd-icon-community" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1zM16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20h-3"/></symbol>
+ <symbol id="mmd-icon-skin" viewBox="0 0 24 24"><path d="M8 3h8l4 4v10l-4 4H8l-4-4V7z"/><path d="M8 9h2m4 0h2m-7 5h6m-5 3h4"/><path d="M3 7h2M19 7h2M3 17h2M19 17h2"/></symbol>
+ <symbol id="mmd-icon-mods" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5zM3 7v10l9 5 9-5V7M12 12v10"/><path d="m7.5 4.5 9 5"/></symbol>
+ <symbol id="mmd-icon-mobile" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4m-3 13h2M8.5 9h2v2h-2zM13.5 9h2v2h-2zM8.5 13h2v2h-2zM13.5 13h2v2h-2z"/></symbol>
+ <symbol id="mmd-icon-wiki" viewBox="0 0 24 24"><path d="M12 6c-2.5-2-5.5-2.5-9-2v15c3.5-.5 6.5 0 9 2 2.5-2 5.5-2.5 9-2V4c-3.5-.5-6.5 0-9 2zM12 6v15"/><path d="M5.5 8H8m-2.5 4H8m8-4h2.5M16 12h2.5"/></symbol>
+ <symbol id="mmd-icon-scanner" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M5 12h14"/><path d="M7 9h10m-8 6h6"/></symbol>
+ <symbol id="mmd-icon-doctor" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4 3-3 6 6-3 3 4 4 4-4-3-3 2-2-4-4-2 2-6-6 2-2-4-4-2 2z"/><path d="m4 20 4-4m-1 5 3-3"/></symbol>
+ <symbol id="mmd-icon-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></symbol>
+ <symbol id="mmd-icon-wallet" viewBox="0 0 24 24"><path d="M4 5h15a2 2 0 0 1 2 2v13H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/><circle cx="16.5" cy="14" r=".5"/></symbol>
+ <symbol id="mmd-icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+ <symbol id="mmd-icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a8 8 0 0 1-1.7 1l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-1.7-1l-1.5.6-1.5-2.6 1.2-1a7 7 0 0 1 0-2l-1.2-1 1.5-2.6 1.5.6a8 8 0 0 1 1.7-1L12.7 7h3l.3 1.6a8 8 0 0 1 1.7 1l1.5-.6 1.5 2.6-1.2 1a7 7 0 0 1-.1 2z" transform="translate(-1 -2)"/></symbol>
+ <symbol id="mmd-icon-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4m4 4H9"/></symbol>
+ <symbol id="mmd-icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
 <header class="site-header">
  <a class="brand" href="#page-home" data-tab="home" aria-label="Minecraft Modpack Doctor home">
   <img class="brand-mark-image" src="https://blockrender.dev/render/block/grass_block.png?size=256" alt="" width="58" height="58">
   <span class="brand-copy"><strong>Minecraft</strong><b>Modpack Doctor</b><small id="subtitle">Fix · Create · Play</small></span>
  </a>
 </header>
-<aside class="app-sidebar">
+<aside class="app-sidebar" id="appSidebar">
+ <a class="sidebar-brand-mobile" href="#page-home" data-tab="home" aria-label="Minecraft Modpack Doctor home">
+  <img src="https://blockrender.dev/render/block/grass_block.png?size=128" alt="" width="42" height="42">
+  <span><strong>Minecraft Modpack Doctor</strong><small>DARKLORDLEON</small></span>
+ </a>
  <div class="sidebar-label" id="sidebarWorkspaceLabel">WORKSPACE</div>
  <nav class="side-account-nav" aria-label="Main navigation">
-  <a class="side-menu-link nav-link" href="#page-home" data-tab="home"><span class="side-menu-icon">⌂</span><span id="navHomeSide">Home</span><i>›</i></a>
-  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators"><span class="side-menu-icon">♧</span><span id="navCreatorsSide">Creator Hub</span><em class="side-new-tag" id="creatorNewTag">NEW</em></a>
-  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators" data-community-shortcut><span class="side-menu-icon">♧</span><span id="navCommunitySide">Community</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-home" data-tab="home"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-home"></use></svg></span><span id="navHomeSide">Home</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-create"></use></svg></span><span id="navCreatorsSide">Creator Hub</span><em class="side-new-tag" id="creatorNewTag">NEW</em></a>
+  <a class="side-menu-link nav-link" href="#page-creators" data-tab="creators" data-community-shortcut><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-community"></use></svg></span><span id="navCommunitySide">Community</span><i>›</i></a>
   <div class="sidebar-group-label" id="sidebarExploreLabel">EXPLORE</div>
-  <a class="side-menu-link nav-link" href="#page-skins" data-tab="skins"><span class="side-menu-icon">◈</span><span id="navSkins">Skin Studio</span><i>›</i></a>
-  <a class="side-menu-link nav-link" href="#page-java" data-tab="java"><span class="side-menu-icon">▣</span><span id="navMods">Java Mods</span><i>›</i></a>
-  <a class="side-menu-link nav-link" href="#page-bedrock" data-tab="bedrock"><span class="side-menu-icon">▧</span><span id="navBedrock">Bedrock Mobile</span><i>›</i></a>
-  <a class="side-menu-link nav-link" href="#page-wiki" data-tab="wiki"><span class="side-menu-icon">▤</span><span id="navWiki">Wiki</span><i>›</i></a>
-  <a class="side-menu-link nav-link" href="#page-scanner" data-tab="scanner"><span class="side-menu-icon">▦</span><span id="navScanner">Scanner</span><i>›</i></a>
-  <a class="side-menu-link nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="side-menu-icon">⚒</span><span id="navDoctor">Doctor</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-skins" data-tab="skins"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-skin"></use></svg></span><span id="navSkins">Skin Studio</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-java" data-tab="java"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-mods"></use></svg></span><span id="navMods">Java Mods</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-bedrock" data-tab="bedrock"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-mobile"></use></svg></span><span id="navBedrock">Bedrock Mobile</span><i>›</i></a>
+  <a class="side-menu-link nav-link" href="#page-wiki" data-tab="wiki"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-wiki"></use></svg></span><span id="navWiki">Wiki</span><i>›</i></a>
+  <div class="sidebar-group-label" id="sidebarToolsLabel">TOOLS</div>
+  <a class="side-menu-link nav-link" href="#page-scanner" data-tab="scanner"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-scanner"></use></svg></span><span id="navScanner">Scanner</span><i>›</i></a>
+  <a class="side-menu-link nav-link nav-doctor" href="#page-doctor" data-tab="doctor"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-doctor"></use></svg></span><span id="navDoctor">Doctor</span><i>›</i></a>
   <div class="sidebar-group-label" id="sidebarAccountLabel">ACCOUNT</div>
-  <button class="side-menu-link" type="button" id="sideProfileOpen"><span class="side-menu-icon">♙</span><span id="sideProfile">Profile</span><i>›</i></button>
-  <button class="side-menu-link" type="button" id="sideWalletOpen"><span class="side-menu-icon">◈</span><span id="sideWallet">Wallet</span><i>›</i></button>
-  <button class="side-menu-link" type="button" id="sideNotificationsOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span id="sideNotifications">Notifications</span><em class="side-notification-count" id="sideNotificationCount">3</em></button>
-  <button class="side-menu-link" type="button" id="sideSettingsOpen"><span class="side-menu-icon">⚙</span><span id="sideSettings">Settings</span><i>›</i></button>
-  <button class="side-menu-link side-logout" type="button" id="sideLogout"><span class="side-menu-icon">↪</span><span id="sideLogoutLabel">Log out</span><i>›</i></button>
+  <button class="side-menu-link" type="button" id="sideProfileOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-profile"></use></svg></span><span id="sideProfile">Profile</span><i>›</i></button>
+  <button class="side-menu-link" type="button" id="sideWalletOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-wallet"></use></svg></span><span id="sideWallet">Wallet</span><i>›</i></button>
+  <button class="side-menu-link" type="button" id="sideNotificationsOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-bell"></use></svg></span><span id="sideNotifications">Notifications</span><em class="side-notification-count" id="sideNotificationCount">3</em></button>
+  <button class="side-menu-link" type="button" id="sideSettingsOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-settings"></use></svg></span><span id="sideSettings">Settings</span><i>›</i></button>
+  <button class="side-menu-link side-logout" type="button" id="sideLogout"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-logout"></use></svg></span><span id="sideLogoutLabel">Log out</span><i>›</i></button>
  </nav>
  <div class="sidebar-spacer"></div>
  <section class="sidebar-premium-card">
@@ -2026,10 +1982,12 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
  </div>
  <div class="sidebar-credit">© 2026 Minecraft Modpack Doctor<br><b>DARKLORDLEON</b></div>
 </aside>
+<button type="button" class="mmd-nav-scrim" id="mobileNavScrim" aria-label="Close navigation menu" tabindex="-1"></button>
 <div class="app-main">
  <div class="topbar">
   <div class="topbar-context"><span class="topbar-eyebrow" id="topbarEyebrow">YOUR MINECRAFT WORKSPACE</span><strong id="topbarTitle">Welcome to your world.</strong></div>
-  <form class="topbar-search" id="dashboardGlobalSearchForm" role="search">
+  <button type="button" class="mmd-mobile-menu" id="mobileNavToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#mmd-icon-menu"></use></svg></button>
+ <form class="topbar-search" id="dashboardGlobalSearchForm" role="search">
    <span class="topbar-search-icon" aria-hidden="true">⌕</span>
    <input id="dashboardGlobalSearch" type="search" maxlength="100" placeholder="Search mods and modpacks…" autocomplete="off" aria-label="Search mods and modpacks">
    <kbd>↵</kbd>
@@ -3142,6 +3100,12 @@ Object.assign(tabTranslations.es,{premiumInfoKicker:"APOYA EL PROYECTO"});
 Object.assign(tabTranslations.ru,{premiumInfoKicker:"ПОДДЕРЖАТЬ ПРОЕКТ"});
 
 
+Object.assign(tabTranslations.en,{sidebarToolsLabel:"TOOLS",mobileNavOpen:"Open navigation menu",mobileNavClose:"Close navigation menu"});
+Object.assign(tabTranslations.tr,{sidebarToolsLabel:"ARAÇLAR",mobileNavOpen:"Gezinme menüsünü aç",mobileNavClose:"Gezinme menüsünü kapat"});
+Object.assign(tabTranslations.de,{sidebarToolsLabel:"WERKZEUGE",mobileNavOpen:"Navigationsmenü öffnen",mobileNavClose:"Navigationsmenü schließen"});
+Object.assign(tabTranslations.fr,{sidebarToolsLabel:"OUTILS",mobileNavOpen:"Ouvrir le menu de navigation",mobileNavClose:"Fermer le menu de navigation"});
+Object.assign(tabTranslations.es,{sidebarToolsLabel:"HERRAMIENTAS",mobileNavOpen:"Abrir el menú de navegación",mobileNavClose:"Cerrar el menú de navegación"});
+Object.assign(tabTranslations.ru,{sidebarToolsLabel:"ИНСТРУМЕНТЫ",mobileNavOpen:"Открыть меню навигации",mobileNavClose:"Закрыть меню навигации"});
 Object.assign(tabTranslations.en,{navCommunitySide:"Community",sidebarExploreLabel:"EXPLORE",sidebarAccountLabel:"ACCOUNT",settingsThemeTitle:"Website theme",settingsThemeDescription:"Choose the look of your Minecraft workspace. Saved on this device.",settingsThemeDark:"Midnight dark",settingsThemeLight:"Bright light",settingsThemeEmerald:"Emerald forest",settingsThemeEnder:"Ender purple",settingsThemeStatus:"Your theme is saved automatically."});
 Object.assign(tabTranslations.tr,{navCommunitySide:"Topluluk",sidebarExploreLabel:"KEŞFET",sidebarAccountLabel:"HESAP",settingsThemeTitle:"Site teması",settingsThemeDescription:"Minecraft çalışma alanının görünümünü seç. Bu cihazda saklanır.",settingsThemeDark:"Gece karanlığı",settingsThemeLight:"Aydınlık",settingsThemeEmerald:"Zümrüt ormanı",settingsThemeEnder:"Ender moru",settingsThemeStatus:"Tema tercihin otomatik kaydedilir."});
 Object.assign(tabTranslations.de,{navCommunitySide:"Community",sidebarExploreLabel:"ENTDECKEN",sidebarAccountLabel:"KONTO",settingsThemeTitle:"Website-Design",settingsThemeDescription:"Wähle das Aussehen deines Minecraft-Arbeitsbereichs. Wird auf diesem Gerät gespeichert.",settingsThemeDark:"Mitternacht",settingsThemeLight:"Hell",settingsThemeEmerald:"Smaragdwald",settingsThemeEnder:"Ender-Lila",settingsThemeStatus:"Dein Design wird automatisch gespeichert."});
@@ -3243,8 +3207,10 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["navCommunitySide","sidebarExploreLabel","sidebarAccountLabel","settingsThemeTitle","settingsThemeDescription","settingsThemeDark","settingsThemeLight","settingsThemeEmerald","settingsThemeEnder","settingsThemeStatus","topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeHeroCalloutSecondaryText","homeHeroCalloutSecondaryLabel","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","notificationsDialogTitle","notificationsDialogKicker","noticeCreatorTitle","noticeCreatorBody","noticeEmeraldTitle","noticeEmeraldBody","noticeSkinTitle","noticeSkinBody","settingsDialogTitle","settingsDialogKicker","settingsProfileButton","premiumInfoTitle","premiumInfoText","premiumInfoKicker","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroDescription","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
+ const dashboardTextIds=["navCommunitySide","sidebarExploreLabel","sidebarToolsLabel","sidebarAccountLabel","settingsThemeTitle","settingsThemeDescription","settingsThemeDark","settingsThemeLight","settingsThemeEmerald","settingsThemeEnder","settingsThemeStatus","topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeHeroCalloutSecondaryText","homeHeroCalloutSecondaryLabel","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","notificationsDialogTitle","notificationsDialogKicker","noticeCreatorTitle","noticeCreatorBody","noticeEmeraldTitle","noticeEmeraldBody","noticeSkinTitle","noticeSkinBody","settingsDialogTitle","settingsDialogKicker","settingsProfileButton","premiumInfoTitle","premiumInfoText","premiumInfoKicker","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroDescription","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
+ const mobileMenu=$("mobileNavToggle");if(mobileMenu)mobileMenu.setAttribute("aria-label",document.body.classList.contains("mmd-drawer-open")?(dashboardCopy.mobileNavClose||tabTranslations.en.mobileNavClose):(dashboardCopy.mobileNavOpen||tabTranslations.en.mobileNavOpen));
+ const mobileScrim=$("mobileNavScrim");if(mobileScrim)mobileScrim.setAttribute("aria-label",dashboardCopy.mobileNavClose||tabTranslations.en.mobileNavClose);
  const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
  
@@ -5248,11 +5214,38 @@ document.addEventListener("visibilitychange",()=>{
  if(active?.dataset.page==="home")startHeroMotion();
  if(active?.dataset.page==="skins")startSkinIdle();
 });
+const mobileNavToggle=$("mobileNavToggle");
+const mobileNavScrim=$("mobileNavScrim");
+const mobileNavSidebar=$("appSidebar");
+const mobileNavMedia=window.matchMedia("(max-width: 900px)");
+function syncMobileNavMode(){
+ const isMobile=mobileNavMedia.matches;
+ if(!isMobile){document.body.classList.remove("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","false");mobileNavSidebar.inert=false;mobileNavSidebar.setAttribute("aria-hidden","false");}
+ else if(!document.body.classList.contains("mmd-drawer-open")){mobileNavSidebar.inert=true;mobileNavSidebar.setAttribute("aria-hidden","true");}
+}
+function closeMobileNav(restoreFocus=false){
+ if(!mobileNavMedia.matches)return;
+ document.body.classList.remove("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","false");mobileNavSidebar.inert=true;mobileNavSidebar.setAttribute("aria-hidden","true");
+ const copy=tabTranslations[language.value]||tabTranslations.en;mobileNavToggle.setAttribute("aria-label",copy.mobileNavOpen||tabTranslations.en.mobileNavOpen);
+ if(restoreFocus)mobileNavToggle.focus();
+}
+function openMobileNav(){
+ if(!mobileNavMedia.matches)return;
+ document.body.classList.add("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","true");mobileNavSidebar.inert=false;mobileNavSidebar.setAttribute("aria-hidden","false");
+ const copy=tabTranslations[language.value]||tabTranslations.en;mobileNavToggle.setAttribute("aria-label",copy.mobileNavClose||tabTranslations.en.mobileNavClose);
+ requestAnimationFrame(()=>mobileNavSidebar.querySelector("a,button")?.focus());
+}
+mobileNavToggle.addEventListener("click",()=>document.body.classList.contains("mmd-drawer-open")?closeMobileNav(true):openMobileNav());
+mobileNavScrim.addEventListener("click",()=>closeMobileNav(true));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.body.classList.contains("mmd-drawer-open")){event.preventDefault();closeMobileNav(true);}});
+mobileNavMedia.addEventListener("change",syncMobileNavMode);
+syncMobileNavMode();
 const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","scanner","doctor"]);
 let communityShortcutActive=false;
 let modSearchHasLoaded=false;
 function activateSiteTab(name,updateHistory=true){
  if(!VALID_SITE_TABS.has(name))name="home";
+ if(mobileNavMedia.matches&&document.body.classList.contains("mmd-drawer-open"))closeMobileNav(true);
  if(name!=="creators")communityShortcutActive=false;
  document.querySelectorAll(".tab-page").forEach(page=>{
   const active=page.dataset.page===name;

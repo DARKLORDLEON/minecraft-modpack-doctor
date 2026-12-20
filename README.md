@@ -55,6 +55,20 @@ The homepage combines a clean creator dashboard with a Minecraft adventure-world
 
 The Minecraft assets remain subject to Mojang/Microsoft's rules for fan-made projects. Minecraft Modpack Doctor is an independent project and is not an official Minecraft product.
 
+## Shared interface foundation
+
+The application shell uses the local design tokens in `css/tokens.css` and shared navigation/toolbar rules in `css/shell.css`. It remains a static Vanilla HTML/CSS/JavaScript site with no mandatory build step. Desktop uses one left sidebar; narrower screens use an accessible navigation drawer. Existing page-specific styling remains in `index.html` and is being separated gradually.
+
+Development continuity and verification guidance:
+
+- [Agent instructions](AGENTS.md)
+- [Current project state](docs/PROJECT_STATE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Testing guide](docs/TESTING.md)
+- [Roadmap](docs/ROADMAP.md)
+
+Run the dependency-free structural check with `node tests/check-ui-foundation.mjs`.
+
 ## Site policies
 
 - [Privacy notice](privacy.html) — current preview data flows and third-party services.
