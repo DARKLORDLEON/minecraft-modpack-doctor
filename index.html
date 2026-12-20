@@ -893,14 +893,14 @@ header{gap:22px}
  <div class="creator-intake-card creator-workspace">
   <div class="creator-intake-copy"><span class="section-kicker" id="creatorSubmitEyebrow">PROJECT WORKSPACE</span><h3 id="creatorSubmitTitle">Prepare a project submission</h3><p id="creatorSubmitBody">Fill in the details below. Your draft is saved only in this browser for now; it is not publicly submitted or uploaded.</p></div>
   <form id="creatorProjectForm" class="creator-project-form">
-   <label class="creator-form-field"><span id="creatorProjectNameLabel">Project name</span><input id="creatorProjectName" name="projectName" maxlength="90" required placeholder="Your project name"></label>
+   <label class="creator-form-field"><span id="creatorProjectNameLabel">Project name</span><input id="creatorProjectName" name="projectName" maxlength="90" minlength="3" required placeholder="Your project name"></label>
    <label class="creator-form-field"><span id="creatorCreatorNameLabel">Creator name</span><input id="creatorCreatorName" name="creatorName" maxlength="50" required placeholder="Public creator name"></label>
    <label class="creator-form-field"><span id="creatorTypeLabel">Project type</span><select id="creatorProjectType" name="projectType" required><option id="creatorOptJavaMod" value="java-mod">Java mod</option><option id="creatorOptJavaModpack" value="java-modpack">Java modpack</option><option id="creatorOptBedrockAddon" value="bedrock-addon">Bedrock add-on</option><option id="creatorOptBedrockResource" value="bedrock-resource-pack">Bedrock resource pack</option><option id="creatorOptWorld" value="world-map">World or map</option><option id="creatorOptSkin" value="skin">Skin or skin pack</option></select></label>
    <label class="creator-form-field"><span id="creatorEditionLabel">Minecraft edition</span><select id="creatorEdition" name="edition"><option id="creatorOptJava" value="Java">Java Edition</option><option id="creatorOptBedrock" value="Bedrock">Bedrock Edition</option><option id="creatorOptBoth" value="Both">Both</option></select></label>
    <label class="creator-form-field"><span id="creatorVersionLabel">Supported version(s)</span><input id="creatorVersions" name="versions" maxlength="100" required placeholder="e.g. 1.21.1"></label>
    <label class="creator-form-field"><span id="creatorLoaderLabel">Mod loader / platform</span><select id="creatorLoader" name="loader"><option id="creatorOptFabric" value="Fabric">Fabric</option><option id="creatorOptForge" value="Forge">Forge</option><option id="creatorOptNeoForge" value="NeoForge">NeoForge</option><option id="creatorOptQuilt" value="Quilt">Quilt</option><option value="Bedrock">Bedrock</option><option id="creatorOptVanilla" value="Vanilla">Vanilla / no loader</option></select></label>
    <label class="creator-form-field creator-form-wide"><span id="creatorUrlLabel">Official project page (https://)</span><input id="creatorProjectUrl" name="projectUrl" type="url" required maxlength="500" placeholder="https://..."></label>
-   <label class="creator-form-field creator-form-wide"><span id="creatorDescriptionLabel">Project description</span><textarea id="creatorDescription" name="description" rows="3" required maxlength="1400" placeholder="What does your project add to Minecraft?"></textarea></label>
+   <label class="creator-form-field creator-form-wide"><span id="creatorDescriptionLabel">Project description</span><textarea id="creatorDescription" name="description" rows="3" required minlength="10" maxlength="1400" placeholder="What does your project add to Minecraft?"></textarea></label>
    <label class="creator-form-field creator-form-wide"><span id="creatorCreditsLabel">Credits and permission details</span><textarea id="creatorCredits" name="credits" rows="2" required maxlength="900" placeholder="List collaborators and explain any third-party permissions."></textarea></label>
    <label class="creator-permission-check creator-form-wide"><input id="creatorPermission" type="checkbox" required><span id="creatorPermissionText">I created this project or have permission to submit it, and I am not uploading stolen or paid Marketplace content.</span></label>
    <div class="creator-form-actions creator-form-wide"><button type="submit" id="creatorSaveDraft">Save draft on this device</button><button type="button" id="creatorSaveCloudDraft">Save to account</button><button type="button" id="creatorSubmitCloudProject" class="secondary">Send for review</button><button type="button" class="secondary" id="creatorDownloadDraft">Download JSON</button><button type="reset" class="secondary" id="creatorClearForm">Clear form</button></div>
@@ -1524,7 +1524,7 @@ Object.assign(tabTranslations.en,{
  creatorFeedEmpty:"No approved community projects yet. Be the first to submit one!",
  creatorFeedError:"Could not load community projects. Try refreshing.",
  creatorRefreshProjects:"Refresh",creatorWalletSignIn:"Sign in to view your Dark Coins and claim the daily reward.",
- creatorWalletReady:"Your Dark Coins wallet is ready.",creatorRewardClaimed:"Daily reward claimed: +10 Dark Coins!",
+ creatorWalletReady:"Your Dark Coins wallet is ready.",creatorWalletKicker:"PLAYER WALLET",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Earn free coins each day and use them for eligible community projects in a future update.",creatorWalletXp:"XP",creatorWalletUserState:"Sign in to use your wallet.",creatorDailyReward:"Claim daily +10 DC",creatorCommunityKicker:"COMMUNITY LIBRARY",creatorCommunityTitle:"Community projects",creatorCommunityIntro:"Discover approved projects shared by creators. Downloads open the creator official project page.",creatorMyProjectsKicker:"YOUR CREATOR SPACE",creatorMyProjectsTitle:"Your submissions",creatorMyProjectsIntro:"Your saved cloud drafts and review status appear here.",creatorRewardClaimed:"Daily reward claimed: +10 Dark Coins!",
  creatorRewardAlready:"Today's daily reward has already been claimed.",
  creatorRewardError:"Could not claim the daily reward.",creatorCommentPlaceholder:"Write a comment…",
  creatorCommentSend:"Send",creatorCommentPending:"Comment sent for review.",creatorCommentSignIn:"Sign in to comment.",
@@ -1544,7 +1544,7 @@ Object.assign(tabTranslations.tr,{
  creatorFeedEmpty:"Henüz onaylanmış proje yok. İlk projeyi sen gönder!",
  creatorFeedError:"Topluluk projeleri yüklenemedi. Yenilemeyi dene.",
  creatorRefreshProjects:"Yenile",creatorWalletSignIn:"Dark Coins bakiyeni görmek ve günlük ödülünü almak için giriş yap.",
- creatorWalletReady:"Dark Coins cüzdanın hazır.",creatorRewardClaimed:"Günlük ödül alındı: +10 Dark Coins!",
+ creatorWalletReady:"Dark Coins cüzdanın hazır.",creatorWalletKicker:"OYUNCU CÜZDANI",creatorWalletTitle:"Dark Coins",creatorWalletIntro:"Her gün ücretsiz coin kazan; uygun topluluk projelerinde kullanma özelliği sonraki güncellemelerde eklenecek.",creatorWalletXp:"XP",creatorWalletUserState:"Cüzdanını kullanmak için giriş yap.",creatorDailyReward:"Günlük +10 DC al",creatorCommunityKicker:"TOPLULUK KÜTÜPHANESİ",creatorCommunityTitle:"Topluluk projeleri",creatorCommunityIntro:"Üreticilerin paylaştığı onaylı projeleri keşfet. İndirme bağlantıları üreticinin resmî sayfasını açar.",creatorMyProjectsKicker:"ÜRETİCİ ALANIN",creatorMyProjectsTitle:"Gönderilerin",creatorMyProjectsIntro:"Buluta kaydettiğin taslaklar ve inceleme durumları burada görünür.",creatorRewardClaimed:"Günlük ödül alındı: +10 Dark Coins!",
  creatorRewardAlready:"Bugünün günlük ödülünü zaten aldın.",
  creatorRewardError:"Günlük ödül alınamadı.",creatorCommentPlaceholder:"Yorum yaz…",
  creatorCommentSend:"Gönder",creatorCommentPending:"Yorum incelemeye gönderildi.",
@@ -2407,7 +2407,7 @@ function creatorSlug(value){
 function creatorProjectPayload(draft,existing){
  const baseDescription=String(draft.description||"").trim();
  const creditText=String(draft.credits||"").trim();
- const fullDescription=(baseDescription+(creditText?"\n\nCredits and permissions:\n"+creditText:"")).slice(0,12000);
+ const fullDescription=("Creator credit: "+String(draft.creatorName||"").trim()+"\n\n"+baseDescription+(creditText?"\n\nCredits and permissions:\n"+creditText:"")).slice(0,12000);
  return {
   owner_id:user.id,
   slug:existing?.slug||creatorSlug(draft.projectName),
@@ -2492,7 +2492,7 @@ function renderCreatorPublicProjects(){
   const title=creatorTextNode("h4","",project.title);card.append(title);
   const desc=creatorTextNode("p","",project.summary);card.append(desc);
   const meta=creatorTextNode("div","creator-project-meta","");
-  [project.project_type,project.loader||"Minecraft",project.game_version||"Version n/a",Number(project.price_dc)>0?project.price_dc+" DC":creatorUi("creatorPriceFree")].forEach(value=>meta.append(creatorTextNode("span","",value)));
+  [project._creator||creatorUi("creatorCreator"),project.project_type,project.loader||"Minecraft",project.game_version||"Version n/a",Number(project.price_dc)>0?project.price_dc+" DC":creatorUi("creatorPriceFree")].forEach(value=>meta.append(creatorTextNode("span","",value)));
   card.append(meta);
   const actions=creatorTextNode("div","creator-project-actions","");
   const open=document.createElement("a");open.href=project.source_url;open.target="_blank";open.rel="noopener noreferrer";open.textContent=creatorUi("creatorOfficialPage");actions.append(open);
@@ -2568,24 +2568,29 @@ async function loadCreatorCommunity(){
  creatorPublicProjects=pub.data||[];
  creatorMyCloudProjects=[];
  creatorFavorites=new Set();creatorReactions=new Map();
+ const ids=creatorPublicProjects.map(p=>p.id);
  if(user){
   const mine=await db.from("projects").select(fields).eq("owner_id",user.id).order("updated_at",{ascending:false}).limit(30);
   if(mine.error)throw mine.error;creatorMyCloudProjects=mine.data||[];
-  const ids=creatorPublicProjects.map(p=>p.id);
   if(ids.length){
-   const [favs,reactions,comments]=await Promise.all([
-    db.from("favorites").select("project_id").eq("user_id",user.id).in("project_id",ids),
-    db.from("reactions").select("project_id,reaction").in("project_id",ids),
-    db.from("comments").select("id,project_id,user_id,body,created_at").in("project_id",ids).eq("status","visible").order("created_at",{ascending:false}).limit(100)
-   ]);
-   if(favs.error)throw favs.error;if(reactions.error)throw reactions.error;if(comments.error)throw comments.error;
+   const favs=await db.from("favorites").select("project_id").eq("user_id",user.id).in("project_id",ids);
+   if(favs.error)throw favs.error;
    creatorFavorites=new Set((favs.data||[]).map(x=>x.project_id));
-   const map=new Map();(reactions.data||[]).forEach(row=>{const v=map.get(row.project_id)||{count:0,mine:null};v.count++;if(row.user_id===user.id)v.mine=row.reaction;map.set(row.project_id,v);});creatorReactions=map;
-   const grouped=new Map();(comments.data||[]).forEach(c=>{const a=grouped.get(c.project_id)||[];a.push(c);grouped.set(c.project_id,a);});
-   creatorPublicProjects.forEach(p=>p._comments=grouped.get(p.id)||[]);
   }
+ }
+ if(ids.length){
+  const [reactions,comments,creatorProfiles]=await Promise.all([
+   db.from("reactions").select("project_id,user_id,reaction").in("project_id",ids),
+   db.from("comments").select("id,project_id,user_id,body,created_at").in("project_id",ids).eq("status","visible").order("created_at",{ascending:false}).limit(100),
+   db.from("profiles").select("id,username,display_name").in("id",Array.from(new Set(creatorPublicProjects.map(p=>p.owner_id))))
+  ]);
+  if(reactions.error)throw reactions.error;if(comments.error)throw comments.error;
+  const map=new Map();(reactions.data||[]).forEach(row=>{const v=map.get(row.project_id)||{count:0,mine:null};v.count++;if(user&&row.user_id===user.id)v.mine=row.reaction;map.set(row.project_id,v);});creatorReactions=map;
+  const grouped=new Map();(comments.data||[]).forEach(c=>{const a=grouped.get(c.project_id)||[];a.push(c);grouped.set(c.project_id,a);});
+  const owners=new Map((creatorProfiles.data||[]).map(p=>[p.id,p.display_name||p.username||"Creator"]));
+  creatorPublicProjects.forEach(p=>{p._comments=grouped.get(p.id)||[];p._creator=owners.get(p.owner_id)||creatorUi("creatorCreator");});
  }else{
-  creatorPublicProjects.forEach(p=>p._comments=[]);
+  creatorPublicProjects.forEach(p=>{p._comments=[];p._creator=creatorUi("creatorCreator");});
  }
  renderCreatorPublicProjects();renderCreatorMine();await loadCreatorWallet();
 }
@@ -2593,7 +2598,7 @@ async function openCreatorHub(){
  if(creatorCommunityPromise)return creatorCommunityPromise;
  creatorCommunityPromise=(async()=>{
   $("creatorProjectFeed").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedLoading")));
-  try{await ensureSupabaseClient();await loadCreatorCommunity();}
+  try{await ensureSupabaseClient();const session=await db.auth.getSession();if(session.error)throw session.error;if(session.data?.session?.user&&user?.id!==session.data.session.user.id)await refresh(session.data.session.user);await loadCreatorCommunity();}
   catch(error){$("creatorProjectFeed").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedError")));$("creatorMyProjects").replaceChildren(creatorTextNode("p","creator-feed-empty",creatorUi("creatorFeedError")));}
   finally{creatorCommunityPromise=null;}
  })();
@@ -3584,7 +3589,7 @@ async function refresh(u){
  const request=++refreshVersion;user=u||null;
  if(!user){
   profile=null;profileAvatar="avatar_01";profileAvatarPath=null;profileAvatarUrl=null;pendingAvatarFile=null;releasePendingAvatarPreview();
-  buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();return;
+  buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;translate();if(db)void loadCreatorCommunity().catch(()=>{});return;
  }
  profile=null;profileAvatarUrl=null;buttonLabel();
  try{
@@ -3608,7 +3613,7 @@ async function refresh(u){
   $("profileAvatarUpload").value="";pendingAvatarFile=null;releasePendingAvatarPreview();
   $("accountProfileName").textContent=profile.display_name||profile.username;$("accountProfileEmail").textContent=user.email||"";
   setAvatarPreview("accountAvatarPreview",profileAvatar,profileAvatarUrl);
-  $("accountAuthView").hidden=true;$("accountProfileView").hidden=false;
+  $("accountAuthView").hidden=true;$("accountProfileView").hidden=false;void loadCreatorCommunity().catch(()=>{});
  }catch(err){
   if(request!==refreshVersion)return;
   profile=null;profileAvatarUrl=null;buttonLabel();$("accountAuthView").hidden=false;$("accountProfileView").hidden=true;
