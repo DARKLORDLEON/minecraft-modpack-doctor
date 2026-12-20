@@ -1502,7 +1502,7 @@ function updateHubCopy(lang){
  if(typeof updateBedrockGuide==="function")updateBedrockGuide(lang);
  if($("modQuery"))$("modQuery").placeholder=copy.queryPlaceholder;
  if($("modVersion"))$("modVersion").placeholder=copy.versionPlaceholder;
- const placeholders={creatorProjectName:"creatorProjectNamePlaceholder",creatorCreatorName:"creatorCreatorNamePlaceholder",creatorVersions:"creatorVersionPlaceholder",creatorProjectUrl:"creatorUrlPlaceholder",creatorDescription:"creatorDescriptionPlaceholder",creatorCredits:"creatorCreditsPlaceholder"};
+ const placeholders={creatorProjectName:"creatorProjectNamePlaceholder",creatorCreatorName:"creatorCreatorNamePlaceholder",creatorVersions:"creatorVersionPlaceholder",creatorProjectUrl:"creatorUrlPlaceholder",creatorDescription:"creatorDescriptionPlaceholder",creatorCredits:"creatorCreditsPlaceholder",creatorProjectSearch:"creatorProjectSearchPlaceholder"};
  Object.entries(placeholders).forEach(([id,key])=>{const node=$(id);if(node&&copy[key])node.placeholder=copy[key];});
 }
 
@@ -1533,7 +1533,7 @@ Object.assign(tabTranslations.en,{
  creatorCommentError:"Could not send comment.",creatorNoComments:"No approved comments yet.",
  creatorMyProjectsSignIn:"Sign in to view your submissions.",creatorMyProjectsEmpty:"You have no cloud submissions yet.",
  creatorReviewPending:"Pending review",creatorStatusDraft:"Draft",creatorStatusRejected:"Needs changes",
- creatorEditCloud:"Edit draft",creatorSubmitAgain:"Resubmit",creatorOfficialPage:"Official page",creatorMoreDetails:"More details",creatorReport:"Report",creatorReportPrompt:"Reason? Type one: spam, harassment, copyright, unsafe, other",creatorReportDetails:"Add optional context (do not include personal information):",creatorReportSent:"Report sent for manual review.",creatorReportError:"Could not send the report.",creatorSearchEmpty:"No projects match your search.",
+ creatorEditCloud:"Edit draft",creatorSubmitAgain:"Resubmit",creatorOfficialPage:"Official page",creatorMoreDetails:"More details",creatorReport:"Report",creatorReportPrompt:"Reason? Type one: spam, harassment, copyright, unsafe, other",creatorReportDetails:"Add optional context (do not include personal information):",creatorReportSent:"Report sent for manual review.",creatorReportError:"Could not send the report.",creatorSearchEmpty:"No projects match your search.",creatorProjectSearchPlaceholder:"Search community projects…",
  creatorFavorite:"Save",creatorFavorited:"Saved",creatorLike:"Like",creatorLiked:"Liked",
  creatorPriceFree:"Free",creatorCreator:"Creator",creatorWalletLoading:"Loading wallet…"
 });
@@ -1555,7 +1555,7 @@ Object.assign(tabTranslations.tr,{
  creatorMyProjectsSignIn:"Gönderilerini görmek için giriş yap.",
  creatorMyProjectsEmpty:"Henüz buluta kaydettiğin bir gönderi yok.",
  creatorReviewPending:"İncelemede",creatorStatusDraft:"Taslak",creatorStatusRejected:"Düzenleme gerekli",
- creatorEditCloud:"Taslağı düzenle",creatorSubmitAgain:"Tekrar gönder",creatorOfficialPage:"Resmî sayfa",creatorMoreDetails:"Daha fazla bilgi",creatorReport:"Bildir",creatorReportPrompt:"Neden? Şunlardan birini yaz: spam, harassment, copyright, unsafe, other",creatorReportDetails:"İsteğe bağlı açıklama ekle (kişisel bilgi yazma):",creatorReportSent:"Bildirimin manuel incelemeye gönderildi.",creatorReportError:"Bildirim gönderilemedi.",creatorSearchEmpty:"Aramana uygun proje bulunamadı.",
+ creatorEditCloud:"Taslağı düzenle",creatorSubmitAgain:"Tekrar gönder",creatorOfficialPage:"Resmî sayfa",creatorMoreDetails:"Daha fazla bilgi",creatorReport:"Bildir",creatorReportPrompt:"Neden? Şunlardan birini yaz: spam, harassment, copyright, unsafe, other",creatorReportDetails:"İsteğe bağlı açıklama ekle (kişisel bilgi yazma):",creatorReportSent:"Bildirimin manuel incelemeye gönderildi.",creatorReportError:"Bildirim gönderilemedi.",creatorSearchEmpty:"Aramana uygun proje bulunamadı.",creatorProjectSearchPlaceholder:"Topluluk projelerinde ara…",
  creatorFavorite:"Kaydet",creatorFavorited:"Kaydedildi",creatorLike:"Beğen",creatorLiked:"Beğenildi",
  creatorPriceFree:"Ücretsiz",creatorCreator:"Üretici",creatorWalletLoading:"Cüzdan yükleniyor…"
 });
@@ -2431,7 +2431,8 @@ async function saveCreatorCloudDraft(){
  const payload=creatorProjectPayload(draft,existing);
  let result;
  if(existing){
-  result=await db.from("projects").update(payload).eq("id",existing.id).eq("owner_id",user.id).in("review_status",["draft","rejected"]).select("id,slug,review_status").single();
+  const {owner_id,...editablePayload}=payload;
+  result=await db.from("projects").update(editablePayload).eq("id",existing.id).eq("owner_id",user.id).in("review_status",["draft","rejected"]).select("id,slug,review_status").single();
  }else{
   result=await db.from("projects").insert(payload).select("id,slug,review_status").single();
  }
