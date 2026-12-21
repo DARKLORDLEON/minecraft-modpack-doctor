@@ -28,5 +28,5 @@
 ## Verification boundary
 - `tests/check-ui-foundation.mjs` provides the dependency-free structural check; `tests/browser/` contains the isolated Playwright suite and path-aware loopback static server.
 - Browser test cases are discoverable with `npm run test:list` from `tests/browser`; the real Chromium suite remains unexecuted in the current sandbox because the official browser download host is network-blocked.
-- `.github/workflows/ui-regression.yml` is branch/path restricted and uses only read permissions. Its runner/artifact no-charge allowance was not verified, so a run has not been initiated.
+- The proposed UI workflow is stored inactive in `docs/workflow-templates/ui-regression.yml.example`; there are no executable repository workflows. Runner/artifact no-charge allowance was not verified, and no run has been initiated.
 - Visual layout, remote services, real Auth and database writes remain separate checks; never execute production writes for a UI check. See `docs/TESTING.md`.
