@@ -1924,13 +1924,16 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
  <symbol id="mmd-icon-mobile" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4m-3 13h2M8.5 9h2v2h-2zM13.5 9h2v2h-2zM8.5 13h2v2h-2zM13.5 13h2v2h-2z"/></symbol>
  <symbol id="mmd-icon-wiki" viewBox="0 0 24 24"><path d="M12 6c-2.5-2-5.5-2.5-9-2v15c3.5-.5 6.5 0 9 2 2.5-2 5.5-2.5 9-2V4c-3.5-.5-6.5 0-9 2zM12 6v15"/><path d="M5.5 8H8m-2.5 4H8m8-4h2.5M16 12h2.5"/></symbol>
  <symbol id="mmd-icon-scanner" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M5 12h14"/><path d="M7 9h10m-8 6h6"/></symbol>
- <symbol id="mmd-icon-doctor" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4 3-3 6 6-3 3 4 4 4-4-3-3 2-2-4-4-2 2-6-6 2-2-4-4-2 2z"/><path d="m4 20 4-4m-1 5 3-3"/></symbol>
+ <symbol id="mmd-icon-doctor" viewBox="0 0 24 24"><path d="M14.5 3.5a5.5 5.5 0 0 0-6.8 7.1L3 15.3 8.7 21l4.7-4.7a5.5 5.5 0 0 0 7.1-6.8l-4.1 4.1-4-4z"/></symbol>
  <symbol id="mmd-icon-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></symbol>
  <symbol id="mmd-icon-wallet" viewBox="0 0 24 24"><path d="M4 5h15a2 2 0 0 1 2 2v13H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/><circle cx="16.5" cy="14" r=".5"/></symbol>
  <symbol id="mmd-icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
  <symbol id="mmd-icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a8 8 0 0 1-1.7 1l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-1.7-1l-1.5.6-1.5-2.6 1.2-1a7 7 0 0 1 0-2l-1.2-1 1.5-2.6 1.5.6a8 8 0 0 1 1.7-1L12.7 7h3l.3 1.6a8 8 0 0 1 1.7 1l1.5-.6 1.5 2.6-1.2 1a7 7 0 0 1-.1 2z" transform="translate(-1 -2)"/></symbol>
  <symbol id="mmd-icon-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4m4 4H9"/></symbol>
  <symbol id="mmd-icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="mmd-icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="mmd-icon-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.4-6-2.8M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.5 6a4.3 4.3 0 0 0-.1-3S17.4 2.7 15 4.4a13 13 0 0 0-6 0C6.6 2.7 5.6 3 5.6 3A4.3 4.3 0 0 0 5.5 6a4.7 4.7 0 0 0-1.2 3.3c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.5V21"/></symbol>
+ <symbol id="mmd-icon-crown" viewBox="0 0 24 24"><path d="m3 7 5 4 4-7 4 7 5-4-2 12H5L3 7z"/><path d="M5 21h14"/></symbol>
 </svg>
 <header class="site-header">
  <a class="brand" href="#page-home" data-tab="home" aria-label="Minecraft Modpack Doctor home">
@@ -1938,7 +1941,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
   <span class="brand-copy"><strong>Minecraft</strong><b>Modpack Doctor</b><small id="subtitle">Fix · Create · Play</small></span>
  </a>
 </header>
-<aside class="app-sidebar" id="appSidebar">
+<aside class="app-sidebar" id="appSidebar" aria-label="Main navigation">
  <a class="sidebar-brand-mobile" href="#page-home" data-tab="home" aria-label="Minecraft Modpack Doctor home">
   <img src="https://blockrender.dev/render/block/grass_block.png?size=128" alt="" width="42" height="42">
   <span><strong>Minecraft Modpack Doctor</strong><small>DARKLORDLEON</small></span>
@@ -1961,11 +1964,11 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
   <button class="side-menu-link" type="button" id="sideWalletOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-wallet"></use></svg></span><span id="sideWallet">Wallet</span><i>›</i></button>
   <button class="side-menu-link" type="button" id="sideNotificationsOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-bell"></use></svg></span><span id="sideNotifications">Notifications</span><em class="side-notification-count" id="sideNotificationCount">3</em></button>
   <button class="side-menu-link" type="button" id="sideSettingsOpen"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-settings"></use></svg></span><span id="sideSettings">Settings</span><i>›</i></button>
-  <button class="side-menu-link side-logout" type="button" id="sideLogout"><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-logout"></use></svg></span><span id="sideLogoutLabel">Log out</span><i>›</i></button>
+  <button class="side-menu-link side-logout" type="button" id="sideLogout" hidden><span class="side-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mmd-icon-logout"></use></svg></span><span id="sideLogoutLabel">Log out</span><i>›</i></button>
  </nav>
  <div class="sidebar-spacer"></div>
  <section class="sidebar-premium-card">
-  <div class="sidebar-premium-crown">♛</div>
+  <div class="sidebar-premium-crown" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><use href="#mmd-icon-crown"></use></svg></div>
   <strong id="sidebarPremiumTitle">Become a Premium member!</strong>
   <p id="sidebarPremiumBody">More creator tools and exclusive perks are on the way.</p>
   <button type="button" id="sidePremiumOpen"><span id="sidebarPremiumButton">Explore Premium</span><b>✦</b></button>
@@ -1973,7 +1976,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
  </section>
  <div class="sidebar-social">
   <span id="sidebarFollowLabel">FOLLOW THE PROJECT</span>
-  <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">⌘</a>
+  <a href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mmd-icon-github"></use></svg></a>
  </div>
  <div class="sidebar-player-card">
   <div class="dashboard-player-avatar" id="homeProfileAvatar" aria-hidden="true"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></div>
@@ -1988,7 +1991,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
   <div class="topbar-context"><span class="topbar-eyebrow" id="topbarEyebrow">YOUR MINECRAFT WORKSPACE</span><strong id="topbarTitle">Welcome to your world.</strong></div>
   <button type="button" class="mmd-mobile-menu" id="mobileNavToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#mmd-icon-menu"></use></svg></button>
  <form class="topbar-search" id="dashboardGlobalSearchForm" role="search">
-   <span class="topbar-search-icon" aria-hidden="true">⌕</span>
+   <span class="topbar-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#mmd-icon-search"></use></svg></span>
    <input id="dashboardGlobalSearch" type="search" maxlength="100" placeholder="Search mods and modpacks…" autocomplete="off" aria-label="Search mods and modpacks">
    <kbd>↵</kbd>
   </form>
@@ -2020,10 +2023,10 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
     <a href="#page-java" data-tab="java" class="home-hero-primary" id="dashboardExploreLink"><span id="homeHeroCalloutButton">Explore now</span><b>›</b></a>
     <a href="#page-doctor" data-tab="doctor" class="home-hero-callout-secondary" id="dashboardDoctorLink"><span id="homeHeroCalloutSecondaryText">Need help with a crash?</span><strong id="homeHeroCalloutSecondaryLabel">Open Doctor ↗</strong></a>
    </aside>
-   <div class="home-hero-scene-picker" aria-label="Choose world scene">
-    <button type="button" class="home-hero-scene-dot is-active" data-hero-scene="fortress" aria-label="Castle courtyard" aria-pressed="true"></button>
-    <button type="button" class="home-hero-scene-dot" data-hero-scene="portal" aria-label="Nether portal" aria-pressed="false"></button>
-    <button type="button" class="home-hero-scene-dot" data-hero-scene="night" aria-label="Moonlit fortress" aria-pressed="false"></button>
+   <div class="home-hero-scene-picker" id="homeHeroScenePicker" aria-label="Choose world scene">
+    <button type="button" class="home-hero-scene-dot is-active" data-hero-scene="fortress" id="homeSceneFortress" aria-label="Castle courtyard" aria-pressed="true"></button>
+    <button type="button" class="home-hero-scene-dot" data-hero-scene="portal" id="homeScenePortal" aria-label="Nether portal" aria-pressed="false"></button>
+    <button type="button" class="home-hero-scene-dot" data-hero-scene="night" id="homeSceneNight" aria-label="Moonlit fortress" aria-pressed="false"></button>
    </div>
   </section>
 
@@ -2059,8 +2062,8 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
    <section class="home-xp-card">
     <div class="home-card-heading"><span class="home-section-kicker" id="dashboardXpLabel">XP LEVEL</span><span class="home-xp-star">✦</span></div>
     <div class="home-xp-main">
-     <div><span id="homePlayerLevel">LEVEL 1</span><strong><span id="homeXpBalance">0</span><small> / 1,000 XP</small></strong></div>
-     <div class="home-xp-emblem"><span id="homeXpLevelNumber">1</span></div>
+     <div><span id="homePlayerLevel">—</span><strong><span id="homeXpBalance">—</span><small> / 1,000 XP</small></strong></div>
+     <div class="home-xp-emblem"><span id="homeXpLevelNumber">—</span></div>
     </div>
     <div class="home-xp-track"><i id="homeXpProgress"></i></div>
     <div class="home-xp-caption"><span id="homeXpCaption">Keep creating to earn XP</span><b>✦</b></div>
@@ -2090,9 +2093,9 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
    </div>
    <aside class="home-announcements">
     <div class="home-section-heading"><div><span class="home-section-kicker" id="dashboardNewsKicker">WHAT'S NEW</span><h2 id="dashboardNewsTitle">Announcements</h2></div><a href="#page-creators" data-tab="creators" class="home-view-all" id="homeNewsViewAll">View all ›</a></div>
-    <article class="home-news-item"><span class="home-news-icon green"><img src="https://blockrender.dev/render/item/writable_book.png?size=128" alt=""></span><div><b id="dashboardNewsOneTitle">Creator Hub is open!</b><p id="dashboardNewsOneBody">Share your projects and discover new creations.</p><small>NEW</small></div></article>
-    <article class="home-news-item"><span class="home-news-icon emerald"><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""></span><div><b id="dashboardNewsTwoTitle">Emerald wallet</b><p id="dashboardNewsTwoBody">Collect your daily +10 Emerald reward.</p><small>DAILY</small></div></article>
-    <article class="home-news-item"><span class="home-news-icon purple"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><div><b id="dashboardNewsThreeTitle">Skin Studio</b><p id="dashboardNewsThreeBody">Design and preview your own skin in the browser.</p><small>CREATE</small></div></article>
+    <article class="home-news-item"><span class="home-news-icon green"><img src="https://blockrender.dev/render/item/writable_book.png?size=128" alt=""></span><div><b id="dashboardNewsOneTitle">Creator Hub is open!</b><p id="dashboardNewsOneBody">Share your projects and discover new creations.</p><small id="dashboardNewsOneTag">NEW</small></div></article>
+    <article class="home-news-item"><span class="home-news-icon emerald"><img src="https://blockrender.dev/render/item/emerald.png?size=128" alt=""></span><div><b id="dashboardNewsTwoTitle">Emerald wallet</b><p id="dashboardNewsTwoBody">Collect your daily +10 Emerald reward.</p><small id="dashboardNewsTwoTag">DAILY</small></div></article>
+    <article class="home-news-item"><span class="home-news-icon purple"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><div><b id="dashboardNewsThreeTitle">Skin Studio</b><p id="dashboardNewsThreeBody">Design and preview your own skin in the browser.</p><small id="dashboardNewsThreeTag">CREATE</small></div></article>
    </aside>
   </div>
 
@@ -2136,7 +2139,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
     <span class="hub-counter" id="wikiCounter">6 PACK GUIDES</span>
    </div>
    <div class="wiki-toolbar">
-    <label class="wiki-search" for="wikiSearch"><span aria-hidden="true">⌕</span><input id="wikiSearch" type="search" maxlength="100" placeholder="Search modpacks, versions or topics..." autocomplete="off"></label>
+    <label class="wiki-search" for="wikiSearch"><span aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#mmd-icon-search"></use></svg></span><input id="wikiSearch" type="search" maxlength="100" placeholder="Search modpacks, versions or topics..." autocomplete="off"></label>
     <div class="wiki-filter-row" role="group" aria-label="Filter modpacks">
      <button class="wiki-filter active" type="button" data-wiki-filter="all" id="wikiFilterAll" aria-pressed="true">All</button>
      <button class="wiki-filter" type="button" data-wiki-filter="rpg" id="wikiFilterRpg" aria-pressed="false">RPG & Adventure</button>
@@ -2252,8 +2255,8 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
  <section class="creator-live-panel creator-wallet-panel" aria-labelledby="creatorWalletTitle">
   <div class="creator-live-heading"><span class="section-kicker" id="creatorWalletKicker">PLAYER WALLET</span><h3 id="creatorWalletTitle">Emerald Wallet</h3><p id="creatorWalletIntro">Collect Emeralds from daily rewards and community contributions.</p></div>
   <div class="creator-wallet-content">
-   <div class="creator-wallet-number"><img src="https://blockrender.dev/render/item/emerald.png?size=512" alt="" width="42" height="42"><strong id="creatorWalletBalance">0</strong><span id="creatorWalletUnit">Emeralds</span></div>
-   <div class="creator-wallet-meta"><span><b id="creatorWalletXp">0</b> XP</span><span id="creatorWalletUserState">Sign in to use your wallet.</span></div>
+   <div class="creator-wallet-number"><img src="https://blockrender.dev/render/item/emerald.png?size=512" alt="" width="42" height="42"><strong id="creatorWalletBalance">—</strong><span id="creatorWalletUnit">Emeralds</span></div>
+   <div class="creator-wallet-meta"><span><b id="creatorWalletXp">—</b> XP</span><span id="creatorWalletUserState">Sign in to use your wallet.</span></div>
    <p class="creator-wallet-disclaimer" id="creatorWalletDisclaimer">Emeralds are in-site points, not cash. Purchases and paid downloads are not enabled yet.</p>
    <div class="creator-wallet-actions"><button type="button" id="creatorDailyReward">Open Emerald wallet</button><span id="creatorWalletStatus" role="status" aria-live="polite"></span></div>
   </div>
@@ -2381,9 +2384,9 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
 <dialog id="notificationsDialog" class="site-utility-dialog" aria-labelledby="notificationsDialogTitle">
  <div class="site-utility-shell">
   <div class="site-utility-heading"><div><span class="site-utility-kicker" id="notificationsDialogKicker">PLAYER UPDATES</span><h2 id="notificationsDialogTitle">Notifications</h2></div><button type="button" class="site-utility-close" data-close-dialog="notificationsDialog" aria-label="Close">×</button></div>
-  <article class="site-notice"><span class="site-notice-icon green">♧</span><div><b id="noticeCreatorTitle">Creator Hub is open</b><p id="noticeCreatorBody">Publish your Minecraft projects and discover community creations.</p><small>COMMUNITY</small></div></article>
-  <article class="site-notice"><span class="site-notice-icon emerald">◈</span><div><b id="noticeEmeraldTitle">Daily Emerald reward</b><p id="noticeEmeraldBody">Collect 10 Emeralds once per UTC day.</p><small>REWARDS</small></div></article>
-  <article class="site-notice"><span class="site-notice-icon purple">◈</span><div><b id="noticeSkinTitle">Skin Studio</b><p id="noticeSkinBody">Create and customize your own Minecraft skin.</p><small>CREATE</small></div></article>
+  <article class="site-notice"><span class="site-notice-icon green">♧</span><div><b id="noticeCreatorTitle">Creator Hub is open</b><p id="noticeCreatorBody">Publish your Minecraft projects and discover community creations.</p><small id="noticeCreatorTag">COMMUNITY</small></div></article>
+  <article class="site-notice"><span class="site-notice-icon emerald">◈</span><div><b id="noticeEmeraldTitle">Daily Emerald reward</b><p id="noticeEmeraldBody">Collect 10 Emeralds once per UTC day.</p><small id="noticeEmeraldTag">REWARDS</small></div></article>
+  <article class="site-notice"><span class="site-notice-icon purple">◈</span><div><b id="noticeSkinTitle">Skin Studio</b><p id="noticeSkinBody">Create and customize your own Minecraft skin.</p><small id="noticeSkinTag">CREATE</small></div></article>
  </div>
 </dialog>
 <dialog id="settingsDialog" class="site-utility-dialog" aria-labelledby="settingsDialogTitle">
@@ -2403,7 +2406,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
 <dialog id="premiumInfoDialog" class="site-utility-dialog" aria-labelledby="premiumInfoTitle">
  <div class="site-utility-shell site-premium-shell">
   <div class="site-utility-heading"><div><span class="site-utility-kicker" id="premiumInfoKicker">SUPPORT THE PROJECT</span><h2 id="premiumInfoTitle">Premium is coming soon</h2></div><button type="button" class="site-utility-close" data-close-dialog="premiumInfoDialog" aria-label="Close">×</button></div>
-  <div class="site-premium-crown">♛</div><p id="premiumInfoText">We are planning optional supporter perks. Nothing is for sale yet.</p>
+  <div class="site-premium-crown" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#mmd-icon-crown"></use></svg></div><p id="premiumInfoText">We are planning optional supporter perks. Nothing is for sale yet.</p>
   <a class="site-utility-primary" href="https://github.com/DARKLORDLEON/minecraft-modpack-doctor" target="_blank" rel="noopener noreferrer">Follow project updates ↗</a>
  </div>
 </dialog>
@@ -2486,7 +2489,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
 <script>
 const translations={
 en:{
-subtitle:"Find and fix your Minecraft modpack problems.",
+subtitle:"Fix · Create · Play",
 heading:"Crash Log Analyzer",paste:"Paste your Minecraft crash log below:",
 placeholder:"Paste your crash log here...",upload:"Or upload a crash log file:",
 drop:"📁 Choose a file or drag it here",info:"Maximum file size: 2 MB. Supported formats: TXT and LOG.",
@@ -2511,7 +2514,7 @@ issues:[
 ["Exit code: 1","Minecraft exited with code 1. More log details are needed."]
 ]},
 tr:{
-subtitle:"Minecraft mod paketi sorunlarını bul ve çöz.",
+subtitle:"Düzelt · Üret · Oyna",
 heading:"Hata Kaydı Analizi",paste:"Minecraft hata kaydını buraya yapıştır:",
 placeholder:"Hata kaydını buraya yapıştır...",upload:"Veya hata kaydı dosyası yükle:",
 drop:"📁 Dosya seç veya buraya sürükle",info:"En fazla 2 MB. Desteklenen biçimler: TXT ve LOG.",
@@ -2536,7 +2539,7 @@ issues:[
 ["Exit code: 1","Minecraft 1 hata koduyla kapandı. Daha fazla günlük bilgisi gerekiyor."]
 ]},
 de:{
-subtitle:"Finde und behebe Probleme mit deinem Minecraft-Modpack.",
+subtitle:"Reparieren · Erstellen · Spielen",
 heading:"Crash-Log-Analyse",paste:"Füge dein Minecraft-Crash-Log hier ein:",
 placeholder:"Crash-Log hier einfügen...",upload:"Oder lade eine Crash-Log-Datei hoch:",
 drop:"📁 Datei auswählen oder hierher ziehen",info:"Maximal 2 MB. Unterstützte Formate: TXT und LOG.",
@@ -2560,7 +2563,7 @@ issues:[
 ["Exit code: 1","Minecraft wurde mit Fehlercode 1 beendet."]
 ]},
 fr:{
-subtitle:"Trouvez et corrigez les problèmes de votre modpack Minecraft.",
+subtitle:"Réparer · Créer · Jouer",
 heading:"Analyse du journal de crash",paste:"Collez votre journal de crash Minecraft ici :",
 placeholder:"Collez votre journal ici...",upload:"Ou téléversez un fichier de journal :",
 drop:"📁 Choisir un fichier ou le déposer ici",info:"Taille maximale : 2 Mo. Formats : TXT et LOG.",
@@ -2584,7 +2587,7 @@ issues:[
 ["Exit code: 1","Minecraft s'est fermé avec le code 1."]
 ]},
 es:{
-subtitle:"Encuentra y soluciona problemas de tu modpack de Minecraft.",
+subtitle:"Repara · Crea · Juega",
 heading:"Analizador de errores",paste:"Pega aquí el registro de errores de Minecraft:",
 placeholder:"Pega el registro aquí...",upload:"O sube un archivo de registro:",
 drop:"📁 Elige un archivo o arrástralo aquí",info:"Tamaño máximo: 2 MB. Formatos: TXT y LOG.",
@@ -2608,7 +2611,7 @@ issues:[
 ["Exit code: 1","Minecraft se cerró con el código 1."]
 ]},
 ru:{
-subtitle:"Находите и исправляйте проблемы сборки Minecraft.",
+subtitle:"Исправляй · Создавай · Играй",
 heading:"Анализ журнала ошибок",paste:"Вставьте журнал ошибок Minecraft:",
 placeholder:"Вставьте журнал сюда...",upload:"Или загрузите файл журнала:",
 drop:"📁 Выберите файл или перетащите его сюда",info:"Максимум 2 МБ. Форматы: TXT и LOG.",
@@ -2639,7 +2642,15 @@ const language=$("language");
 // Shared account state from the account dialog module; both scripts use the same session.
 let db=null,user=null,profile=null;
 window.MMDAccountBridge={
- sync(state){db=state.db;user=state.user;profile=state.profile;},
+ sync(state){
+  db=state.db;user=state.user;profile=state.profile;
+  const logout=$("sideLogout");if(logout)logout.hidden=!state.user;
+  if(!state.user){
+   ["homeEmeraldBalance","homeXpBalance","homeXpLevelNumber","creatorWalletBalance","creatorWalletXp"].forEach(id=>{const node=$(id);if(node)node.textContent="—";});
+   const level=$("homePlayerLevel");if(level)level.textContent="—";
+   const progress=$("homeXpProgress");if(progress)progress.style.width="0%";
+  }
+ },
  ensure(){return window.MMDAccount.ensureSupabaseClient();},
  refresh(nextUser){return window.MMDAccount.refresh(nextUser);}
 };
@@ -2822,7 +2833,7 @@ function renderWikiCatalog(lang){
   card.dataset.wikiCategory=fact.category;
   const art=document.createElement("div");
   art.className="wiki-art "+fact.art;
-  const orb=document.createElement("span");orb.className="wiki-art-orb";orb.textContent=pack.id==="dawncraft"?"✦":pack.id==="bettermc"?"☘":pack.id==="atm10"?"⚙":pack.id==="prominence"?"✧":pack.id==="createab"?"⌘":"▣";
+  const orb=document.createElement("span");orb.className="wiki-art-orb";orb.textContent=pack.id==="dawncraft"?"✦":pack.id==="bettermc"?"☘":pack.id==="atm10"?"⚙":pack.id==="prominence"?"✧":pack.id==="createab"?"⚙":"▣";
   const artLabel=document.createElement("span");artLabel.className="wiki-art-label";artLabel.textContent=pack.tag;
   const artTitle=document.createElement("span");artTitle.className="wiki-art-title";artTitle.textContent=pack.title;
   const cover=document.createElement("img");cover.className="wiki-art-image";cover.src=fact.image;cover.alt=pack.title+" artwork";cover.loading="lazy";cover.decoding="async";cover.referrerPolicy="no-referrer";cover.addEventListener("error",()=>cover.remove(),{once:true});
@@ -3012,6 +3023,25 @@ Object.assign(tabTranslations.de,{homeHeroScenesLabel:"WÄHLE DEINE WELT"});
 Object.assign(tabTranslations.fr,{homeHeroScenesLabel:"CHOISISSEZ VOTRE MONDE"});
 Object.assign(tabTranslations.es,{homeHeroScenesLabel:"ELIGE TU MUNDO"});
 Object.assign(tabTranslations.ru,{homeHeroScenesLabel:"ВЫБЕРИ СВОЙ МИР"});
+Object.assign(tabTranslations.en,{scenePickerAria:"Choose world scene",notificationsButtonAria:"Open notifications",globalSearchAria:"Search mods and modpacks"});
+Object.assign(tabTranslations.tr,{scenePickerAria:"Dünya sahnesini seç",notificationsButtonAria:"Bildirimleri aç",globalSearchAria:"Modları ve mod paketlerini ara"});
+Object.assign(tabTranslations.de,{scenePickerAria:"Weltszene auswählen",notificationsButtonAria:"Benachrichtigungen öffnen",globalSearchAria:"Mods und Modpacks suchen"});
+Object.assign(tabTranslations.fr,{scenePickerAria:"Choisir la scène du monde",notificationsButtonAria:"Ouvrir les notifications",globalSearchAria:"Rechercher des mods et modpacks"});
+Object.assign(tabTranslations.es,{scenePickerAria:"Elegir escena del mundo",notificationsButtonAria:"Abrir notificaciones",globalSearchAria:"Buscar mods y modpacks"});
+Object.assign(tabTranslations.ru,{scenePickerAria:"Выбрать сцену мира",notificationsButtonAria:"Открыть уведомления",globalSearchAria:"Поиск модов и сборок"});
+Object.assign(tabTranslations.en,{brandTagline:"Fix · Create · Play",dashboardNewsOneTag:"NEW",dashboardNewsTwoTag:"DAILY",dashboardNewsThreeTag:"CREATE",dashboardLevel:"LEVEL",mainNavigationLabel:"Main navigation",openNavigationLabel:"Open navigation menu",closeNavigationLabel:"Close navigation menu",walletDetailsAria:"Open wallet details",sceneFortressAria:"Castle courtyard",scenePortalAria:"Nether portal",sceneNightAria:"Moonlit fortress",githubRepositoryAria:"GitHub repository"});
+Object.assign(tabTranslations.tr,{brandTagline:"Düzelt · Üret · Oyna",dashboardNewsOneTag:"YENİ",dashboardNewsTwoTag:"GÜNLÜK",dashboardNewsThreeTag:"ÜRET",dashboardLevel:"SEVİYE",mainNavigationLabel:"Ana gezinme",openNavigationLabel:"Gezinme menüsünü aç",closeNavigationLabel:"Gezinme menüsünü kapat",walletDetailsAria:"Cüzdan ayrıntılarını aç",sceneFortressAria:"Kale avlusu",scenePortalAria:"Nether geçidi",sceneNightAria:"Ay ışığında kale",githubRepositoryAria:"GitHub deposu"});
+Object.assign(tabTranslations.de,{brandTagline:"Reparieren · Erstellen · Spielen",dashboardNewsOneTag:"NEU",dashboardNewsTwoTag:"TÄGLICH",dashboardNewsThreeTag:"GESTALTEN",dashboardLevel:"LEVEL",mainNavigationLabel:"Hauptnavigation",openNavigationLabel:"Navigationsmenü öffnen",closeNavigationLabel:"Navigationsmenü schließen",walletDetailsAria:"Wallet-Details öffnen",sceneFortressAria:"Burghof",scenePortalAria:"Netherportal",sceneNightAria:"Burg im Mondlicht",githubRepositoryAria:"GitHub-Repository"});
+Object.assign(tabTranslations.fr,{brandTagline:"Réparer · Créer · Jouer",dashboardNewsOneTag:"NOUVEAU",dashboardNewsTwoTag:"QUOTIDIEN",dashboardNewsThreeTag:"CRÉER",dashboardLevel:"NIVEAU",mainNavigationLabel:"Navigation principale",openNavigationLabel:"Ouvrir le menu de navigation",closeNavigationLabel:"Fermer le menu de navigation",walletDetailsAria:"Ouvrir les détails du portefeuille",sceneFortressAria:"Cour du château",scenePortalAria:"Portail du Nether",sceneNightAria:"Forteresse au clair de lune",githubRepositoryAria:"Dépôt GitHub"});
+Object.assign(tabTranslations.es,{brandTagline:"Repara · Crea · Juega",dashboardNewsOneTag:"NUEVO",dashboardNewsTwoTag:"DIARIO",dashboardNewsThreeTag:"CREAR",dashboardLevel:"NIVEL",mainNavigationLabel:"Navegación principal",openNavigationLabel:"Abrir menú de navegación",closeNavigationLabel:"Cerrar menú de navegación",walletDetailsAria:"Abrir detalles de la cartera",sceneFortressAria:"Patio del castillo",scenePortalAria:"Portal del Nether",sceneNightAria:"Fortaleza a la luz de la luna",githubRepositoryAria:"Repositorio de GitHub"});
+Object.assign(tabTranslations.en,{creatorNewTag:"NEW",noticeCreatorTag:"COMMUNITY",noticeRewardTag:"REWARDS",noticeSkinTag:"CREATE",closeDialogAria:"Close",closeWalletAria:"Close wallet",openProfileAria:"Open profile",brandHomeAria:"Minecraft Modpack Doctor home"});
+Object.assign(tabTranslations.tr,{creatorNewTag:"YENİ",noticeCreatorTag:"TOPLULUK",noticeRewardTag:"ÖDÜLLER",noticeSkinTag:"ÜRET",closeDialogAria:"Kapat",closeWalletAria:"Cüzdanı kapat",openProfileAria:"Profili aç",brandHomeAria:"Minecraft Modpack Doctor ana sayfası"});
+Object.assign(tabTranslations.de,{creatorNewTag:"NEU",noticeCreatorTag:"COMMUNITY",noticeRewardTag:"BELOHNUNGEN",noticeSkinTag:"GESTALTEN",closeDialogAria:"Schließen",closeWalletAria:"Wallet schließen",openProfileAria:"Profil öffnen",brandHomeAria:"Minecraft Modpack Doctor Startseite"});
+Object.assign(tabTranslations.fr,{creatorNewTag:"NOUVEAU",noticeCreatorTag:"COMMUNAUTÉ",noticeRewardTag:"RÉCOMPENSES",noticeSkinTag:"CRÉER",closeDialogAria:"Fermer",closeWalletAria:"Fermer le portefeuille",openProfileAria:"Ouvrir le profil",brandHomeAria:"Accueil Minecraft Modpack Doctor"});
+Object.assign(tabTranslations.es,{creatorNewTag:"NUEVO",noticeCreatorTag:"COMUNIDAD",noticeRewardTag:"RECOMPENSAS",noticeSkinTag:"CREAR",closeDialogAria:"Cerrar",closeWalletAria:"Cerrar cartera",openProfileAria:"Abrir perfil",brandHomeAria:"Inicio de Minecraft Modpack Doctor"});
+Object.assign(tabTranslations.ru,{creatorNewTag:"НОВОЕ",noticeCreatorTag:"СООБЩЕСТВО",noticeRewardTag:"НАГРАДЫ",noticeSkinTag:"СОЗДАВАЙ",closeDialogAria:"Закрыть",closeWalletAria:"Закрыть кошелёк",openProfileAria:"Открыть профиль",brandHomeAria:"Главная Minecraft Modpack Doctor"});
+Object.assign(tabTranslations.ru,{brandTagline:"Исправляй · Создавай · Играй",dashboardNewsOneTag:"НОВОЕ",dashboardNewsTwoTag:"ЕЖЕДНЕВНО",dashboardNewsThreeTag:"СОЗДАВАЙ",dashboardLevel:"УРОВЕНЬ",mainNavigationLabel:"Основная навигация",openNavigationLabel:"Открыть меню навигации",closeNavigationLabel:"Закрыть меню навигации",walletDetailsAria:"Открыть сведения о кошельке",sceneFortressAria:"Двор замка",scenePortalAria:"Портал в Незер",sceneNightAria:"Крепость в лунном свете",githubRepositoryAria:"Репозиторий GitHub"});
+
 
 
 Object.assign(tabTranslations.en,{
@@ -3148,6 +3178,47 @@ function restoreSiteNotificationState(){
  try{if(localStorage.getItem("mmd_notifications_seen")==="1")["headerNotificationCount","sideNotificationCount"].forEach(id=>{const badge=$(id);if(badge)badge.hidden=true;});}catch(error){console.warn("Notification state could not be read:",error);}
 }
 
+const MMD_LANGUAGE_STORAGE_KEY = "mmd_site_language";
+const MMD_SUPPORTED_LANGUAGES = new Set(["en", "tr", "de", "fr", "es", "ru"]);
+function normalizeMmdLanguage(value) {
+    return MMD_SUPPORTED_LANGUAGES.has(value) ? value : "en";
+}
+function readMmdLanguage() {
+    try {
+        return normalizeMmdLanguage(localStorage.getItem(MMD_LANGUAGE_STORAGE_KEY));
+    } catch {
+        return "en";
+    }
+}
+function saveMmdLanguage(value) {
+    try {
+        localStorage.setItem(MMD_LANGUAGE_STORAGE_KEY, normalizeMmdLanguage(value));
+    } catch (error) {
+        console.warn("Language preference could not be saved:", error);
+    }
+}
+function syncMmdLanguageControls(value) {
+    const lang = normalizeMmdLanguage(value);
+    for (const id of ["language", "settingsLanguage"]) {
+        const control = document.getElementById(id);
+        if (control) control.value = lang;
+    }
+    document.documentElement.lang = lang;
+}
+function changeMmdLanguage(value) {
+    const lang = normalizeMmdLanguage(value);
+    syncMmdLanguageControls(lang);
+    setLanguage(lang);
+    renderScannerCopy();
+    saveMmdLanguage(lang);
+    if (typeof window.MMDAccountTranslate === "function") window.MMDAccountTranslate();
+}
+function restoreMmdLanguage() {
+    const lang = readMmdLanguage();
+    syncMmdLanguageControls(lang);
+    setLanguage(lang);
+}
+
 function setLanguage(lang){
  const t=translations[lang]||translations.en;
  document.documentElement.lang=lang;
@@ -3207,11 +3278,24 @@ function setLanguage(lang){
  updateLandingCopy(lang);
  updateHubCopy(lang);
  const dashboardCopy=tabTranslations[lang]||tabTranslations.en;
- const dashboardTextIds=["navCommunitySide","sidebarExploreLabel","sidebarToolsLabel","sidebarAccountLabel","settingsThemeTitle","settingsThemeDescription","settingsThemeDark","settingsThemeLight","settingsThemeEmerald","settingsThemeEnder","settingsThemeStatus","topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeHeroCalloutSecondaryText","homeHeroCalloutSecondaryLabel","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","notificationsDialogTitle","notificationsDialogKicker","noticeCreatorTitle","noticeCreatorBody","noticeEmeraldTitle","noticeEmeraldBody","noticeSkinTitle","noticeSkinBody","settingsDialogTitle","settingsDialogKicker","settingsProfileButton","premiumInfoTitle","premiumInfoText","premiumInfoKicker","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroDescription","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel"];
+ const dashboardTextIds=["navCommunitySide","sidebarExploreLabel","sidebarToolsLabel","sidebarAccountLabel","settingsThemeTitle","settingsThemeDescription","settingsThemeDark","settingsThemeLight","settingsThemeEmerald","settingsThemeEnder","settingsThemeStatus","topNavCommunity","topNavStore","topNavStoreTag","topNavMore","navHomeSide","navCreatorsSide","sideProfile","sideWallet","sideNotifications","sideSettings","sideLogoutLabel","sidebarPremiumTitle","sidebarPremiumBody","sidebarPremiumButton","sidebarPremiumSoon","sidebarFollowLabel","homeHeroCalloutKicker","homeHeroCalloutText","homeHeroCalloutButton","homeHeroCalloutSecondaryText","homeHeroCalloutSecondaryLabel","homeWalletHistoryLabel","homeWalletDetailsLabel","homeXpCaption","homeCommunityTitle","homeCommunityText","homeCommunityAction","homeCreatorAction","homeSkinAction","homeNewsViewAll","homeQuickDoctorTitle","homeQuickDoctorText","homeQuickBedrockTitle","homeQuickBedrockText","settingsLanguageTitle","settingsLanguageDescription","notificationsDialogTitle","notificationsDialogKicker","noticeCreatorTitle","noticeCreatorBody","noticeEmeraldTitle","noticeEmeraldBody","noticeSkinTitle","noticeSkinBody","settingsDialogTitle","settingsDialogKicker","settingsProfileButton","premiumInfoTitle","premiumInfoText","premiumInfoKicker","navHome","navCreators","navSkins","navMods","navBedrock","navWiki","navScanner","navDoctor","sidebarWorkspaceLabel","sidebarCommunityTitle","sidebarCommunityBody","sidebarCommunityLink","sidebarSourceLabel","topbarEyebrow","topbarTitle","dashboardHeroKicker","dashboardHeroDescription","homeHeroFeatureOne","homeHeroFeatureTwo","homeHeroFeatureThree","dashboardPlayerLabel","homeProfileState","dashboardXpLabel","dashboardEmeraldLabel","homeDailyMiniTitle","homeDailyMiniBody","homeToolDoctorTitle","homeToolDoctorText","homeToolModsTitle","homeToolModsText","homeToolSkinTitle","homeToolSkinText","homeToolCreatorTitle","homeToolCreatorText","homeFeaturedKicker","homeFeaturedTitle","homeFeaturedIntro","homeFeaturedStatus","homeFeaturedViewAll","dashboardQuickKicker","dashboardQuickTitle","dashboardCreatorTitle","dashboardCreatorDescription","dashboardModsTitle","dashboardModsDescription","dashboardSkinTitle","dashboardSkinDescription","dashboardScannerTitle","dashboardScannerDescription","homeDailyClaimLabel","dashboardNewsKicker","dashboardNewsTitle","dashboardNewsOneTitle","dashboardNewsOneBody","dashboardNewsTwoTitle","dashboardNewsTwoBody","dashboardNewsThreeTitle","dashboardNewsThreeBody","dashboardCommunityKicker","dashboardCommunityTitle","dashboardCommunityDescription","dashboardCommunityLink","dashboardDailyKicker","dashboardDailyTitle","dashboardDailyDescription","dashboardDailyCurrency","dashboardClaimButton","homeDoctorNudgeTitle","homeDoctorNudgeText","homeDoctorNudgeLink","homePlayerFootLabel","homeHeroScenesLabel","dashboardNewsOneTag","dashboardNewsTwoTag","dashboardNewsThreeTag","creatorNewTag"];
  dashboardTextIds.forEach(id=>{const node=$(id);const value=dashboardCopy[id];if(node&&value)node.textContent=value;});
- const mobileMenu=$("mobileNavToggle");if(mobileMenu)mobileMenu.setAttribute("aria-label",document.body.classList.contains("mmd-drawer-open")?(dashboardCopy.mobileNavClose||tabTranslations.en.mobileNavClose):(dashboardCopy.mobileNavOpen||tabTranslations.en.mobileNavOpen));
- const mobileScrim=$("mobileNavScrim");if(mobileScrim)mobileScrim.setAttribute("aria-label",dashboardCopy.mobileNavClose||tabTranslations.en.mobileNavClose);
- const globalSearch=$("dashboardGlobalSearch");if(globalSearch)globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;
+ const mobileMenu=$("mobileNavToggle");if(mobileMenu)mobileMenu.setAttribute("aria-label",document.body.classList.contains("mmd-drawer-open")?(dashboardCopy.closeNavigationLabel||tabTranslations.en.closeNavigationLabel):(dashboardCopy.openNavigationLabel||tabTranslations.en.openNavigationLabel));
+ const mobileScrim=$("mobileNavScrim");if(mobileScrim)mobileScrim.setAttribute("aria-label",dashboardCopy.closeNavigationLabel||tabTranslations.en.closeNavigationLabel);
+ const sidebar=$("appSidebar");if(sidebar)sidebar.setAttribute("aria-label",dashboardCopy.mainNavigationLabel||tabTranslations.en.mainNavigationLabel);
+ const walletDetails=$("homeOpenEmerald");if(walletDetails)walletDetails.setAttribute("aria-label",dashboardCopy.walletDetailsAria||tabTranslations.en.walletDetailsAria);
+ const sceneLabels=[["homeSceneFortress","sceneFortressAria"],["homeScenePortal","scenePortalAria"],["homeSceneNight","sceneNightAria"]];sceneLabels.forEach(([id,key])=>$(id)?.setAttribute("aria-label",dashboardCopy[key]||tabTranslations.en[key]));
+ const githubLink=document.querySelector(".sidebar-social a");if(githubLink)githubLink.setAttribute("aria-label",dashboardCopy.githubRepositoryAria||tabTranslations.en.githubRepositoryAria);
+ const newTag=$("creatorNewTag");if(newTag&&dashboardCopy.creatorNewTag)newTag.textContent=dashboardCopy.creatorNewTag;
+ [["noticeCreatorTag","noticeCreatorTag"],["noticeEmeraldTag","noticeRewardTag"],["noticeSkinTag","noticeSkinTag"]].forEach(([id,key])=>{const node=$(id);if(node)node.textContent=dashboardCopy[key]||tabTranslations.en[key];});
+ document.querySelectorAll("[data-close-dialog],#accountClose").forEach(button=>button.setAttribute("aria-label",dashboardCopy.closeDialogAria||tabTranslations.en.closeDialogAria));
+ const walletClose=$("emeraldWalletClose");if(walletClose)walletClose.setAttribute("aria-label",dashboardCopy.closeWalletAria||tabTranslations.en.closeWalletAria);
+ const profileOpen=$("homeOpenAccount");if(profileOpen)profileOpen.setAttribute("aria-label",dashboardCopy.openProfileAria||tabTranslations.en.openProfileAria);
+ const brandHome=document.querySelector(".site-header .brand");if(brandHome)brandHome.setAttribute("aria-label",dashboardCopy.brandHomeAria||tabTranslations.en.brandHomeAria);
+ const level=$("homePlayerLevel");if(level&&!user)level.textContent="—";
+ const globalSearch=$("dashboardGlobalSearch");if(globalSearch){globalSearch.placeholder=dashboardCopy.dashboardSearchPlaceholder||tabTranslations.en.dashboardSearchPlaceholder;globalSearch.setAttribute("aria-label",dashboardCopy.globalSearchAria||tabTranslations.en.globalSearchAria);}
+ const notificationsButton=$("headerNotificationsOpen");if(notificationsButton)notificationsButton.setAttribute("aria-label",dashboardCopy.notificationsButtonAria||tabTranslations.en.notificationsButtonAria);
+ const scenePicker=$("homeHeroScenePicker");if(scenePicker)scenePicker.setAttribute("aria-label",dashboardCopy.scenePickerAria||tabTranslations.en.scenePickerAria);
  if($("homeWalletUnit"))$("homeWalletUnit").textContent=dashboardCopy.dashboardDailyCurrency||"Emeralds";
  
  if(typeof renderSkinEditorLabels==="function")renderSkinEditorLabels(lang);
@@ -3223,7 +3307,9 @@ function setLanguage(lang){
  if(user&&db)void loadCreatorWallet().catch(error=>console.warn("Could not refresh wallet labels after language change:",error));
 }
 
-language.addEventListener("change",()=>{setLanguage(language.value);renderScannerCopy();});
+language.addEventListener("change", event => {
+    changeMmdLanguage(event.currentTarget.value);
+});
 
 function loadFile(file){
  const t=translations[language.value];
@@ -3676,7 +3762,7 @@ async function loadHomeFeaturedProjects(){
    const copy=document.createElement("span");copy.className="home-project-copy";
    const title=document.createElement("b");title.textContent=String(project.title||"Untitled modpack");
    const description=document.createElement("p");description.textContent=String(project.description||"").slice(0,150);
-   const count=document.createElement("small");count.textContent=new Intl.NumberFormat(language.value).format(Number(project.downloads)||0)+" downloads";
+   const count=document.createElement("small");count.textContent=new Intl.NumberFormat(language.value).format(Number(project.downloads)||0)+" "+(discoverTranslations[language.value]||discoverTranslations.en).downloadsLabel;
    copy.append(title,description,count);anchor.append(copy);grid.append(anchor);
   });
   status.textContent="";
@@ -5075,7 +5161,7 @@ $("skinTemplateButton").addEventListener("click",()=>{
 let skinStudioInitialized=false;
 function initializeSkinStudioOnce(){if(skinStudioInitialized)return;skinStudioInitialized=true;initializeSkinTemplate();restoreSkinFromBrowser();}
 
-setLanguage("en");
+restoreMmdLanguage();
 
 /* Scroll choreography and the animated voxel-current hero canvas. */
 const motionReduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5278,7 +5364,7 @@ function activateSiteTab(name,updateHistory=true){
  });
  if(name==="creators")dismissCreatorNewBadge();
  if(updateHistory&&location.hash!=="#page-"+name){
-  history.pushState({siteTab:name},"","#page-"+name);
+  history.pushState({siteTab:name,communityShortcut:communityShortcutActive},"","#page-"+name);
  }
  const activePage=document.querySelector('.tab-page[data-page="'+name+'"]');
  requestAnimationFrame(()=>prepareMotionPage(activePage));
@@ -5348,10 +5434,8 @@ $("settingsProfileButton").addEventListener("click",()=>{
  $("settingsDialog").close();
  openAccountDialog();
 });
-$("settingsLanguage").addEventListener("change",()=>{
- language.value=$("settingsLanguage").value;
- setLanguage(language.value);
- renderScannerCopy();
+$("settingsLanguage").addEventListener("change", event => {
+    changeMmdLanguage(event.currentTarget.value);
 });
 $("settingsTheme").addEventListener("change",()=>applyMmdTheme($("settingsTheme").value,true));
 document.querySelectorAll("[data-close-dialog]").forEach(button=>{
@@ -5385,8 +5469,8 @@ document.querySelectorAll("[data-hero-scene]").forEach((button,index)=>{
   if(count)count.textContent=String(index+1).padStart(2,"0")+" / 03";
  });
 });
-window.addEventListener("popstate",()=>{
- communityShortcutActive=false;
+window.addEventListener("popstate",event=>{
+ communityShortcutActive=Boolean(event.state?.communityShortcut);
  const name=location.hash.startsWith("#page-")?location.hash.slice(6):"home";
  activateSiteTab(name,false);
 });
@@ -5767,6 +5851,10 @@ Object.assign(words.tr,{confirm:"Şifreyi doğrula",avatarSignup:"Başlangıç a
 
 Object.assign(words.en,{uploadAvatar:"Upload a photo",avatarUploadHint:"JPG, PNG or WebP · up to 6 MB. Your photo is resized to 256 × 256.",avatarReady:"Photo selected. Save your profile to upload it.",badAvatarType:"Choose a JPG, PNG or WebP image.",badAvatarSize:"The image is too large. Maximum file size is 6 MB.",badAvatarImage:"This image could not be opened. Try another photo.",avatarUploading:"Preparing and uploading your photo…",avatarStoragePending:"Photo uploads are paused until private storage is enabled.",deleteRequest:"Request account deletion",deleteConfirm:"Send an account deletion request? Your account will stay active until the site owner reviews and processes it.",deleteQueued:"Your deletion request has been recorded. The site owner must review and process it; your account has not been deleted yet."});
 Object.assign(words.tr,{uploadAvatar:"Bilgisayardan fotoğraf seç",avatarUploadHint:"JPG, PNG veya WebP · en fazla 6 MB. Fotoğrafın 256 × 256 boyutuna getirilir.",avatarReady:"Fotoğraf seçildi. Yüklemek için profilini kaydet.",badAvatarType:"JPG, PNG veya WebP formatında bir fotoğraf seç.",badAvatarSize:"Fotoğraf çok büyük. En fazla 6 MB olabilir.",badAvatarImage:"Bu fotoğraf açılamadı. Başka bir fotoğraf dene.",avatarUploading:"Fotoğraf hazırlanıyor ve yükleniyor…",avatarStoragePending:"Özel fotoğraf depolaması etkinleştirilene kadar fotoğraf yükleme kapalı.",deleteRequest:"Hesabımı silme talebi gönder",deleteConfirm:"Hesabının silinmesi için talep gönderilsin mi? Site sahibi inceleyip işleme alana kadar hesabın açık kalacak.",deleteQueued:"Silme talebin kaydedildi. Site sahibinin inceleyip işlemesi gerekiyor; hesabın henüz silinmedi."});
+words.de=Object.assign({},words.en,{open:"Anmelden",title:"Willkommen in der Community",intro:"Melde dich an oder erstelle ein Konto, um dein Profil zu speichern und der Community beizutreten.",in:"Anmelden",up:"Konto erstellen",username:"Benutzername",email:"E-Mail",password:"Passwort",google:"Mit Google fortfahren",display:"Anzeigename",bio:"Über mich",avatar:"Avatar",visibility:"Profilsichtbarkeit",public:"Öffentlich",private:"Privat",save:"Profil speichern",out:"Abmelden",authNote:"Deine E-Mail wird zur Anmeldung verwendet und nicht öffentlich angezeigt.",profileNote:"Deine E-Mail bleibt privat.",created:"Konto erstellt. Bestätige deine E-Mail und melde dich dann an.",welcome:"Erfolgreich angemeldet.",saved:"Profil gespeichert.",signedOut:"Du wurdest abgemeldet."});
+words.fr=Object.assign({},words.en,{open:"Se connecter",title:"Bienvenue dans la communauté",intro:"Connectez-vous ou créez un compte pour enregistrer votre profil et rejoindre la communauté.",in:"Se connecter",up:"Créer un compte",username:"Nom d’utilisateur",email:"E-mail",password:"Mot de passe",google:"Continuer avec Google",display:"Nom affiché",bio:"À propos",avatar:"Avatar",visibility:"Visibilité du profil",public:"Public",private:"Privé",save:"Enregistrer le profil",out:"Déconnexion",authNote:"Votre e-mail sert à la connexion et ne figure pas sur votre profil public.",profileNote:"Votre e-mail reste privé.",created:"Compte créé. Confirmez votre e-mail puis connectez-vous.",welcome:"Connexion réussie.",saved:"Profil enregistré.",signedOut:"Vous êtes déconnecté."});
+words.es=Object.assign({},words.en,{open:"Iniciar sesión",title:"Te damos la bienvenida a la comunidad",intro:"Inicia sesión o crea una cuenta para guardar tu perfil y unirte a la comunidad.",in:"Iniciar sesión",up:"Crear cuenta",username:"Nombre de usuario",email:"Correo electrónico",password:"Contraseña",google:"Continuar con Google",display:"Nombre visible",bio:"Acerca de",avatar:"Avatar",visibility:"Visibilidad del perfil",public:"Público",private:"Privado",save:"Guardar perfil",out:"Cerrar sesión",authNote:"Tu correo se usa para iniciar sesión y no aparece en tu perfil público.",profileNote:"Tu correo es privado.",created:"Cuenta creada. Confirma tu correo y luego inicia sesión.",welcome:"Sesión iniciada.",saved:"Perfil guardado.",signedOut:"Has cerrado sesión."});
+words.ru=Object.assign({},words.en,{open:"Войти",title:"Добро пожаловать в сообщество",intro:"Войдите или создайте аккаунт, чтобы сохранить профиль и присоединиться к сообществу.",in:"Войти",up:"Создать аккаунт",username:"Имя пользователя",email:"Электронная почта",password:"Пароль",google:"Продолжить через Google",display:"Отображаемое имя",bio:"О себе",avatar:"Аватар",visibility:"Видимость профиля",public:"Открытый",private:"Закрытый",save:"Сохранить профиль",out:"Выйти",authNote:"Электронная почта используется для входа и не отображается в открытом профиле.",profileNote:"Электронная почта останется приватной.",created:"Аккаунт создан. Подтвердите почту и войдите.",welcome:"Вход выполнен.",saved:"Профиль сохранён.",signedOut:"Вы вышли из аккаунта."});
 const t=()=>words[$("language")?.value]||words.en;
 const PRIVATE_AVATAR_STORAGE_READY=false;
 const ACCOUNT_DELETION_REQUESTS_READY=false;
@@ -5969,7 +6057,7 @@ $("accountDeleteRequest").addEventListener("click",async()=>{
 $("accountSignOut").addEventListener("click",async()=>{
  if(busy||!db)return;setBusy(true);try{const {error}=await db.auth.signOut();if(error)throw error;await refresh(null);setMode("in");status("authStatus",t().signedOut);}catch(err){status("profileStatus",err?.message||t().generic,true);}finally{setBusy(false);}
 });
-$("language").addEventListener("change",translate);setMode("in");translate();
+setMode("in");translate();window.MMDAccountTranslate=translate;
 
 })();
 

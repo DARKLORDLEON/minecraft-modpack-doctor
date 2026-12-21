@@ -1,4 +1,10 @@
 /* Shared application-shell tokens. Page-specific colors remain local until migrated. */
+:root {
+  --mmd-sidebar-width: 256px;
+  --mmd-topbar-height: 76px;
+  --mmd-on-artwork: #ffffff;
+  --mmd-on-artwork-secondary: #e2e8f0;
+}
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -20,8 +26,6 @@ html[data-theme="dark"] {
   --mmd-success: #6ee7a8;
   --mmd-warning: #f3c96a;
   --mmd-danger: #ff768b;
-  --mmd-sidebar-width: 256px;
-  --mmd-topbar-height: 76px;
   --mmd-space-1: 4px;
   --mmd-space-2: 8px;
   --mmd-space-3: 12px;

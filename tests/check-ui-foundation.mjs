@@ -29,7 +29,19 @@ for (const lang of ['en', 'tr', 'de', 'fr', 'es', 'ru']) {
   assert.ok(html.includes(`tabTranslations.${lang}`), `translation map ${lang} remains`);
   assert.match(html, new RegExp(`tabTranslations\\.${lang}\\,?\\s*\\{[^}]*mobileNavOpen:`), `${lang} has a translated mobile menu label`);
   assert.match(html, new RegExp(`tabTranslations\\.${lang}\\,?\\s*\\{[^}]*sidebarToolsLabel:`), `${lang} has a translated Tools group label`);
+  assert.match(html, new RegExp(`Object\\.assign\\(tabTranslations\\.${lang},\\{brandTagline:`), `${lang} has a localized brand tagline`);
 }
+assert.match(html, /const MMD_LANGUAGE_STORAGE_KEY\s*=\s*"mmd_site_language"/, 'language preference has a stable storage key');
+assert.match(html, /function restoreMmdLanguage\(\)/, 'language preference is restored at startup');
+assert.match(html, /function changeMmdLanguage\(value\)/, 'all language inputs share one change function');
+assert.match(html, /history\.pushState\(\{siteTab:name,communityShortcut:communityShortcutActive\}/, 'history entries distinguish the community shortcut');
+assert.match(shell, /#creatorCommunityTitle\s*\{\s*scroll-margin-top:\s*calc\(var\(--mmd-topbar-height\) \+ 20px\)/, 'community heading clears the fixed toolbar');
+assert.match(html, /id="sideLogout" hidden/, 'logout is initially hidden for the guest state');
+assert.match(html, /logout\.hidden=!state\.user/, 'logout visibility follows authenticated user state');
+assert.match(tokens, /--mmd-on-artwork:\s*#ffffff/);
+assert.match(tokens, /--mmd-on-artwork-secondary:\s*#e2e8f0/);
+assert.match(shell, /visibility:\s*hidden;\s*transform:\s*translateX\(-105%\);\s*transition:\s*transform 220ms cubic-bezier\(\.22,1,\.36,1\), visibility 0s linear 220ms/);
+assert.doesNotMatch(shell, /\.app-sidebar\[aria-hidden="true"\]\s*\{\s*visibility:\s*hidden/, 'closing animation is not interrupted by an immediate visibility rule');
 for (const flag of ['PRIVATE_AVATAR_STORAGE_READY', 'ACCOUNT_DELETION_REQUESTS_READY']) {
   assert.match(html, new RegExp(`const ${flag}=false;`), `${flag} remains disabled`);
 }
@@ -40,7 +52,7 @@ assert.match(shell, /\.topbar\s*\{[^}]*top:\s*0/s, 'desktop toolbar is sticky at
 assert.match(shell, /\.side-menu-link::after\s*\{\s*content:\s*none/s, 'legacy active underline is suppressed in the new selected-state system');
 assert.match(shell, /\.side-menu-link:hover span\s*\{[^}]*transform:\s*none/s, 'navigation text and icons do not rotate on hover');
 assert.match(shell, /\.app-sidebar\s*\{[^}]*inset:\s*var\(--mmd-topbar-height\)\s+auto\s+0\s+0/s, 'desktop sidebar starts below the aligned brand row');
-assert.match(shell, /body\.mmd-drawer-open \.app-sidebar\s*\{\s*transform:\s*translateX\(0\)/, 'mobile drawer has open state');
+assert.match(shell, /body\.mmd-drawer-open \.app-sidebar\s*\{[^}]*visibility:\s*visible;[^}]*transform:\s*translateX\(0\)/, 'mobile drawer is made visible as it opens');
 assert.match(html, /mobileNavMain\.inert=true/, 'background main area is made inert while the drawer is open');
 assert.match(html, /event\.key!=="Tab"/, 'drawer has keyboard focus containment');
 assert.match(shell, /\.app-main\s*\{[^}]*padding-top:\s*0/s, 'desktop main has no redundant top offset');

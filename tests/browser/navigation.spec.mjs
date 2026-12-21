@@ -49,4 +49,12 @@ test('hash navigation supports browser back and forward', async ({ page }) => {
   await expect(page.locator('#page-wiki')).toHaveAttribute('aria-hidden', 'false');
   await page.goForward();
   await expect(page.locator('#page-java')).toHaveAttribute('aria-hidden', 'false');
+  await page.locator('#navCommunitySide').click();
+  await expect(page.locator('#navCommunitySide').locator('xpath=..')).toHaveAttribute('aria-current', 'page');
+  await page.locator('#navCreatorsSide').click();
+  await expect(page.locator('#navCreatorsSide').locator('xpath=..')).toHaveAttribute('aria-current', 'page');
+  await page.goBack();
+  await expect(page.locator('#navCommunitySide').locator('xpath=..')).toHaveAttribute('aria-current', 'page');
+  await page.goForward();
+  await expect(page.locator('#navCreatorsSide').locator('xpath=..')).toHaveAttribute('aria-current', 'page');
 });

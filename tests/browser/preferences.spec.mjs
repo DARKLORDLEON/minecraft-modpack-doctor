@@ -36,12 +36,15 @@ test('all six language controls translate the new navigation labels at narrow wi
   }
 });
 
-test('language preference persistence is checked against the existing application behavior', async ({ page }) => {
-  test.fail(true, 'Baseline behavior: language changes are not written to browser storage in index.html; keep this as an explicit pre-existing gap until a separately approved language-preference change.');
+test('language preference persists across reload and synchronizes the settings control', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openApp(page);
   await page.locator('#language').selectOption('tr');
   await expect(page.locator('#language')).toHaveValue('tr');
+  await expect(page.locator('#settingsLanguage')).toHaveValue('tr');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('mmd_site_language'))).toBe('tr');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#language')).toHaveValue('tr');
+  await expect(page.locator('#settingsLanguage')).toHaveValue('tr');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 });
