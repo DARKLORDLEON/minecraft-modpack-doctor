@@ -22,7 +22,11 @@
 - Large `index.html` combines page markup, older CSS, translation maps and application behavior; make focused changes and map dependencies first.
 - CSS cascade has overlapping historical/page-specific rules. Shared shell is separated, but page-specific styles are not fully tokenized.
 - Remote services/assets can fail independently. Browser/network checks are needed to assess fallbacks.
+- Language changes update interface text but are not written to browser storage in the current source; selection resets after reload unless a future, separately reviewed preference change is made.
 - Auth, wallet and community flows require authorized end-to-end testing; source presence is not proof of successful behavior.
 
 ## Verification boundary
-Run the repeatable structural test in `tests/check-ui-foundation.mjs`. Visual layout, remote services, real Auth and database writes are separate tests; never execute production writes for a UI check. See `docs/TESTING.md`.
+- `tests/check-ui-foundation.mjs` provides the dependency-free structural check; `tests/browser/` contains the isolated Playwright suite and path-aware loopback static server.
+- Browser test cases are discoverable with `npm run test:list` from `tests/browser`; the real Chromium suite remains unexecuted in the current sandbox because the official browser download host is network-blocked.
+- `.github/workflows/ui-regression.yml` is branch/path restricted and uses only read permissions. Its runner/artifact no-charge allowance was not verified, so a run has not been initiated.
+- Visual layout, remote services, real Auth and database writes remain separate checks; never execute production writes for a UI check. See `docs/TESTING.md`.

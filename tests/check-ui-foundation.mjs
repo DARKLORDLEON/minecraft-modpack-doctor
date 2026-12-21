@@ -5,6 +5,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const tokens = readFileSync(new URL('../css/tokens.css', import.meta.url), 'utf8');
 const shell = readFileSync(new URL('../css/shell.css', import.meta.url), 'utf8');
 const markup = html.split('<script')[0];
+// Check every literal markup occurrence, not the number of distinct IDs. IDs assigned later by JavaScript (for example buttonLabel()) are outside this static markup pass.
 const ids = [...markup.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual([...new Set(duplicates)], [], 'HTML contains duplicate IDs');
@@ -17,7 +18,7 @@ for (const tab of ['home', 'creators', 'wiki', 'java', 'bedrock', 'skins', 'scan
   assert.match(html, new RegExp(`id="page-${tab}"`), `page ${tab} exists`);
   assert.ok(html.includes(`data-tab="${tab}"`), `navigation target ${tab} exists`);
 }
-for (const id of ['dashboardGlobalSearchForm', 'dashboardGlobalSearch', 'headerNotificationsOpen', 'sideProfileOpen', 'sideWalletOpen', 'sideNotificationsOpen', 'sideSettingsOpen', 'accountOpen', 'language']) {
+for (const id of ['dashboardGlobalSearchForm', 'dashboardGlobalSearch', 'headerNotificationsOpen', 'sideProfileOpen', 'sideWalletOpen', 'sideNotificationsOpen', 'sideSettingsOpen', 'accountOpen', 'language', 'appMain', 'appSidebar', 'mobileNavToggle', 'mobileNavScrim']) {
   assert.ok(ids.includes(id), `existing interaction target #${id} remains`);
 }
 for (const theme of ['dark', 'light', 'emerald', 'ender']) {
@@ -40,6 +41,8 @@ assert.match(shell, /\.side-menu-link::after\s*\{\s*content:\s*none/s, 'legacy a
 assert.match(shell, /\.side-menu-link:hover span\s*\{[^}]*transform:\s*none/s, 'navigation text and icons do not rotate on hover');
 assert.match(shell, /\.app-sidebar\s*\{[^}]*inset:\s*var\(--mmd-topbar-height\)\s+auto\s+0\s+0/s, 'desktop sidebar starts below the aligned brand row');
 assert.match(shell, /body\.mmd-drawer-open \.app-sidebar\s*\{\s*transform:\s*translateX\(0\)/, 'mobile drawer has open state');
+assert.match(html, /mobileNavMain\.inert=true/, 'background main area is made inert while the drawer is open');
+assert.match(html, /event\.key!=="Tab"/, 'drawer has keyboard focus containment');
 assert.match(shell, /\.app-main\s*\{[^}]*padding-top:\s*0/s, 'desktop main has no redundant top offset');
 assert.match(shell, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.site-header\s*\{\s*display:\s*none/s, 'mobile brand header does not overlap the compact toolbar');
 console.log('UI foundation structural checks passed.');

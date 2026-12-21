@@ -1,0 +1,14 @@
+{
+  "name": "minecraft-modpack-doctor-browser-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Isolated browser regression tests for the static Minecraft Modpack Doctor app",
+  "scripts": {
+    "test": "playwright test",
+    "test:list": "playwright test --list",
+    "install:browsers": "playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

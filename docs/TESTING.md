@@ -4,7 +4,10 @@
 - Run `node tests/check-ui-foundation.mjs` for structural IDs, routes, theme/language identifiers, stylesheet paths and protected feature-flag checks.
 - Run `git diff --check` before review.
 - Serve the repository root over HTTP (not a `file://` URL) so relative CSS/assets and hash routes behave like GitHub Pages. Do not submit forms to production services.
-- For browser work, use a clean context and block or mock Supabase, Modrinth and AI Worker requests unless an explicitly authorized test backend is configured.
+- Run the isolated browser suite from `tests/browser/`: `npm ci`, `npx playwright install chromium`, then `npm test`. It starts a loopback-only HTTP server under `/minecraft-modpack-doctor/`; Playwright creates a fresh browser context per test.
+- Network routes are intercepted: Supabase Auth/DB/storage are stubbed, Modrinth uses a deterministic empty-result response, AI requests are mocked, and other external requests are fulfilled locally. This is not live integration verification. Decorative external imagery is replaced by a transparent placeholder in screenshots.
+- Generated test reports, traces, screenshots and Playwright dependencies are ignored by Git. Do not commit browser profiles, authentication state or test output.
+- The language reload test is marked as an expected failure documenting existing behavior: language selection is not persisted by the current application. Theme persistence is tested separately.
 
 ## Browser regression matrix
 Viewports: 1920×1080, 1440×900, 1366×768, 1024×768, 768×1024, 390×844, 360×800.
@@ -27,3 +30,6 @@ For each applicable viewport verify:
 - Cloudflare Worker/AI end-to-end tests require an approved non-production endpoint and provider/privacy review.
 
 Record exact browser, viewport, theme, language, network stubs, console findings and observed measurements. Distinguish browser evidence from static checks; do not report unrun tests as passed.
+
+## GitHub Actions
+The proposed workflow is preserved inactive at `docs/workflow-templates/ui-regression.yml.example`; no executable workflow is installed under `.github/workflows/`. After explicit owner approval and verification of free runner/artifact usage and permissions, review the template and copy it to `.github/workflows/ui-regression.yml`. Its push trigger is restricted to this development branch and relevant application, asset or browser-test paths; documentation-only changes do not start it. It uses a standard Ubuntu runner, `contents: read`, pinned official Actions, one Chromium job, a 10-minute timeout and two-day artifact retention. Never dispatch it until those conditions are verified.

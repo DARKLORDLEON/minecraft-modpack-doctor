@@ -1983,7 +1983,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
  <div class="sidebar-credit">© 2026 Minecraft Modpack Doctor<br><b>DARKLORDLEON</b></div>
 </aside>
 <button type="button" class="mmd-nav-scrim" id="mobileNavScrim" aria-label="Close navigation menu" tabindex="-1"></button>
-<div class="app-main">
+<div class="app-main" id="appMain">
  <div class="topbar">
   <div class="topbar-context"><span class="topbar-eyebrow" id="topbarEyebrow">YOUR MINECRAFT WORKSPACE</span><strong id="topbarTitle">Welcome to your world.</strong></div>
   <button type="button" class="mmd-mobile-menu" id="mobileNavToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#mmd-icon-menu"></use></svg></button>
@@ -1998,7 +1998,7 @@ html[data-theme="ender"] .app-sidebar,html[data-theme="ender"] .site-header{back
    <button type="button" class="emerald-wallet-open" id="emeraldWalletOpen" aria-haspopup="dialog" aria-controls="emeraldWalletDialog">
     <img src="https://blockrender.dev/render/item/emerald.png?size=512" alt="" width="25" height="25"><span id="emeraldTopBalance">—</span><span id="emeraldTopCurrency">Emeralds</span>
    </button>
-   <button type="button" class="account-open" id="accountOpen" aria-haspopup="dialog" aria-controls="accountDialog"><span class="account-open-avatar" aria-hidden="true"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><span id="accountOpenLabel">Sign in</span><span class="account-chevron" aria-hidden="true">⌄</span></button>
+   <button type="button" class="account-open" id="accountOpen" aria-haspopup="dialog" aria-controls="accountDialog"><span class="account-open-avatar" aria-hidden="true"><img src="https://mc-heads.net/avatar/MHF_Steve/128" alt=""></span><span>Sign in</span><span class="account-chevron" aria-hidden="true">⌄</span></button>
   </div>
  </div>
 
@@ -5217,27 +5217,45 @@ document.addEventListener("visibilitychange",()=>{
 const mobileNavToggle=$("mobileNavToggle");
 const mobileNavScrim=$("mobileNavScrim");
 const mobileNavSidebar=$("appSidebar");
+const mobileNavMain=$("appMain");
 const mobileNavMedia=window.matchMedia("(max-width: 900px)");
 function syncMobileNavMode(){
  const isMobile=mobileNavMedia.matches;
- if(!isMobile){document.body.classList.remove("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","false");mobileNavSidebar.inert=false;mobileNavSidebar.setAttribute("aria-hidden","false");}
- else if(!document.body.classList.contains("mmd-drawer-open")){mobileNavSidebar.inert=true;mobileNavSidebar.setAttribute("aria-hidden","true");}
+ if(!isMobile){document.body.classList.remove("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","false");mobileNavSidebar.inert=false;mobileNavSidebar.setAttribute("aria-hidden","false");mobileNavMain.inert=false;}
+ else if(!document.body.classList.contains("mmd-drawer-open")){mobileNavSidebar.inert=true;mobileNavSidebar.setAttribute("aria-hidden","true");mobileNavMain.inert=false;}
 }
 function closeMobileNav(restoreFocus=false){
  if(!mobileNavMedia.matches)return;
- document.body.classList.remove("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","false");mobileNavSidebar.inert=true;mobileNavSidebar.setAttribute("aria-hidden","true");
+ document.body.classList.remove("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","false");mobileNavSidebar.inert=true;mobileNavSidebar.setAttribute("aria-hidden","true");mobileNavMain.inert=false;
  const copy=tabTranslations[language.value]||tabTranslations.en;mobileNavToggle.setAttribute("aria-label",copy.mobileNavOpen||tabTranslations.en.mobileNavOpen);
  if(restoreFocus)mobileNavToggle.focus();
 }
 function openMobileNav(){
  if(!mobileNavMedia.matches)return;
- document.body.classList.add("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","true");mobileNavSidebar.inert=false;mobileNavSidebar.setAttribute("aria-hidden","false");
+ document.body.classList.add("mmd-drawer-open");mobileNavToggle.setAttribute("aria-expanded","true");mobileNavSidebar.inert=false;mobileNavSidebar.setAttribute("aria-hidden","false");mobileNavMain.inert=true;
  const copy=tabTranslations[language.value]||tabTranslations.en;mobileNavToggle.setAttribute("aria-label",copy.mobileNavClose||tabTranslations.en.mobileNavClose);
  requestAnimationFrame(()=>mobileNavSidebar.querySelector("a,button")?.focus());
 }
+let mobileNavDialogReturnFocus=false;
 mobileNavToggle.addEventListener("click",()=>document.body.classList.contains("mmd-drawer-open")?closeMobileNav(true):openMobileNav());
 mobileNavScrim.addEventListener("click",()=>closeMobileNav(true));
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.body.classList.contains("mmd-drawer-open")){event.preventDefault();closeMobileNav(true);}});
+["sideProfileOpen","sideWalletOpen","sideNotificationsOpen","sideSettingsOpen","sidePremiumOpen"].forEach(id=>$(id).addEventListener("click",()=>{
+ if(mobileNavMedia.matches&&document.body.classList.contains("mmd-drawer-open")){mobileNavDialogReturnFocus=true;closeMobileNav(false);}
+}));
+document.querySelectorAll("dialog").forEach(dialog=>dialog.addEventListener("close",()=>{
+ if(mobileNavDialogReturnFocus){mobileNavDialogReturnFocus=false;mobileNavToggle.focus();}
+}));
+document.addEventListener("keydown",event=>{
+ if(!document.body.classList.contains("mmd-drawer-open"))return;
+ if(event.key==="Escape"){event.preventDefault();closeMobileNav(true);return;}
+ if(event.key!=="Tab")return;
+ const focusable=[...mobileNavSidebar.querySelectorAll('a[href],button:not(:disabled),select:not(:disabled),input:not(:disabled),[tabindex]:not([tabindex="-1"])')].filter(node=>!node.hidden&&node.getClientRects().length>0);
+ if(!focusable.length){event.preventDefault();return;}
+ const first=focusable[0],last=focusable[focusable.length-1],active=document.activeElement;
+ if(!mobileNavSidebar.contains(active)){event.preventDefault();(event.shiftKey?last:first).focus();}
+ else if(event.shiftKey&&active===first){event.preventDefault();last.focus();}
+ else if(!event.shiftKey&&active===last){event.preventDefault();first.focus();}
+});
 mobileNavMedia.addEventListener("change",syncMobileNavMode);
 syncMobileNavMode();
 const VALID_SITE_TABS=new Set(["home","wiki","java","bedrock","skins","creators","scanner","doctor"]);

@@ -8,6 +8,8 @@ Minecraft Modpack Doctor is DARKLORDLEON's independent Minecraft player/creator 
 - `css/tokens.css`, `css/shell.css`: shared design tokens and application chrome.
 - `assets/`: local visual assets. Prefer local, optimized assets and relative URLs.
 - `docs/`: architecture, setup, testing, roadmap and release notes.
+- `tests/browser/`: pinned, isolated Playwright regression tooling and loopback static server; generated outputs stay ignored.
+- `.github/workflows/`: review workflow triggers and permissions before changing CI behavior.
 - `supabase/migrations/`: reviewed database changes. Do not edit/apply migrations without explicit authorization.
 - External integrations include Supabase Auth/DB/Storage, Modrinth, a separately hosted Cloudflare AI Worker, and selected remote artwork services.
 
