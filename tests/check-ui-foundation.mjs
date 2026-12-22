@@ -4,16 +4,30 @@ import { readFileSync, existsSync } from 'node:fs';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const tokens = readFileSync(new URL('../css/tokens.css', import.meta.url), 'utf8');
 const shell = readFileSync(new URL('../css/shell.css', import.meta.url), 'utf8');
+const homeCss = readFileSync(new URL('../css/home.css', import.meta.url), 'utf8');
 const markup = html.split('<script')[0];
 // Check every literal markup occurrence, not the number of distinct IDs. IDs assigned later by JavaScript (for example buttonLabel()) are outside this static markup pass.
 const ids = [...markup.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual([...new Set(duplicates)], [], 'HTML contains duplicate IDs');
 
-for (const file of ['css/tokens.css', 'css/shell.css']) {
+for (const file of ['css/tokens.css', 'css/shell.css', 'css/home.css']) {
   assert.ok(html.includes(`href="${file}"`), `${file} is linked using a repository-relative URL`);
   assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `${file} exists`);
 }
+assert.match(markup, /<section class="tab-page is-active" id="page-home" data-page="home">[\s\S]*?<div class="hx-home">[\s\S]*?<section class="hx-hero"/,'Home uses the cinematic dashboard wrapper and hero');
+for (const id of ['homeDailyClaimButton', 'homeOpenEmerald', 'homeEmeraldBalance', 'homeWalletHistory', 'homeWalletDetails', 'homePlayerLevel', 'homeXpBalance', 'homeXpLevelNumber', 'homeXpProgress', 'homeFeaturedProjects', 'homeHeroScenePicker', 'homeSceneFortress', 'homeScenePortal', 'homeSceneNight']) {
+  assert.ok(ids.includes(id), `Home interaction target #${id} remains`);
+}
+for (const selector of ['.hx-home', '.hx-hero', '.hx-rewards', '.hx-daily', '.hx-wallet', '.hx-xp', '.hx-project-card']) {
+  assert.ok(homeCss.includes(selector), `Home stylesheet includes ${selector}`);
+}
+assert.match(homeCss, /@media\(max-width:1180px\)/);
+assert.match(homeCss, /@media\(max-width:760px\)/);
+assert.match(homeCss, /@media\(max-width:640px\)/);
+assert.match(html, /anchor\.className="hx-project-card"/);
+assert.match(html, /placeholder\.className="hx-project-placeholder"/);
+assert.match(html, /copy\.className="hx-project-copy"/);
 for (const tab of ['home', 'creators', 'wiki', 'java', 'bedrock', 'skins', 'scanner', 'doctor']) {
   assert.match(html, new RegExp(`id="page-${tab}"`), `page ${tab} exists`);
   assert.ok(html.includes(`data-tab="${tab}"`), `navigation target ${tab} exists`);
@@ -34,6 +48,8 @@ for (const lang of ['en', 'tr', 'de', 'fr', 'es', 'ru']) {
 assert.match(html, /const MMD_LANGUAGE_STORAGE_KEY\s*=\s*"mmd_site_language"/, 'language preference has a stable storage key');
 assert.match(html, /function restoreMmdLanguage\(\)/, 'language preference is restored at startup');
 assert.match(html, /function changeMmdLanguage\(value\)/, 'all language inputs share one change function');
+assert.match(html, /function parseSiteHash\(hash\)/, 'legacy and community hashes are parsed explicitly');
+assert.match(html, /const targetHash=\(name==="creators"&&communityShortcutActive\)\?"#page-community":"#page-"\+name/, 'community selection receives a distinct history hash');
 assert.match(html, /history\.pushState\(\{siteTab:name,communityShortcut:communityShortcutActive\}/, 'history entries distinguish the community shortcut');
 assert.match(shell, /#creatorCommunityTitle\s*\{\s*scroll-margin-top:\s*calc\(var\(--mmd-topbar-height\) \+ 20px\)/, 'community heading clears the fixed toolbar');
 assert.match(html, /id="sideLogout" hidden/, 'logout is initially hidden for the guest state');
@@ -48,6 +64,7 @@ for (const flag of ['PRIVATE_AVATAR_STORAGE_READY', 'ACCOUNT_DELETION_REQUESTS_R
 for (const icon of ['home', 'create', 'community', 'skin', 'mods', 'mobile', 'wiki', 'scanner', 'doctor', 'profile', 'wallet', 'settings', 'logout']) {
   assert.ok(html.includes(`id="mmd-icon-${icon}"`), `icon symbol ${icon} exists`);
 }
+assert.match(shell, /\.app-sidebar \[hidden\]\{display:none!important\}/, 'hidden sidebar controls remain hidden');
 assert.match(shell, /\.topbar\s*\{[^}]*top:\s*0/s, 'desktop toolbar is sticky at viewport top');
 assert.match(shell, /\.side-menu-link::after\s*\{\s*content:\s*none/s, 'legacy active underline is suppressed in the new selected-state system');
 assert.match(shell, /\.side-menu-link:hover span\s*\{[^}]*transform:\s*none/s, 'navigation text and icons do not rotate on hover');

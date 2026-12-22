@@ -22,7 +22,7 @@ test('all existing destinations and the Community shortcut select the correct pa
   }
 
   await page.locator('#navCommunitySide').click();
-  await expect(page).toHaveURL(/#page-creators$/);
+  await expect(page).toHaveURL(/#page-community$/);
   await expect(page.locator('#page-creators')).toHaveAttribute('aria-hidden', 'false');
   await expect(page.locator('#navCommunitySide').locator('xpath=..')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('#navCreatorsSide').locator('xpath=..')).not.toHaveAttribute('aria-current', 'page');

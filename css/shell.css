@@ -257,3 +257,4 @@ html[data-theme="light"] .app-sidebar .side-new-tag { background:#5b3ba8;color:#
 @media (max-width: 740px) {
   #page-home .home-hero-scene-picker { left:auto;right:12px;bottom:82px;transform:none; }
 }
+.app-sidebar [hidden]{display:none!important}
