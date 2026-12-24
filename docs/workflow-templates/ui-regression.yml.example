@@ -1,0 +1,58 @@
+name: UI Regression and Visual Verification
+
+on:
+  push:
+    branches:
+      - arena/88ef4567-minecraft-modpack-doctor
+    paths:
+      - index.html
+      - 'css/**'
+      - 'assets/**'
+      - 'tests/browser/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ui-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-regression:
+    name: Chromium regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/browser/package-lock.json
+
+      - name: Install isolated test dependencies
+        working-directory: tests/browser
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: tests/browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser regression suite
+        working-directory: tests/browser
+        run: npm test
+
+      - name: Upload screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mpd-002-ui-verification
+          path: |
+            tests/browser/test-results/
+            tests/browser/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 2
