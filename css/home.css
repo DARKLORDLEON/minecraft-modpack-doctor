@@ -190,3 +190,8 @@
 @media(prefers-reduced-motion:reduce){
  .hx-home *,.hx-home *::before,.hx-home *::after{animation:none!important;transition:none!important}
 }
+
+/* MPD-002.6 contrast fixes */
+.hx-hero{--hx-text:#ffffff;--hx-muted:#e6edf7}
+.hx-hero .hx-lead{color:#e6edf7!important;opacity:1!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.hx-daily,.hx-xp,.hx-community{--hx-text:#ffffff;--hx-muted:#d5deee}
